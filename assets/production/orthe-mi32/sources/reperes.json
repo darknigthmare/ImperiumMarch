@@ -1,0 +1,12 @@
+{
+  "sectionneur": {
+    "frameAnchor": [256, 490],
+    "sourceAnchors": [[256, 480], [256, 480], [256, 480]],
+    "scale": 1
+  },
+  "rampe": {
+    "frameAnchor": [256, 490],
+    "sourceAnchors": [[256, 411], [256, 411], [256, 411]],
+    "scale": 1
+  }
+}
