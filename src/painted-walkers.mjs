@@ -1,7 +1,7 @@
 /** Painted articulated walker parts. This module never updates game state,
  * contacts, inverse kinematics, damage, targeting or saved data. */
 import { PAINTED_WALKER_LAYOUT } from './painted-walker-layout.mjs';
-import { PRODUCTION_RIGS } from './production-assets.mjs';
+import { PRODUCTION_RIGS, SENTINELLE_RIG } from './production-assets.mjs';
 
 // Literal URLs are required by the deterministic offline builder.
 export const PAINTED_WALKER_URLS = Object.freeze({
@@ -11,6 +11,7 @@ export const PAINTED_WALKER_URLS = Object.freeze({
   WK06: new URL('../assets/painted/walkers/wk06.png', import.meta.url).href,
   WK09: new URL('../assets/painted/walkers/wk09.png', import.meta.url).href,
   WK10: new URL('../assets/painted/walkers/wk10.png', import.meta.url).href,
+  WK14: new URL('../assets/painted/walkers/wk14.png', import.meta.url).href,
 });
 
 export const PAINTED_WALKER_FRAME_NAMES = Object.freeze([
@@ -23,7 +24,8 @@ export const PAINTED_WALKER_FRAME_NAMES = Object.freeze([
 /** The drawing coordinate system is exactly the existing vector rig's system.
  * Image bounds may extend beyond these nominal sizes (antennas, muzzle, sole).
  */
-export const PAINTED_WALKER_PART_SIZES = Object.freeze(Object.fromEntries(Object.entries(PRODUCTION_RIGS).map(([id, rig]) => [id,
+const paintedRigs = { ...PRODUCTION_RIGS, WK14: SENTINELLE_RIG };
+export const PAINTED_WALKER_PART_SIZES = Object.freeze(Object.fromEntries(Object.entries(paintedRigs).map(([id, rig]) => [id,
   Object.freeze(Object.fromEntries(Object.entries({
     hull: [rig.width, rig.bodyHeight], turret: [rig.legs === 4 ? 105 : rig.legs === 6 ? 94 : 85, 42],
     upper: [100, 24], lower: [100, 24], hip: [28, 28], knee: [28, 28],
@@ -33,7 +35,7 @@ export const PAINTED_WALKER_PART_SIZES = Object.freeze(Object.fromEntries(Object
 
 // These are the existing physical distances used by simulation.fire. They are
 // exposed for art reception; no new firing calculation replaces that function.
-export const PAINTED_WALKER_MUZZLES = Object.freeze(Object.fromEntries(Object.entries(PRODUCTION_RIGS)
+export const PAINTED_WALKER_MUZZLES = Object.freeze(Object.fromEntries(Object.entries(paintedRigs)
   .map(([id, rig]) => [id, rig.legs === 4 ? 112 : rig.legs === 6 ? 101 : 92])));
 
 const images = new Map(), states = new Map();
@@ -108,9 +110,9 @@ export function paintedWalkerFrame(walkerId, frame) {
 }
 
 /** Only states that have an equivalent painted frame are accepted. Repair in
- * progress keeps the existing continuously changing vector fins and feedback.
+ * progress combines the damaged and repaired artwork in the physical panel bounds.
  */
-export function paintedWalkerPartFrame({ walkerId, part, state = 'normal' } = {}) {
+export function paintedWalkerPartFrame({ walkerId, part, state = 'normal', progress } = {}) {
   if (!Object.hasOwn(PAINTED_WALKER_URLS, walkerId) || !PAINTED_WALKER_PART_SIZES[walkerId]?.[part]) return null;
   if (!['normal', 'hit', 'damaged', 'braced', 'repaired', 'repairing'].includes(state)) return null;
   const damaged = state === 'damaged' || state === 'hit';
@@ -118,7 +120,7 @@ export function paintedWalkerPartFrame({ walkerId, part, state = 'normal' } = {}
   if (part === 'hull') frame = damaged ? 'hull-damaged' : state === 'braced' ? 'hull-braced' : state === 'normal' ? 'hull' : null;
   else if (part === 'upper' || part === 'lower') frame = damaged ? `${part}-damaged` : state === 'normal' || state === 'braced' ? part : null;
   else if (part === 'foot') frame = damaged ? 'foot-damaged' : state === 'braced' ? 'foot-braced' : state === 'normal' || state === 'repaired' ? 'foot' : null;
-  else if (part === 'radiator') frame = state === 'damaged' ? 'radiator-damaged' : state === 'repaired' ? 'radiator-repaired' : state === 'normal' ? 'radiator' : null;
+  else if (part === 'radiator') frame = state === 'repairing' && Number.isFinite(progress) ? (progress >= 1 ? 'radiator-repaired' : 'radiator-damaged') : state === 'damaged' ? 'radiator-damaged' : state === 'repaired' ? 'radiator-repaired' : state === 'normal' ? 'radiator' : null;
   else if (part === 'turret') frame = state === 'damaged' || state === 'repairing' ? null : 'turret';
   else frame = state === 'repairing' ? null : part; // The existing joint caps have no distinct damage geometry.
   return frame ? { atlas: walkerId, frame } : null;
@@ -177,6 +179,17 @@ export function drawPaintedWalkerPart(ctx, options = {}) {
     }
     if (frame.rotation) ctx.rotate(frame.rotation);
     ctx.drawImage(image, ...frame.source, ...frame.target);
+    if (options.part === 'radiator' && options.state === 'repairing' && options.progress > 0 && options.progress < 1) {
+      const restored = frameData(atlas, 'radiator-repaired');
+      const top = Math.min(frame.target[1], restored.target[1]);
+      const bottom = Math.max(frame.target[1] + frame.target[3], restored.target[1] + restored.target[3]);
+      const left = Math.min(frame.target[0], restored.target[0]);
+      const right = Math.max(frame.target[0] + frame.target[2], restored.target[0] + restored.target[2]);
+      ctx.beginPath();
+      ctx.rect(left, top, right - left, (bottom - top) * options.progress);
+      ctx.clip();
+      ctx.drawImage(image, ...restored.source, ...restored.target);
+    }
   } catch {
     images.delete(atlas); states.set(atlas, { state: 'failed' });
     return false;

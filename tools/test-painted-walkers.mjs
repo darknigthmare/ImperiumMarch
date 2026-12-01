@@ -12,7 +12,7 @@ import { PAINTED_WALKER_URLS, PAINTED_WALKER_FRAME_NAMES, PAINTED_WALKER_MUZZLES
 import { loadPaintedCombat, paintedCombatStatus } from '../src/painted-combat.mjs';
 import { loadPaintedSprites, paintedSpriteStatus } from '../src/painted-sprites.mjs';
 import { Renderer, drawWalker } from '../src/renderer.mjs';
-import { WALKERS } from '../src/content.mjs';
+import { PLAYABLE_WALKERS as WALKERS } from '../src/content.mjs';
 import { createGame, updateGame, terrainAt, radiatorBounds } from '../src/simulation.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -34,9 +34,9 @@ const report = { createdUtc: new Date().toISOString(), version: JSON.parse(readF
   sourceHashes: Object.fromEntries(sourcePaths.map(path => [path, sha(readFileSync(resolve(root, path)))])),
   atlases: [], frames: [], views: [], annotationChecks: [], checks: {},
   rendering: { lowerDistalClip: 'Canonical x <= 100 before optical correction; foot receiver covers the distal joint half',
-    farParts: 'Opaque source image with brightness(0.7)', vectorRadiatorStates: ['hit', 'repairing'] },
+    farParts: 'Opaque source image with brightness(0.7)', vectorRadiatorStates: ['hit'] },
   limitations: ['Canvas decoding, source anchor checks and diagnostic poses do not certify native browser UI, audio, human art approval or final animation quality.',
-    'Damage and repair pose sheets explicitly use diagnostic copies; only the six complete mission scenes claim preparation through public movement inputs.'] };
+    'Damage and repair pose sheets explicitly use diagnostic copies; only the seven complete mission scenes claim preparation through public movement inputs.'] };
 mkdirSync(output, { recursive: true });
 const decoded = {}, pixels = {}, decodeErrors = [], pictureIds = new WeakMap();
 const near = (a, b, label) => assert.ok(Math.abs(a - b) < .002, `${label}: ${a} != ${b}`);
@@ -135,7 +135,7 @@ function diagnosticPoses(walkerId) {
     { title: 'TRANSFERT D’APPUI', state: walking, provenance: 'Public movement until one real foot enters mid-swing' },
     { title: 'DÉGÂTS / DIAGNOSTIC', state: damaged, provenance: 'Diagnostic copy: hull 30%, leg health 20, radiator health 25' },
     { title: 'RADIATEUR RÉPARÉ', state: repaired, provenance: 'Diagnostic copy: radiator health 85 and one used repair kit' },
-    { title: 'RÉPARATION À 50 %', state: repairing, provenance: 'Diagnostic copy: continuous vector radiator repair at progress 0.5' },
+    { title: 'RÉPARATION À 50 %', state: repairing, provenance: 'Diagnostic copy: continuous painted radiator repair at progress 0.5' },
   ];
 }
 
@@ -156,7 +156,7 @@ try {
       return picture;
     } catch (error) { decodeErrors.push({ walkerId: id, error: error.message }); throw error; }
   } });
-  assert.equal(Object.keys(decoded).length, 6, `All six original PNGs must decode: ${JSON.stringify(decodeErrors)}`);
+  assert.equal(Object.keys(decoded).length, WALKERS.length, `All original PNGs must decode: ${JSON.stringify(decodeErrors)}`);
   assert.ok(Object.values(paintedWalkerStatus()).every(status => status.state === 'ready'), 'A failed image is not a passed art reception');
   for (const walker of WALKERS) {
     const id = walker.id, atlas = PAINTED_WALKER_LAYOUT[id], picture = decoded[id];
@@ -202,7 +202,7 @@ try {
         ...(opticalTip !== null ? { opticalTip } : {}), ...(soleBottom !== null ? { soleBottom } : {}) });
     }
   }
-  report.checks.originalPNGsDecoded = true; report.checks.all96CropsContainTheirSilhouettes = true; report.checks.measuredPivotsMatchMechanicalRig = true;
+  report.checks.originalPNGsDecoded = true; report.checks.allCropsContainTheirSilhouettes = true; report.checks.measuredPivotsMatchMechanicalRig = true;
 
   // Existing painted assets remain loaded in full scenes, so the reception
   // represents the current assembled renderer, not a vector-only environment.
@@ -214,9 +214,9 @@ try {
   const oldImage = globalThis.Image, oldWindow = globalThis.window;
   globalThis.Image = class {}; globalThis.window = { devicePixelRatio: 1 };
   try {
-    const fleet = createCanvas(2100, 1400), fleetCtx = fleet.getContext('2d'), fleetDraws = observePaintedDraws(fleetCtx);
+    const fleet = createCanvas(2100, 92 + 650 * Math.ceil(WALKERS.length / 3)), fleetCtx = fleet.getContext('2d'), fleetDraws = observePaintedDraws(fleetCtx);
     fleetCtx.fillStyle = '#10242b'; fleetCtx.fillRect(0, 0, fleet.width, fleet.height);
-    fleetCtx.fillStyle = '#d5dfc7'; fleetCtx.font = 'bold 28px "Courier New", monospace'; fleetCtx.fillText('ORDRE DE CENDRE / SIX MARCHEURS PEINTS', 35, 45);
+    fleetCtx.fillStyle = '#d5dfc7'; fleetCtx.font = 'bold 28px "Courier New", monospace'; fleetCtx.fillText('ORDRE DE CENDRE / SEPT MARCHEURS PEINTS', 35, 45);
     fleetCtx.font = '16px "Courier New", monospace'; fleetCtx.fillText('Même échelle 1,55 px/unité · pièces articulées · vrais contacts · réception Canvas', 35, 73);
     const fleetStates = [], fleetCaptions = [];
     for (const [index, walker] of WALKERS.entries()) {
@@ -249,7 +249,7 @@ try {
         panel(ctx, x, y, 600, 580, index % 2 === 1);
         poseCaptions.push({ x, y, title: pose.title, detail: index >= 6 ? 'ÉTAT VISUEL DE DIAGNOSTIC' : 'POSE ISSUE DES COMMANDES PUBLIQUES', light: index % 2 === 1 });
         drawRig(ctx, pose.state, x + 300, y + 505, 1.25);
-        const used = draws.slice(start), expected = walker.legs * 5 + (pose.state.player.radiator.repairing ? 2 : 3);
+        const used = draws.slice(start), expected = walker.legs * 5 + (pose.state.player.radiator.repairing ? 4 : 3);
         assert.equal(used.length, expected, `${walker.id}/${pose.title}: actual painted part consumption`);
         poseRecords.push({ title: pose.title, provenance: pose.provenance, elapsed: pose.state.elapsed,
           stateSha256: sha(JSON.stringify(pose.state)), paintedDrawCalls: used.length, frames: used.map(call => call.frame),
@@ -261,7 +261,7 @@ try {
     }
 
     const panorama = await loadImage(resolve(root, 'assets/art/vesper-panorama.png'));
-    const missions = ['MI01', 'MI05', 'MI01', 'MI09', 'MI09', 'MI14'];
+    const missions = ['MI01', 'MI05', 'MI01', 'MI09', 'MI09', 'MI14', 'MI01'];
     for (const [index, walker] of WALKERS.entries()) {
       const state = advance(initial(walker.id, missions[index]), 180, { move: 1 });
       const canvas = createCanvas(1600, 900), ctx = canvas.getContext('2d'), draws = observePaintedDraws(ctx), renderer = new Renderer(canvas);
@@ -281,9 +281,9 @@ try {
 
   assert.ok(Object.values(paintedWalkerStatus()).every(status => status.state === 'ready'), 'Draw errors cannot count as a painted pass');
   for (const [path, expected] of Object.entries(report.sourceHashes)) assert.equal(sha(readFileSync(resolve(root, path))), expected, `${path}: changed during reception`);
-  report.checks.normalRendererConsumesAllSixAtlases = true; report.checks.simulationUnchangedByRendering = true;
+  report.checks.normalRendererConsumesAllAtlases = true; report.checks.simulationUnchangedByRendering = true;
   report.checks.farPartsRemainOpaqueAndOrdered = true; report.checks.continuousRadiatorRepairRetained = true;
-  report.checks.diagnosticCaptionsHaveVisiblePixels = report.annotationChecks.length === 60;
+  report.checks.diagnosticCaptionsHaveVisiblePixels = report.annotationChecks.length === WALKERS.length * 10;
   assert.ok(report.checks.diagnosticCaptionsHaveVisiblePixels, 'Every fleet and pose panel must have its own verified caption');
   report.counts = { atlases: report.atlases.length, cells: report.frames.length, views: report.views.length,
     poses: report.views.reduce((sum, view) => sum + (view.poses?.length || 0), 0),

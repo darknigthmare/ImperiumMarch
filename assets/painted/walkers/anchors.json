@@ -849,6 +849,147 @@
           286
         ]
       }
+    },
+    "WK14": {
+      "hull": {
+        "bodyBox": [
+          15,
+          120,
+          303,
+          281
+        ]
+      },
+      "hull-damaged": {
+        "bodyBox": [
+          15,
+          120,
+          303,
+          281
+        ]
+      },
+      "hull-braced": {
+        "bodyBox": [
+          15,
+          120,
+          303,
+          281
+        ]
+      },
+      "turret": {
+        "pivot": [
+          65,
+          199
+        ],
+        "endpoint": [
+          301,
+          196
+        ]
+      },
+      "upper": {
+        "pivot": [
+          48,
+          171
+        ],
+        "endpoint": [
+          267,
+          171
+        ]
+      },
+      "upper-damaged": {
+        "pivot": [
+          47,
+          171
+        ],
+        "endpoint": [
+          269,
+          171
+        ]
+      },
+      "lower": {
+        "pivot": [
+          48,
+          170
+        ],
+        "endpoint": [
+          263,
+          170
+        ]
+      },
+      "lower-damaged": {
+        "pivot": [
+          49,
+          170
+        ],
+        "endpoint": [
+          263,
+          170
+        ]
+      },
+      "hip": {
+        "pivot": [
+          158,
+          157
+        ],
+        "diameter": 233
+      },
+      "knee": {
+        "pivot": [
+          153,
+          158
+        ],
+        "diameter": 179
+      },
+      "foot": {
+        "ankle": [
+          133,
+          104
+        ],
+        "soleY": 231,
+        "soleLeft": 20,
+        "soleRight": 294
+      },
+      "foot-damaged": {
+        "ankle": [
+          133,
+          104
+        ],
+        "soleY": 231,
+        "soleLeft": 20,
+        "soleRight": 294
+      },
+      "foot-braced": {
+        "ankle": [
+          133,
+          112
+        ],
+        "soleY": 244,
+        "soleLeft": 20,
+        "soleRight": 294
+      },
+      "radiator": {
+        "panelBox": [
+          49,
+          22,
+          233,
+          282
+        ]
+      },
+      "radiator-damaged": {
+        "panelBox": [
+          49,
+          22,
+          233,
+          282
+        ]
+      },
+      "radiator-repaired": {
+        "panelBox": [
+          49,
+          22,
+          233,
+          282
+        ]
+      }
     }
   }
 }
