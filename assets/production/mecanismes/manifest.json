@@ -1,0 +1,165 @@
+{
+  "schema": 1,
+  "title": "Boîtier à cassette",
+  "status": "Étude graphique de production",
+  "frameSize": [
+    512,
+    512
+  ],
+  "items": [
+    {
+      "id": "boitier-cassette",
+      "label": "Boîtier à cassette",
+      "category": "Mécanisme d’atelier",
+      "states": [
+        {
+          "id": "engagee",
+          "label": "Cassette grise engagée",
+          "file": "sprites/engagee.png",
+          "sourceRect": [
+            0,
+            0,
+            512,
+            512
+          ],
+          "sourceAnchor": [
+            28,
+            67
+          ],
+          "sha256": "6253f380138e5fccb7bf1aa1819b1d54a7cbd691977d8b631be3441611b2e102"
+        },
+        {
+          "id": "retrait",
+          "label": "Début du retrait",
+          "file": "sprites/retrait.png",
+          "sourceRect": [
+            512,
+            0,
+            512,
+            512
+          ],
+          "sourceAnchor": [
+            30,
+            66
+          ],
+          "sha256": "4676e74b034d9510b90800bf45598c43c92c724642427b6e832db0fdcb085b33"
+        },
+        {
+          "id": "libre",
+          "label": "Logement libre",
+          "file": "sprites/libre.png",
+          "sourceRect": [
+            1024,
+            0,
+            512,
+            512
+          ],
+          "sourceAnchor": [
+            32,
+            67
+          ],
+          "sha256": "32cec082ed0ccff6cfdca57cc60cf076cddc2b4cedbf650a2e28e5adae448326"
+        },
+        {
+          "id": "presentation",
+          "label": "Présentation de la cassette de rechange",
+          "file": "sprites/presentation.png",
+          "sourceRect": [
+            0,
+            512,
+            512,
+            512
+          ],
+          "sourceAnchor": [
+            28,
+            68
+          ],
+          "sha256": "372070b0db0c8c306d341c103f3fee906b8e94a582952b6c50a9c2567fbc1ef0"
+        },
+        {
+          "id": "insertion",
+          "label": "Insertion",
+          "file": "sprites/insertion.png",
+          "sourceRect": [
+            512,
+            512,
+            512,
+            512
+          ],
+          "sourceAnchor": [
+            30,
+            68
+          ],
+          "sha256": "997e124ee05e40bac1771971dfef854cf2c20908f0ce1d871258730092d4be92"
+        },
+        {
+          "id": "verrouillee",
+          "label": "Cassette verrouillée, témoin allumé",
+          "file": "sprites/verrouillee.png",
+          "sourceRect": [
+            1024,
+            512,
+            512,
+            512
+          ],
+          "sourceAnchor": [
+            32,
+            67
+          ],
+          "sha256": "70d102479837ab1d5a513801655cdef2c4cf2013f872ac25b0570785dd7af1e2"
+        }
+      ],
+      "clip": {
+        "id": "echange",
+        "label": "Échange de cassette",
+        "file": "boitier-cassette.png",
+        "frameSize": [
+          512,
+          512
+        ],
+        "frames": [
+          [
+            0,
+            0,
+            512,
+            512
+          ],
+          [
+            512,
+            0,
+            512,
+            512
+          ],
+          [
+            1024,
+            0,
+            512,
+            512
+          ],
+          [
+            0,
+            512,
+            512,
+            512
+          ],
+          [
+            512,
+            512,
+            512,
+            512
+          ],
+          [
+            1024,
+            512,
+            512,
+            512
+          ]
+        ],
+        "fps": 6,
+        "loop": false
+      },
+      "source": "boitier-cassette.png",
+      "sourceSha256": "d2e12a793dd9eaf039e9979c3ee7138699dcfff4a63ea746364645006c0da4b9"
+    }
+  ]
+}
