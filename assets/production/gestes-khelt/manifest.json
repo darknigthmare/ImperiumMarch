@@ -1,0 +1,131 @@
+{
+  "schema": 1,
+  "planet": "PL06",
+  "title": "Gestes des délégations d’Ilex",
+  "status": "Kit graphique de production",
+  "frameSize": [
+    768,
+    768
+  ],
+  "anchor": [
+    384,
+    750
+  ],
+  "reference": "../catalogue-peint/manifest.json",
+  "items": [
+    {
+      "id": "PN12",
+      "label": "Hadr des Éclats",
+      "category": "Délégation d’Ilex",
+      "source": "sources/hadr.png",
+      "sourceSha256": "175171988203f230e3ccc1e2c0edb1a57a00810642053d68f441b060bc857188",
+      "states": [
+        {
+          "id": "ecoute",
+          "label": "Écoute de la délégation",
+          "file": "sprites/hadr-ecoute.png",
+          "sourceRect": [
+            0,
+            0,
+            724,
+            724
+          ],
+          "sourceAnchor": [
+            399,
+            717
+          ],
+          "sha256": "9e40a4253c29e95b47ccaae5a5b169375ea4b8138bca87198374455b50ca8ddb"
+        },
+        {
+          "id": "halte",
+          "label": "Geste de halte",
+          "file": "sprites/hadr-halte.png",
+          "sourceRect": [
+            724,
+            0,
+            724,
+            724
+          ],
+          "sourceAnchor": [
+            317,
+            717
+          ],
+          "sha256": "de8ac7971184a82ac181e362cd6f9b976bb0456b8b4a3580ef60259f320dad6a"
+        },
+        {
+          "id": "restitution",
+          "label": "Remise de la tablette",
+          "file": "sprites/hadr-restitution.png",
+          "sourceRect": [
+            1448,
+            0,
+            724,
+            724
+          ],
+          "sourceAnchor": [
+            268,
+            717
+          ],
+          "sha256": "d2d870c1d069674b99c394094ed3b2034969a896b4acc5e842d1ac5ac5e8d948"
+        }
+      ]
+    },
+    {
+      "id": "PN21",
+      "label": "Tava",
+      "category": "Délégation d’Ilex",
+      "source": "sources/tava.png",
+      "sourceSha256": "37dc8b80a6d99c553ca42acada2daddde72001e4bddfe0921638b35722729aa0",
+      "states": [
+        {
+          "id": "ecoute",
+          "label": "Écoute du jardin",
+          "file": "sprites/tava-ecoute.png",
+          "sourceRect": [
+            0,
+            0,
+            724,
+            724
+          ],
+          "sourceAnchor": [
+            383,
+            715
+          ],
+          "sha256": "3d09b713d34b5dacdcc94e121a68eaf9d40bdeb2dfa0ad2e2e0d65b216b2eece"
+        },
+        {
+          "id": "lecture",
+          "label": "Lecture des vibrations",
+          "file": "sprites/tava-lecture.png",
+          "sourceRect": [
+            724,
+            0,
+            724,
+            724
+          ],
+          "sourceAnchor": [
+            299,
+            713
+          ],
+          "sha256": "6cc0d99993d426a7b81d83cfc87965b5c84bf9e6d91668ab7e120ca92aa620da"
+        },
+        {
+          "id": "protection",
+          "label": "Protection du fragment",
+          "file": "sprites/tava-protection.png",
+          "sourceRect": [
+            1448,
+            0,
+            724,
+            724
+          ],
+          "sourceAnchor": [
+            342,
+            714
+          ],
+          "sha256": "f613ca2c83fb4b8ec6eef5e4c4482f26955aa598564224c1dc52667e6596d3d0"
+        }
+      ]
+    }
+  ]
+}
