@@ -1,0 +1,177 @@
+{
+  "schema": 1,
+  "title": "Les cinq caisses de preuves de La Veilleuse",
+  "mission": "MI16",
+  "planet": "PL04",
+  "status": "Kit graphique de production",
+  "frameSize": [
+    768,
+    768
+  ],
+  "anchor": [
+    384,
+    750
+  ],
+  "seatCost": 2,
+  "seatCostEvent": "Arrimage achevé",
+  "use": "Chaque caisse de preuve occupe deux places à l’arrimage. Sa disponibilité dépend des faits inscrits au dossier.",
+  "canon": [
+    "../../../docs/MI16_TRANCHE_VERTICALE.md",
+    "../../../docs/BIBLE_REFERENCES.md",
+    "../../../docs/CAMPAIGN_FR.md",
+    "../../../docs/PRODUCTION_V14_RECONSTRUCTION.md"
+  ],
+  "visualReference": {
+    "file": "../quai-mi16/sources/chargements.png",
+    "part": "preuve",
+    "rect": [
+      588,
+      169,
+      358,
+      234
+    ],
+    "sha256": "25b655a00a030f094e81cd217c9dd8b7515c90c9a8ab48905f15409a628cde7b"
+  },
+  "sources": [
+    {
+      "file": "sources/caisses-techniques.png",
+      "size": [
+        2172,
+        724
+      ],
+      "sha256": "0b16179b6c462bfd26e74c625eecdbd9be653d8028a305907df8959820f0fdaa",
+      "prompt": "Use case: stylized-concept. Painted 2D side-scroller cargo sprite sheet, Ordre de Cendre, Kharon dock, for the ship La Veilleuse. The provided photograph is the canonical appearance reference for one ordinary compact flight crate. Keep its same scale, warm overhead-light, upright orthographic almost front elevation with slightly visible left face and a narrow top face, muted graphite/blue-green metal/oiled brown leather and antiqued copper. Crisp hand-painted realistic game production illustration. Each sprite is one complete self-contained rugged archival shipping container, no free-floating accessories. Each is an ORIGINAL VARIANT of this family with easily distinguishable silhouette fill and functional hardware; make contents partly visible in recessed internal windows or integrated protected trays as described. Aim for excellent readability at 100 px. Spray dust and scuff marks lightly, separate large material colors, leave generous unused blank gutter between cells for slicing. No written letters, numbers, diagrams of text, illegible runes, logos, stamps of certification, interface badges, captions, borders, environment, ground plane, cast shadow. Genuine transparent PNG background and transparent surrounding pixels. A wide 3:1 atlas THREE equal cells, each holding one single complete chest centered on a common baseline, with 10% margins from its edges. LEFT: flat horizontal Vesper maintenance log copy archive case, sealed narrow leather-wrapped document portfolio clearly visible INSIDE a recessed protective front viewing panel, a single wide off-white band and low hinged front clasps, squat \"toolbox\" silhouette. MIDDLE: Thyr sample and provenance case, tall compact rounded industrial transit case with vented copper cage around one visible SEALED amber glass vial containing inert gray opaque collected matter; below a separate covered slim ledger compartment with three small BRASS TAGS INSIDE, two side compression latches; dry neutral archive sample, no hazard icon, no instruction or laboratory equipment. RIGHT: Kharon foundry series record case, broad low steel crate with TWO adjacent flat IDENTIFICATION plates visible behind a single protective window above a slim separate manifest/document drawer, wide distinctive central locking bar with symmetrical pinned ends. It holds copies of two serial markings and their shipping manifest, no mechanical spare parts. Real utilitarian rectangular shipping containers. Exactly 3 distinct objects on a single row."
+    },
+    {
+      "file": "sources/caisses-temoignage-politique.png",
+      "size": [
+        1774,
+        887
+      ],
+      "sha256": "2bb78ea6b7933bda2e5f9643748a3b81a1399acab2083c2806fd2b1b179ec295",
+      "prompt": "Use case: stylized-concept. Painted 2D side-scroller cargo sprite sheet, Ordre de Cendre, Kharon dock, for the ship La Veilleuse. The provided photograph is the canonical appearance reference for one ordinary compact flight crate. Keep its same scale, warm overhead-light, upright orthographic almost front elevation with slightly visible left face and a narrow top face, muted graphite/blue-green metal/oiled brown leather and antiqued copper. Crisp hand-painted realistic game production illustration. Each sprite is one complete self-contained rugged archival shipping container, no free-floating accessories. Each is an ORIGINAL VARIANT of this family with easily distinguishable silhouette fill and functional hardware; make contents partly visible in recessed internal windows or integrated protected trays as described. Aim for excellent readability at 100 px. Spray dust and scuff marks lightly, separate large material colors, leave generous unused blank gutter between cells for slicing. No written letters, numbers, diagrams of text, illegible runes, logos, stamps of certification, interface badges, captions, borders, environment, ground plane, cast shadow. Genuine transparent PNG background and transparent surrounding pixels. Wide 2:1 atlas exactly TWO equal cells each holding one single complete closed transit crate centred on a common baseline and separated by very broad transparent gutter. LEFT: Thyr recording transit chest with rounded shoulders, subtly arched carrying handle folded over the top, protected circular grille in one upper corner, paired muted teal and tan recording cartridges behind a small window, rugged brown leather tension straps at both sides. This archival cargo case holds the recorded warning, its translation, and Leth's consented account — never illustrate people, no glowing indicator that data has been acquired. RIGHT: political dossier cargo case for a Kharon column manifest, two radio listens and a report clause, vertically ribbed rectangle with fold-flat handle, reinforced cream fiberboard document drawers behind an integral bronze cross-clamp and two protected small dark radio-media slots in the metal lid, closed service cover and no official certification marks, completely blank card slot. Clearly distinct functional silhouettes, generous free space, no paper flying or scattered outside the case."
+    }
+  ],
+  "items": [
+    {
+      "id": "PT01",
+      "label": "Journal de maintenance de Vesper",
+      "category": "PT01 · MI04 · 2 places",
+      "originMission": "MI04",
+      "evidence": "Copie du journal de maintenance. Une pièce a été remplacée avant l’incident sur ordre militaire.",
+      "source": "sources/caisses-techniques.png",
+      "sourceRect": [
+        21,
+        279,
+        775,
+        396
+      ],
+      "scale": 0.86,
+      "seatCost": 2,
+      "states": [
+        {
+          "id": "caisse",
+          "label": "Caisse de transport",
+          "file": "sprites/pt01.png",
+          "sha256": "cddb8da2430606e535dcb948bbaf024ed405e4a7a897fd013ddcc07f8dd3e487"
+        }
+      ]
+    },
+    {
+      "id": "PT02",
+      "label": "Prélèvement et provenance d’Orison",
+      "category": "PT02 · MI10 · 2 places",
+      "originMission": "MI10",
+      "evidence": "Matière prélevée à Thyr, trois marquages copiés et copie du registre matériel d’Orison.",
+      "source": "sources/caisses-techniques.png",
+      "sourceRect": [
+        824,
+        62,
+        509,
+        613
+      ],
+      "scale": 0.86,
+      "seatCost": 2,
+      "states": [
+        {
+          "id": "caisse",
+          "label": "Caisse de transport",
+          "file": "sprites/pt02.png",
+          "sha256": "b7574a80df3f5b245a4e340c918969e41912de914e5681925184cb45027f7ddd"
+        }
+      ]
+    },
+    {
+      "id": "PT03",
+      "label": "Chaîne industrielle de Kharon",
+      "category": "PT03 · MI13 · 2 places",
+      "originMission": "MI13",
+      "evidence": "Copies des deux marquages et du bordereau de fonderie, rapprochées par Tess après son analyse.",
+      "source": "sources/caisses-techniques.png",
+      "sourceRect": [
+        1379,
+        235,
+        768,
+        440
+      ],
+      "scale": 0.86,
+      "seatCost": 2,
+      "states": [
+        {
+          "id": "caisse",
+          "label": "Caisse de transport",
+          "file": "sprites/pt03.png",
+          "sha256": "3f9d38d6196304651f4ab6d959f910cd7b88dd2a263814749b1a73bba0f513d1"
+        }
+      ]
+    },
+    {
+      "id": "TE01",
+      "label": "Témoignage privé de Leth",
+      "category": "TE01 · MI11 · 2 places",
+      "originMission": "MI11",
+      "evidence": "Trois signaux exploitables, copies de l’avertissement Khelt et de sa traduction impériale, puis témoignage privé consenti et achevé de Leth. La disponibilité du témoin se suit séparément.",
+      "source": "sources/caisses-temoignage-politique.png",
+      "sourceRect": [
+        52,
+        175,
+        769,
+        621
+      ],
+      "scale": 0.86,
+      "seatCost": 2,
+      "states": [
+        {
+          "id": "caisse",
+          "label": "Caisse de transport",
+          "file": "sprites/te01.png",
+          "sha256": "723a3cbc11c180d4a08cc6730ed6a05c3280e0755079feb7d9a7895c070feffc"
+        }
+      ]
+    },
+    {
+      "id": "PO04",
+      "label": "Ordre de disparition et bordereau de colonne",
+      "category": "PO04 · MI16 · 2 places",
+      "originMission": "MI16",
+      "evidence": "Deux écoutes de Jun, copie du bordereau de colonne et certification de la clause 3 du rapport. La caisse devient disponible seulement si les trois actes sont accomplis.",
+      "source": "sources/caisses-temoignage-politique.png",
+      "sourceRect": [
+        941,
+        214,
+        788,
+        580
+      ],
+      "scale": 0.86,
+      "seatCost": 2,
+      "states": [
+        {
+          "id": "caisse",
+          "label": "Caisse de transport",
+          "file": "sprites/po04.png",
+          "sha256": "3672d707e56fed319d8327ae0fc39e8cace22feb62d0af9696ff40716f204f47"
+        }
+      ]
+    }
+  ]
+}
