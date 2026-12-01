@@ -3,13 +3,13 @@
   "title": "Ordre de Cendre · catalogue peint de production",
   "source": "data/bible.json et docs/EPREUVES_CHASSIS.md",
   "generator": "image_gen.imagegen (built-in)",
-  "atlasCount": 52,
-  "frameCount": 398,
+  "atlasCount": 53,
+  "frameCount": 404,
   "counts": {
     "Faune et flore": 42,
     "Personnages": 34,
     "Véhicules": 13,
-    "Armes": 17,
+    "Armes": 23,
     "Modules": 16,
     "Ennemis": 40,
     "Décors": 24,
@@ -1353,7 +1353,104 @@
           ]
         }
       ],
-      "visualType": "Insignes illustrés des six familles AR02–AR07 pour sélection. Les modèles montés restent à produire."
+      "visualType": "Insigne de sélection. La variante « habillage monté » montre l’apparence extérieure de cet équipement."
+    },
+    {
+      "id": "armes-ar02-monte",
+      "file": "armes-ar02-monte.png",
+      "category": "Armes",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "mode": "RGBA",
+      "grid": [
+        3,
+        2
+      ],
+      "bytes": 1785709,
+      "sha256": "649910f715db001b13024e7616b2fedc63d7d1946d4d8c55730ed84e594d9d18",
+      "frames": [
+        {
+          "id": "AR02-monte",
+          "name": "Jumelées Aiguille · habillage monté",
+          "brief": "Deux carénages ivoire parallèles portent un double chevron ocre.",
+          "source": [
+            21,
+            212,
+            464,
+            179
+          ],
+          "familyId": "AR02",
+          "variant": "habillage-monte"
+        },
+        {
+          "id": "AR03-monte",
+          "name": "Brèche 90 · habillage monté",
+          "brief": "Le carénage court et angulaire présente un large panneau ocre.",
+          "source": [
+            527,
+            166,
+            448,
+            238
+          ],
+          "familyId": "AR03",
+          "variant": "habillage-monte"
+        },
+        {
+          "id": "AR04-monte",
+          "name": "Rail Vitrail · habillage monté",
+          "brief": "Un prisme de verre turquoise est serti dans un carénage sombre.",
+          "source": [
+            1010,
+            188,
+            511,
+            210
+          ],
+          "familyId": "AR04",
+          "variant": "habillage-monte"
+        },
+        {
+          "id": "AR05-monte",
+          "name": "Fléchettes Veille · habillage monté",
+          "brief": "Trois ailettes ivoire surmontent le carénage ovale à rayures obliques.",
+          "source": [
+            31,
+            578,
+            444,
+            303
+          ],
+          "familyId": "AR05",
+          "variant": "habillage-monte"
+        },
+        {
+          "id": "AR06-monte",
+          "name": "Arc Orage · habillage monté",
+          "brief": "Un croissant bleu lumineux épouse le carénage arrondi.",
+          "source": [
+            530,
+            569,
+            384,
+            341
+          ],
+          "familyId": "AR06",
+          "variant": "habillage-monte"
+        },
+        {
+          "id": "AR07-monte",
+          "name": "Lance-fumée Écran · habillage monté",
+          "brief": "Une rangée de capsules ocre est enchâssée dans un support clair.",
+          "source": [
+            1010,
+            628,
+            493,
+            250
+          ],
+          "familyId": "AR07",
+          "variant": "habillage-monte"
+        }
+      ],
+      "visualType": "Habillage cosmétique monté, vu de profil. Les propriétés de jeu appartiennent à la famille d’origine."
     },
     {
       "id": "armes-ar08",
