@@ -46,4 +46,11 @@ export function drawPaintedFoundrySteam(ctx, phase, x, groundY, time = 0) {
     ctx.imageSmoothingEnabled = true;
     ctx.globalAlpha *= phase === 'jet' ? .69 : .54;
     // Keep the centered outlet, original seven-stream spread and 10-unit grate clearance.
-    ctx.drawImage(atlas, 
+    ctx.drawImage(atlas, ...frames[phase][frame], x - 89, groundY - height, 178, height - 10);
+    return true;
+  } catch {
+    return false;
+  } finally {
+    ctx.restore();
+  }
+}
