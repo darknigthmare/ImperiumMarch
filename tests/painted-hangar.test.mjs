@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { WALKERS } from '../src/content.mjs';
+import { PLAYABLE_WALKERS } from '../src/content.mjs';
 import { Renderer } from '../src/renderer.mjs';
 import { loadPaintedHangar } from '../src/painted-hangar.mjs';
 import { walkerRecorder } from './helpers/walker-render-recorder.mjs';
@@ -13,7 +13,7 @@ test('an unavailable crew image restores just the silhouette and preserves chass
     return { key, width: png.readUInt32BE(16), height: png.readUInt32BE(20) };
   } });
   assert.equal(status.crew.state, 'failed');
-  for (const walker of WALKERS) {
+  for (const walker of PLAYABLE_WALKERS) {
     const record = walkerRecorder();
     const renderer = Object.create(Renderer.prototype);
     renderer.ctx = record.ctx;

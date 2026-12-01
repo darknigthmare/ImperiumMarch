@@ -1,0 +1,3048 @@
+{
+  "id": "marches-peintes",
+  "source": "MI01",
+  "seed": 1533,
+  "stepSeconds": 0.008333333333333333,
+  "frameSize": [
+    448,
+    360
+  ],
+  "origin": [
+    224,
+    322
+  ],
+  "atlases": [
+    {
+      "walker": "WK01",
+      "name": "Vigie",
+      "file": "wk01.png",
+      "sha256": "2836d433b930bf300a0541301b1d55276190563844309f43b6aeba6a51567380",
+      "frames": [
+        {
+          "id": "avant-01",
+          "rect": [
+            0,
+            0,
+            448,
+            360
+          ],
+          "time": 0.008333333333333333,
+          "group": 0,
+          "progress": 0.013440860215053764,
+          "contacts": [
+            false,
+            true
+          ]
+        },
+        {
+          "id": "avant-02",
+          "rect": [
+            448,
+            0,
+            448,
+            360
+          ],
+          "time": 0.10833333333333332,
+          "group": 0,
+          "progress": 0.17473118279569888,
+          "contacts": [
+            false,
+            true
+          ]
+        },
+        {
+          "id": "avant-03",
+          "rect": [
+            896,
+            0,
+            448,
+            360
+          ],
+          "time": 0.20833333333333331,
+          "group": 0,
+          "progress": 0.3360215053763439,
+          "contacts": [
+            false,
+            true
+          ]
+        },
+        {
+          "id": "avant-04",
+          "rect": [
+            1344,
+            0,
+            448,
+            360
+          ],
+          "time": 0.3166666666666668,
+          "group": 0,
+          "progress": 0.5107526881720427,
+          "contacts": [
+            false,
+            true
+          ]
+        },
+        {
+          "id": "avant-05",
+          "rect": [
+            1792,
+            0,
+            448,
+            360
+          ],
+          "time": 0.41666666666666713,
+          "group": 0,
+          "progress": 0.6720430107526877,
+          "contacts": [
+            false,
+            true
+          ]
+        },
+        {
+          "id": "avant-06",
+          "rect": [
+            2240,
+            0,
+            448,
+            360
+          ],
+          "time": 0.5250000000000006,
+          "group": 0,
+          "progress": 0.8467741935483865,
+          "contacts": [
+            false,
+            true
+          ]
+        },
+        {
+          "id": "avant-07",
+          "rect": [
+            0,
+            360,
+            448,
+            360
+          ],
+          "time": 0.6333333333333335,
+          "group": 1,
+          "progress": 0.013440860215053764,
+          "contacts": [
+            true,
+            false
+          ]
+        },
+        {
+          "id": "avant-08",
+          "rect": [
+            448,
+            360,
+            448,
+            360
+          ],
+          "time": 0.7333333333333332,
+          "group": 1,
+          "progress": 0.17473118279569888,
+          "contacts": [
+            true,
+            false
+          ]
+        },
+        {
+          "id": "avant-09",
+          "rect": [
+            896,
+            360,
+            448,
+            360
+          ],
+          "time": 0.8333333333333328,
+          "group": 1,
+          "progress": 0.3360215053763439,
+          "contacts": [
+            true,
+            false
+          ]
+        },
+        {
+          "id": "avant-10",
+          "rect": [
+            1344,
+            360,
+            448,
+            360
+          ],
+          "time": 0.9416666666666658,
+          "group": 1,
+          "progress": 0.5107526881720427,
+          "contacts": [
+            true,
+            false
+          ]
+        },
+        {
+          "id": "avant-11",
+          "rect": [
+            1792,
+            360,
+            448,
+            360
+          ],
+          "time": 1.0416666666666654,
+          "group": 1,
+          "progress": 0.6720430107526877,
+          "contacts": [
+            true,
+            false
+          ]
+        },
+        {
+          "id": "avant-12",
+          "rect": [
+            2240,
+            360,
+            448,
+            360
+          ],
+          "time": 1.1499999999999984,
+          "group": 1,
+          "progress": 0.8467741935483865,
+          "contacts": [
+            true,
+            false
+          ]
+        },
+        {
+          "id": "arriere-01",
+          "rect": [
+            0,
+            720,
+            448,
+            360
+          ],
+          "time": 0.008333333333333333,
+          "group": 0,
+          "progress": 0.013440860215053764,
+          "contacts": [
+            false,
+            true
+          ]
+        },
+        {
+          "id": "arriere-02",
+          "rect": [
+            448,
+            720,
+            448,
+            360
+          ],
+          "time": 0.10833333333333332,
+          "group": 0,
+          "progress": 0.17473118279569888,
+          "contacts": [
+            false,
+            true
+          ]
+        },
+        {
+          "id": "arriere-03",
+          "rect": [
+            896,
+            720,
+            448,
+            360
+          ],
+          "time": 0.20833333333333331,
+          "group": 0,
+          "progress": 0.3360215053763439,
+          "contacts": [
+            false,
+            true
+          ]
+        },
+        {
+          "id": "arriere-04",
+          "rect": [
+            1344,
+            720,
+            448,
+            360
+          ],
+          "time": 0.3166666666666668,
+          "group": 0,
+          "progress": 0.5107526881720427,
+          "contacts": [
+            false,
+            true
+          ]
+        },
+        {
+          "id": "arriere-05",
+          "rect": [
+            1792,
+            720,
+            448,
+            360
+          ],
+          "time": 0.41666666666666713,
+          "group": 0,
+          "progress": 0.6720430107526877,
+          "contacts": [
+            false,
+            true
+          ]
+        },
+        {
+          "id": "arriere-06",
+          "rect": [
+            2240,
+            720,
+            448,
+            360
+          ],
+          "time": 0.5250000000000006,
+          "group": 0,
+          "progress": 0.8467741935483865,
+          "contacts": [
+            false,
+            true
+          ]
+        },
+        {
+          "id": "arriere-07",
+          "rect": [
+            0,
+            1080,
+            448,
+            360
+          ],
+          "time": 0.6333333333333335,
+          "group": 1,
+          "progress": 0.013440860215053764,
+          "contacts": [
+            true,
+            false
+          ]
+        },
+        {
+          "id": "arriere-08",
+          "rect": [
+            448,
+            1080,
+            448,
+            360
+          ],
+          "time": 0.7333333333333332,
+          "group": 1,
+          "progress": 0.17473118279569888,
+          "contacts": [
+            true,
+            false
+          ]
+        },
+        {
+          "id": "arriere-09",
+          "rect": [
+            896,
+            1080,
+            448,
+            360
+          ],
+          "time": 0.8333333333333328,
+          "group": 1,
+          "progress": 0.3360215053763439,
+          "contacts": [
+            true,
+            false
+          ]
+        },
+        {
+          "id": "arriere-10",
+          "rect": [
+            1344,
+            1080,
+            448,
+            360
+          ],
+          "time": 0.9416666666666658,
+          "group": 1,
+          "progress": 0.5107526881720427,
+          "contacts": [
+            true,
+            false
+          ]
+        },
+        {
+          "id": "arriere-11",
+          "rect": [
+            1792,
+            1080,
+            448,
+            360
+          ],
+          "time": 1.0416666666666654,
+          "group": 1,
+          "progress": 0.6720430107526877,
+          "contacts": [
+            true,
+            false
+          ]
+        },
+        {
+          "id": "arriere-12",
+          "rect": [
+            2240,
+            1080,
+            448,
+            360
+          ],
+          "time": 1.1499999999999984,
+          "group": 1,
+          "progress": 0.8467741935483865,
+          "contacts": [
+            true,
+            false
+          ]
+        }
+      ]
+    },
+    {
+      "walker": "WK02",
+      "name": "Caracal",
+      "file": "wk02.png",
+      "sha256": "ec3ef8f909382ebcbc4f90fb5c10767d974a8b1d6e3514ac0bff630e7399e7cc",
+      "frames": [
+        {
+          "id": "avant-01",
+          "rect": [
+            0,
+            0,
+            448,
+            360
+          ],
+          "time": 0.008333333333333333,
+          "group": 0,
+          "progress": 0.017361111111111112,
+          "contacts": [
+            false,
+            true
+          ]
+        },
+        {
+          "id": "avant-02",
+          "rect": [
+            448,
+            0,
+            448,
+            360
+          ],
+          "time": 0.08333333333333333,
+          "group": 0,
+          "progress": 0.17361111111111108,
+          "contacts": [
+            false,
+            true
+          ]
+        },
+        {
+          "id": "avant-03",
+          "rect": [
+            896,
+            0,
+            448,
+            360
+          ],
+          "time": 0.16666666666666666,
+          "group": 0,
+          "progress": 0.34722222222222215,
+          "contacts": [
+            false,
+            true
+          ]
+        },
+        {
+          "id": "avant-04",
+          "rect": [
+            1344,
+            0,
+            448,
+            360
+          ],
+          "time": 0.24166666666666664,
+          "group": 0,
+          "progress": 0.5034722222222221,
+          "contacts": [
+            false,
+            true
+          ]
+        },
+        {
+          "id": "avant-05",
+          "rect": [
+            1792,
+            0,
+            448,
+            360
+          ],
+          "time": 0.3250000000000002,
+          "group": 0,
+          "progress": 0.6770833333333337,
+          "contacts": [
+            false,
+            true
+          ]
+        },
+        {
+          "id": "avant-06",
+          "rect": [
+            2240,
+            0,
+            448,
+            360
+          ],
+          "time": 0.4000000000000004,
+          "group": 0,
+          "progress": 0.8333333333333341,
+          "contacts": [
+            false,
+            true
+          ]
+        },
+        {
+          "id": "avant-07",
+          "rect": [
+            0,
+            360,
+            448,
+            360
+          ],
+          "time": 0.49166666666666736,
+          "group": 1,
+          "progress": 0.017361111111111112,
+          "contacts": [
+            true,
+            false
+          ]
+        },
+        {
+          "id": "avant-08",
+          "rect": [
+            448,
+            360,
+            448,
+            360
+          ],
+          "time": 0.5666666666666671,
+          "group": 1,
+          "progress": 0.17361111111111108,
+          "contacts": [
+            true,
+            false
+          ]
+        },
+        {
+          "id": "avant-09",
+          "rect": [
+            896,
+            360,
+            448,
+            360
+          ],
+          "time": 0.6500000000000001,
+          "group": 1,
+          "progress": 0.34722222222222215,
+          "contacts": [
+            true,
+            false
+          ]
+        },
+        {
+          "id": "avant-10",
+          "rect": [
+            1344,
+            360,
+            448,
+            360
+          ],
+          "time": 0.7249999999999999,
+          "group": 1,
+          "progress": 0.5034722222222221,
+          "contacts": [
+            true,
+            false
+          ]
+        },
+        {
+          "id": "avant-11",
+          "rect": [
+            1792,
+            360,
+            448,
+            360
+          ],
+          "time": 0.8083333333333329,
+          "group": 1,
+          "progress": 0.6770833333333337,
+          "contacts": [
+            true,
+            false
+          ]
+        },
+        {
+          "id": "avant-12",
+          "rect": [
+            2240,
+            360,
+            448,
+            360
+          ],
+          "time": 0.8833333333333326,
+          "group": 1,
+          "progress": 0.8333333333333341,
+          "contacts": [
+            true,
+            false
+          ]
+        },
+        {
+          "id": "arriere-01",
+          "rect": [
+            0,
+            720,
+            448,
+            360
+          ],
+          "time": 0.008333333333333333,
+          "group": 0,
+          "progress": 0.017361111111111112,
+          "contacts": [
+            false,
+            true
+          ]
+        },
+        {
+          "id": "arriere-02",
+          "rect": [
+            448,
+            720,
+            448,
+            360
+          ],
+          "time": 0.08333333333333333,
+          "group": 0,
+          "progress": 0.17361111111111108,
+          "contacts": [
+            false,
+            true
+          ]
+        },
+        {
+          "id": "arriere-03",
+          "rect": [
+            896,
+            720,
+            448,
+            360
+          ],
+          "time": 0.16666666666666666,
+          "group": 0,
+          "progress": 0.34722222222222215,
+          "contacts": [
+            false,
+            true
+          ]
+        },
+        {
+          "id": "arriere-04",
+          "rect": [
+            1344,
+            720,
+            448,
+            360
+          ],
+          "time": 0.24166666666666664,
+          "group": 0,
+          "progress": 0.5034722222222221,
+          "contacts": [
+            false,
+            true
+          ]
+        },
+        {
+          "id": "arriere-05",
+          "rect": [
+            1792,
+            720,
+            448,
+            360
+          ],
+          "time": 0.3250000000000002,
+          "group": 0,
+          "progress": 0.6770833333333337,
+          "contacts": [
+            false,
+            true
+          ]
+        },
+        {
+          "id": "arriere-06",
+          "rect": [
+            2240,
+            720,
+            448,
+            360
+          ],
+          "time": 0.4000000000000004,
+          "group": 0,
+          "progress": 0.8333333333333341,
+          "contacts": [
+            false,
+            true
+          ]
+        },
+        {
+          "id": "arriere-07",
+          "rect": [
+            0,
+            1080,
+            448,
+            360
+          ],
+          "time": 0.49166666666666736,
+          "group": 1,
+          "progress": 0.017361111111111112,
+          "contacts": [
+            true,
+            false
+          ]
+        },
+        {
+          "id": "arriere-08",
+          "rect": [
+            448,
+            1080,
+            448,
+            360
+          ],
+          "time": 0.5666666666666671,
+          "group": 1,
+          "progress": 0.17361111111111108,
+          "contacts": [
+            true,
+            false
+          ]
+        },
+        {
+          "id": "arriere-09",
+          "rect": [
+            896,
+            1080,
+            448,
+            360
+          ],
+          "time": 0.6500000000000001,
+          "group": 1,
+          "progress": 0.34722222222222215,
+          "contacts": [
+            true,
+            false
+          ]
+        },
+        {
+          "id": "arriere-10",
+          "rect": [
+            1344,
+            1080,
+            448,
+            360
+          ],
+          "time": 0.7249999999999999,
+          "group": 1,
+          "progress": 0.5034722222222221,
+          "contacts": [
+            true,
+            false
+          ]
+        },
+        {
+          "id": "arriere-11",
+          "rect": [
+            1792,
+            1080,
+            448,
+            360
+          ],
+          "time": 0.8083333333333329,
+          "group": 1,
+          "progress": 0.6770833333333337,
+          "contacts": [
+            true,
+            false
+          ]
+        },
+        {
+          "id": "arriere-12",
+          "rect": [
+            2240,
+            1080,
+            448,
+            360
+          ],
+          "time": 0.8833333333333326,
+          "group": 1,
+          "progress": 0.8333333333333341,
+          "contacts": [
+            true,
+            false
+          ]
+        }
+      ]
+    },
+    {
+      "walker": "WK05",
+      "name": "Bastion",
+      "file": "wk05.png",
+      "sha256": "f6a86b63afb98a187b5acdc5503ae71ad0faa812c1e39b4b717bede8115d928e",
+      "frames": [
+        {
+          "id": "avant-01",
+          "rect": [
+            0,
+            0,
+            448,
+            360
+          ],
+          "time": 0.008333333333333333,
+          "group": 0,
+          "progress": 0.012254901960784312,
+          "contacts": [
+            false,
+            true,
+            true,
+            false
+          ]
+        },
+        {
+          "id": "avant-02",
+          "rect": [
+            448,
+            0,
+            448,
+            360
+          ],
+          "time": 0.11666666666666665,
+          "group": 0,
+          "progress": 0.1715686274509804,
+          "contacts": [
+            false,
+            true,
+            true,
+            false
+          ]
+        },
+        {
+          "id": "avant-03",
+          "rect": [
+            896,
+            0,
+            448,
+            360
+          ],
+          "time": 0.2333333333333333,
+          "group": 0,
+          "progress": 0.34313725490196095,
+          "contacts": [
+            false,
+            true,
+            true,
+            false
+          ]
+        },
+        {
+          "id": "avant-04",
+          "rect": [
+            1344,
+            0,
+            448,
+            360
+          ],
+          "time": 0.3416666666666669,
+          "group": 0,
+          "progress": 0.5024509803921572,
+          "contacts": [
+            false,
+            true,
+            true,
+            false
+          ]
+        },
+        {
+          "id": "avant-05",
+          "rect": [
+            1792,
+            0,
+            448,
+            360
+          ],
+          "time": 0.4583333333333339,
+          "group": 0,
+          "progress": 0.674019607843137,
+          "contacts": [
+            false,
+            true,
+            true,
+            false
+          ]
+        },
+        {
+          "id": "avant-06",
+          "rect": [
+            2240,
+            0,
+            448,
+            360
+          ],
+          "time": 0.5750000000000004,
+          "group": 0,
+          "progress": 0.8455882352941168,
+          "contacts": [
+            false,
+            true,
+            true,
+            false
+          ]
+        },
+        {
+          "id": "avant-07",
+          "rect": [
+            0,
+            360,
+            448,
+            360
+          ],
+          "time": 0.6916666666666667,
+          "group": 1,
+          "progress": 0.012254901960784312,
+          "contacts": [
+            true,
+            false,
+            false,
+            true
+          ]
+        },
+        {
+          "id": "avant-08",
+          "rect": [
+            448,
+            360,
+            448,
+            360
+          ],
+          "time": 0.7999999999999996,
+          "group": 1,
+          "progress": 0.1715686274509804,
+          "contacts": [
+            true,
+            false,
+            false,
+            true
+          ]
+        },
+        {
+          "id": "avant-09",
+          "rect": [
+            896,
+            360,
+            448,
+            360
+          ],
+          "time": 0.9166666666666659,
+          "group": 1,
+          "progress": 0.34313725490196095,
+          "contacts": [
+            true,
+            false,
+            false,
+            true
+          ]
+        },
+        {
+          "id": "avant-10",
+          "rect": [
+            1344,
+            360,
+            448,
+            360
+          ],
+          "time": 1.0249999999999988,
+          "group": 1,
+          "progress": 0.5024509803921572,
+          "contacts": [
+            true,
+            false,
+            false,
+            true
+          ]
+        },
+        {
+          "id": "avant-11",
+          "rect": [
+            1792,
+            360,
+            448,
+            360
+          ],
+          "time": 1.141666666666665,
+          "group": 1,
+          "progress": 0.674019607843137,
+          "contacts": [
+            true,
+            false,
+            false,
+            true
+          ]
+        },
+        {
+          "id": "avant-12",
+          "rect": [
+            2240,
+            360,
+            448,
+            360
+          ],
+          "time": 1.2583333333333313,
+          "group": 1,
+          "progress": 0.8455882352941168,
+          "contacts": [
+            true,
+            false,
+            false,
+            true
+          ]
+        },
+        {
+          "id": "arriere-01",
+          "rect": [
+            0,
+            720,
+            448,
+            360
+          ],
+          "time": 0.008333333333333333,
+          "group": 0,
+          "progress": 0.012254901960784312,
+          "contacts": [
+            false,
+            true,
+            true,
+            false
+          ]
+        },
+        {
+          "id": "arriere-02",
+          "rect": [
+            448,
+            720,
+            448,
+            360
+          ],
+          "time": 0.11666666666666665,
+          "group": 0,
+          "progress": 0.1715686274509804,
+          "contacts": [
+            false,
+            true,
+            true,
+            false
+          ]
+        },
+        {
+          "id": "arriere-03",
+          "rect": [
+            896,
+            720,
+            448,
+            360
+          ],
+          "time": 0.2333333333333333,
+          "group": 0,
+          "progress": 0.34313725490196095,
+          "contacts": [
+            false,
+            true,
+            true,
+            false
+          ]
+        },
+        {
+          "id": "arriere-04",
+          "rect": [
+            1344,
+            720,
+            448,
+            360
+          ],
+          "time": 0.3416666666666669,
+          "group": 0,
+          "progress": 0.5024509803921572,
+          "contacts": [
+            false,
+            true,
+            true,
+            false
+          ]
+        },
+        {
+          "id": "arriere-05",
+          "rect": [
+            1792,
+            720,
+            448,
+            360
+          ],
+          "time": 0.4583333333333339,
+          "group": 0,
+          "progress": 0.674019607843137,
+          "contacts": [
+            false,
+            true,
+            true,
+            false
+          ]
+        },
+        {
+          "id": "arriere-06",
+          "rect": [
+            2240,
+            720,
+            448,
+            360
+          ],
+          "time": 0.5750000000000004,
+          "group": 0,
+          "progress": 0.8455882352941168,
+          "contacts": [
+            false,
+            true,
+            true,
+            false
+          ]
+        },
+        {
+          "id": "arriere-07",
+          "rect": [
+            0,
+            1080,
+            448,
+            360
+          ],
+          "time": 0.6916666666666667,
+          "group": 1,
+          "progress": 0.012254901960784312,
+          "contacts": [
+            true,
+            false,
+            false,
+            true
+          ]
+        },
+        {
+          "id": "arriere-08",
+          "rect": [
+            448,
+            1080,
+            448,
+            360
+          ],
+          "time": 0.7999999999999996,
+          "group": 1,
+          "progress": 0.1715686274509804,
+          "contacts": [
+            true,
+            false,
+            false,
+            true
+          ]
+        },
+        {
+          "id": "arriere-09",
+          "rect": [
+            896,
+            1080,
+            448,
+            360
+          ],
+          "time": 0.9166666666666659,
+          "group": 1,
+          "progress": 0.34313725490196095,
+          "contacts": [
+            true,
+            false,
+            false,
+            true
+          ]
+        },
+        {
+          "id": "arriere-10",
+          "rect": [
+            1344,
+            1080,
+            448,
+            360
+          ],
+          "time": 1.0249999999999988,
+          "group": 1,
+          "progress": 0.5024509803921572,
+          "contacts": [
+            true,
+            false,
+            false,
+            true
+          ]
+        },
+        {
+          "id": "arriere-11",
+          "rect": [
+            1792,
+            1080,
+            448,
+            360
+          ],
+          "time": 1.141666666666665,
+          "group": 1,
+          "progress": 0.674019607843137,
+          "contacts": [
+            true,
+            false,
+            false,
+            true
+          ]
+        },
+        {
+          "id": "arriere-12",
+          "rect": [
+            2240,
+            1080,
+            448,
+            360
+          ],
+          "time": 1.2583333333333313,
+          "group": 1,
+          "progress": 0.8455882352941168,
+          "contacts": [
+            true,
+            false,
+            false,
+            true
+          ]
+        }
+      ]
+    },
+    {
+      "walker": "WK06",
+      "name": "Arpenteur",
+      "file": "wk06.png",
+      "sha256": "e0a2ae0a04ee6021a17d54a722fe092e69df544c1725950a954cfe9750bf235d",
+      "frames": [
+        {
+          "id": "avant-01",
+          "rect": [
+            0,
+            0,
+            448,
+            360
+          ],
+          "time": 0.008333333333333333,
+          "group": 0,
+          "progress": 0.010683760683760684,
+          "contacts": [
+            false,
+            true,
+            true,
+            false
+          ]
+        },
+        {
+          "id": "avant-02",
+          "rect": [
+            448,
+            0,
+            448,
+            360
+          ],
+          "time": 0.13333333333333333,
+          "group": 0,
+          "progress": 0.17094017094017092,
+          "contacts": [
+            false,
+            true,
+            true,
+            false
+          ]
+        },
+        {
+          "id": "avant-03",
+          "rect": [
+            896,
+            0,
+            448,
+            360
+          ],
+          "time": 0.26666666666666666,
+          "group": 0,
+          "progress": 0.34188034188034194,
+          "contacts": [
+            false,
+            true,
+            true,
+            false
+          ]
+        },
+        {
+          "id": "avant-04",
+          "rect": [
+            1344,
+            0,
+            448,
+            360
+          ],
+          "time": 0.39166666666666705,
+          "group": 0,
+          "progress": 0.5021367521367525,
+          "contacts": [
+            false,
+            true,
+            true,
+            false
+          ]
+        },
+        {
+          "id": "avant-05",
+          "rect": [
+            1792,
+            0,
+            448,
+            360
+          ],
+          "time": 0.5250000000000006,
+          "group": 0,
+          "progress": 0.6730769230769228,
+          "contacts": [
+            false,
+            true,
+            true,
+            false
+          ]
+        },
+        {
+          "id": "avant-06",
+          "rect": [
+            2240,
+            0,
+            448,
+            360
+          ],
+          "time": 0.6583333333333334,
+          "group": 0,
+          "progress": 0.8440170940170931,
+          "contacts": [
+            false,
+            true,
+            true,
+            false
+          ]
+        },
+        {
+          "id": "avant-07",
+          "rect": [
+            0,
+            360,
+            448,
+            360
+          ],
+          "time": 0.7916666666666663,
+          "group": 1,
+          "progress": 0.010683760683760684,
+          "contacts": [
+            true,
+            false,
+            false,
+            true
+          ]
+        },
+        {
+          "id": "avant-08",
+          "rect": [
+            448,
+            360,
+            448,
+            360
+          ],
+          "time": 0.9166666666666659,
+          "group": 1,
+          "progress": 0.17094017094017092,
+          "contacts": [
+            true,
+            false,
+            false,
+            true
+          ]
+        },
+        {
+          "id": "avant-09",
+          "rect": [
+            896,
+            360,
+            448,
+            360
+          ],
+          "time": 1.0499999999999987,
+          "group": 1,
+          "progress": 0.34188034188034194,
+          "contacts": [
+            true,
+            false,
+            false,
+            true
+          ]
+        },
+        {
+          "id": "avant-10",
+          "rect": [
+            1344,
+            360,
+            448,
+            360
+          ],
+          "time": 1.1749999999999983,
+          "group": 1,
+          "progress": 0.5021367521367525,
+          "contacts": [
+            true,
+            false,
+            false,
+            true
+          ]
+        },
+        {
+          "id": "avant-11",
+          "rect": [
+            1792,
+            360,
+            448,
+            360
+          ],
+          "time": 1.3083333333333311,
+          "group": 1,
+          "progress": 0.6730769230769228,
+          "contacts": [
+            true,
+            false,
+            false,
+            true
+          ]
+        },
+        {
+          "id": "avant-12",
+          "rect": [
+            2240,
+            360,
+            448,
+            360
+          ],
+          "time": 1.441666666666664,
+          "group": 1,
+          "progress": 0.8440170940170931,
+          "contacts": [
+            true,
+            false,
+            false,
+            true
+          ]
+        },
+        {
+          "id": "arriere-01",
+          "rect": [
+            0,
+            720,
+            448,
+            360
+          ],
+          "time": 0.008333333333333333,
+          "group": 0,
+          "progress": 0.010683760683760684,
+          "contacts": [
+            false,
+            true,
+            true,
+            false
+          ]
+        },
+        {
+          "id": "arriere-02",
+          "rect": [
+            448,
+            720,
+            448,
+            360
+          ],
+          "time": 0.13333333333333333,
+          "group": 0,
+          "progress": 0.17094017094017092,
+          "contacts": [
+            false,
+            true,
+            true,
+            false
+          ]
+        },
+        {
+          "id": "arriere-03",
+          "rect": [
+            896,
+            720,
+            448,
+            360
+          ],
+          "time": 0.26666666666666666,
+          "group": 0,
+          "progress": 0.34188034188034194,
+          "contacts": [
+            false,
+            true,
+            true,
+            false
+          ]
+        },
+        {
+          "id": "arriere-04",
+          "rect": [
+            1344,
+            720,
+            448,
+            360
+          ],
+          "time": 0.39166666666666705,
+          "group": 0,
+          "progress": 0.5021367521367525,
+          "contacts": [
+            false,
+            true,
+            true,
+            false
+          ]
+        },
+        {
+          "id": "arriere-05",
+          "rect": [
+            1792,
+            720,
+            448,
+            360
+          ],
+          "time": 0.5250000000000006,
+          "group": 0,
+          "progress": 0.6730769230769228,
+          "contacts": [
+            false,
+            true,
+            true,
+            false
+          ]
+        },
+        {
+          "id": "arriere-06",
+          "rect": [
+            2240,
+            720,
+            448,
+            360
+          ],
+          "time": 0.6583333333333334,
+          "group": 0,
+          "progress": 0.8440170940170931,
+          "contacts": [
+            false,
+            true,
+            true,
+            false
+          ]
+        },
+        {
+          "id": "arriere-07",
+          "rect": [
+            0,
+            1080,
+            448,
+            360
+          ],
+          "time": 0.7916666666666663,
+          "group": 1,
+          "progress": 0.010683760683760684,
+          "contacts": [
+            true,
+            false,
+            false,
+            true
+          ]
+        },
+        {
+          "id": "arriere-08",
+          "rect": [
+            448,
+            1080,
+            448,
+            360
+          ],
+          "time": 0.9166666666666659,
+          "group": 1,
+          "progress": 0.17094017094017092,
+          "contacts": [
+            true,
+            false,
+            false,
+            true
+          ]
+        },
+        {
+          "id": "arriere-09",
+          "rect": [
+            896,
+            1080,
+            448,
+            360
+          ],
+          "time": 1.0499999999999987,
+          "group": 1,
+          "progress": 0.34188034188034194,
+          "contacts": [
+            true,
+            false,
+            false,
+            true
+          ]
+        },
+        {
+          "id": "arriere-10",
+          "rect": [
+            1344,
+            1080,
+            448,
+            360
+          ],
+          "time": 1.1749999999999983,
+          "group": 1,
+          "progress": 0.5021367521367525,
+          "contacts": [
+            true,
+            false,
+            false,
+            true
+          ]
+        },
+        {
+          "id": "arriere-11",
+          "rect": [
+            1792,
+            1080,
+            448,
+            360
+          ],
+          "time": 1.3083333333333311,
+          "group": 1,
+          "progress": 0.6730769230769228,
+          "contacts": [
+            true,
+            false,
+            false,
+            true
+          ]
+        },
+        {
+          "id": "arriere-12",
+          "rect": [
+            2240,
+            1080,
+            448,
+            360
+          ],
+          "time": 1.441666666666664,
+          "group": 1,
+          "progress": 0.8440170940170931,
+          "contacts": [
+            true,
+            false,
+            false,
+            true
+          ]
+        }
+      ]
+    },
+    {
+      "walker": "WK09",
+      "name": "Pèlerin",
+      "file": "wk09.png",
+      "sha256": "fbeb359c90c8d15610774d16b3fd69ac2b756da6eaf9ff2aa07793a8415b0334",
+      "frames": [
+        {
+          "id": "avant-01",
+          "rect": [
+            0,
+            0,
+            448,
+            360
+          ],
+          "time": 0.008333333333333333,
+          "group": 0,
+          "progress": 0.014367816091954025,
+          "contacts": [
+            false,
+            true,
+            false,
+            true,
+            false,
+            true
+          ]
+        },
+        {
+          "id": "avant-02",
+          "rect": [
+            448,
+            0,
+            448,
+            360
+          ],
+          "time": 0.09999999999999999,
+          "group": 0,
+          "progress": 0.17241379310344832,
+          "contacts": [
+            false,
+            true,
+            false,
+            true,
+            false,
+            true
+          ]
+        },
+        {
+          "id": "avant-03",
+          "rect": [
+            896,
+            0,
+            448,
+            360
+          ],
+          "time": 0.19999999999999998,
+          "group": 0,
+          "progress": 0.3448275862068967,
+          "contacts": [
+            false,
+            true,
+            false,
+            true,
+            false,
+            true
+          ]
+        },
+        {
+          "id": "avant-04",
+          "rect": [
+            1344,
+            0,
+            448,
+            360
+          ],
+          "time": 0.29166666666666674,
+          "group": 0,
+          "progress": 0.502873563218391,
+          "contacts": [
+            false,
+            true,
+            false,
+            true,
+            false,
+            true
+          ]
+        },
+        {
+          "id": "avant-05",
+          "rect": [
+            1792,
+            0,
+            448,
+            360
+          ],
+          "time": 0.39166666666666705,
+          "group": 0,
+          "progress": 0.6752873563218394,
+          "contacts": [
+            false,
+            true,
+            false,
+            true,
+            false,
+            true
+          ]
+        },
+        {
+          "id": "avant-06",
+          "rect": [
+            2240,
+            0,
+            448,
+            360
+          ],
+          "time": 0.483333333333334,
+          "group": 0,
+          "progress": 0.8333333333333338,
+          "contacts": [
+            false,
+            true,
+            false,
+            true,
+            false,
+            true
+          ]
+        },
+        {
+          "id": "avant-07",
+          "rect": [
+            0,
+            360,
+            448,
+            360
+          ],
+          "time": 0.591666666666667,
+          "group": 1,
+          "progress": 0.014367816091954025,
+          "contacts": [
+            true,
+            false,
+            true,
+            false,
+            true,
+            false
+          ]
+        },
+        {
+          "id": "avant-08",
+          "rect": [
+            448,
+            360,
+            448,
+            360
+          ],
+          "time": 0.6833333333333333,
+          "group": 1,
+          "progress": 0.17241379310344832,
+          "contacts": [
+            true,
+            false,
+            true,
+            false,
+            true,
+            false
+          ]
+        },
+        {
+          "id": "avant-09",
+          "rect": [
+            896,
+            360,
+            448,
+            360
+          ],
+          "time": 0.783333333333333,
+          "group": 1,
+          "progress": 0.3448275862068967,
+          "contacts": [
+            true,
+            false,
+            true,
+            false,
+            true,
+            false
+          ]
+        },
+        {
+          "id": "avant-10",
+          "rect": [
+            1344,
+            360,
+            448,
+            360
+          ],
+          "time": 0.8749999999999993,
+          "group": 1,
+          "progress": 0.502873563218391,
+          "contacts": [
+            true,
+            false,
+            true,
+            false,
+            true,
+            false
+          ]
+        },
+        {
+          "id": "avant-11",
+          "rect": [
+            1792,
+            360,
+            448,
+            360
+          ],
+          "time": 0.974999999999999,
+          "group": 1,
+          "progress": 0.6752873563218394,
+          "contacts": [
+            true,
+            false,
+            true,
+            false,
+            true,
+            false
+          ]
+        },
+        {
+          "id": "avant-12",
+          "rect": [
+            2240,
+            360,
+            448,
+            360
+          ],
+          "time": 1.0666666666666653,
+          "group": 1,
+          "progress": 0.8333333333333338,
+          "contacts": [
+            true,
+            false,
+            true,
+            false,
+            true,
+            false
+          ]
+        },
+        {
+          "id": "arriere-01",
+          "rect": [
+            0,
+            720,
+            448,
+            360
+          ],
+          "time": 0.008333333333333333,
+          "group": 0,
+          "progress": 0.014367816091954025,
+          "contacts": [
+            false,
+            true,
+            false,
+            true,
+            false,
+            true
+          ]
+        },
+        {
+          "id": "arriere-02",
+          "rect": [
+            448,
+            720,
+            448,
+            360
+          ],
+          "time": 0.09999999999999999,
+          "group": 0,
+          "progress": 0.17241379310344832,
+          "contacts": [
+            false,
+            true,
+            false,
+            true,
+            false,
+            true
+          ]
+        },
+        {
+          "id": "arriere-03",
+          "rect": [
+            896,
+            720,
+            448,
+            360
+          ],
+          "time": 0.19999999999999998,
+          "group": 0,
+          "progress": 0.3448275862068967,
+          "contacts": [
+            false,
+            true,
+            false,
+            true,
+            false,
+            true
+          ]
+        },
+        {
+          "id": "arriere-04",
+          "rect": [
+            1344,
+            720,
+            448,
+            360
+          ],
+          "time": 0.29166666666666674,
+          "group": 0,
+          "progress": 0.502873563218391,
+          "contacts": [
+            false,
+            true,
+            false,
+            true,
+            false,
+            true
+          ]
+        },
+        {
+          "id": "arriere-05",
+          "rect": [
+            1792,
+            720,
+            448,
+            360
+          ],
+          "time": 0.39166666666666705,
+          "group": 0,
+          "progress": 0.6752873563218394,
+          "contacts": [
+            false,
+            true,
+            false,
+            true,
+            false,
+            true
+          ]
+        },
+        {
+          "id": "arriere-06",
+          "rect": [
+            2240,
+            720,
+            448,
+            360
+          ],
+          "time": 0.483333333333334,
+          "group": 0,
+          "progress": 0.8333333333333338,
+          "contacts": [
+            false,
+            true,
+            false,
+            true,
+            false,
+            true
+          ]
+        },
+        {
+          "id": "arriere-07",
+          "rect": [
+            0,
+            1080,
+            448,
+            360
+          ],
+          "time": 0.591666666666667,
+          "group": 1,
+          "progress": 0.014367816091954025,
+          "contacts": [
+            true,
+            false,
+            true,
+            false,
+            true,
+            false
+          ]
+        },
+        {
+          "id": "arriere-08",
+          "rect": [
+            448,
+            1080,
+            448,
+            360
+          ],
+          "time": 0.6833333333333333,
+          "group": 1,
+          "progress": 0.17241379310344832,
+          "contacts": [
+            true,
+            false,
+            true,
+            false,
+            true,
+            false
+          ]
+        },
+        {
+          "id": "arriere-09",
+          "rect": [
+            896,
+            1080,
+            448,
+            360
+          ],
+          "time": 0.783333333333333,
+          "group": 1,
+          "progress": 0.3448275862068967,
+          "contacts": [
+            true,
+            false,
+            true,
+            false,
+            true,
+            false
+          ]
+        },
+        {
+          "id": "arriere-10",
+          "rect": [
+            1344,
+            1080,
+            448,
+            360
+          ],
+          "time": 0.8749999999999993,
+          "group": 1,
+          "progress": 0.502873563218391,
+          "contacts": [
+            true,
+            false,
+            true,
+            false,
+            true,
+            false
+          ]
+        },
+        {
+          "id": "arriere-11",
+          "rect": [
+            1792,
+            1080,
+            448,
+            360
+          ],
+          "time": 0.974999999999999,
+          "group": 1,
+          "progress": 0.6752873563218394,
+          "contacts": [
+            true,
+            false,
+            true,
+            false,
+            true,
+            false
+          ]
+        },
+        {
+          "id": "arriere-12",
+          "rect": [
+            2240,
+            1080,
+            448,
+            360
+          ],
+          "time": 1.0666666666666653,
+          "group": 1,
+          "progress": 0.8333333333333338,
+          "contacts": [
+            true,
+            false,
+            true,
+            false,
+            true,
+            false
+          ]
+        }
+      ]
+    },
+    {
+      "walker": "WK10",
+      "name": "Cloporte",
+      "file": "wk10.png",
+      "sha256": "516a6a088607e08caab38057dda7d55b3d3866e0ee89bb1595a76b75d3d7042f",
+      "frames": [
+        {
+          "id": "avant-01",
+          "rect": [
+            0,
+            0,
+            448,
+            360
+          ],
+          "time": 0.008333333333333333,
+          "group": 0,
+          "progress": 0.01515151515151515,
+          "contacts": [
+            false,
+            true,
+            false,
+            true,
+            false,
+            true
+          ]
+        },
+        {
+          "id": "avant-02",
+          "rect": [
+            448,
+            0,
+            448,
+            360
+          ],
+          "time": 0.09999999999999999,
+          "group": 0,
+          "progress": 0.18181818181818177,
+          "contacts": [
+            false,
+            true,
+            false,
+            true,
+            false,
+            true
+          ]
+        },
+        {
+          "id": "avant-03",
+          "rect": [
+            896,
+            0,
+            448,
+            360
+          ],
+          "time": 0.19166666666666665,
+          "group": 0,
+          "progress": 0.3484848484848483,
+          "contacts": [
+            false,
+            true,
+            false,
+            true,
+            false,
+            true
+          ]
+        },
+        {
+          "id": "avant-04",
+          "rect": [
+            1344,
+            0,
+            448,
+            360
+          ],
+          "time": 0.2833333333333334,
+          "group": 0,
+          "progress": 0.5151515151515148,
+          "contacts": [
+            false,
+            true,
+            false,
+            true,
+            false,
+            true
+          ]
+        },
+        {
+          "id": "avant-05",
+          "rect": [
+            1792,
+            0,
+            448,
+            360
+          ],
+          "time": 0.37500000000000033,
+          "group": 0,
+          "progress": 0.6818181818181813,
+          "contacts": [
+            false,
+            true,
+            false,
+            true,
+            false,
+            true
+          ]
+        },
+        {
+          "id": "avant-06",
+          "rect": [
+            2240,
+            0,
+            448,
+            360
+          ],
+          "time": 0.4666666666666673,
+          "group": 0,
+          "progress": 0.8484848484848478,
+          "contacts": [
+            false,
+            true,
+            false,
+            true,
+            false,
+            true
+          ]
+        },
+        {
+          "id": "avant-07",
+          "rect": [
+            0,
+            360,
+            448,
+            360
+          ],
+          "time": 0.5666666666666671,
+          "group": 1,
+          "progress": 0.01515151515151515,
+          "contacts": [
+            true,
+            false,
+            true,
+            false,
+            true,
+            false
+          ]
+        },
+        {
+          "id": "avant-08",
+          "rect": [
+            448,
+            360,
+            448,
+            360
+          ],
+          "time": 0.6583333333333334,
+          "group": 1,
+          "progress": 0.18181818181818177,
+          "contacts": [
+            true,
+            false,
+            true,
+            false,
+            true,
+            false
+          ]
+        },
+        {
+          "id": "avant-09",
+          "rect": [
+            896,
+            360,
+            448,
+            360
+          ],
+          "time": 0.7499999999999998,
+          "group": 1,
+          "progress": 0.3484848484848483,
+          "contacts": [
+            true,
+            false,
+            true,
+            false,
+            true,
+            false
+          ]
+        },
+        {
+          "id": "avant-10",
+          "rect": [
+            1344,
+            360,
+            448,
+            360
+          ],
+          "time": 0.8416666666666661,
+          "group": 1,
+          "progress": 0.5151515151515148,
+          "contacts": [
+            true,
+            false,
+            true,
+            false,
+            true,
+            false
+          ]
+        },
+        {
+          "id": "avant-11",
+          "rect": [
+            1792,
+            360,
+            448,
+            360
+          ],
+          "time": 0.9333333333333325,
+          "group": 1,
+          "progress": 0.6818181818181813,
+          "contacts": [
+            true,
+            false,
+            true,
+            false,
+            true,
+            false
+          ]
+        },
+        {
+          "id": "avant-12",
+          "rect": [
+            2240,
+            360,
+            448,
+            360
+          ],
+          "time": 1.0249999999999988,
+          "group": 1,
+          "progress": 0.8484848484848478,
+          "contacts": [
+            true,
+            false,
+            true,
+            false,
+            true,
+            false
+          ]
+        },
+        {
+          "id": "arriere-01",
+          "rect": [
+            0,
+            720,
+            448,
+            360
+          ],
+          "time": 0.008333333333333333,
+          "group": 0,
+          "progress": 0.01515151515151515,
+          "contacts": [
+            false,
+            true,
+            false,
+            true,
+            false,
+            true
+          ]
+        },
+        {
+          "id": "arriere-02",
+          "rect": [
+            448,
+            720,
+            448,
+            360
+          ],
+          "time": 0.09999999999999999,
+          "group": 0,
+          "progress": 0.18181818181818177,
+          "contacts": [
+            false,
+            true,
+            false,
+            true,
+            false,
+            true
+          ]
+        },
+        {
+          "id": "arriere-03",
+          "rect": [
+            896,
+            720,
+            448,
+            360
+          ],
+          "time": 0.19166666666666665,
+          "group": 0,
+          "progress": 0.3484848484848483,
+          "contacts": [
+            false,
+            true,
+            false,
+            true,
+            false,
+            true
+          ]
+        },
+        {
+          "id": "arriere-04",
+          "rect": [
+            1344,
+            720,
+            448,
+            360
+          ],
+          "time": 0.2833333333333334,
+          "group": 0,
+          "progress": 0.5151515151515148,
+          "contacts": [
+            false,
+            true,
+            false,
+            true,
+            false,
+            true
+          ]
+        },
+        {
+          "id": "arriere-05",
+          "rect": [
+            1792,
+            720,
+            448,
+            360
+          ],
+          "time": 0.37500000000000033,
+          "group": 0,
+          "progress": 0.6818181818181813,
+          "contacts": [
+            false,
+            true,
+            false,
+            true,
+            false,
+            true
+          ]
+        },
+        {
+          "id": "arriere-06",
+          "rect": [
+            2240,
+            720,
+            448,
+            360
+          ],
+          "time": 0.4666666666666673,
+          "group": 0,
+          "progress": 0.8484848484848478,
+          "contacts": [
+            false,
+            true,
+            false,
+            true,
+            false,
+            true
+          ]
+        },
+        {
+          "id": "arriere-07",
+          "rect": [
+            0,
+            1080,
+            448,
+            360
+          ],
+          "time": 0.5666666666666671,
+          "group": 1,
+          "progress": 0.01515151515151515,
+          "contacts": [
+            true,
+            false,
+            true,
+            false,
+            true,
+            false
+          ]
+        },
+        {
+          "id": "arriere-08",
+          "rect": [
+            448,
+            1080,
+            448,
+            360
+          ],
+          "time": 0.6583333333333334,
+          "group": 1,
+          "progress": 0.18181818181818177,
+          "contacts": [
+            true,
+            false,
+            true,
+            false,
+            true,
+            false
+          ]
+        },
+        {
+          "id": "arriere-09",
+          "rect": [
+            896,
+            1080,
+            448,
+            360
+          ],
+          "time": 0.7499999999999998,
+          "group": 1,
+          "progress": 0.3484848484848483,
+          "contacts": [
+            true,
+            false,
+            true,
+            false,
+            true,
+            false
+          ]
+        },
+        {
+          "id": "arriere-10",
+          "rect": [
+            1344,
+            1080,
+            448,
+            360
+          ],
+          "time": 0.8416666666666661,
+          "group": 1,
+          "progress": 0.5151515151515148,
+          "contacts": [
+            true,
+            false,
+            true,
+            false,
+            true,
+            false
+          ]
+        },
+        {
+          "id": "arriere-11",
+          "rect": [
+            1792,
+            1080,
+            448,
+            360
+          ],
+          "time": 0.9333333333333325,
+          "group": 1,
+          "progress": 0.6818181818181813,
+          "contacts": [
+            true,
+            false,
+            true,
+            false,
+            true,
+            false
+          ]
+        },
+        {
+          "id": "arriere-12",
+          "rect": [
+            2240,
+            1080,
+            448,
+            360
+          ],
+          "time": 1.0249999999999988,
+          "group": 1,
+          "progress": 0.8484848484848478,
+          "contacts": [
+            true,
+            false,
+            true,
+            false,
+            true,
+            false
+          ]
+        }
+      ]
+    },
+    {
+      "walker": "WK14",
+      "name": "Sentinelle",
+      "file": "wk14.png",
+      "sha256": "d0e6d41de76dca4ecb3f81cd0975d17882eb25847764d1895f0be93407f03d39",
+      "frames": [
+        {
+          "id": "avant-01",
+          "rect": [
+            0,
+            0,
+            448,
+            360
+          ],
+          "time": 0.008333333333333333,
+          "group": 0,
+          "progress": 0.012626262626262626,
+          "contacts": [
+            false,
+            true
+          ]
+        },
+        {
+          "id": "avant-02",
+          "rect": [
+            448,
+            0,
+            448,
+            360
+          ],
+          "time": 0.11666666666666665,
+          "group": 0,
+          "progress": 0.17676767676767677,
+          "contacts": [
+            false,
+            true
+          ]
+        },
+        {
+          "id": "avant-03",
+          "rect": [
+            896,
+            0,
+            448,
+            360
+          ],
+          "time": 0.22499999999999998,
+          "group": 0,
+          "progress": 0.3409090909090911,
+          "contacts": [
+            false,
+            true
+          ]
+        },
+        {
+          "id": "avant-04",
+          "rect": [
+            1344,
+            0,
+            448,
+            360
+          ],
+          "time": 0.33333333333333354,
+          "group": 0,
+          "progress": 0.5050505050505055,
+          "contacts": [
+            false,
+            true
+          ]
+        },
+        {
+          "id": "avant-05",
+          "rect": [
+            1792,
+            0,
+            448,
+            360
+          ],
+          "time": 0.4416666666666672,
+          "group": 0,
+          "progress": 0.66919191919192,
+          "contacts": [
+            false,
+            true
+          ]
+        },
+        {
+          "id": "avant-06",
+          "rect": [
+            2240,
+            0,
+            448,
+            360
+          ],
+          "time": 0.5500000000000005,
+          "group": 0,
+          "progress": 0.8333333333333345,
+          "contacts": [
+            false,
+            true
+          ]
+        },
+        {
+          "id": "avant-07",
+          "rect": [
+            0,
+            360,
+            448,
+            360
+          ],
+          "time": 0.675,
+          "group": 1,
+          "progress": 0.012626262626262626,
+          "contacts": [
+            true,
+            false
+          ]
+        },
+        {
+          "id": "avant-08",
+          "rect": [
+            448,
+            360,
+            448,
+            360
+          ],
+          "time": 0.783333333333333,
+          "group": 1,
+          "progress": 0.17676767676767677,
+          "contacts": [
+            true,
+            false
+          ]
+        },
+        {
+          "id": "avant-09",
+          "rect": [
+            896,
+            360,
+            448,
+            360
+          ],
+          "time": 0.8916666666666659,
+          "group": 1,
+          "progress": 0.3409090909090911,
+          "contacts": [
+            true,
+            false
+          ]
+        },
+        {
+          "id": "avant-10",
+          "rect": [
+            1344,
+            360,
+            448,
+            360
+          ],
+          "time": 0.9999999999999989,
+          "group": 1,
+          "progress": 0.5050505050505055,
+          "contacts": [
+            true,
+            false
+          ]
+        },
+        {
+          "id": "avant-11",
+          "rect": [
+            1792,
+            360,
+            448,
+            360
+          ],
+          "time": 1.1083333333333318,
+          "group": 1,
+          "progress": 0.66919191919192,
+          "contacts": [
+            true,
+            false
+          ]
+        },
+        {
+          "id": "avant-12",
+          "rect": [
+            2240,
+            360,
+            448,
+            360
+          ],
+          "time": 1.2166666666666648,
+          "group": 1,
+          "progress": 0.8333333333333345,
+          "contacts": [
+            true,
+            false
+          ]
+        },
+        {
+          "id": "arriere-01",
+          "rect": [
+            0,
+            720,
+            448,
+            360
+          ],
+          "time": 0.008333333333333333,
+          "group": 0,
+          "progress": 0.012626262626262626,
+          "contacts": [
+            false,
+            true
+          ]
+        },
+        {
+          "id": "arriere-02",
+          "rect": [
+            448,
+            720,
+            448,
+            360
+          ],
+          "time": 0.11666666666666665,
+          "group": 0,
+          "progress": 0.17676767676767677,
+          "contacts": [
+            false,
+            true
+          ]
+        },
+        {
+          "id": "arriere-03",
+          "rect": [
+            896,
+            720,
+            448,
+            360
+          ],
+          "time": 0.22499999999999998,
+          "group": 0,
+          "progress": 0.3409090909090911,
+          "contacts": [
+            false,
+            true
+          ]
+        },
+        {
+          "id": "arriere-04",
+          "rect": [
+            1344,
+            720,
+            448,
+            360
+          ],
+          "time": 0.33333333333333354,
+          "group": 0,
+          "progress": 0.5050505050505055,
+          "contacts": [
+            false,
+            true
+          ]
+        },
+        {
+          "id": "arriere-05",
+          "rect": [
+            1792,
+            720,
+            448,
+            360
+          ],
+          "time": 0.4416666666666672,
+          "group": 0,
+          "progress": 0.66919191919192,
+          "contacts": [
+            false,
+            true
+          ]
+        },
+        {
+          "id": "arriere-06",
+          "rect": [
+            2240,
+            720,
+            448,
+            360
+          ],
+          "time": 0.5500000000000005,
+          "group": 0,
+          "progress": 0.8333333333333345,
+          "contacts": [
+            false,
+            true
+          ]
+        },
+        {
+          "id": "arriere-07",
+          "rect": [
+            0,
+            1080,
+            448,
+            360
+          ],
+          "time": 0.675,
+          "group": 1,
+          "progress": 0.012626262626262626,
+          "contacts": [
+            true,
+            false
+          ]
+        },
+        {
+          "id": "arriere-08",
+          "rect": [
+            448,
+            1080,
+            448,
+            360
+          ],
+          "time": 0.783333333333333,
+          "group": 1,
+          "progress": 0.17676767676767677,
+          "contacts": [
+            true,
+            false
+          ]
+        },
+        {
+          "id": "arriere-09",
+          "rect": [
+            896,
+            1080,
+            448,
+            360
+          ],
+          "time": 0.8916666666666659,
+          "group": 1,
+          "progress": 0.3409090909090911,
+          "contacts": [
+            true,
+            false
+          ]
+        },
+        {
+          "id": "arriere-10",
+          "rect": [
+            1344,
+            1080,
+            448,
+            360
+          ],
+          "time": 0.9999999999999989,
+          "group": 1,
+          "progress": 0.5050505050505055,
+          "contacts": [
+            true,
+            false
+          ]
+        },
+        {
+          "id": "arriere-11",
+          "rect": [
+            1792,
+            1080,
+            448,
+            360
+          ],
+          "time": 1.1083333333333318,
+          "group": 1,
+          "progress": 0.66919191919192,
+          "contacts": [
+            true,
+            false
+          ]
+        },
+        {
+          "id": "arriere-12",
+          "rect": [
+            2240,
+            1080,
+            448,
+            360
+          ],
+          "time": 1.2166666666666648,
+          "group": 1,
+          "progress": 0.8333333333333345,
+          "contacts": [
+            true,
+            false
+          ]
+        }
+      ]
+    }
+  ]
+}
