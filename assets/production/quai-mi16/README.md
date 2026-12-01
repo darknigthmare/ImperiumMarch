@@ -15,6 +15,8 @@ Les valeurs de la fiche de pesée suivent la capacité définie dans la tranche 
 
 La Veilleuse est le remorqueur civil de Hela, converti pour porter des marcheurs. Son profil à quai garde ses deux berceaux et sa citerne. Chaque accessoire source dispose d’un rectangle individuel pour composer librement le décor. Le passage effectif des personnes, le mouvement des caisses et les collisions relèvent de la future simulation de MI16. La mission reste au stade de conception. [Chronique des mondes](../../../docs/CHRONIQUE_DES_MONDES.md)
 
+Les gestes de l’équipage, les huit candidats nommés et les cinq caisses de preuves disposent de fiches illustrées. [Personnes à bord et sur le quai](../equipage-veilleuse/README.md) · [Caisses de preuves](../fret-veilleuse/README.md)
+
 ## Fabrication
 
 Les quatre PNG sources conservent les sorties originales. Les rectangles de découpe, les prompts et les empreintes SHA-256 sont dans [sources/decoupe.json](sources/decoupe.json). Depuis la racine du dépôt, exécuter `python tools/build-quai-mi16.py` avec Pillow pour reconstruire les six planches, le manifeste et le catalogue HTML.
