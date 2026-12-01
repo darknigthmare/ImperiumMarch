@@ -3,13 +3,13 @@
   "title": "Ordre de Cendre · catalogue peint de production",
   "source": "data/bible.json et docs/EPREUVES_CHASSIS.md",
   "generator": "image_gen.imagegen (built-in)",
-  "atlasCount": 53,
-  "frameCount": 404,
+  "atlasCount": 55,
+  "frameCount": 415,
   "counts": {
     "Faune et flore": 42,
     "Personnages": 34,
     "Véhicules": 13,
-    "Armes": 23,
+    "Armes": 34,
     "Modules": 16,
     "Ennemis": 40,
     "Décors": 24,
@@ -1537,6 +1537,103 @@
       ]
     },
     {
+      "id": "armes-ar08-monte",
+      "file": "armes-ar08-monte.png",
+      "category": "Armes",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "mode": "RGBA",
+      "grid": [
+        3,
+        2
+      ],
+      "bytes": 1917860,
+      "sha256": "f72adff382c189f53d1d731c8fa47d55f269c89e5e40dd12a9a1441fd4489ea5",
+      "frames": [
+        {
+          "id": "AR08-monte",
+          "name": "Torpille de rive · habillage monté",
+          "brief": "Le carénage olive profilé porte un capot ocre arrondi et une ailette courte.",
+          "source": [
+            47,
+            151,
+            418,
+            248
+          ],
+          "familyId": "AR08",
+          "variant": "habillage-monte"
+        },
+        {
+          "id": "AR09-monte",
+          "name": "Mortier Couronne · habillage monté",
+          "brief": "Un collier crénelé de couleur ambre entoure le tambour trapu.",
+          "source": [
+            575,
+            112,
+            374,
+            333
+          ],
+          "familyId": "AR09",
+          "variant": "habillage-monte"
+        },
+        {
+          "id": "AR10-monte",
+          "name": "Cisaille d’appui · habillage monté",
+          "brief": "Les deux mâchoires arrondies dessinent un croissant ouvert sur le flanc du support.",
+          "source": [
+            1085,
+            111,
+            392,
+            326
+          ],
+          "familyId": "AR10",
+          "variant": "habillage-monte"
+        },
+        {
+          "id": "AR11-monte",
+          "name": "Longue-portée Estran · habillage monté",
+          "brief": "Le nez effilé prolonge un boîtier bas, profilé, barré de bandes ivoire et ocre.",
+          "source": [
+            40,
+            687,
+            446,
+            183
+          ],
+          "familyId": "AR11",
+          "variant": "habillage-monte"
+        },
+        {
+          "id": "AR12-monte",
+          "name": "Grenadier Dalle · habillage monté",
+          "brief": "Six capsules fermées occupent le flanc rectangulaire du carénage.",
+          "source": [
+            575,
+            657,
+            386,
+            239
+          ],
+          "familyId": "AR12",
+          "variant": "habillage-monte"
+        },
+        {
+          "id": "AR13-monte",
+          "name": "Émetteur Sourde · habillage monté",
+          "brief": "Une antenne annulaire surmonte le boîtier à ailettes.",
+          "source": [
+            1085,
+            611,
+            395,
+            281
+          ],
+          "familyId": "AR13",
+          "variant": "habillage-monte"
+        }
+      ],
+      "visualType": "Habillage cosmétique monté, vu de profil. Les propriétés de jeu appartiennent à la famille d’origine."
+    },
+    {
       "id": "armes-ar14",
       "file": "armes-ar14.png",
       "category": "Armes",
@@ -1608,6 +1705,90 @@
           ]
         }
       ]
+    },
+    {
+      "id": "armes-ar14-monte",
+      "file": "armes-ar14-monte.png",
+      "category": "Armes",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "mode": "RGBA",
+      "grid": [
+        3,
+        2
+      ],
+      "bytes": 1850012,
+      "sha256": "3a4fc203f0ef0bc92f7dfdfcdf22f7b0307fc8a510a2357db121d3bc23af9a70",
+      "frames": [
+        {
+          "id": "AR14-monte",
+          "name": "Lance-harpon Ligne · habillage monté",
+          "brief": "Un câble enroulé et une tête de traction profilée distinguent le treuil.",
+          "source": [
+            46,
+            136,
+            450,
+            258
+          ],
+          "familyId": "AR14",
+          "variant": "habillage-monte"
+        },
+        {
+          "id": "AR15-monte",
+          "name": "Projecteur Lumen · habillage monté",
+          "brief": "Une lentille rouge sous cerclage clair dépasse du boîtier à ailettes.",
+          "source": [
+            577,
+            146,
+            374,
+            268
+          ],
+          "familyId": "AR15",
+          "variant": "habillage-monte"
+        },
+        {
+          "id": "AR16-monte",
+          "name": "Bouclier mobile Voûte · habillage monté",
+          "brief": "Une bande ocre traverse la haute plaque verticale du bouclier replié.",
+          "source": [
+            1127,
+            14,
+            282,
+            490
+          ],
+          "familyId": "AR16",
+          "variant": "habillage-monte"
+        },
+        {
+          "id": "AR17-monte",
+          "name": "Sonde Défriche · habillage monté",
+          "brief": "Un œilleton ambré se loge à la base du capteur à pointe ocre.",
+          "source": [
+            38,
+            681,
+            432,
+            182
+          ],
+          "familyId": "AR17",
+          "variant": "habillage-monte"
+        },
+        {
+          "id": "AR18-monte",
+          "name": "Lance-câble Secours · habillage monté",
+          "brief": "La cage ocre protège la bobine du treuil, avec son crochet ivoire au flanc droit.",
+          "source": [
+            547,
+            624,
+            451,
+            272
+          ],
+          "familyId": "AR18",
+          "variant": "habillage-monte"
+        }
+      ],
+      "visualType": "Habillage cosmétique monté, vu de profil. Les propriétés de jeu appartiennent à la famille d’origine."
     },
     {
       "id": "modules-md01",
