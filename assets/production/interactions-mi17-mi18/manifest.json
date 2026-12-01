@@ -1,0 +1,337 @@
+{
+  "schema": 1,
+  "title": "Sereis · équipement de MI17 et MI18",
+  "status": "Production graphique",
+  "items": [
+    {
+      "id": "traineau",
+      "mission": "MI17",
+      "missionTitle": "Sans balise amie",
+      "planet": "PL05",
+      "label": "Traîneau d’évacuation",
+      "category": "MI17 · Sans balise amie",
+      "source": "sources/mi17.png",
+      "sourceSha256": "61b11ce2b8d6e5ccd3dd0a804571996cee1c67ad221d2af81f233b2381bda2e3",
+      "frameSize": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        490
+      ],
+      "scale": 1,
+      "states": [
+        {
+          "id": "trois-caisses",
+          "label": "Trois caisses",
+          "file": "sprites/mi17-traineau-1.png",
+          "sourceRect": [
+            0,
+            0,
+            512,
+            448
+          ],
+          "sourceAnchor": [
+            256,
+            377
+          ]
+        },
+        {
+          "id": "un-passager-et-deux-caisses",
+          "label": "Un passager et deux caisses",
+          "file": "sprites/mi17-traineau-2.png",
+          "sourceRect": [
+            512,
+            0,
+            512,
+            448
+          ],
+          "sourceAnchor": [
+            249,
+            377
+          ]
+        },
+        {
+          "id": "deux-passagers-et-une-caisse",
+          "label": "Deux passagers et une caisse",
+          "file": "sprites/mi17-traineau-3.png",
+          "sourceRect": [
+            1024,
+            0,
+            512,
+            448
+          ],
+          "sourceAnchor": [
+            249,
+            377
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sonde",
+      "mission": "MI17",
+      "missionTitle": "Sans balise amie",
+      "planet": "PL05",
+      "label": "Sonde de banquise",
+      "category": "MI17 · Sans balise amie",
+      "source": "sources/mi17.png",
+      "sourceSha256": "61b11ce2b8d6e5ccd3dd0a804571996cee1c67ad221d2af81f233b2381bda2e3",
+      "frameSize": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        490
+      ],
+      "scale": 1,
+      "states": [
+        {
+          "id": "sonde-relevee",
+          "label": "Sonde relevée",
+          "file": "sprites/mi17-sonde-1.png",
+          "sourceRect": [
+            0,
+            448,
+            512,
+            576
+          ],
+          "sourceAnchor": [
+            256,
+            531
+          ]
+        },
+        {
+          "id": "sonde-en-descente",
+          "label": "Sonde en descente",
+          "file": "sprites/mi17-sonde-2.png",
+          "sourceRect": [
+            512,
+            448,
+            512,
+            576
+          ],
+          "sourceAnchor": [
+            256,
+            531
+          ]
+        },
+        {
+          "id": "contact-avec-la-glace",
+          "label": "Contact avec la glace",
+          "file": "sprites/mi17-sonde-3.png",
+          "sourceRect": [
+            1024,
+            448,
+            512,
+            576
+          ],
+          "sourceAnchor": [
+            256,
+            531
+          ]
+        }
+      ]
+    },
+    {
+      "id": "antenne",
+      "mission": "MI18",
+      "missionTitle": "La neige a gardé la date",
+      "planet": "PL05",
+      "label": "Antenne de l’observatoire",
+      "category": "MI18 · La neige a gardé la date",
+      "source": "sources/mi18.png",
+      "sourceSha256": "6728ec12065e8df47a47afe806c7c2a26b79b7f78b3ba41d6cde43529b46166f",
+      "frameSize": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        490
+      ],
+      "scale": 1,
+      "states": [
+        {
+          "id": "parabole-basse",
+          "label": "Parabole basse",
+          "file": "sprites/mi18-antenne-1.png",
+          "sourceRect": [
+            0,
+            0,
+            512,
+            358
+          ],
+          "sourceAnchor": [
+            300,
+            336
+          ]
+        },
+        {
+          "id": "recherche-du-signal",
+          "label": "Recherche du signal",
+          "file": "sprites/mi18-antenne-2.png",
+          "sourceRect": [
+            512,
+            0,
+            512,
+            358
+          ],
+          "sourceAnchor": [
+            262,
+            336
+          ]
+        },
+        {
+          "id": "antenne-retablie",
+          "label": "Antenne rétablie",
+          "file": "sprites/mi18-antenne-3.png",
+          "sourceRect": [
+            1024,
+            0,
+            512,
+            358
+          ],
+          "sourceAnchor": [
+            240,
+            336
+          ]
+        }
+      ]
+    },
+    {
+      "id": "batteries",
+      "mission": "MI18",
+      "missionTitle": "La neige a gardé la date",
+      "planet": "PL05",
+      "label": "Bloc des trois batteries",
+      "category": "MI18 · La neige a gardé la date",
+      "source": "sources/mi18.png",
+      "sourceSha256": "6728ec12065e8df47a47afe806c7c2a26b79b7f78b3ba41d6cde43529b46166f",
+      "frameSize": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        490
+      ],
+      "scale": 1,
+      "states": [
+        {
+          "id": "trois-temoins-actifs",
+          "label": "Trois témoins actifs",
+          "file": "sprites/mi18-batteries-1.png",
+          "sourceRect": [
+            0,
+            358,
+            512,
+            311
+          ],
+          "sourceAnchor": [
+            286,
+            287
+          ]
+        },
+        {
+          "id": "un-temoin-de-reserve",
+          "label": "Un témoin de réserve",
+          "file": "sprites/mi18-batteries-2.png",
+          "sourceRect": [
+            512,
+            358,
+            512,
+            311
+          ],
+          "sourceAnchor": [
+            254,
+            287
+          ]
+        },
+        {
+          "id": "alimentation-coupee",
+          "label": "Alimentation coupée",
+          "file": "sprites/mi18-batteries-3.png",
+          "sourceRect": [
+            1024,
+            358,
+            512,
+            311
+          ],
+          "sourceAnchor": [
+            223,
+            287
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archive",
+      "mission": "MI18",
+      "missionTitle": "La neige a gardé la date",
+      "planet": "PL05",
+      "label": "Console de copie climatique",
+      "category": "MI18 · La neige a gardé la date",
+      "source": "sources/mi18.png",
+      "sourceSha256": "6728ec12065e8df47a47afe806c7c2a26b79b7f78b3ba41d6cde43529b46166f",
+      "frameSize": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        490
+      ],
+      "scale": 1,
+      "states": [
+        {
+          "id": "console-en-veille",
+          "label": "Console en veille",
+          "file": "sprites/mi18-archive-1.png",
+          "sourceRect": [
+            0,
+            669,
+            512,
+            355
+          ],
+          "sourceAnchor": [
+            275,
+            328
+          ]
+        },
+        {
+          "id": "copie-en-cours",
+          "label": "Copie en cours",
+          "file": "sprites/mi18-archive-2.png",
+          "sourceRect": [
+            512,
+            669,
+            512,
+            355
+          ],
+          "sourceAnchor": [
+            254,
+            328
+          ]
+        },
+        {
+          "id": "cassette-prete-a-retirer",
+          "label": "Cassette prête à retirer",
+          "file": "sprites/mi18-archive-3.png",
+          "sourceRect": [
+            1024,
+            669,
+            512,
+            355
+          ],
+          "sourceAnchor": [
+            233,
+            328
+          ]
+        }
+      ]
+    }
+  ]
+}
