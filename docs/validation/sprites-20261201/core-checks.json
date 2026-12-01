@@ -1,0 +1,61 @@
+{
+  "date": "2026-12-01",
+  "source": {
+    "baseCommit": "8b6f6b19498bda0118b3d944cb52f99f361c12a1",
+    "correctedPath": "src/painted-foundry-steam.mjs",
+    "correctedGitBlob": "83bb72284c71f24342b99721629eef0e080216ae"
+  },
+  "runtime": {
+    "node": "24.22.3",
+    "zlib": "1.3.2.1-motley-285e94b"
+  },
+  "tests": {
+    "total": 895,
+    "passed": 895,
+    "failed": 0,
+    "cancelled": 0,
+    "skipped": 0
+  },
+  "projectCheck": {
+    "sheets": 20,
+    "designRows": 1177,
+    "assignableWalkers": 7,
+    "operations": 3,
+    "playableCampaignMissions": 14
+  },
+  "staticUI": {
+    "htmlIds": 216,
+    "javascriptIdReferences": 187,
+    "views": 6,
+    "archiveTabs": 4,
+    "dialogs": 6,
+    "offlineInlineScriptsCompiled": 1
+  },
+  "offline": {
+    "modules": 93,
+    "html": {
+      "file": "dist/Ordre_de_Cendre.html",
+      "bytes": 246089095,
+      "sha256": "0dbdd9fd0945523be522860d20e17c41d6084f28b98323927c4ec66eb965b7ba",
+      "crc32": "656bbc8b"
+    },
+    "zip": {
+      "file": "dist/Ordre_de_Cendre.zip",
+      "bytes": 180656305,
+      "sha256": "fb378d42339546336503c63c9f0420e09144f494a6e1b3a26a46e26179ec9470",
+      "entries": 1,
+      "compressedBytes": 180656167,
+      "method": "deflate",
+      "level": 9,
+      "timestamp": "1980-01-01T00:00:00Z"
+    },
+    "extractionMatchedHtmlBytes": true
+  },
+  "verification": [
+    "npm test",
+    "npm run check",
+    "npm run build",
+    "npm run check:ui",
+    "npm run check:offline-package"
+  ]
+}

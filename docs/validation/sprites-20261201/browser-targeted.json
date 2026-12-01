@@ -1,0 +1,43 @@
+{
+  "browser": "158.0.8127.0",
+  "ready": {
+    "paintedHangar": {
+      "bay": {
+        "state": "ready"
+      },
+      "chest": {
+        "state": "ready"
+      },
+      "stand": {
+        "state": "ready"
+      },
+      "crew": {
+        "state": "ready"
+      }
+    },
+    "paintedFieldProps": {
+      "props": {
+        "state": "ready"
+      }
+    },
+    "paintedFoundrySteam": {
+      "steam": {
+        "state": "ready"
+      }
+    },
+    "paintedProjectiles": {
+      "projectiles": {
+        "state": "ready"
+      }
+    }
+  },
+  "steps": [
+    "hangar ouvert",
+    "lancement de MI01",
+    "simulation accessible"
+  ],
+  "exceptions": [],
+  "mission": "MI01",
+  "paused": true,
+  "ok": true
+}
