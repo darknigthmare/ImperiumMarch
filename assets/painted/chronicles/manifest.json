@@ -1,0 +1,1555 @@
+{
+  "schema": 1,
+  "title": "Les Sept Appuis et le Corps expéditionnaire",
+  "generator": "image_gen.imagegen",
+  "sourcePlates": 43,
+  "additionalLayers": 9,
+  "stageStatesExported": 4,
+  "usage": "Planches de galerie et de dossier. Les huit arènes disposent d’un fond et d’un premier plan autonome. La carrière fournit aussi une couche de poussière. Les états de marée et de glace sont des extractions des planches correspondantes.",
+  "editions": "Les PNG sources sont conservés. Les éditions de galerie sont cadrées au centre et dimensionnées avec le filtre Lanczos suivant le format de la fiche ; les couches et les bandes d’état gardent leur définition source.",
+  "files": [
+    {
+      "id": "key-01",
+      "group": "arena",
+      "lot": "key-art",
+      "original": {
+        "path": "assets/production/chronicles-source/key-01.png",
+        "dimensions": [
+          1672,
+          941
+        ],
+        "mode": "RGB",
+        "bytes": 2523144,
+        "sha256": "0dd3cda7c3eef8f89205a5df77728534470a1edea790944bb4bebc9d690bff25",
+        "gitBlob": "93162822054b4b548dc8e583431c21b83fdf1a87"
+      },
+      "edition": {
+        "path": "assets/painted/chronicles/key-01.webp",
+        "dimensions": [
+          2560,
+          1440
+        ],
+        "mode": "RGB",
+        "bytes": 528478,
+        "sha256": "c1bd923ad9d32c75e966c6dabbc1f8188ab5f3bea5dd859a84205a6eef9f0208",
+        "gitBlob": "f877dff7efa74e4e6b6d5546c57a578fd6094047"
+      },
+      "publicationPNG": {
+        "path": "assets/production/chronicles-source/key-01-2560.png",
+        "dimensions": [
+          2560,
+          1440
+        ],
+        "mode": "RGB",
+        "bytes": 4702744,
+        "sha256": "2b6089b07be61370a328883229a6deaeec943195de436c510929e841ce8deea0",
+        "gitBlob": "dac693d0f053cba3dd9380749a800fbd017a08b1"
+      }
+    },
+    {
+      "id": "por-CER",
+      "group": "arena",
+      "lot": "portraits",
+      "original": {
+        "path": "assets/production/chronicles-source/por-CER.png",
+        "dimensions": [
+          1254,
+          1254
+        ],
+        "mode": "RGB",
+        "bytes": 2468902,
+        "sha256": "fba477f19a64396b58c308ffa0085dc10fbf769c30e0fde3b1f48f528a788d8e",
+        "gitBlob": "0215b3fb8c0d08acb60573f46a03b30f3206e3a7"
+      },
+      "edition": {
+        "path": "assets/painted/chronicles/por-CER.webp",
+        "dimensions": [
+          1024,
+          1024
+        ],
+        "mode": "RGB",
+        "bytes": 217982,
+        "sha256": "f3bd465bcc403366a9a96acdca4b116ba8cea3f5cf63bbd9d95d6742ec35400d",
+        "gitBlob": "5d0101dd5ad945697a536e6081a589613e9a203d"
+      }
+    },
+    {
+      "id": "por-PRE",
+      "group": "arena",
+      "lot": "portraits",
+      "original": {
+        "path": "assets/production/chronicles-source/por-PRE.png",
+        "dimensions": [
+          1254,
+          1254
+        ],
+        "mode": "RGB",
+        "bytes": 2577291,
+        "sha256": "d36a267804ff24c1e24294cafc0eea5325baaf8973a14f8cbb2ccf71198daf75",
+        "gitBlob": "566261a15cf3473b674e71651bf6d06bce1b5246"
+      },
+      "edition": {
+        "path": "assets/painted/chronicles/por-PRE.webp",
+        "dimensions": [
+          1024,
+          1024
+        ],
+        "mode": "RGB",
+        "bytes": 255552,
+        "sha256": "f8abeab51c765dc1dc11c31e6c9130525622986947c28bf5cff85a320ebc3c2a",
+        "gitBlob": "9c7b56909fa160ebbbcf44477279732963c45b33"
+      }
+    },
+    {
+      "id": "por-AUT",
+      "group": "arena",
+      "lot": "portraits",
+      "original": {
+        "path": "assets/production/chronicles-source/por-AUT.png",
+        "dimensions": [
+          1254,
+          1254
+        ],
+        "mode": "RGB",
+        "bytes": 2221388,
+        "sha256": "4917fc74666e5749627d477f5be46a2c53a6d3c807f79d12fc4a7b6ac6faf5a4",
+        "gitBlob": "b13f6f533310a36709b2425db2eb629dd2ccc6c3"
+      },
+      "edition": {
+        "path": "assets/painted/chronicles/por-AUT.webp",
+        "dimensions": [
+          1024,
+          1024
+        ],
+        "mode": "RGB",
+        "bytes": 191934,
+        "sha256": "7818140cffdcbf576f53e4d9a4e561c55a3d55dc631a9d0a86b4f81b3442ae59",
+        "gitBlob": "89dd52d41ff1092cb564c8c797f5c3c62f897239"
+      }
+    },
+    {
+      "id": "por-GUE",
+      "group": "arena",
+      "lot": "portraits",
+      "original": {
+        "path": "assets/production/chronicles-source/por-GUE.png",
+        "dimensions": [
+          1254,
+          1254
+        ],
+        "mode": "RGB",
+        "bytes": 2523390,
+        "sha256": "700c5c7564036342cbfc36653c060052a4f3784368bde57eae9e90e6c8f2bbeb",
+        "gitBlob": "97780edadf4fd991dbb5e885fc11788c71d37961"
+      },
+      "edition": {
+        "path": "assets/painted/chronicles/por-GUE.webp",
+        "dimensions": [
+          1024,
+          1024
+        ],
+        "mode": "RGB",
+        "bytes": 228308,
+        "sha256": "b306597050ac274e263b3f43d63d90e5ea6e77f98e00755bbcbf914fbf0e1b5b",
+        "gitBlob": "04e8988266fc49f9ce19b174612abfa8fed27d85"
+      }
+    },
+    {
+      "id": "por-RIV",
+      "group": "arena",
+      "lot": "portraits",
+      "original": {
+        "path": "assets/production/chronicles-source/por-RIV.png",
+        "dimensions": [
+          1254,
+          1254
+        ],
+        "mode": "RGB",
+        "bytes": 2384883,
+        "sha256": "82ef9eea779aa341fac42db5cf13711028407cb8e5c91f2d625d4b881823c8a0",
+        "gitBlob": "2e90f166f269af2db041620f127356d27037b6cc"
+      },
+      "edition": {
+        "path": "assets/painted/chronicles/por-RIV.webp",
+        "dimensions": [
+          1024,
+          1024
+        ],
+        "mode": "RGB",
+        "bytes": 205986,
+        "sha256": "a21d1fc5102994d34383a5bf6ef36df7474cb15acc29826ece74b0001b4d1429",
+        "gitBlob": "9a70af62b8b746d6fc6a631a27ebafd56e46dfae"
+      }
+    },
+    {
+      "id": "por-AIL",
+      "group": "arena",
+      "lot": "portraits",
+      "original": {
+        "path": "assets/production/chronicles-source/por-AIL.png",
+        "dimensions": [
+          1254,
+          1254
+        ],
+        "mode": "RGB",
+        "bytes": 2269493,
+        "sha256": "812565be11e764ee411ab302a45155e1a85e90ab4252b57640501bbec0d823c7",
+        "gitBlob": "0876972b2f0b7366ec67f7c1728eb4c23b785c01"
+      },
+      "edition": {
+        "path": "assets/painted/chronicles/por-AIL.webp",
+        "dimensions": [
+          1024,
+          1024
+        ],
+        "mode": "RGB",
+        "bytes": 156806,
+        "sha256": "7dd1f57f13626583db509d740448cbc8d1d353dc5b8e786c8d24039f4923309c",
+        "gitBlob": "3e7ceb71b1c1b7b30e8b5ef0e68145710d1cd47e"
+      }
+    },
+    {
+      "id": "por-HAR",
+      "group": "arena",
+      "lot": "portraits",
+      "original": {
+        "path": "assets/production/chronicles-source/por-HAR.png",
+        "dimensions": [
+          1254,
+          1254
+        ],
+        "mode": "RGB",
+        "bytes": 2722339,
+        "sha256": "9e91887e9d88b07d6ab58d3f7581eb678a7b3e7cebc865b3b94df5c00161eb8d",
+        "gitBlob": "383b19c0d4e272249ca054776a1a41511255ce33"
+      },
+      "edition": {
+        "path": "assets/painted/chronicles/por-HAR.webp",
+        "dimensions": [
+          1024,
+          1024
+        ],
+        "mode": "RGB",
+        "bytes": 249416,
+        "sha256": "0390edc4c58a1ce6d7881dc44f9dac5da5df43b67a22cfbc66c539a1b7b91c56",
+        "gitBlob": "a99bc70fd0a00d6a3d335d8ee914835e195e8446"
+      }
+    },
+    {
+      "id": "por-DEC",
+      "group": "arena",
+      "lot": "portraits",
+      "original": {
+        "path": "assets/production/chronicles-source/por-DEC.png",
+        "dimensions": [
+          1254,
+          1254
+        ],
+        "mode": "RGB",
+        "bytes": 2412959,
+        "sha256": "2defc8503d76be762ff5751268a1cf8c9e97a3990d9d676246e88a4d7ab6c58d",
+        "gitBlob": "40c6457882b37b5cecd15669de2415c7964bde6f"
+      },
+      "edition": {
+        "path": "assets/painted/chronicles/por-DEC.webp",
+        "dimensions": [
+          1024,
+          1024
+        ],
+        "mode": "RGB",
+        "bytes": 196776,
+        "sha256": "3c97684cdf6a55ea15897975cd0e552f5f10eabc50a435b072002744ab5e4e5f",
+        "gitBlob": "04c1eba9d9540d4eb84324f08c5cbdd1217d041b"
+      }
+    },
+    {
+      "id": "intro-CER",
+      "group": "arena",
+      "lot": "intros",
+      "original": {
+        "path": "assets/production/chronicles-source/intro-CER.png",
+        "dimensions": [
+          1672,
+          941
+        ],
+        "mode": "RGB",
+        "bytes": 2521957,
+        "sha256": "659c705f51c12b07a0b2cbcffac4ec5bee2b043069359bcd57c148ffe6ec6a75",
+        "gitBlob": "0d20416ff08ed94bc10c7534df33f8655682ae46"
+      },
+      "edition": {
+        "path": "assets/painted/chronicles/intro-CER.webp",
+        "dimensions": [
+          1920,
+          1080
+        ],
+        "mode": "RGB",
+        "bytes": 367110,
+        "sha256": "7d96effe1d9e6ec877cce126ac0730ee6dc2c645005e3d28458da0247efafdfd",
+        "gitBlob": "244369c50a2ac9189c7a1fc13368dc204cf91fcd"
+      }
+    },
+    {
+      "id": "intro-PRE",
+      "group": "arena",
+      "lot": "intros",
+      "original": {
+        "path": "assets/production/chronicles-source/intro-PRE.png",
+        "dimensions": [
+          1672,
+          941
+        ],
+        "mode": "RGB",
+        "bytes": 2848035,
+        "sha256": "90dbae08343411fa2d7db243ac84a5f5ee75d77cded88682040ca4e34f85ad6e",
+        "gitBlob": "1730b3d4b60e6a4d141eb86fe60495bda6466dd7"
+      },
+      "edition": {
+        "path": "assets/painted/chronicles/intro-PRE.webp",
+        "dimensions": [
+          1920,
+          1080
+        ],
+        "mode": "RGB",
+        "bytes": 487784,
+        "sha256": "f7e9fef3fbd186d2762d538778a6440e1296fb5ee1e8ceb77d4b11d9e83b0b33",
+        "gitBlob": "bfef024f449ada7135123fd23f96739f792425a1"
+      }
+    },
+    {
+      "id": "intro-AUT",
+      "group": "arena",
+      "lot": "intros",
+      "original": {
+        "path": "assets/production/chronicles-source/intro-AUT.png",
+        "dimensions": [
+          1672,
+          941
+        ],
+        "mode": "RGB",
+        "bytes": 2483607,
+        "sha256": "69004891398a2c33a1525437365a3fe47be82dc79931526b25c2140f694d0153",
+        "gitBlob": "b479f102ccfa4fdd493a1c13107bfea471690171"
+      },
+      "edition": {
+        "path": "assets/painted/chronicles/intro-AUT.webp",
+        "dimensions": [
+          1920,
+          1080
+        ],
+        "mode": "RGB",
+        "bytes": 357692,
+        "sha256": "270b34938fcf4a78d88195aee437a8f0e4793d264db10cdb11d5ddbcc1bcada8",
+        "gitBlob": "2df9626d9145f49e8226fab6be36a0f519f907f9"
+      }
+    },
+    {
+      "id": "intro-GUE",
+      "group": "arena",
+      "lot": "intros",
+      "original": {
+        "path": "assets/production/chronicles-source/intro-GUE.png",
+        "dimensions": [
+          1672,
+          941
+        ],
+        "mode": "RGB",
+        "bytes": 2424441,
+        "sha256": "26633f851d86026d9c040d97977833871d068d25cab3ef80ae6fea5bb42ef417",
+        "gitBlob": "9a70d48239db64ef8ed88bf4e7d764a67d68fa89"
+      },
+      "edition": {
+        "path": "assets/painted/chronicles/intro-GUE.webp",
+        "dimensions": [
+          1920,
+          1080
+        ],
+        "mode": "RGB",
+        "bytes": 342288,
+        "sha256": "75c5afaea78d99cb918ced346461c7e312982040559386c2124860d0fadb50de",
+        "gitBlob": "cdf1d497ca319e682fd191b765564426dc950fc2"
+      }
+    },
+    {
+      "id": "intro-RIV",
+      "group": "arena",
+      "lot": "intros",
+      "original": {
+        "path": "assets/production/chronicles-source/intro-RIV.png",
+        "dimensions": [
+          1672,
+          941
+        ],
+        "mode": "RGB",
+        "bytes": 2855658,
+        "sha256": "b1b05294fc307245e8ffd108946d5025aa24a1f8e25ee1e9744fc91999d403dc",
+        "gitBlob": "9034eadd9a5b227c99b1bc2a2ca1314fb31d3e35"
+      },
+      "edition": {
+        "path": "assets/painted/chronicles/intro-RIV.webp",
+        "dimensions": [
+          1920,
+          1080
+        ],
+        "mode": "RGB",
+        "bytes": 472464,
+        "sha256": "2ef897e1ef4ef06d65f9004f5b661243e55a00ed348e3372912c2aacd48538cb",
+        "gitBlob": "d5a6e060d6f696e9dd3d5c718385b6977338eea0"
+      }
+    },
+    {
+      "id": "intro-AIL",
+      "group": "arena",
+      "lot": "intros",
+      "original": {
+        "path": "assets/production/chronicles-source/intro-AIL.png",
+        "dimensions": [
+          1672,
+          941
+        ],
+        "mode": "RGB",
+        "bytes": 2339307,
+        "sha256": "47b294d79955a06323f3ce842c30c8ce01595ab2a5e27612c1426f4c93a082d3",
+        "gitBlob": "a2cc9647d00515c7ceab68f781b33a31ec30ef2c"
+      },
+      "edition": {
+        "path": "assets/painted/chronicles/intro-AIL.webp",
+        "dimensions": [
+          1920,
+          1080
+        ],
+        "mode": "RGB",
+        "bytes": 302096,
+        "sha256": "caa3da6bc39ea6d3515261f97034e9533d958e0b752e9d3576f20da5eb763f57",
+        "gitBlob": "ed6bb8236a8fcbc31df1744c83ac421b0b9eed30"
+      }
+    },
+    {
+      "id": "intro-HAR",
+      "group": "arena",
+      "lot": "intros",
+      "original": {
+        "path": "assets/production/chronicles-source/intro-HAR.png",
+        "dimensions": [
+          1672,
+          941
+        ],
+        "mode": "RGB",
+        "bytes": 2719696,
+        "sha256": "15d1261547159ab12ff72d90e202b88771bb9dfb8118998c199a1f744aff4f51",
+        "gitBlob": "68381e977a937e539e6f0e4e01600e69cc8b9c5f"
+      },
+      "edition": {
+        "path": "assets/painted/chronicles/intro-HAR.webp",
+        "dimensions": [
+          1920,
+          1080
+        ],
+        "mode": "RGB",
+        "bytes": 395912,
+        "sha256": "ff133da8ca2e78c5b226911a8b3cfccbba4c9f305c691e41c8ad02d2c37cfa0a",
+        "gitBlob": "6209a1abdfb129191c1567b0fa0c5d2e5a15f6e9"
+      }
+    },
+    {
+      "id": "intro-DEC",
+      "group": "arena",
+      "lot": "intros",
+      "original": {
+        "path": "assets/production/chronicles-source/intro-DEC.png",
+        "dimensions": [
+          1672,
+          941
+        ],
+        "mode": "RGB",
+        "bytes": 2505782,
+        "sha256": "9b2bbb73f96d159bf34c2b296ae0694342d064d6f5403480290515dcd7e96f4f",
+        "gitBlob": "0149f73e41d922dc693d03904563b64d67a65662"
+      },
+      "edition": {
+        "path": "assets/painted/chronicles/intro-DEC.webp",
+        "dimensions": [
+          1920,
+          1080
+        ],
+        "mode": "RGB",
+        "bytes": 376554,
+        "sha256": "635bac8aceb5c6b6f0c70c9f6a57400d1e7e6f21036c38081e517f5a33256fb3",
+        "gitBlob": "6b7be750536e7ea9fe41e4e51618be4228c7e3f2"
+      }
+    },
+    {
+      "id": "end-CER",
+      "group": "arena",
+      "lot": "endings",
+      "original": {
+        "path": "assets/production/chronicles-source/end-CER.png",
+        "dimensions": [
+          1672,
+          941
+        ],
+        "mode": "RGB",
+        "bytes": 2612897,
+        "sha256": "779a7dd54b250952b9744b43932d2bf701d1bd36d844b4437a925c2ae363c3bd",
+        "gitBlob": "95f52f7a1da339746344905b6a321912ae3346a9"
+      },
+      "edition": {
+        "path": "assets/painted/chronicles/end-CER.webp",
+        "dimensions": [
+          1920,
+          1080
+        ],
+        "mode": "RGB",
+        "bytes": 398408,
+        "sha256": "1431c4198cfae75e1aa7a4f43ba8cff8fb420add2955b89670ef76ecfb767469",
+        "gitBlob": "fe5d9344470acd0a2c7f2681072d7ca073c9368c"
+      }
+    },
+    {
+      "id": "end-PRE",
+      "group": "arena",
+      "lot": "endings",
+      "original": {
+        "path": "assets/production/chronicles-source/end-PRE.png",
+        "dimensions": [
+          1672,
+          941
+        ],
+        "mode": "RGB",
+        "bytes": 2342674,
+        "sha256": "167bb57436f89ce575377f0b9ccd28bd1624e1013763505ce4e9a563c61136b6",
+        "gitBlob": "66e6e0ae053b7ad754d6115b4717b7ac3ad29767"
+      },
+      "edition": {
+        "path": "assets/painted/chronicles/end-PRE.webp",
+        "dimensions": [
+          1920,
+          1080
+        ],
+        "mode": "RGB",
+        "bytes": 294288,
+        "sha256": "94322b9bed900b5d2d9ff92e6e7e14dbbd614cd6ce88ed4e4263a4f8270dac25",
+        "gitBlob": "472a8b00e7d9f2ba62ccfdb2ae6db3022803e55e"
+      }
+    },
+    {
+      "id": "end-AUT",
+      "group": "arena",
+      "lot": "endings",
+      "original": {
+        "path": "assets/production/chronicles-source/end-AUT.png",
+        "dimensions": [
+          1672,
+          941
+        ],
+        "mode": "RGB",
+        "bytes": 2194175,
+        "sha256": "98c96db5dde6c4901983cdef5328ca3c99f3f5dc6f2a1ce493d63390c1c432a6",
+        "gitBlob": "a3f173e20cff95386a47d23aaacb65d1a30d4219"
+      },
+      "edition": {
+        "path": "assets/painted/chronicles/end-AUT.webp",
+        "dimensions": [
+          1920,
+          1080
+        ],
+        "mode": "RGB",
+        "bytes": 275854,
+        "sha256": "b33e6648512847a0ec75420a777f9a394cfc1269b150a891415445c211e998ab",
+        "gitBlob": "5463b979e8155ef5e20dfbd4b84a3ff36b960ff3"
+      }
+    },
+    {
+      "id": "end-GUE",
+      "group": "arena",
+      "lot": "endings",
+      "original": {
+        "path": "assets/production/chronicles-source/end-GUE.png",
+        "dimensions": [
+          1672,
+          941
+        ],
+        "mode": "RGB",
+        "bytes": 2531087,
+        "sha256": "a60b3fd0a5f40b4c2583f00266bf3af1f268497cb29cf06d9cebd991da50406f",
+        "gitBlob": "11e68a114e0649d21df2b039b7f39b36b3ac0fb8"
+      },
+      "edition": {
+        "path": "assets/painted/chronicles/end-GUE.webp",
+        "dimensions": [
+          1920,
+          1080
+        ],
+        "mode": "RGB",
+        "bytes": 362420,
+        "sha256": "49a302afa57a9570c765582b79ef3eedd93e6c9a81ed9750d613bce802cefcc0",
+        "gitBlob": "897ffa58f960e147df6c1437117fef91b0165e49"
+      }
+    },
+    {
+      "id": "end-RIV",
+      "group": "arena",
+      "lot": "endings",
+      "original": {
+        "path": "assets/production/chronicles-source/end-RIV.png",
+        "dimensions": [
+          1672,
+          941
+        ],
+        "mode": "RGB",
+        "bytes": 2771468,
+        "sha256": "12d4357b0d10010d740f4779a7b28ba192bcadc2fe3ce08242b365a4a17b8e25",
+        "gitBlob": "c8e06f4dfd2e10887c87b41dc5ecedb210095d0f"
+      },
+      "edition": {
+        "path": "assets/painted/chronicles/end-RIV.webp",
+        "dimensions": [
+          1920,
+          1080
+        ],
+        "mode": "RGB",
+        "bytes": 426988,
+        "sha256": "ce750f624e2984f66620c3372bc40147230caf7e24af32647b6bc0affe790208",
+        "gitBlob": "9ecd5c37ca7e462cde79e62ded89fd94a9d4af6c"
+      }
+    },
+    {
+      "id": "end-AIL",
+      "group": "arena",
+      "lot": "endings",
+      "original": {
+        "path": "assets/production/chronicles-source/end-AIL.png",
+        "dimensions": [
+          1672,
+          941
+        ],
+        "mode": "RGB",
+        "bytes": 2009201,
+        "sha256": "8ce2b1a26ad3e941aa3cc1e88c8f6e78dabd06809d9eb5fc10a88d01b0cd5c2d",
+        "gitBlob": "3ee628718dc0bd09129f9bb05ddca103c6c68d98"
+      },
+      "edition": {
+        "path": "assets/painted/chronicles/end-AIL.webp",
+        "dimensions": [
+          1920,
+          1080
+        ],
+        "mode": "RGB",
+        "bytes": 177158,
+        "sha256": "cfc9807e3568f3d1e6f9c47f4d1fce152adee799b4317c3bb97dcd472be0ebaf",
+        "gitBlob": "24edc5b94bf68cfffcbba8ce61d61b63f44f27fc"
+      }
+    },
+    {
+      "id": "end-HAR",
+      "group": "arena",
+      "lot": "endings",
+      "original": {
+        "path": "assets/production/chronicles-source/end-HAR.png",
+        "dimensions": [
+          1672,
+          941
+        ],
+        "mode": "RGB",
+        "bytes": 2322229,
+        "sha256": "f469559f05abb95f85243ef8fdb258f84aad79477aec99e7945417a57f87a89a",
+        "gitBlob": "7271eecc4d094c9ba3f862a0dd1af437e12879a0"
+      },
+      "edition": {
+        "path": "assets/painted/chronicles/end-HAR.webp",
+        "dimensions": [
+          1920,
+          1080
+        ],
+        "mode": "RGB",
+        "bytes": 271212,
+        "sha256": "5360132831d87b0e98ab97d01b645d655a86418eb5ab574ad07333ba009cddf3",
+        "gitBlob": "3de56f1358826fd25405f00c2573f2970dbf5bcf"
+      }
+    },
+    {
+      "id": "end-DEC",
+      "group": "arena",
+      "lot": "endings",
+      "original": {
+        "path": "assets/production/chronicles-source/end-DEC.png",
+        "dimensions": [
+          1672,
+          941
+        ],
+        "mode": "RGB",
+        "bytes": 2597617,
+        "sha256": "dc51ad67dd3595d943170ef70fcea66e96de4ef6a2d9499f56c521baeb076384",
+        "gitBlob": "b90c143dd846a1d204f7c8c6c2eb7620982bf754"
+      },
+      "edition": {
+        "path": "assets/painted/chronicles/end-DEC.webp",
+        "dimensions": [
+          1920,
+          1080
+        ],
+        "mode": "RGB",
+        "bytes": 364794,
+        "sha256": "7430c2846112a1ce455843f1b0a01de57aa98bba53e2e4b9585165fd7820f0aa",
+        "gitBlob": "34e51ac5b7d848caa1d7fd746e005d7620289577"
+      }
+    },
+    {
+      "id": "are-quarry",
+      "group": "arena",
+      "lot": "arenas",
+      "original": {
+        "path": "assets/production/chronicles-source/are-quarry.png",
+        "dimensions": [
+          1672,
+          941
+        ],
+        "mode": "RGB",
+        "bytes": 2606514,
+        "sha256": "628d0523e37cecad27b77d223d5ade8336a21c967dfb2f8afe1f1bf8aeccba4b",
+        "gitBlob": "b220e5c7166aa18a03a73a8f91aa01c480735ddc"
+      },
+      "edition": {
+        "path": "assets/painted/chronicles/are-quarry.webp",
+        "dimensions": [
+          1920,
+          1080
+        ],
+        "mode": "RGB",
+        "bytes": 415524,
+        "sha256": "53756ed45be845fb0d484d9a3905d72e78bb2b69cdfcc4b33b2df24ea1a8784b",
+        "gitBlob": "2e8e58cc466fc3011139100a9f35530907b1cc19"
+      }
+    },
+    {
+      "id": "are-court",
+      "group": "arena",
+      "lot": "arenas",
+      "original": {
+        "path": "assets/production/chronicles-source/are-court.png",
+        "dimensions": [
+          1672,
+          941
+        ],
+        "mode": "RGB",
+        "bytes": 2493110,
+        "sha256": "3d2a65d05e11e34f5e3b97285e7a64ddd9620da570d0af2bb4e280bf4482918b",
+        "gitBlob": "ff26dff8a13130ab97544045e92f1bd89bc06ed5"
+      },
+      "edition": {
+        "path": "assets/painted/chronicles/are-court.webp",
+        "dimensions": [
+          1920,
+          1080
+        ],
+        "mode": "RGB",
+        "bytes": 374340,
+        "sha256": "b19219299cfe2c9cf65cd01df61624671b279d1c441b3bedb98abf8a898837b8",
+        "gitBlob": "8ee84e5f6b043da8447dcf9c3948ab6f8d2f613b"
+      }
+    },
+    {
+      "id": "are-workshop",
+      "group": "arena",
+      "lot": "arenas",
+      "original": {
+        "path": "assets/production/chronicles-source/are-workshop.png",
+        "dimensions": [
+          1672,
+          941
+        ],
+        "mode": "RGB",
+        "bytes": 2467121,
+        "sha256": "d95f60d8c26aa516ddd3328044366970bae50331c5de0b132a769adcd377cacc",
+        "gitBlob": "2f0fd0886db3ed47f4a189d4859b3199c9d8fb7e"
+      },
+      "edition": {
+        "path": "assets/painted/chronicles/are-workshop.webp",
+        "dimensions": [
+          1920,
+          1080
+        ],
+        "mode": "RGB",
+        "bytes": 394556,
+        "sha256": "48f7b8a2072d9485b2a7f924020ac5347eac3603222df7625c221d7bc0a7d9c1",
+        "gitBlob": "af1555f2702c6c67cad26f29236c3abf35d86e58"
+      }
+    },
+    {
+      "id": "are-grove",
+      "group": "arena",
+      "lot": "arenas",
+      "original": {
+        "path": "assets/production/chronicles-source/are-grove.png",
+        "dimensions": [
+          1672,
+          941
+        ],
+        "mode": "RGB",
+        "bytes": 2798890,
+        "sha256": "5f0eafedcaa5ae80801b9fb5e571f57df70a5bd51eeae844f330e373cdcb791b",
+        "gitBlob": "6e8ccd606067fe9e5fc28931bf841847e17ee96b"
+      },
+      "edition": {
+        "path": "assets/painted/chronicles/are-grove.webp",
+        "dimensions": [
+          1920,
+          1080
+        ],
+        "mode": "RGB",
+        "bytes": 481988,
+        "sha256": "dce2930822421b0654f0b3e4dbfb380ead26154c643322d26927b446bcfe7946",
+        "gitBlob": "bf1caf394b2b2831035ff02f8d88a29f57cf2a49"
+      }
+    },
+    {
+      "id": "are-dike",
+      "group": "arena",
+      "lot": "arenas",
+      "original": {
+        "path": "assets/production/chronicles-source/are-dike.png",
+        "dimensions": [
+          1672,
+          941
+        ],
+        "mode": "RGB",
+        "bytes": 2630331,
+        "sha256": "0e7282ca6539473c9df70d865a722db4fd0128245051d7e8d69080a7f20df501",
+        "gitBlob": "7a612ce7f5a3451c0e92e59167721ad6e1d54f4d"
+      },
+      "edition": {
+        "path": "assets/painted/chronicles/are-dike.webp",
+        "dimensions": [
+          1920,
+          1080
+        ],
+        "mode": "RGB",
+        "bytes": 415628,
+        "sha256": "89ff397cceb6cd0c53c2630c99df86efea44f41b6259d1b3db4991fb15d90049",
+        "gitBlob": "6ca553bd11ebf86201f3d46814ab60a72e55c475"
+      },
+      "states": [
+        {
+          "state": "low",
+          "sourceRect": [
+            0,
+            0,
+            1672,
+            470
+          ],
+          "png": {
+            "path": "assets/production/chronicles-source/are-dike-low.png",
+            "dimensions": [
+              1672,
+              470
+            ],
+            "mode": "RGB",
+            "bytes": 1238271,
+            "sha256": "7b39ea4cf856765adfd0fab08006f4577a5b9eb8504756cbbc311deea709345b",
+            "gitBlob": "d1d90faf5ec30708df834cb130bced0d92e435aa"
+          },
+          "edition": {
+            "path": "assets/painted/chronicles/are-dike-low.webp",
+            "dimensions": [
+              1672,
+              470
+            ],
+            "mode": "RGB",
+            "bytes": 183788,
+            "sha256": "347baef48d7fdb3644c58e5c9a4e0a1b33ca3e74979a47d0517b15ef6cce3a6e",
+            "gitBlob": "4a5ff11fae9922c466dba5b57075d92ed32e6123"
+          }
+        },
+        {
+          "state": "high",
+          "sourceRect": [
+            0,
+            470,
+            1672,
+            941
+          ],
+          "png": {
+            "path": "assets/production/chronicles-source/are-dike-high.png",
+            "dimensions": [
+              1672,
+              471
+            ],
+            "mode": "RGB",
+            "bytes": 1251368,
+            "sha256": "4b2e95f164457ee43c93b12aff1672a72df21fdb7db89a5ee7a9eae79278d153",
+            "gitBlob": "567fb56bca74ff1578cce6185bdf118102c21c08"
+          },
+          "edition": {
+            "path": "assets/painted/chronicles/are-dike-high.webp",
+            "dimensions": [
+              1672,
+              471
+            ],
+            "mode": "RGB",
+            "bytes": 181576,
+            "sha256": "05dfd926b08d3572eb0836d30679e40f2e438b72385f384a0e5af3c4a3356233",
+            "gitBlob": "d5b165ca1abfad3765dbedb9cee7aa9655c80c8c"
+          }
+        }
+      ]
+    },
+    {
+      "id": "are-canyon",
+      "group": "arena",
+      "lot": "arenas",
+      "original": {
+        "path": "assets/production/chronicles-source/are-canyon.png",
+        "dimensions": [
+          1672,
+          941
+        ],
+        "mode": "RGB",
+        "bytes": 2415713,
+        "sha256": "d1b9fcfea1de308cb2805a3fe81e79558ee66fd22b9ae9a807c4a22759135121",
+        "gitBlob": "5410c92a79cbddd63c8a69307438e5e0769ea8c6"
+      },
+      "edition": {
+        "path": "assets/painted/chronicles/are-canyon.webp",
+        "dimensions": [
+          1920,
+          1080
+        ],
+        "mode": "RGB",
+        "bytes": 333422,
+        "sha256": "3461ad42694f70361bc3512013de6473aeb89bf55177b8442d8e50342e85fcbb",
+        "gitBlob": "ab4c9fb03317c1457f505c528daea398f067e51b"
+      }
+    },
+    {
+      "id": "are-lock",
+      "group": "arena",
+      "lot": "arenas",
+      "original": {
+        "path": "assets/production/chronicles-source/are-lock.png",
+        "dimensions": [
+          1672,
+          941
+        ],
+        "mode": "RGB",
+        "bytes": 2784606,
+        "sha256": "e6955be9048f7bf6eff6db757860b860e787628d8652698818d5bcfa57069cb5",
+        "gitBlob": "edbfbe83e7201e2a6afdba104b55e6943d7772b5"
+      },
+      "edition": {
+        "path": "assets/painted/chronicles/are-lock.webp",
+        "dimensions": [
+          1920,
+          1080
+        ],
+        "mode": "RGB",
+        "bytes": 459122,
+        "sha256": "609ffd267831013f39362afe90eb2d7c4a1287914a5e53e919cbc7c254e5c60e",
+        "gitBlob": "fb7ddbfde369a94b20f6740a8753a043fc9d9413"
+      },
+      "states": [
+        {
+          "state": "intact",
+          "sourceRect": [
+            0,
+            0,
+            1672,
+            470
+          ],
+          "png": {
+            "path": "assets/production/chronicles-source/are-lock-intact.png",
+            "dimensions": [
+              1672,
+              470
+            ],
+            "mode": "RGB",
+            "bytes": 1296680,
+            "sha256": "6f3e2103ce0e9760c9a5fb86e63a3aa56371d9577aab263a26aa6856c2ca7f61",
+            "gitBlob": "82ef8487059c27b729ab0c3024fe1ec5fb22c7fe"
+          },
+          "edition": {
+            "path": "assets/painted/chronicles/are-lock-intact.webp",
+            "dimensions": [
+              1672,
+              470
+            ],
+            "mode": "RGB",
+            "bytes": 187660,
+            "sha256": "7100e9c9edc11023717b66b6ac7791d4634a9c72857e21cf28581de981c926e9",
+            "gitBlob": "433bf30c58281915d58256b8f034dcbf0d0b3243"
+          }
+        },
+        {
+          "state": "cracked",
+          "sourceRect": [
+            0,
+            470,
+            1672,
+            941
+          ],
+          "png": {
+            "path": "assets/production/chronicles-source/are-lock-cracked.png",
+            "dimensions": [
+              1672,
+              471
+            ],
+            "mode": "RGB",
+            "bytes": 1337395,
+            "sha256": "40073d06f4c6132b2125bbd7c579b47d8dcbc3fc37f34f6ae39cc182f579360a",
+            "gitBlob": "259538a559656d10bdf6a623381d9c3fdea2ff11"
+          },
+          "edition": {
+            "path": "assets/painted/chronicles/are-lock-cracked.webp",
+            "dimensions": [
+              1672,
+              471
+            ],
+            "mode": "RGB",
+            "bytes": 203806,
+            "sha256": "dd25acfda347c3045913101f0e8f48d5830da4b55c16c51b1c814ec6a809fbbf",
+            "gitBlob": "9b4f7e612e7d759491b590065862a06e307abe1a"
+          }
+        }
+      ]
+    },
+    {
+      "id": "are-terrace",
+      "group": "arena",
+      "lot": "arenas",
+      "original": {
+        "path": "assets/production/chronicles-source/are-terrace.png",
+        "dimensions": [
+          1672,
+          941
+        ],
+        "mode": "RGB",
+        "bytes": 2177844,
+        "sha256": "e273dd359732263d978e9bd7fe9c050b5617cc62f89a029a6b8aa94640b39921",
+        "gitBlob": "1d4987cb5584318e784ce44aee7ff4d50489a4dd"
+      },
+      "edition": {
+        "path": "assets/painted/chronicles/are-terrace.webp",
+        "dimensions": [
+          1920,
+          1080
+        ],
+        "mode": "RGB",
+        "bytes": 285014,
+        "sha256": "fad1e2a4db41703020102e066eed150012b53659b88fb4580ebe9f52273f2a88",
+        "gitBlob": "34283be3c77a458f738a20a52425be73b5b6c4fb"
+      }
+    },
+    {
+      "id": "emb-01",
+      "group": "arena",
+      "lot": "emblems",
+      "original": {
+        "path": "assets/production/chronicles-source/emb-01.png",
+        "dimensions": [
+          1672,
+          941
+        ],
+        "mode": "RGB",
+        "bytes": 2697379,
+        "sha256": "062a9d99cf8673654f3e7a5ce15b924eed36ab6d9921fe31a51e7a377cb05f61",
+        "gitBlob": "67be44bf9a1cfd5d31f5be68d5ceb45926306052"
+      },
+      "edition": {
+        "path": "assets/painted/chronicles/emb-01.webp",
+        "dimensions": [
+          1024,
+          1024
+        ],
+        "mode": "RGB",
+        "bytes": 204130,
+        "sha256": "60694b1111d27f45c87c915b0a2023e0d4bceeeddfbe06c4dc4e86ac2c5eb9b9",
+        "gitBlob": "0181795aebdf0c966b289e20aef6f39e5c175a1a"
+      }
+    },
+    {
+      "id": "emb-02",
+      "group": "arena",
+      "lot": "emblems",
+      "original": {
+        "path": "assets/production/chronicles-source/emb-02.png",
+        "dimensions": [
+          1672,
+          941
+        ],
+        "mode": "RGB",
+        "bytes": 2336071,
+        "sha256": "5b36123645eedb65572fc37faf7c46a134db7cc726c73047a5609bf67d84797d",
+        "gitBlob": "ebb35226dc6e0d52827040c058ca98af4e1a862f"
+      },
+      "edition": {
+        "path": "assets/painted/chronicles/emb-02.webp",
+        "dimensions": [
+          2560,
+          1440
+        ],
+        "mode": "RGB",
+        "bytes": 380768,
+        "sha256": "4f0ff7de891c910daa55e17012d480d2e08b46d654b5da3b21ce3535d6336ae8",
+        "gitBlob": "0c255d00bc41a02f57590fb1f328b8aa6528466d"
+      }
+    },
+    {
+      "id": "AW13",
+      "group": "corps",
+      "lot": "illustrations",
+      "original": {
+        "path": "assets/production/chronicles-source/AW13.png",
+        "dimensions": [
+          1672,
+          941
+        ],
+        "mode": "RGB",
+        "bytes": 2337996,
+        "sha256": "5fd690b1119358061f8880fa7f2b016ac2c3030729c589faef0057c0bf026dd9",
+        "gitBlob": "f9780c8023a10d74bddbc6d147678876ada53479"
+      },
+      "edition": {
+        "path": "assets/painted/chronicles/AW13.webp",
+        "dimensions": [
+          1920,
+          1080
+        ],
+        "mode": "RGB",
+        "bytes": 320654,
+        "sha256": "18a6ca0b9b41e81cca464001b51a2e6929727e9e73a246bccee6ba183e27025e",
+        "gitBlob": "1093753935fb29bd8060f71aa1c78d0f2668c625"
+      }
+    },
+    {
+      "id": "AW14",
+      "group": "corps",
+      "lot": "illustrations",
+      "original": {
+        "path": "assets/production/chronicles-source/AW14.png",
+        "dimensions": [
+          1672,
+          941
+        ],
+        "mode": "RGB",
+        "bytes": 2682585,
+        "sha256": "3d67dc8b951ce63f49d472381c8c25d620101a2913180b2d93caf0a4de6c5536",
+        "gitBlob": "c2c6da5d057bee96db348fca332373df973fcded"
+      },
+      "edition": {
+        "path": "assets/painted/chronicles/AW14.webp",
+        "dimensions": [
+          1920,
+          1080
+        ],
+        "mode": "RGB",
+        "bytes": 442692,
+        "sha256": "5b558788784685f8e11e9cd6d881933538bbbc7f7193bbff32520afd6ff66cd5",
+        "gitBlob": "102704a271693896363147546cbabe40d479e577"
+      }
+    },
+    {
+      "id": "AW15",
+      "group": "corps",
+      "lot": "illustrations",
+      "original": {
+        "path": "assets/production/chronicles-source/AW15.png",
+        "dimensions": [
+          1672,
+          941
+        ],
+        "mode": "RGB",
+        "bytes": 2317509,
+        "sha256": "080752331359d54058c325b6e7184856ff05be1b5c1111a977bf95b0c62eea1c",
+        "gitBlob": "27d5c1a6b39dc3497e93a19cd9fabce7acf5cdc6"
+      },
+      "edition": {
+        "path": "assets/painted/chronicles/AW15.webp",
+        "dimensions": [
+          1920,
+          1080
+        ],
+        "mode": "RGB",
+        "bytes": 297440,
+        "sha256": "03da3b980e18863672b6443b158e198a339a0db15b00323b2c18b3d90de29aa8",
+        "gitBlob": "ca949f484456061862d749c061ac1bf442f50e21"
+      }
+    },
+    {
+      "id": "AW16",
+      "group": "corps",
+      "lot": "illustrations",
+      "original": {
+        "path": "assets/production/chronicles-source/AW16.png",
+        "dimensions": [
+          1672,
+          941
+        ],
+        "mode": "RGB",
+        "bytes": 2689779,
+        "sha256": "794dc15748218bd5892c8c6f703e92185b693de77c43fcdbbed8b2e44b8413c5",
+        "gitBlob": "ac8f5fd18432953dd5ecf40d28c625fe2a9a2bf5"
+      },
+      "edition": {
+        "path": "assets/painted/chronicles/AW16.webp",
+        "dimensions": [
+          1920,
+          1080
+        ],
+        "mode": "RGB",
+        "bytes": 418114,
+        "sha256": "df3ac53a1ab5cf6428789d1a1a384f17c1ba757ab66ed3483d98fe2fb0586df3",
+        "gitBlob": "2470ba30ae7480c75e93700bb37a5d338a60b295"
+      }
+    },
+    {
+      "id": "AW17",
+      "group": "corps",
+      "lot": "illustrations",
+      "original": {
+        "path": "assets/production/chronicles-source/AW17.png",
+        "dimensions": [
+          1672,
+          941
+        ],
+        "mode": "RGB",
+        "bytes": 2561508,
+        "sha256": "e33b819067cc7db9197c79374707f7df542361eeeadbf70d8664a82743d7ccec",
+        "gitBlob": "aab7099e8b338567afbc37530f311711aab2462c"
+      },
+      "edition": {
+        "path": "assets/painted/chronicles/AW17.webp",
+        "dimensions": [
+          1920,
+          1080
+        ],
+        "mode": "RGB",
+        "bytes": 373658,
+        "sha256": "2d1ef4e4c2e5d13fadff60c0036a5d96cc6193fbe7af8a4e288a240c085b048f",
+        "gitBlob": "4a98f151f97d178393a19276c8ddfea875dbbd73"
+      }
+    },
+    {
+      "id": "AW18",
+      "group": "corps",
+      "lot": "illustrations",
+      "original": {
+        "path": "assets/production/chronicles-source/AW18.png",
+        "dimensions": [
+          1672,
+          941
+        ],
+        "mode": "RGB",
+        "bytes": 2616757,
+        "sha256": "df6544f3536c8a0fc93019060faff6540bdaf5a468135f966f35cf9cefc74e10",
+        "gitBlob": "94274ad29807c44f2f505e7fd275f2d696bc0ba7"
+      },
+      "edition": {
+        "path": "assets/painted/chronicles/AW18.webp",
+        "dimensions": [
+          1920,
+          1080
+        ],
+        "mode": "RGB",
+        "bytes": 401360,
+        "sha256": "f328ae19cb0aeb95fbcaf226795eb347f66012603edcc1d5faef5012a0eee2f4",
+        "gitBlob": "c0f1e56a2bebc0bb43f377c3eb669103afe5b16f"
+      }
+    },
+    {
+      "id": "AW19",
+      "group": "corps",
+      "lot": "illustrations",
+      "original": {
+        "path": "assets/production/chronicles-source/AW19.png",
+        "dimensions": [
+          1672,
+          941
+        ],
+        "mode": "RGB",
+        "bytes": 2709917,
+        "sha256": "ee597b3e2f237690c1af7ba76923b3ce53402638e412d58a9a35c94eb8c882b9",
+        "gitBlob": "374a48d41bb395f1c3ab55f1b5759bff4c4af2ca"
+      },
+      "edition": {
+        "path": "assets/painted/chronicles/AW19.webp",
+        "dimensions": [
+          1920,
+          1080
+        ],
+        "mode": "RGB",
+        "bytes": 450714,
+        "sha256": "bfd311a6be8dfe8e5376db09a489fb7f3b3b9e5801bebcc4b0bd670ec6036ba5",
+        "gitBlob": "ed8d66613fd9341df031a719852b092f4ead57d8"
+      }
+    },
+    {
+      "id": "AW20",
+      "group": "corps",
+      "lot": "illustrations",
+      "original": {
+        "path": "assets/production/chronicles-source/AW20.png",
+        "dimensions": [
+          1672,
+          941
+        ],
+        "mode": "RGB",
+        "bytes": 3021045,
+        "sha256": "7a08d495adb668232a381981c2d856af964110bdbdd8f5c779054ccdc90816bd",
+        "gitBlob": "f8e561f29d60f287b29f66eb3ce5cbc0fb198908"
+      },
+      "edition": {
+        "path": "assets/painted/chronicles/AW20.webp",
+        "dimensions": [
+          1920,
+          1080
+        ],
+        "mode": "RGB",
+        "bytes": 521154,
+        "sha256": "415630621f8c8eb386b033106f69926222d92d01bbc243a4ea09286ac8463c02",
+        "gitBlob": "5127e82832e608af3d588045e20123de0d2ebef9"
+      }
+    },
+    {
+      "id": "are-quarry-front",
+      "group": "arena-layer",
+      "lot": "foreground",
+      "original": {
+        "path": "assets/production/chronicles-source/are-quarry-front.png",
+        "dimensions": [
+          1672,
+          941
+        ],
+        "mode": "RGBA",
+        "bytes": 552635,
+        "sha256": "0b61551f55f3a259e1b8f5e554441937304b03a26af4ee6de99fd50bee0f4944",
+        "gitBlob": "3226467ad9341af69611e62dd1a1c6abbe3ca79b"
+      },
+      "edition": {
+        "path": "assets/painted/chronicles/are-quarry-front.webp",
+        "dimensions": [
+          1672,
+          941
+        ],
+        "mode": "RGBA",
+        "bytes": 90386,
+        "sha256": "3c9b8709eadd91af2ba28775a22cbac7e6ea547119d68a924379366e61274944",
+        "gitBlob": "19191bdf8bcfbbe1a43551c585994077132e027c"
+      }
+    },
+    {
+      "id": "are-court-front",
+      "group": "arena-layer",
+      "lot": "foreground",
+      "original": {
+        "path": "assets/production/chronicles-source/are-court-front.png",
+        "dimensions": [
+          1672,
+          941
+        ],
+        "mode": "RGBA",
+        "bytes": 609500,
+        "sha256": "dc3a5e737225eba86c553916e0576801acf354081aeeac916fd6637f6c003e8f",
+        "gitBlob": "aded5638f1671e91b2847ef6a7413d7dfb1fc46d"
+      },
+      "edition": {
+        "path": "assets/painted/chronicles/are-court-front.webp",
+        "dimensions": [
+          1672,
+          941
+        ],
+        "mode": "RGBA",
+        "bytes": 117992,
+        "sha256": "2a8cd3009630540c0d0bd94314d04d8d7bfe593bc4d91d06021c7ceae46c14b4",
+        "gitBlob": "75b05e1874d1e2b31445232a2a31a982f26593a9"
+      }
+    },
+    {
+      "id": "are-workshop-front",
+      "group": "arena-layer",
+      "lot": "foreground",
+      "original": {
+        "path": "assets/production/chronicles-source/are-workshop-front.png",
+        "dimensions": [
+          1672,
+          941
+        ],
+        "mode": "RGBA",
+        "bytes": 904958,
+        "sha256": "9639bb2a6b4469cdb34d3907cf75458ff8c86d3672d99695dafe909d3f52b37e",
+        "gitBlob": "d00bc2e6cb941f3f671c2805ea390f284fc20779"
+      },
+      "edition": {
+        "path": "assets/painted/chronicles/are-workshop-front.webp",
+        "dimensions": [
+          1672,
+          941
+        ],
+        "mode": "RGBA",
+        "bytes": 172402,
+        "sha256": "3e17134e7ea8a241a4efe3d986c7552f905a9bc8f193db21e2d6a125d5a202e3",
+        "gitBlob": "c400bc9de6d3f6a5c72eaf18811a67c9a73a8895"
+      }
+    },
+    {
+      "id": "are-grove-front",
+      "group": "arena-layer",
+      "lot": "foreground",
+      "original": {
+        "path": "assets/production/chronicles-source/are-grove-front.png",
+        "dimensions": [
+          1672,
+          941
+        ],
+        "mode": "RGBA",
+        "bytes": 741572,
+        "sha256": "865ed302f1aa590c31b11be1fbc48de3e6d1e7b8c91cb37bfb1f110f5c79bfa2",
+        "gitBlob": "ac5f2f4bae733031bf410543533e48d764e51585"
+      },
+      "edition": {
+        "path": "assets/painted/chronicles/are-grove-front.webp",
+        "dimensions": [
+          1672,
+          941
+        ],
+        "mode": "RGBA",
+        "bytes": 162732,
+        "sha256": "5415cd6f19d4f51c31be71b0cddf8bd77a25f9df44fb91432777c93b57050bfd",
+        "gitBlob": "9698b56d6a3a2fc410b99a8ad4ca3bfa454f1cc3"
+      }
+    },
+    {
+      "id": "are-dike-front",
+      "group": "arena-layer",
+      "lot": "foreground",
+      "original": {
+        "path": "assets/production/chronicles-source/are-dike-front.png",
+        "dimensions": [
+          1672,
+          941
+        ],
+        "mode": "RGBA",
+        "bytes": 765876,
+        "sha256": "2421d5f2ba4b2164a68ab73ed1852fb0487c0774ecbdbd86ec44d7df33bff055",
+        "gitBlob": "38513aa313d011034a4f05258625767e9cf065f3"
+      },
+      "edition": {
+        "path": "assets/painted/chronicles/are-dike-front.webp",
+        "dimensions": [
+          1672,
+          941
+        ],
+        "mode": "RGBA",
+        "bytes": 146108,
+        "sha256": "7b04f74143ddd1b17923282a2479005daae4666f99799f50b7904dd18f59ae46",
+        "gitBlob": "82d54571d7ee7ac548a356237ac1cc0a47e0e88a"
+      }
+    },
+    {
+      "id": "are-canyon-front",
+      "group": "arena-layer",
+      "lot": "foreground",
+      "original": {
+        "path": "assets/production/chronicles-source/are-canyon-front.png",
+        "dimensions": [
+          1672,
+          941
+        ],
+        "mode": "RGBA",
+        "bytes": 568948,
+        "sha256": "debd25fadea24adb69008b8bb25ed833d9b424169440c9ce4e1c65d1260f0aa1",
+        "gitBlob": "51b395358da4fd4adef909935d29fb8028e9d4bd"
+      },
+      "edition": {
+        "path": "assets/painted/chronicles/are-canyon-front.webp",
+        "dimensions": [
+          1672,
+          941
+        ],
+        "mode": "RGBA",
+        "bytes": 100304,
+        "sha256": "d2c1d956bc0641f827e519f8a2333f3fbbda2d15fe5dbc049fa96d5247711274",
+        "gitBlob": "36b0f42a24724a35b920170fe12516209b245c5d"
+      }
+    },
+    {
+      "id": "are-lock-front",
+      "group": "arena-layer",
+      "lot": "foreground",
+      "original": {
+        "path": "assets/production/chronicles-source/are-lock-front.png",
+        "dimensions": [
+          1672,
+          941
+        ],
+        "mode": "RGBA",
+        "bytes": 639567,
+        "sha256": "e980a9f1a02e0c123d535f9add7a664ddf967405a899d8ac4560fe5d8d7b938f",
+        "gitBlob": "1b036d0d92c2eeafe4cb2117f3f43ecf525fa8e5"
+      },
+      "edition": {
+        "path": "assets/painted/chronicles/are-lock-front.webp",
+        "dimensions": [
+          1672,
+          941
+        ],
+        "mode": "RGBA",
+        "bytes": 119668,
+        "sha256": "2fe644cf27711a651cb4c1935b38c7727ca2f3901f1d36474c92ae25f71058ed",
+        "gitBlob": "e02c40975faaabd35804b0610ea936daeb985103"
+      }
+    },
+    {
+      "id": "are-terrace-front",
+      "group": "arena-layer",
+      "lot": "foreground",
+      "original": {
+        "path": "assets/production/chronicles-source/are-terrace-front.png",
+        "dimensions": [
+          1672,
+          941
+        ],
+        "mode": "RGBA",
+        "bytes": 665151,
+        "sha256": "fa55a483bcbc2f2905c2f218121e24676c7ffe4197289a9d0af4287719fabc1f",
+        "gitBlob": "b77f385010df36ae37987f68dc9aefafa1067e9f"
+      },
+      "edition": {
+        "path": "assets/painted/chronicles/are-terrace-front.webp",
+        "dimensions": [
+          1672,
+          941
+        ],
+        "mode": "RGBA",
+        "bytes": 111978,
+        "sha256": "0c530fb451da2b12357a1db466f19fa24170124d74bf9ba55c4e8b97ef559fe5",
+        "gitBlob": "118b43eaa4225d98525fed55b2a5dc833ca5c321"
+      }
+    },
+    {
+      "id": "are-quarry-dust",
+      "group": "arena-layer",
+      "lot": "atmosphere",
+      "original": {
+        "path": "assets/production/chronicles-source/are-quarry-dust.png",
+        "dimensions": [
+          1672,
+          941
+        ],
+        "mode": "RGBA",
+        "bytes": 640450,
+        "sha256": "759be342ff392b07bb7be78e8b90837a02953d82a9593c885fa9fd997a7f81e1",
+        "gitBlob": "8b313497be8141078a02f747c5a00ffcd4908b7d"
+      },
+      "edition": {
+        "path": "assets/painted/chronicles/are-quarry-dust.webp",
+        "dimensions": [
+          1672,
+          941
+        ],
+        "mode": "RGBA",
+        "bytes": 192560,
+        "sha256": "68f7755e7b19d2d0bef8849d2a3e41009fd5bcfbd503541e4a593bf75c845cd5",
+        "gitBlob": "3cce7b51a73c3064950bd7245660c9e85cf8e722"
+      }
+    }
+  ]
+}

@@ -13,8 +13,8 @@ export const ARENA_SUBMENUS = [
     summary: 'Cinq épreuves, un rival, un gardien. Une reconstitution par combattant, avec son épilogue.',
   },
   {
-    id: 'gallery', label: 'Chroniques', title: 'Illustrations à produire',
-    summary: 'Portraits, cartes d’ouverture et de fin, arènes : les planches décrites pour la fabrication.',
+    id: 'gallery', label: 'Chroniques', title: 'Galerie des Sept Appuis',
+    summary: 'Portraits, cartes d’ouverture et de fin, arènes : les planches peintes du banc d’essai.',
   },
   {
     id: 'rules', label: 'Règlement', title: 'Ce qui compte comme une marque',
