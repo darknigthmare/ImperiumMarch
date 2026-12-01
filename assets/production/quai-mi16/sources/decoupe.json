@@ -1,0 +1,186 @@
+{
+  "method": "image_gen.imagegen (built-in)",
+  "date": "2026-12-01",
+  "coordinates": "Rectangles [x, y, largeur, hauteur] dans les PNG originaux.",
+  "sheets": [
+    {
+      "file": "sorties.png",
+      "size": [
+        1536,
+        1024
+      ],
+      "sha256": "f6f8ff4acda6f4b2392ebec48c32383b79c9ff9a646c409111fa24fb73072340",
+      "prompt": "Use case: stylized-concept. A precisely arranged production sprite sheet of mechanical COMPONENTS for two distinct EXIT routes on the loading dock of Kharon, in the painted 2D military sci-fi game Ordre de Cendre. EXACT 2×2 GRID, landscape 1536×1024 RGBA with true transparent background, each of four objects completely separate, no touching cell boundaries, substantial margins. All four seen in the same orthographic side-scrolling elevation straight on, with very slight top plane; equipment runs left-to-right across the screen. Restrained graphite-black, gunmetal, warm tarnished copper, small amber industrial details; scratched, heavy, well-used, realistic painterly finish. TOP LEFT CELL: free-standing loading gantry frame, wide coal-grey squared inverted-U portal with entirely EMPTY transparent wide open central doorway extending to ground, twin vertical rails, heavy lintel beam overhead, subtle faded white diagonal slash near top, front-facing portal, no shutter, no floor. TOP RIGHT CELL: its separate detached rectangular steel roll-up shutter panel, uninterrupted squat wide panel with 12 horizontal slats and contrasting brass bottom edge, no housing, no ground or supports, its shape must fit the opening of top left as scaled. BOTTOM LEFT CELL: the separate stout compact hinge pedestal of a loading gangway, centered, low trapezoid base bolted to dockside, large round mechanical axle visible close to the top, NO attached ramp or lever. BOTTOM RIGHT CELL: long, low, perfectly horizontal straight boarding gangway platform (left hinge to pointed right lip) seen in exact SIDE PROFILE, underside triangular supporting truss and small amber warning strip, clear circular pivot bolt at LEFT tip. It will ROTATE in game around left hinge, no piers or ground underneath, no railings. Four individual engineering parts for animated software layering. No additional objects, no people, no text or annotations, no numbers, no logos, no drop shadows or drawn grid. Keep open areas transparent including the whole empty gantry doorway.\n",
+      "parts": [
+        {
+          "id": "portique",
+          "rect": [
+            41,
+            52,
+            700,
+            531
+          ]
+        },
+        {
+          "id": "volet",
+          "rect": [
+            833,
+            139,
+            629,
+            434
+          ]
+        },
+        {
+          "id": "socle",
+          "rect": [
+            87,
+            690,
+            394,
+            279
+          ]
+        },
+        {
+          "id": "tablier",
+          "rect": [
+            569,
+            779,
+            936,
+            105
+          ]
+        }
+      ]
+    },
+    {
+      "file": "chargements.png",
+      "size": [
+        1536,
+        1024
+      ],
+      "sha256": "25b655a00a030f094e81cd217c9dd8b7515c90c9a8ab48905f15409a628cde7b",
+      "prompt": "Use case: stylized-concept. Production sprite atlas for Ordre de Cendre, a serious painted 2D side-view sci-fi game. Draw EXACTLY SIX physically independent assets in a strict regular 3-column by 2-row grid on true transparent alpha, wide landscape canvas 1536×1024. Place one clearly separate object centered in each 512×512 cell, confined to its middle 85%, leave large clear gutters. Identical orthographic lateral view of heavy functional industrial objects, front at screen right, slight visible top face, warm overhead light from left, graphite and tarnished copper, desaturated basalt, faded ivory occupational marks, Kharon foundry. Rich painterly texture like a sci-fi production artist's environmental callouts. Top left: broad, low horizontal industrial weighing platform on feet with a short vertical balance dial at far left, flat empty steel weighing deck to its right. Top middle: a single closed flight case of evidence, a compact dusty blue-green reinforced document chest, white seals, metal clasps, subtle file symbol. Top right: a single open steel cargo rack full of clearly visible mechanical spares, copper and spare cogwheel, tie-down diagonal webbing. Bottom left: one unlabeled empty folding passenger bucket seat on a steel base, ochre webbing, strong unmistakable single human seat silhouette, in profile faces right. Bottom middle: a standing anonymous Kharon dock technician waiting to embark, round hardhat, dusty olive industrial coveralls, carrying soft shoulder bag, no weapons, entire body from boots to helmet. Bottom right: the SAME dock technician seated facing right with bent knees and feet forward, side profile, carrying same bag, seated pose alone without any furniture or backdrop. Six independent sprite cutouts with entirely transparent negative space. No walls, floors, plinths other than platform, backgrounds, contact shadows, gridlines, typography or text. Generous transparent space between items.\n",
+      "parts": [
+        {
+          "id": "bascule",
+          "rect": [
+            58,
+            132,
+            403,
+            280
+          ]
+        },
+        {
+          "id": "preuve",
+          "rect": [
+            588,
+            169,
+            358,
+            234
+          ]
+        },
+        {
+          "id": "pieces",
+          "rect": [
+            1083,
+            84,
+            383,
+            343
+          ]
+        },
+        {
+          "id": "siege",
+          "rect": [
+            119,
+            577,
+            276,
+            384
+          ]
+        },
+        {
+          "id": "debout",
+          "rect": [
+            681,
+            530,
+            135,
+            455
+          ]
+        },
+        {
+          "id": "assis",
+          "rect": [
+            1122,
+            580,
+            281,
+            377
+          ]
+        }
+      ]
+    },
+    {
+      "file": "secourisme.png",
+      "size": [
+        1263,
+        1246
+      ],
+      "sha256": "88f63642e08e2e6ce8098596843a386adffaae22a4332bb0dc6fe6af0de044af",
+      "prompt": "Use case: stylized-concept. Production 2D game sprite sheet of four separate equipment assets for the Kharon evacuation quay in Ordre de Cendre. Strict 2 x 2 grid on a genuinely transparent background, one asset well inside each quadrant. Side view nearly orthographic, painted military science fiction realism, warm graphite, tarnished copper and worn canvas, clear functional silhouette. TOP LEFT: mobile rescue stretcher on collapsible wheeled frame, blue-grey padded blanket, warm yellow webbing retaining straps, completely empty. TOP RIGHT: the identical stretcher, SAME SCALE, FACING AND DESIGN with same frame and wheels, now bearing Juno Sark, one adult male industrial welder in dusty Kharon clothing, lying horizontal, fully clothed, booted feet at right, head raised on left, oxygen mask or bandaged shoulder, ochre safety straps over blanket, no blood. BOTTOM LEFT: an open foreman's paper evacuation ledger in a thick weathered binder with line entries and steel identity tags, clipped industrial pencil on the side, viewed at a slight oblique top angle for readability; no readable text, no numbers. BOTTOM RIGHT: dockside free-standing reporting console with a rugged industrial pedestal, small green-phosphor terminal, three physical clause toggles below screen, copper conduit at its base, complete silhouette. Keep isolated transparent silhouette without floors, shadows, labels, lettering, watermarks, typography, background or grid lines.\n",
+      "parts": [
+        {
+          "id": "brancard-vide",
+          "rect": [
+            24,
+            153,
+            594,
+            354
+          ]
+        },
+        {
+          "id": "brancard-occupe",
+          "rect": [
+            641,
+            90,
+            617,
+            417
+          ]
+        },
+        {
+          "id": "carnet",
+          "rect": [
+            35,
+            679,
+            678,
+            462
+          ]
+        },
+        {
+          "id": "console",
+          "rect": [
+            787,
+            570,
+            346,
+            629
+          ]
+        }
+      ]
+    },
+    {
+      "file": "veilleuse.png",
+      "size": [
+        1536,
+        1024
+      ],
+      "sha256": "e09af158b26308d8000ec54e6143fa661ab4581a318e42674c51ec4459a39a23",
+      "prompt": "Use case: stylized-concept. A single finished transparent 2D side-view hero sprite, full ship visible, for original painted serious science-fiction game Ordre de Cendre. Depict LA VEILLEUSE, an old civilian orbital rescue tug built for industrial evacuations and converted into a mobile workshop and walker lighter. Heavy, squat and practical working spacecraft, wedge-shaped forward bridge to RIGHT with small amber portholes; TWO visibly distinct open U-shaped steel transport cradles in tandem along the upper hull amidships, each empty, robust orange hoist jaws for carrying heavy walking machines. Central enclosed cargo bay with clear outlined loading hatch at the side and external water cistern secured below midships. Blunt sealed engine bank on the aft LEFT, no exhaust as parked, three sturdy landing feet under its body, tiny access steps and visible service hatches to convey scale. Civilian rescue livery with worn ivory panels, graphite heat protection, oxidized copper, muted yellow high-visibility striping; a small overpainted older hull-registration panel. Original strong squat tug silhouette, vintage realist concept art with textured brushwork, readable in a 2D side scrolling game at half size, no weapons of any kind, no military insignia, no figures, no other objects, no labels, typography, grid, diagram, stars, ground, scenery or shadows. Perfect lateral side view with a slight top-plane reveal, consistent warm key light from upper LEFT, transparent alpha background. Entire ship comfortably inside wide 1536×1024 canvas, both ends and feet fully visible. One machine only, centered horizontally.\n",
+      "parts": [
+        {
+          "id": "veilleuse",
+          "rect": [
+            8,
+            210,
+            1524,
+            599
+          ]
+        }
+      ]
+    }
+  ]
+}
