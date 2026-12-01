@@ -1,0 +1,1131 @@
+{
+  "schema": 1,
+  "mission": "MI16",
+  "planet": "PL04",
+  "title": "La Veilleuse · équipage et embarquement",
+  "scenario": "../../../docs/MI16_TRANCHE_VERTICALE.md",
+  "bible": "../../../data/bible.json",
+  "coordinates": "Origine en haut à gauche. Les rectangles indiquent [x, y, largeur, hauteur]. Les limites alpha indiquent [gauche, haut, droite exclue, bas exclu]. Les ancres sont exprimées en pixels du sprite ou de la cellule.",
+  "counts": {
+    "crew": 6,
+    "crewPoses": 18,
+    "candidates": 8,
+    "newCandidateSprites": 7,
+    "reusedCandidateFrames": 2,
+    "newSprites": 25
+  },
+  "items": [
+    {
+      "id": "PN01",
+      "label": "Sera Vey",
+      "group": "crew",
+      "role": "Lieutenante, pilote",
+      "faction": "FA01→FA03",
+      "station": "Cockpit blindé",
+      "states": [
+        {
+          "id": "PN01-ordre",
+          "label": "Ordre depuis le cockpit blindé",
+          "file": "sprites/pn01-ordre.png",
+          "dimensions": [
+            768,
+            768
+          ],
+          "sha256": "0a03e8288f1169e633a9dda408d59d8eafe4d3f59b3e12c2d0e09935eabe6b32",
+          "anchor": [
+            384,
+            750
+          ],
+          "bounds": [
+            278,
+            35,
+            570,
+            752
+          ],
+          "sourceFile": "sources/pn01.png",
+          "sourceRect": [
+            314,
+            5,
+            292,
+            717
+          ],
+          "sourceAnchor": [
+            420,
+            720
+          ]
+        },
+        {
+          "id": "PN01-rapport",
+          "label": "Transmission du rapport au micro",
+          "file": "sprites/pn01-rapport.png",
+          "dimensions": [
+            768,
+            768
+          ],
+          "sha256": "51926fab76bc98eaa05807d428d0ea32c98051ae795feee02746c3cf98efe19c",
+          "anchor": [
+            384,
+            750
+          ],
+          "bounds": [
+            256,
+            35,
+            540,
+            753
+          ],
+          "sourceFile": "sources/pn01.png",
+          "sourceRect": [
+            924,
+            5,
+            284,
+            718
+          ],
+          "sourceAnchor": [
+            1052,
+            720
+          ]
+        },
+        {
+          "id": "PN01-navigation",
+          "label": "Décision sur la console de navigation",
+          "file": "sprites/pn01-navigation.png",
+          "dimensions": [
+            768,
+            768
+          ],
+          "sha256": "723939910749e27eed3c4ecb85615051374e851a79171a18a8876b22906b4c74",
+          "anchor": [
+            384,
+            750
+          ],
+          "bounds": [
+            260,
+            46,
+            623,
+            752
+          ],
+          "sourceFile": "sources/pn01.png",
+          "sourceRect": [
+            1546,
+            16,
+            363,
+            706
+          ],
+          "sourceAnchor": [
+            1670,
+            720
+          ]
+        }
+      ]
+    },
+    {
+      "id": "PN23",
+      "label": "Hela Brunt",
+      "group": "crew",
+      "role": "Maîtresse du transport-atelier La Veilleuse",
+      "faction": "FA08",
+      "station": "Cockpit blindé",
+      "states": [
+        {
+          "id": "PN23-veille",
+          "label": "Veille depuis le cockpit",
+          "file": "sprites/pn23-veille.png",
+          "dimensions": [
+            768,
+            768
+          ],
+          "sha256": "93439b151224a44bd851f288b235135939b129cde2633184aa40afd97af908d8",
+          "anchor": [
+            384,
+            750
+          ],
+          "bounds": [
+            240,
+            45,
+            510,
+            751
+          ],
+          "sourceFile": "sources/pn23.png",
+          "sourceRect": [
+            0,
+            0,
+            724,
+            724
+          ],
+          "sourceAnchor": [
+            396,
+            715
+          ]
+        },
+        {
+          "id": "PN23-bordereau",
+          "label": "Lecture du bordereau",
+          "file": "sprites/pn23-bordereau.png",
+          "dimensions": [
+            768,
+            768
+          ],
+          "sha256": "29827690c75f9a936cd6b642cb19c2d401d90fdd9d2b89e7452c694cfc6bc321",
+          "anchor": [
+            384,
+            750
+          ],
+          "bounds": [
+            235,
+            45,
+            556,
+            750
+          ],
+          "sourceFile": "sources/pn23.png",
+          "sourceRect": [
+            724,
+            0,
+            724,
+            724
+          ],
+          "sourceAnchor": [
+            336,
+            715
+          ]
+        },
+        {
+          "id": "PN23-accord",
+          "label": "Accord d’embarquement",
+          "file": "sprites/pn23-accord.png",
+          "dimensions": [
+            768,
+            768
+          ],
+          "sha256": "d77b223707ce820a0586a67b8dd2ffe2b2542530ebad37b655c1c6e8f86eb4c7",
+          "anchor": [
+            384,
+            750
+          ],
+          "bounds": [
+            187,
+            53,
+            715,
+            750
+          ],
+          "sourceFile": "sources/pn23.png",
+          "sourceRect": [
+            1448,
+            0,
+            724,
+            724
+          ],
+          "sourceAnchor": [
+            309,
+            714
+          ]
+        }
+      ]
+    },
+    {
+      "id": "PN05",
+      "label": "Ilan Rusk",
+      "group": "crew",
+      "role": "Second pilote et ami",
+      "faction": "FA01",
+      "station": "Pont et rampe",
+      "states": [
+        {
+          "id": "PN05-places",
+          "label": "Décompte des places",
+          "file": "sprites/pn05-places.png",
+          "dimensions": [
+            768,
+            768
+          ],
+          "sha256": "9380851b5338a031bae10dc71039bc37528058618d25fe0b22fb45d2383da173",
+          "anchor": [
+            384,
+            750
+          ],
+          "bounds": [
+            280,
+            52,
+            516,
+            750
+          ],
+          "sourceFile": "sources/pn05.png",
+          "sourceRect": [
+            115,
+            21,
+            333,
+            983
+          ],
+          "sourceAnchor": [
+            262,
+            1004
+          ]
+        },
+        {
+          "id": "PN05-opposition",
+          "label": "Opposition à l’embarquement",
+          "file": "sprites/pn05-opposition.png",
+          "dimensions": [
+            768,
+            768
+          ],
+          "sha256": "954770e27fa18ffe3430ff7943435f4267a8471afc5dcbe34aeb567471c21ea3",
+          "anchor": [
+            384,
+            750
+          ],
+          "bounds": [
+            255,
+            51,
+            541,
+            750
+          ],
+          "sourceFile": "sources/pn05.png",
+          "sourceRect": [
+            562,
+            18,
+            403,
+            984
+          ],
+          "sourceAnchor": [
+            743,
+            1002
+          ]
+        },
+        {
+          "id": "PN05-transmission",
+          "label": "Transmission du rapport",
+          "file": "sprites/pn05-transmission.png",
+          "dimensions": [
+            768,
+            768
+          ],
+          "sha256": "655a46753a1cf2abadb600dc60e90cd0bf23aef01d50231cef2561e52f40092a",
+          "anchor": [
+            384,
+            750
+          ],
+          "bounds": [
+            261,
+            54,
+            524,
+            750
+          ],
+          "sourceFile": "sources/pn05.png",
+          "sourceRect": [
+            1051,
+            18,
+            370,
+            980
+          ],
+          "sourceAnchor": [
+            1224,
+            998
+          ]
+        }
+      ]
+    },
+    {
+      "id": "PN24",
+      "label": "Kader Oyun",
+      "group": "crew",
+      "role": "Chef de pont et d’arrimage",
+      "faction": "FA08",
+      "station": "Pont de chargement",
+      "states": [
+        {
+          "id": "PN24-comptage",
+          "label": "Comptage des caisses",
+          "file": "sprites/pn24-comptage.png",
+          "dimensions": [
+            768,
+            768
+          ],
+          "sha256": "d50e873c8d5b92c5e133b54b4b490dd50c0391bf661a63bb5eed5ca9e2904375",
+          "anchor": [
+            384,
+            750
+          ],
+          "bounds": [
+            236,
+            87,
+            532,
+            750
+          ],
+          "sourceFile": "sources/pn24.png",
+          "sourceRect": [
+            54,
+            81,
+            417,
+            934
+          ],
+          "sourceAnchor": [
+            263,
+            1015
+          ]
+        },
+        {
+          "id": "PN24-arrimage",
+          "label": "Vérification de l’arrimage",
+          "file": "sprites/pn24-arrimage.png",
+          "dimensions": [
+            768,
+            768
+          ],
+          "sha256": "c4f630b7b6a4ae0db948e9860a81f01baa2a6e0af521e52a7f712c1419a6f574",
+          "anchor": [
+            384,
+            750
+          ],
+          "bounds": [
+            233,
+            122,
+            538,
+            750
+          ],
+          "sourceFile": "sources/pn24.png",
+          "sourceRect": [
+            531,
+            129,
+            429,
+            884
+          ],
+          "sourceAnchor": [
+            744,
+            1013
+          ]
+        },
+        {
+          "id": "PN24-chargement",
+          "label": "Autorisation de chargement",
+          "file": "sprites/pn24-chargement.png",
+          "dimensions": [
+            768,
+            768
+          ],
+          "sha256": "c501520a1213bb72768e5ec14e0bb314f8c756c12ec28db328abd1edee1d4172",
+          "anchor": [
+            384,
+            750
+          ],
+          "bounds": [
+            252,
+            31,
+            517,
+            750
+          ],
+          "sourceFile": "sources/pn24.png",
+          "sourceRect": [
+            1087,
+            3,
+            373,
+            1012
+          ],
+          "sourceAnchor": [
+            1273,
+            1015
+          ]
+        }
+      ]
+    },
+    {
+      "id": "PN25",
+      "label": "Milo Traen",
+      "group": "crew",
+      "role": "Infirmier de bord",
+      "faction": "FA08",
+      "station": "Rampe et carnet de bord",
+      "states": [
+        {
+          "id": "PN25-veille",
+          "label": "Veille sur le pont",
+          "file": "sprites/pn25-veille.png",
+          "dimensions": [
+            768,
+            768
+          ],
+          "sha256": "da1fe83a2b1aff7f6b4859e793b1384d452512f251b2c9f4beb5cb5e7a05358c",
+          "anchor": [
+            384,
+            750
+          ],
+          "bounds": [
+            244,
+            26,
+            506,
+            752
+          ],
+          "sourceFile": "sources/pn25.png",
+          "sourceRect": [
+            42,
+            5,
+            367,
+            1016
+          ],
+          "sourceAnchor": [
+            238,
+            1018
+          ]
+        },
+        {
+          "id": "PN25-verification-lit",
+          "label": "Vérification de la sangle du lit pliant",
+          "file": "sprites/pn25-verification-lit.png",
+          "dimensions": [
+            768,
+            768
+          ],
+          "sha256": "ba636d88383ba83a2d1298aed5d34f29f9b6a46e74fbe6db983a314dbd3e54be",
+          "anchor": [
+            384,
+            750
+          ],
+          "bounds": [
+            247,
+            104,
+            635,
+            753
+          ],
+          "sourceFile": "sources/pn25.png",
+          "sourceRect": [
+            459,
+            107,
+            543,
+            907
+          ],
+          "sourceAnchor": [
+            650,
+            1011
+          ]
+        },
+        {
+          "id": "PN25-inscription-places",
+          "label": "Inscription des places dans le carnet de bord",
+          "file": "sprites/pn25-inscription-places.png",
+          "dimensions": [
+            768,
+            768
+          ],
+          "sha256": "98ceeabd290d5eab1a386ba9f2a2e9d96f3a24f563dce5b83a93f4d0db2a0f5a",
+          "anchor": [
+            384,
+            750
+          ],
+          "bounds": [
+            260,
+            30,
+            514,
+            752
+          ],
+          "sourceFile": "sources/pn25.png",
+          "sourceRect": [
+            1107,
+            10,
+            355,
+            1010
+          ],
+          "sourceAnchor": [
+            1281,
+            1017
+          ]
+        }
+      ]
+    },
+    {
+      "id": "PN26",
+      "label": "Jun Otxoa",
+      "group": "crew",
+      "role": "Veilleur radio",
+      "faction": "FA01→FA03",
+      "station": "Poste radio",
+      "states": [
+        {
+          "id": "PN26-ecoute",
+          "label": "Écoute au casque",
+          "file": "sprites/pn26-ecoute.png",
+          "dimensions": [
+            768,
+            768
+          ],
+          "sha256": "a14ed0567b5e300062f2852fbf1fc3195183113f7cfd0c36aa35229c7db4fd81",
+          "anchor": [
+            384,
+            750
+          ],
+          "bounds": [
+            255,
+            33,
+            527,
+            750
+          ],
+          "sourceFile": "sources/pn26.png",
+          "sourceRect": [
+            0,
+            0,
+            724,
+            724
+          ]
+        },
+        {
+          "id": "PN26-reglage",
+          "label": "Réglage du récepteur",
+          "file": "sprites/pn26-reglage.png",
+          "dimensions": [
+            768,
+            768
+          ],
+          "sha256": "727404a2ab83cdca99588a772e229f83744134584f04f5bc618f8d323fddfd0b",
+          "anchor": [
+            384,
+            750
+          ],
+          "bounds": [
+            259,
+            30,
+            534,
+            750
+          ],
+          "sourceFile": "sources/pn26.png",
+          "sourceRect": [
+            724,
+            0,
+            724,
+            724
+          ]
+        },
+        {
+          "id": "PN26-transcription",
+          "label": "Transcription du message",
+          "file": "sprites/pn26-transcription.png",
+          "dimensions": [
+            768,
+            768
+          ],
+          "sha256": "265290938a5e7a6e4de28889a496a09216c822866bbba9bfcef07ac1422b767b",
+          "anchor": [
+            384,
+            750
+          ],
+          "bounds": [
+            263,
+            32,
+            528,
+            750
+          ],
+          "sourceFile": "sources/pn26.png",
+          "sourceRect": [
+            1448,
+            0,
+            724,
+            724
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hangar-1",
+      "label": "Mira Solde",
+      "role": "Contremaîtresse, connaît les registres.",
+      "group": "candidate",
+      "slots": 1,
+      "states": [
+        {
+          "id": "hangar-1-attente",
+          "label": "Tient le registre du quai ouvert.",
+          "file": "sprites/hangar-1-mira-solde.png",
+          "sha256": "c03a40e39b216fe7792aea5cb0df086ab2e2c25c02b439b4a127b971f73f9869",
+          "bounds": [
+            312,
+            50,
+            543,
+            750
+          ],
+          "anchor": [
+            384,
+            750
+          ],
+          "sourceRect": [
+            157,
+            8,
+            333,
+            1007
+          ],
+          "sourceAnchor": [
+            261,
+            1015
+          ],
+          "scale": 0.6951340615690169,
+          "dimensions": [
+            768,
+            768
+          ],
+          "sourceFile": "sources/mi16-candidats-registre.png"
+        }
+      ]
+    },
+    {
+      "id": "hangar-2",
+      "label": "Tob",
+      "role": "Enfant, sans garant.",
+      "group": "candidate",
+      "slots": 1,
+      "states": [
+        {
+          "id": "hangar-2-attente",
+          "label": "Attend avec son baluchon.",
+          "file": "sprites/hangar-2-tob.png",
+          "sha256": "8012768df5d899cff3814a9121e033e2317e168ed621409a05619c50ac7af5e0",
+          "bounds": [
+            313,
+            300,
+            466,
+            750
+          ],
+          "anchor": [
+            384,
+            750
+          ],
+          "sourceRect": [
+            635,
+            208,
+            272,
+            802
+          ],
+          "sourceAnchor": [
+            762,
+            1010
+          ],
+          "scale": 0.5610972568578554,
+          "dimensions": [
+            768,
+            768
+          ],
+          "sourceFile": "sources/mi16-candidats-registre.png"
+        }
+      ]
+    },
+    {
+      "id": "hangar-3",
+      "label": "Juno Sark",
+      "role": "Soudeur blessé",
+      "group": "candidate",
+      "slots": 2,
+      "states": [
+        {
+          "id": "MI16-SECOURS-01",
+          "label": "Juno Sark installé",
+          "file": "../quai-mi16/secours.png",
+          "sha256": "a0eda045eaffbbc6b29c9e1a4b050d87ae5a872fd26a72b0dc1a15f4ff4703c2",
+          "dimensions": [
+            440,
+            320
+          ],
+          "rect": [
+            440,
+            0,
+            440,
+            320
+          ],
+          "anchor": [
+            220,
+            304
+          ],
+          "reuse": true,
+          "origin": "../quai-mi16/manifest.json"
+        },
+        {
+          "id": "MI16-PESEE-04",
+          "label": "Pesée du brancard",
+          "file": "../quai-mi16/pesee.png",
+          "sha256": "194708677f58dc262b1ccedf5288e63602c654d8ae637dee4411dbda1fb2a9e3",
+          "dimensions": [
+            440,
+            320
+          ],
+          "rect": [
+            440,
+            320,
+            440,
+            320
+          ],
+          "anchor": [
+            220,
+            304
+          ],
+          "reuse": true,
+          "origin": "../quai-mi16/manifest.json"
+        }
+      ]
+    },
+    {
+      "id": "hangar-4",
+      "label": "Nad Ruel",
+      "role": "Archiviste de station.",
+      "group": "candidate",
+      "slots": 1,
+      "states": [
+        {
+          "id": "hangar-4-attente",
+          "label": "Consulte un feuillet de son dossier.",
+          "file": "sprites/hangar-4-nad-ruel.png",
+          "sha256": "e4e40c1733aa69b5a9a668f0e1e5a8deff1acc2be128bd2c8f51a23873ce90f2",
+          "bounds": [
+            276,
+            34,
+            512,
+            750
+          ],
+          "anchor": [
+            384,
+            750
+          ],
+          "sourceRect": [
+            1079,
+            20,
+            327,
+            994
+          ],
+          "sourceAnchor": [
+            1228,
+            1014
+          ],
+          "scale": 0.7203219315895373,
+          "dimensions": [
+            768,
+            768
+          ],
+          "sourceFile": "sources/mi16-candidats-registre.png"
+        }
+      ]
+    },
+    {
+      "id": "hangar-5",
+      "label": "Père Ovin",
+      "role": "Refuse de partir sans sa sœur.",
+      "group": "candidate",
+      "slots": 1,
+      "states": [
+        {
+          "id": "hangar-5-attente",
+          "label": "Se retourne et tend la main vers Kella.",
+          "file": "sprites/hangar-5-pere-ovin.png",
+          "sha256": "047b53283610b4abf485a90653318cd9b49336106e45ad940d739fb618e18311",
+          "bounds": [
+            276,
+            68,
+            574,
+            750
+          ],
+          "anchor": [
+            384,
+            750
+          ],
+          "sourceRect": [
+            114,
+            17,
+            321,
+            734
+          ],
+          "sourceAnchor": [
+            230,
+            751
+          ],
+          "scale": 0.9291553133514986,
+          "dimensions": [
+            768,
+            768
+          ],
+          "sourceFile": "sources/mi16-candidats-quai.png"
+        }
+      ]
+    },
+    {
+      "id": "hangar-6",
+      "label": "Sœur Kella",
+      "role": "Infirmière de station.",
+      "group": "candidate",
+      "slots": 1,
+      "states": [
+        {
+          "id": "hangar-6-attente",
+          "label": "Tient sa trousse de soin.",
+          "file": "sprites/hangar-6-soeur-kella.png",
+          "sha256": "87fd732ff3b4ddd952759bcdad5641bed3181392fdd55b9cd94f8ecef8537830",
+          "bounds": [
+            286,
+            74,
+            508,
+            750
+          ],
+          "anchor": [
+            384,
+            750
+          ],
+          "sourceRect": [
+            630,
+            23,
+            239,
+            729
+          ],
+          "sourceAnchor": [
+            735,
+            752
+          ],
+          "scale": 0.9272976680384087,
+          "dimensions": [
+            768,
+            768
+          ],
+          "sourceFile": "sources/mi16-candidats-quai.png"
+        }
+      ]
+    },
+    {
+      "id": "hangar-7",
+      "label": "Dara Morn",
+      "role": "Mécanicienne.",
+      "group": "candidate",
+      "slots": 1,
+      "states": [
+        {
+          "id": "hangar-7-attente",
+          "label": "Attend, clé plate à la main.",
+          "file": "sprites/hangar-7-dara-morn.png",
+          "sha256": "05abc48b3548d9da0e33714fa2a83c2d50519dc9d9be38c81549613bc0268edf",
+          "bounds": [
+            281,
+            62,
+            513,
+            750
+          ],
+          "anchor": [
+            384,
+            750
+          ],
+          "sourceRect": [
+            129,
+            773,
+            255,
+            757
+          ],
+          "sourceAnchor": [
+            242,
+            1530
+          ],
+          "scale": 0.9088507265521797,
+          "dimensions": [
+            768,
+            768
+          ],
+          "sourceFile": "sources/mi16-candidats-quai.png"
+        }
+      ]
+    },
+    {
+      "id": "hangar-8",
+      "label": "Ivo Trent",
+      "role": "Gardien, informateur.",
+      "group": "candidate",
+      "slots": 1,
+      "states": [
+        {
+          "id": "hangar-8-attente",
+          "label": "Vérifie un feuillet du bordereau.",
+          "file": "sprites/hangar-8-ivo-trent.png",
+          "sha256": "2ae1c5cb94d7def263f3b401e71c5d2fccd3ed3aa492f8aabd64855c7b5bfb76",
+          "bounds": [
+            273,
+            42,
+            543,
+            750
+          ],
+          "anchor": [
+            384,
+            750
+          ],
+          "sourceRect": [
+            617,
+            779,
+            286,
+            750
+          ],
+          "sourceAnchor": [
+            735,
+            1529
+          ],
+          "scale": 0.944,
+          "dimensions": [
+            768,
+            768
+          ],
+          "sourceFile": "sources/mi16-candidats-quai.png"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "file": "sources/pn01.png",
+      "dimensions": [
+        2168,
+        725
+      ],
+      "sha256": "2f1f53a25b0219462b8974a9acbbb7f5efb4aa2c310011c8ee45b5e3303d12e3",
+      "generator": "image_gen.imagegen",
+      "reference": {
+        "file": "../catalogue-peint/portraits-pn01.png",
+        "rect": [
+          25,
+          16,
+          471,
+          483
+        ],
+        "sha256": "b442263c79c69863f8489f9712018030b7bf2219a811d24c7820558606e5fc65"
+      },
+      "prompt": "Use case: stylized-concept, original game Ordre de Cendre. Produce a WIDE single high-resolution 3-column, 1-row game sprite atlas, three isolated complete full-body poses of this EXACT same pilot, Sera Vey (PN01), in the protected armored cockpit of the transport La Veilleuse in mission MI16. Image input is face and upper wardrobe reference only. EXACT continuity with canonical portrait: early-thirties woman, chin and eyes identical, olive light warm lived-in skin, thin diagonal scar on her left-facing visible cheek, dark brown hair tied back low with loose dark wisps, gray olive scarf tucked in weathered sand-tan flight jacket, dented slate shoulder plate bearing worn yellow slant, broad harness and flexible coiled intercom hose. Extend to practical trousers and boots. Realistic painterly sci-fi illustration and same restrained mineral palette and direction of light as reference, canvas/leather grain. She operates at a standing station in a cockpit. Keep the operator fully isolated against genuine transparent PNG alpha: ONLY woman, her handheld items, and her clothing, no environment, no separate consoles/chairs/floors or scenery. Precisely three separate full body figures, three evenly spaced nonoverlapping equal size cells, 30 pixels empty margin at every edge including between heads and canvas top and below soles. Each faces screen right three-quarter. Consistent camera, body proportions, viewing scale, lighting and baselines. FIRST issues an order: upright squared hips, right arm bent and hand extending in a brief crisp directional command gesture near chest, other hand relaxed; no weapons. SECOND transmits a report: same woman holding a small visibly wired dark handset MICROPHONE very near her mouth, its coiled cable attached to her harness, eyes focused, her free gloved hand supporting a small metal note board at waist level. THIRD makes a navigation decision: turned right and slightly leaned forward with intent, holding a compact folding navigation board at waist height with the LEFT hand while her right index presses one of two distinct small route keys; minimal amber CRT trace on its surface and worn dark frame. Preserve human anatomy, complete boots, fingers and edges. These should read as three genuinely different activities even as small game sprites. No words, no text, no titles, no borders, no stage or shadow."
+    },
+    {
+      "file": "sources/pn23.png",
+      "dimensions": [
+        2172,
+        724
+      ],
+      "sha256": "8becb9fa581475d5590b113b9cad97666834495a2fc7f52b841831805dd79a3d",
+      "generator": "image_gen.imagegen",
+      "reference": {
+        "file": "../catalogue-peint/portraits-pn19.png",
+        "rect": [
+          519,
+          522,
+          472,
+          483
+        ],
+        "sha256": "ef93a88e5f4e36d61d2186a513b4839e76e486d87fc583e139c63a645ea36ca5"
+      },
+      "prompt": "Create a horizontal 3:1 production sprite strip for ORDRE DE CENDRE, three evenly spaced independent isolated full-body side-scrolling game sprites, one per equal square cell. Depict exactly the same original captain Hela Brunt from reference, same weather-beaten face, dirty blonde braid over shoulder and updo, big brass goggles worn on forehead, dark scarf, rust-red shoulder plate, broad worn collar. Full-length practical dock captain's gray brown waxed coat, dark work trousers, worn boots. Match the reference's realistic hand-painted worn metals, subtle earthy palette and bright readable key light. Identical body proportions, facing right, camera three-quarter side view, boots on one flat baseline, every limb and hair inside its cell. First pose: attentive watch on the quay with arms relaxed and her chin raised. Second pose: consulting a battered cargo manifest held open near her waist with her eyes down. Third pose: guiding civilians aboard with one outstretched gloved hand and a decisive beckoning gesture to the right. Really articulate the poses. No text, no border, no ground, no scenery, no shadows on the ground, no props outside the three silhouettes. True transparent background, generous gaps, consistent size, boots included. Anatomically natural, no weapons. This is a component for an existing game."
+    },
+    {
+      "file": "sources/pn05.png",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "sha256": "444a117d999b9528cebd4a3aa08f3fa8ffd9cdabbd6b12a2533bc51954e655d9",
+      "generator": "image_gen.imagegen",
+      "reference": {
+        "file": "../catalogue-peint/portraits-pn01.png",
+        "rect": [
+          510,
+          517,
+          482,
+          491
+        ],
+        "sha256": "b442263c79c69863f8489f9712018030b7bf2219a811d24c7820558606e5fc65"
+      },
+      "prompt": "Use case: identity-preserve. Production side-scrolling science-fiction game 2D sprite atlas for Ilan Rusk (PN05), second pilot of the transport vessel La Veilleuse, Imperium March. Only use the attached canonical portrait as costume, face and painting reference. Precisely preserve his youthful light face, soft short tangled golden-brown curls and loose forelock, brown eyes, faint stubble, cream sheepskin jacket collar, weathered charcoal gray flight jacket with the paired bone-white and mustard stripe on the upper arm, gold wing badge, olive neckerchief and cross-body brown leather flight harness with square metal buckles. Matching charcoal-dark pilot trousers and worn brown calf-high flight boots. Realistic painterly natural materials and dimensional ink-free rendering like the portrait. Single wide RGBA sheet, 1536x1024 divided invisibly into three equal 512x1024 columns. Three individual isolated depictions of the SAME young man in distinct gestures. One head-to-toe man per column with common scale, common foot baseline, consistent facial identity and outfit. Leave at least 45px free in every cell on all sides and keep each figure narrow enough for all hands, feet, props to fit without crossing column edges. Turn slight three-quarter right. Left pose: counts available passenger spaces while holding a small battered pocket-sized folding load manifest and tallying entries with a fingertip, head lowered, lips softly moving. Middle pose: visibly objects to a boarding decision, head upright, feet planted and one arm extended forward at chest height palm facing outward in a clear stop gesture, other hand empty at his side, resolute restrained facial expression. Right pose: transmits the report, left hand brings small military handheld radio with a short aerial to his mouth, lips speaking, other hand at the belt and weight on back foot. Each must read differently when small. Game cutouts, fully transparent background and generous margins, no floor shadow, no cockpit, no loose furniture, no text, labels, graphic counters, speech bubbles, cell borders or environment. Exactly three standing full-body cutouts in a single row."
+    },
+    {
+      "file": "sources/pn24.png",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "sha256": "5d8d7f41b78acf3d2bbf8979787ad11dbcb096de05f70f4cae072473059f2e54",
+      "generator": "image_gen.imagegen",
+      "reference": {
+        "file": "../catalogue-peint/portraits-pn19.png",
+        "rect": [
+          1026,
+          526,
+          495,
+          478
+        ],
+        "sha256": "ef93a88e5f4e36d61d2186a513b4839e76e486d87fc583e139c63a645ea36ca5"
+      },
+      "prompt": "Use case: identity-preserve. Make a production 2D game spritesheet for Imperium March, La Veilleuse spacecraft's civilian dock foreman Kader Oyun (PN24). Image 1 is the exact canon facial, costume, material and painting-style reference: preserve the middle-aged thick black full beard and moustache, dark curls under battered dark newsboy engineer cap, brass-rimmed circular headlamp, scar crossing his visible cheek, weathered tan face, mustard/ochre deck jacket with pale reflective upper-arm strips, charcoal neckerchief, dark gray horizontal harness with a heavy brass hook on his left in the picture, little chest radio. Realistic rugged painterly science fiction; full length dark charcoal industrial cargo trousers, heavy scuffed work boots and tool belt. Landscape 1536x1024 sheet divided into three equal 512-pixel-wide columns, one fully visible head-to-toe isolated full-body man centrally in each third, each figure under 400px wide, unintruding padding above, below and around; common boot baseline, common height, same head angle toward slight three-quarter RIGHT as portrait, same size and outfit, consistent lighting and anatomy. Deliberately clear DIFFERENT body actions: (left cell) counting freight crates aloud, holds a small battered slate manifest in LEFT hand at waist, other hand raised shoulder-high with two fingers up; (middle cell) inspecting or tightening a short hand-held compact cargo ratchet strap, upper body leaning forward, boots set apart, both hands down at waist manipulating an ochre webbing ratchet with a short piece of attached strap between the hands, no hanging strap on floor; (right cell) giving the load-clear hand signal, work-gloved right arm raised high above head, open palm clearly visible, other arm hangs by side. Feet planted independent of the props; framing must fit the raised arm. Relatively small heads and natural body proportions, boots separate, both legs visible. Transparent empty background, no ground shadow slab, no text, no numbers, no border or divisions, no crates/scenery/hoist, no extra characters, no duplication within one cell. This is ONE atlas with three individual sprites of this one specific man for subsequent slicing. Preserve the reference cap and jacket even in far-right pose."
+    },
+    {
+      "file": "sources/pn25.png",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "sha256": "6f7895950b6813ed4850544f84abbf324b21ae705d21083a8326bf8b3585c7bd",
+      "generator": "image_gen.imagegen",
+      "reference": {
+        "file": "../catalogue-peint/portraits-pn25.png",
+        "rect": [
+          18,
+          7,
+          470,
+          487
+        ],
+        "sha256": "8f9c55eb1a3e5facb295ef309fb339e93d1c251ef865f1fbde58604ec8dc1f61"
+      },
+      "prompt": "Use case: stylized-concept. High-resolution landscape PNG character sprite atlas for original narrative 2D game Ordre de Cendre. The reference is the canonical face and costume of Milo Traen (PN25), civilian shipboard nurse aboard La Veilleuse. Preserve his exact tousled dark curls, strong brow and narrow straight nose, lean weathered skin, faint scratches, scarf in faded russet, scuffed ivory high-collared medical coat, dark leather shoulder harness, scissors and two ampoules. Retain the subdued painterly realism, fibre and leather grain, consistent warm light from upper left. Exactly three isolated separate full-body views of this SAME man in three equal-width cells side by side on genuine transparent alpha, crisp game cutouts, thin air gaps between cells, complete heads, hands and soles, empty margins. Figure height and ground baseline consistent across all cells. Natural three-quarter view facing right for all. Left: quiet attentive watch, upright, arms relaxed, legs braced on deck, one hand resting at bag. Center: bent slightly forward at hips and knees inspecting and pulling taut the corner strap of a compact folded canvas berthing cot immediately in front of him, simple narrow vertical folded frame, his boots on ground visible; frame and his figure must fit fully together in center cell. Right: holding open worn small paper berth ledger in left hand and writing with graphite pencil in right hand, glancing down at the page with focused expression, standing. Same dark trousers and practical worn boots on all three, faces clearly Milo. Transparent asset only, no scene, no floor shadows, no floor, no background/gradients, no typography, no cell frames, no labels, no watermark."
+    },
+    {
+      "file": "sources/pn26.png",
+      "dimensions": [
+        2172,
+        724
+      ],
+      "sha256": "085ce94d129e208d394ac147e4e2763bfb5027658089640a97fbc7c5ea48572d",
+      "generator": "image_gen.imagegen",
+      "reference": {
+        "file": "../catalogue-peint/portraits-pn25.png",
+        "rect": [
+          543,
+          30,
+          454,
+          467
+        ],
+        "sha256": "8f9c55eb1a3e5facb295ef309fb339e93d1c251ef865f1fbde58604ec8dc1f61"
+      },
+      "prompt": "Use case: stylized-concept. Make a professional character-gesture sprite sheet on genuine transparency for the painterly military science-fiction side-view 2D game Ordre de Cendre. Single ultra-wide sheet, EXACTLY three complete human figures in a horizontal row of three equal cells, silent transparent gutters wide enough to crop. Each figure is the SAME original character Jun Otxoa. Attached portrait is definitive for facial identity, complexion, eyes, loose black hair tied in a bun, freckles, face proportions, heavy flat weathered steel and brass headphones, ochre shoulder tabs, black neck scarf, radio mic and cable across the weathered grey radio service jacket. Match portrait without idealizing. Complete the same practical uniform below waist: dark charcoal industrial work trousers, utilitarian lace boots. No weapon. Equal head and boot heights on common baseline, same scale, slight three-quarter right-facing side view, front/left lighting, anatomy and equipment consistent. Left cell listening attentively: fingertips press nearer headphone cup, head cocked, other hand lowers notebook. Middle cell fine-tuning the compact radio: attention lowered, a thumb and forefinger gently turn a tuning knob of their compact rugged receiver at chest level as the other hand supports it. Right cell transcribing fragments: head tilted down, pen writing on a small hardback notebook held up to the chest with the other hand, forearms visibly separated. Each cell must communicate its unique gesture. Dramatic restrained painted material detail, authentic original face, legible silhouettes at small game scale, full boots and bun in every panel. No furniture, floor or cast shadows, no glow, no lettering, no graphic elements; all background is zero alpha."
+    },
+    {
+      "file": "sources/mi16-candidats-registre.png",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "sha256": "7cc5f56ec3cb05dd6cce859fc3a4fc5529b2f91fac5f3b64e4da894269eb79ef",
+      "generator": "image_gen.imagegen",
+      "prompt": "Use case: stylized-concept. High-detail transparent PNG production character sprite sheet for Ordre de Cendre, MI16 Kharon evacuation quay, a gritty painterly side-view science-fiction game. The attached original anonymous dock worker is ONLY an artistic style reference for painterly finish, industrial working clothes, light direction, period and world. Design DISTINCT faces, garments, physiques, silhouettes. Painterly naturalistic people, credible anatomy, full boots to crown. Same scale and near-orthographic side elevation with very slight three-quarter turn towards right, steady warm illumination from upper left, desaturated work-worn garments. Empty zero-alpha backdrop and gaps, no floor or drop shadows, no letters, type, symbols in background, captions, dividing lines or decorations. No weapons. All wear practical clothing for an industrial foundry in chilly ash. A wide sheet of EXACTLY THREE full-body figures, one per equally wide column, generous clear gutters between them and transparent margin at every sheet edge. All three stand along a common baseline. LEFT: Mira Solde, woman forewoman in her late 40s, decisive upright posture, weathered brown skin, silver-black short curls, faded ochre quilted work vest with broad shoulders over a dark fitted work uniform, hard-cornered leather-bound register held against her hip, a single index finger holds its page open. MIDDLE: Tob, a child awaiting boarding on their own; short tousled dark hair and soft youthful freckled face, rust wool scarf, oversized faded cobalt coat, small cloth parcel held with two hands at the waist and ordinary scuffed shoes. Natural child proportions and only 63 percent of the height of the adults. RIGHT: Nad Ruel, station archivist, slim adult in a long charcoal station smock with faded teal sleeve bands, fine rimmed round spectacles, dark tightly cropped hair, one gloved hand holds a flat portfolio of archival slips with divider tabs at chest, other adjusts one slip. All individuals shown in full standing upright with room around heads and boots. Distinct clean poses, not a crowd.",
+      "reference": {
+        "file": "../quai-mi16/sources/chargements.png",
+        "rect": [
+          681,
+          530,
+          135,
+          455
+        ],
+        "sha256": "25b655a00a030f094e81cd217c9dd8b7515c90c9a8ab48905f15409a628cde7b",
+        "part": "debout",
+        "purpose": "Référence de style du personnel anonyme du quai de Kharon."
+      }
+    },
+    {
+      "file": "sources/mi16-candidats-quai.png",
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "sha256": "c69cdd7375ec6349d423c184a83ab9c63fe853948b4afa88b4c40aba70cf9a9c",
+      "generator": "image_gen.imagegen",
+      "prompt": "Use case: stylized-concept. High-detail transparent PNG production character sprite sheet for Ordre de Cendre, MI16 Kharon evacuation quay, a gritty painterly side-view science-fiction game. The attached original anonymous dock worker is ONLY an artistic style reference for painterly finish, industrial working clothes, light direction, period and world. Design DISTINCT faces, garments, physiques, silhouettes. Painterly naturalistic people, credible anatomy, full boots to crown. Same scale and near-orthographic side elevation with very slight three-quarter turn towards right, steady warm illumination from upper left, desaturated work-worn garments. Empty zero-alpha backdrop and gaps, no floor or drop shadows, no letters, type, symbols in background, captions, dividing lines or decorations. No weapons. All wear practical clothing for an industrial foundry in chilly ash. EXACTLY FOUR full-body adults in a strict evenly divided TWO column TWO row grid. One complete independent figure centered within each quadrant. Serious painted side-scroller NPCs. Matching human scale across cells, generous clear margins, no overlapping cells or crossing gutters. TOP LEFT: Père Ovin, elderly civilian man with dark grey curly hair and a short worn beard, medium-brown complexion, wiry folded shoulders, modest faded olive-wool long patched coat and plain boots, looks back over his shoulder waiting for his sister Kella, open palm signaling he will wait. TOP RIGHT: Sœur Kella, older station nurse with similar medium-brown complexion and greying curly hair tucked back beneath a pale linen scarf, practical indigo working clothes and a worn off-white apron, holds a compact medical kit in front with both hands, sturdy boots. They are siblings with a subtle facial resemblance, and remain separate. BOTTOM LEFT: Dara Morn, muscular short mechanic woman, dark complexion, shaved sides with coiled dark hair, rolled sleeves, heavy rust-coloured reinforced canvas boiler suit and boots, a single spanner held low by the handle, wiped rag at belt. BOTTOM RIGHT: Ivo Trent, watchful middle-aged station guard and informant, close-cropped greying hair, pale complexion, angular face, modest charcoal guard coat with faded slate-blue upper yoke, electric keyring at belt, cautiously shows a folded scrap of paper in his hand. Each face unique, relaxed readable gesture. Do not draw halos, liturgical robes, writing, armaments, levitating accessories or ground. Show everyone from crown to boot.",
+      "reference": {
+        "file": "../quai-mi16/sources/chargements.png",
+        "rect": [
+          681,
+          530,
+          135,
+          455
+        ],
+        "sha256": "25b655a00a030f094e81cd217c9dd8b7515c90c9a8ab48905f15409a628cde7b",
+        "part": "debout",
+        "purpose": "Référence de style du personnel anonyme du quai de Kharon."
+      }
+    }
+  ]
+}
