@@ -10,7 +10,7 @@
 <script>
 const sheets=JSON.parse(document.getElementById('catalogue-data').textContent), get=id=>document.getElementById(id);
 const plain=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
-const list=sheets.flatMap(s=>s.frames.map(f=>({s,f,query:plain([f.id,f.name,f.brief,s.category,s.id].join(' '))})));
+const list=sheets.flatMap(s=>s.frames.map(f=>({s,f,query:plain([f.id,f.name,f.brief,s.category].join(' '))})));
 for(const n of [...new Set(sheets.map(s=>s.category))].sort((a,b)=>a.localeCompare(b,'fr')))get('category').add(new Option(n,n));
 const ns='http://www.w3.org/2000/svg';let page=0;const perPage=30;
 function sprite({s,f}){
