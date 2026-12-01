@@ -23,8 +23,10 @@ import { drawPaintedNacreCivilian } from './painted-nacre-civilians.mjs';
 import { drawPaintedNacreTerrain, drawPaintedNacreSceneryPart, nacreGroundProp } from './painted-nacre-scenery.mjs';
 import { drawPaintedThyrTerrain, drawPaintedThyrSceneryPart, thyrGroundProp } from './painted-thyr-scenery.mjs';
 import { drawPaintedKharonTerrain, drawPaintedKharonSceneryPart, kharonGroundProp } from './painted-kharon-scenery.mjs';
-import { drawPaintedParticle } from './painted-particles.mjs';
+import { drawPaintedParticle, drawPaintedSmokePuff } from './painted-particles.mjs';
+import { drawPaintedProjectile } from './painted-projectiles.mjs';
 import { drawPaintedImpactParticle } from './painted-particle-impacts.mjs';
+import { drawPaintedFieldProp } from './painted-field-props.mjs';
 import { drawPaintedVesperIndustryPart, drawPaintedVesperIndustryMaintenance } from './painted-vesper-industry.mjs';
 import { drawPaintedMuzzleFlash, drawPaintedVentPuff } from './painted-walker-fx.mjs';
 import { drawPaintedNacreSitePart, drawPaintedNacreSiteGate, drawPaintedNacreSiteGateControl,
@@ -1178,7 +1180,10 @@ export class Renderer {
       for (let j = 0; j < 4; j++) {
         const phase = (t * 0.025 + j * 0.25 + hash(i * 3)) % 1;
         c.globalAlpha = (1 - phase) * 0.14;
-        circle(c, x + 103 + phase * 80, 535 - height - phase * 110, 9 + phase * 40, '#dfc69a');
+        const puffX = x + 103 + phase * 80, puffY = 535 - height - phase * 110, radius = 9 + phase * 40;
+        if (!drawPaintedSmokePuff(c, puffX, puffY, radius, phase, '#dfc69a', this.combatReducedMotion)) {
+          circle(c, puffX, puffY, radius, '#dfc69a');
+        }
       }
       c.globalAlpha = 1;
       if (!paintedWorkshop) for (let j = 0; j < 5; j++) { c.fillStyle = hash(i + j) > 0.4 ? '#d2ae7455' : '#243e41'; c.fillRect(x + 156 + j * 16, 513, 6, 3); }
@@ -1457,18 +1462,22 @@ export class Renderer {
     const c = this.ctx, ground = r.y + r.h / 2;
     c.save(); c.translate(r.x, ground);
     if (r.destroyed) {
-      poly(c, [[-43, 0], [-30, -16], [-13, -10], [2, -40], [15, -16], [38, -5], [46, 0]], '#35494a', '#90896e', 2);
-      line(c, -15, -14, 30, -55, '#5c6f65', 6); line(c, 30, -55, 39, -51, '#a58e62', 2);
+      if (!drawPaintedFieldProp(c, 'wreck')) {
+        poly(c, [[-43, 0], [-30, -16], [-13, -10], [2, -40], [15, -16], [38, -5], [46, 0]], '#35494a', '#90896e', 2);
+        line(c, -15, -14, 30, -55, '#5c6f65', 6); line(c, 30, -55, 39, -51, '#a58e62', 2);
+      }
       c.restore(); return;
     }
-    plate(c, [[-37, 0], [-27, -26], [28, -26], [39, 0]], '#89937d', '#314b4d');
-    plate(c, [[-23, -24], [-18, -126], [16, -126], [24, -24]], '#899b85', '#334f50');
-    c.fillStyle = '#213e44'; c.fillRect(-13, -95, 25, 51);
-    for (let i = 0; i < 5; i++) line(c, -8, -87 + i * 8, 7, -87 + i * 8, i === 0 ? '#d8a36a' : '#738d7a', 3);
-    circle(c, 0, -128, 20, '#415f5b', '#c8bd91', 2);
-    line(c, -12, -141, 17, -117, '#a4ad8a', 3); circle(c, 0, -128, 5, '#d4ad70');
-    line(c, 0, -146, 0, -172, '#485f5b', 3); circle(c, 0, -174, 3, '#f2bf78');
-    bolt(c, -17, -30); bolt(c, 17, -30);
+    if (!drawPaintedFieldProp(c, 'relay')) {
+      plate(c, [[-37, 0], [-27, -26], [28, -26], [39, 0]], '#89937d', '#314b4d');
+      plate(c, [[-23, -24], [-18, -126], [16, -126], [24, -24]], '#899b85', '#334f50');
+      c.fillStyle = '#213e44'; c.fillRect(-13, -95, 25, 51);
+      for (let i = 0; i < 5; i++) line(c, -8, -87 + i * 8, 7, -87 + i * 8, i === 0 ? '#d8a36a' : '#738d7a', 3);
+      circle(c, 0, -128, 20, '#415f5b', '#c8bd91', 2);
+      line(c, -12, -141, 17, -117, '#a4ad8a', 3); circle(c, 0, -128, 5, '#d4ad70');
+      line(c, 0, -146, 0, -172, '#485f5b', 3); circle(c, 0, -174, 3, '#f2bf78');
+      bolt(c, -17, -30); bolt(c, 17, -30);
+    }
     label(c, 'RELAIS', 0, -193, 11, '#e4bd84', 'center');
     c.fillStyle = '#1a3037'; c.fillRect(-27, -185, 54, 3); c.fillStyle = '#d9b077'; c.fillRect(-27, -185, 54 * r.hp / r.maxHp, 3);
     c.restore();
@@ -1479,9 +1488,11 @@ export class Renderer {
     if (!this.visible(e.x, 200)) return;
     const y = terrainAt(e.x, s.planetId);
     c.save(); c.translate(e.x, y);
-    plate(c, [[-27, 0], [-22, -69], [17, -69], [26, 0]], '#778b7a', '#2a484d');
-    plate(c, [[-27, -67], [-20, -83], [27, -76], [28, -45], [-27, -47]], '#80927c', '#3f605c');
-    poly(c, [[-19, -69], [18, -67], [18, -52], [-20, -54]], '#152e36', '#a6af8c', 1.5);
+    if (!drawPaintedFieldProp(c, 'terminal')) {
+      plate(c, [[-27, 0], [-22, -69], [17, -69], [26, 0]], '#778b7a', '#2a484d');
+      plate(c, [[-27, -67], [-20, -83], [27, -76], [28, -45], [-27, -47]], '#80927c', '#3f605c');
+      poly(c, [[-19, -69], [18, -67], [18, -52], [-20, -54]], '#152e36', '#a6af8c', 1.5);
+    }
     for (let i = 0; i < 3; i++) line(c, -14, -64 + i * 4, 8 + (i % 2) * 7, -63 + i * 4, e.collected ? '#9dc8b6' : '#e9bd79', 1.3);
     line(c, -12, -23, 12, -23, '#9ab09a', 2); circle(c, 15, -35, 2, '#dbb77d');
     glow(c, 0, -61, 70, e.collected ? '#8ad2bd12' : '#ecbd7628');
@@ -1501,9 +1512,11 @@ export class Renderer {
   drawSupply(item, t) {
     const c = this.ctx;
     c.save(); c.translate(item.x, item.y);
-    plate(c, [[-24, -15], [21, -15], [27, -7], [27, 18], [-24, 18]], '#85947d', '#3a5756');
-    c.fillStyle = '#c7baa0'; c.fillRect(-3, -10, 7, 22); c.fillRect(-11, -3, 23, 7);
-    line(c, -22, -10, -22, 14, '#3b5150', 2); line(c, 20, -10, 20, 14, '#3b5150', 2);
+    if (!drawPaintedFieldProp(c, 'supply')) {
+      plate(c, [[-24, -15], [21, -15], [27, -7], [27, 18], [-24, 18]], '#85947d', '#3a5756');
+      c.fillStyle = '#c7baa0'; c.fillRect(-3, -10, 7, 22); c.fillRect(-11, -3, 23, 7);
+      line(c, -22, -10, -22, 14, '#3b5150', 2); line(c, 20, -10, 20, 14, '#3b5150', 2);
+    }
     label(c, 'RAVITAILLEMENT', 0, -29, 9, '#bdd4b4', 'center');
     c.restore();
   }
@@ -2047,14 +2060,25 @@ export class Renderer {
       const friendly = p.team === 'player';
       if (p.type === 'rocket') {
         for (let i = 0; i < p.trail.length; i++) {
-          c.globalAlpha = i / p.trail.length * 0.35; circle(c, p.trail[i].x, p.trail[i].y, 3 + (p.trail.length - i) * 0.7, '#c0bba2');
+          const point = p.trail[i], age = 1 - i / p.trail.length;
+          const radius = 3 + (p.trail.length - i) * 0.7;
+          c.globalAlpha = i / p.trail.length * 0.35;
+          if (!drawPaintedSmokePuff(c, point.x, point.y, radius, age, '#c0bba2', this.combatReducedMotion)) {
+            circle(c, point.x, point.y, radius, '#c0bba2');
+          }
         }
         c.globalAlpha = 1; glow(c, p.x, p.y, 17, '#ffcb8055');
-        line(c, p.x - p.vx * 0.014, p.y - p.vy * 0.014, p.x, p.y, friendly ? '#ffdb9a' : '#f39a6e', 4);
+        this.drawShotSegment('rocket', p.x - p.vx * 0.014, p.y - p.vy * 0.014, p.x, p.y, friendly ? '#ffdb9a' : '#f39a6e', 4);
       } else {
-        line(c, p.prevX, p.prevY, p.x, p.y, friendly ? '#fbd68e' : '#eb9b75', friendly ? 2.5 : 2);
-        line(c, p.x - p.vx * 0.025, p.y - p.vy * 0.025, p.x, p.y, friendly ? '#f6c87944' : '#d9896844', 3);
+        this.drawShotSegment('bullet', p.prevX, p.prevY, p.x, p.y, friendly ? '#fbd68e' : '#eb9b75', friendly ? 2.5 : 2);
+        this.drawShotSegment('bullet', p.x - p.vx * 0.025, p.y - p.vy * 0.025, p.x, p.y, friendly ? '#f6c87944' : '#d9896844', 3);
       }
+    }
+  }
+
+  drawShotSegment(type, x1, y1, x2, y2, color, width) {
+    if (!drawPaintedProjectile(this.ctx, type, x1, y1, x2, y2, color, width)) {
+      line(this.ctx, x1, y1, x2, y2, color, width);
     }
   }
 
@@ -2076,6 +2100,7 @@ export class Renderer {
     if (s.planetId === 'PL03') {
       for (let i = Math.floor(this.cameraX / 460) - 1; i < (this.cameraX + W) / 460 + 1; i++) {
         const x = i * 460 + hash(i) * 120, y = terrainAt(x, s.planetId) + 50;
+        if (drawPaintedThyrSceneryPart(c, { part: 'ground-fern', x, y, width: 122, height: 70, tint: '#254a39' })) continue;
         for (let j = 0; j < 7; j++) {
           const a = -Math.PI + j / 6 * Math.PI;
           const tipX = x + Math.cos(a) * 61, tipY = y + Math.sin(a) * 70;

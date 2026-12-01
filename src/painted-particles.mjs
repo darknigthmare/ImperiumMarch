@@ -1,6 +1,7 @@
 /** Painted smoke and dust for existing particles only. Simulation owns every
  * position, size, lifetime and emission. The caller retains its historical alpha.
  */
+import { tintedSprite } from './painted-tint.mjs';
 import { PAINTED_PARTICLES_LAYOUT } from './painted-particles-layout.mjs';
 
 export const PAINTED_PARTICLES_URLS = Object.freeze({
@@ -81,5 +82,26 @@ export function drawPaintedParticle(ctx, particle, { reducedMotion = false } = {
     return true;
   } catch {
     images.delete(detail.atlas); statuses.set(detail.atlas, { state: 'failed' }); return false;
+  } finally { ctx.restore(); }
+}
+
+// Existing circular effects with their own color, radius and phase. Positions and
+// lifetime are supplied by the caller without constructing simulation particles.
+export function drawPaintedSmokePuff(ctx, x, y, radius, phase, color, reducedMotion = false) {
+  const image = images.get('smoke');
+  if (!image || !finite([x, y, radius, phase]) || radius <= 0) return false;
+  const step = reducedMotion ? 0 : Math.max(0, Math.min(5, Math.floor(phase * 6)));
+  const frame = PAINTED_PARTICLES_LAYOUT.smoke.frames['age-' + step];
+  ctx.save();
+  try {
+    const texture = tintedSprite(ctx, image, frame.source, color);
+    if (!texture) return false;
+    ctx.translate(x, y);
+    ctx.scale(radius, radius);
+    ctx.beginPath(); ctx.arc(0, 0, 1, 0, Math.PI * 2); ctx.clip();
+    ctx.drawImage(texture, ...frame.target);
+    return true;
+  } catch {
+    return false;
   } finally { ctx.restore(); }
 }
