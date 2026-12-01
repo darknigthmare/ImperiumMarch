@@ -8,6 +8,8 @@ from pathlib import Path
 from PIL import Image, ImageChops, ImageDraw
 from mission_sprite_preview import write_preview
 from meridien_transitions import export_transitions
+from sereis_probe import build_probe
+from sereis_archive import build_archive
 
 ROOT = Path(__file__).resolve().parents[1]
 ART = ROOT / "assets" / "production"
@@ -124,6 +126,9 @@ def main():
     for mid, key, name, ys, xs, baseline, states in SEREIS:
         early_items.append(export_item(early, (mid, key, name, states), mid.lower()+".png",
                                        ys, xs, baseline, {}, missions))
+    early_by_id = {item["id"]: item for item in early_items}
+    build_probe(early, early_by_id["sonde"])
+    build_archive(early, early_by_id["archive"])
     finish(early, "Sereis · équipement de MI17 et MI18", early_items)
     sheets = json.loads((late / "sources/planches.json").read_text(encoding="utf-8"))
     masks = json.loads((late / "sources/detourages.json").read_text(encoding="utf-8"))
