@@ -1,0 +1,1601 @@
+{
+  "schema": 1,
+  "clips": [
+    {
+      "id": "AR02",
+      "clipId": "ar02",
+      "name": "Jumelées Aiguille",
+      "action": "Rafale double",
+      "placement": "left",
+      "file": "ar02.png",
+      "sha256": "19dbd0a5d4a901a1884cfad713c95ec3b25f68326a925b2f8a776376975c2545",
+      "fps": 15,
+      "frames": [
+        {
+          "rect": [
+            0,
+            0,
+            512,
+            512
+          ],
+          "anchor": [
+            17,
+            260
+          ]
+        },
+        {
+          "rect": [
+            512,
+            0,
+            512,
+            512
+          ],
+          "anchor": [
+            9,
+            266
+          ]
+        },
+        {
+          "rect": [
+            1024,
+            0,
+            512,
+            512
+          ],
+          "anchor": [
+            9,
+            264
+          ]
+        },
+        {
+          "rect": [
+            0,
+            512,
+            512,
+            512
+          ],
+          "anchor": [
+            0,
+            268
+          ]
+        },
+        {
+          "rect": [
+            512,
+            512,
+            512,
+            512
+          ],
+          "anchor": [
+            0,
+            260
+          ]
+        },
+        {
+          "rect": [
+            1024,
+            512,
+            512,
+            512
+          ],
+          "anchor": [
+            0,
+            254
+          ]
+        }
+      ]
+    },
+    {
+      "id": "AR03",
+      "clipId": "ar03",
+      "name": "Brèche 90",
+      "action": "Impact de brèche",
+      "placement": "ground",
+      "file": "ar03.png",
+      "sha256": "4a94a68d78a27bfdbc338e00e14611038895fe8b278e1dab4529d71eebef9293",
+      "fps": 11,
+      "frames": [
+        {
+          "rect": [
+            0,
+            0,
+            512,
+            512
+          ],
+          "anchor": [
+            270,
+            394
+          ]
+        },
+        {
+          "rect": [
+            512,
+            0,
+            512,
+            512
+          ],
+          "anchor": [
+            254,
+            400
+          ]
+        },
+        {
+          "rect": [
+            1024,
+            0,
+            512,
+            512
+          ],
+          "anchor": [
+            252,
+            420
+          ]
+        },
+        {
+          "rect": [
+            0,
+            512,
+            512,
+            512
+          ],
+          "anchor": [
+            266,
+            436
+          ]
+        },
+        {
+          "rect": [
+            512,
+            512,
+            512,
+            512
+          ],
+          "anchor": [
+            246,
+            430
+          ]
+        },
+        {
+          "rect": [
+            1024,
+            512,
+            512,
+            512
+          ],
+          "anchor": [
+            274,
+            426
+          ]
+        }
+      ]
+    },
+    {
+      "id": "AR04",
+      "clipId": "ar04",
+      "name": "Rail Vitrail",
+      "action": "Trait du rail",
+      "placement": "left",
+      "file": "ar04.png",
+      "sha256": "d3fa626692af8907b782657b91f9bab7c1e51b98b70e433fe44eb155a00ebab6",
+      "fps": 14,
+      "frames": [
+        {
+          "rect": [
+            0,
+            0,
+            512,
+            512
+          ],
+          "anchor": [
+            58,
+            268
+          ]
+        },
+        {
+          "rect": [
+            512,
+            0,
+            512,
+            512
+          ],
+          "anchor": [
+            49,
+            268
+          ]
+        },
+        {
+          "rect": [
+            1024,
+            0,
+            512,
+            512
+          ],
+          "anchor": [
+            45,
+            268
+          ]
+        },
+        {
+          "rect": [
+            0,
+            512,
+            512,
+            512
+          ],
+          "anchor": [
+            43,
+            254
+          ]
+        },
+        {
+          "rect": [
+            512,
+            512,
+            512,
+            512
+          ],
+          "anchor": [
+            49,
+            250
+          ]
+        },
+        {
+          "rect": [
+            1024,
+            512,
+            512,
+            512
+          ],
+          "anchor": [
+            50,
+            247
+          ]
+        }
+      ]
+    },
+    {
+      "id": "AR05",
+      "clipId": "ar05",
+      "name": "Fléchettes Veille",
+      "action": "Éventail de fléchettes",
+      "placement": "left",
+      "file": "ar05.png",
+      "sha256": "2619cafdcba2541616a0cdfb7b756a250d895dc17875dda2d3b3c629595bfc8c",
+      "fps": 13,
+      "frames": [
+        {
+          "rect": [
+            0,
+            0,
+            512,
+            512
+          ],
+          "anchor": [
+            73,
+            256
+          ]
+        },
+        {
+          "rect": [
+            512,
+            0,
+            512,
+            512
+          ],
+          "anchor": [
+            71,
+            254
+          ]
+        },
+        {
+          "rect": [
+            1024,
+            0,
+            512,
+            512
+          ],
+          "anchor": [
+            70,
+            251
+          ]
+        },
+        {
+          "rect": [
+            0,
+            512,
+            512,
+            512
+          ],
+          "anchor": [
+            67,
+            248
+          ]
+        },
+        {
+          "rect": [
+            512,
+            512,
+            512,
+            512
+          ],
+          "anchor": [
+            57,
+            248
+          ]
+        },
+        {
+          "rect": [
+            1024,
+            512,
+            512,
+            512
+          ],
+          "anchor": [
+            57,
+            244
+          ]
+        }
+      ]
+    },
+    {
+      "id": "AR06",
+      "clipId": "ar06",
+      "name": "Arc Orage",
+      "action": "Arc de neutralisation",
+      "placement": "left",
+      "file": "ar06.png",
+      "sha256": "ae08dd00c31d1d87c6bc83cba334a0e4317a7da70e663d35ae8036cfc953d0b0",
+      "fps": 13,
+      "frames": [
+        {
+          "rect": [
+            0,
+            0,
+            512,
+            512
+          ],
+          "anchor": [
+            55,
+            269
+          ]
+        },
+        {
+          "rect": [
+            512,
+            0,
+            512,
+            512
+          ],
+          "anchor": [
+            61,
+            240
+          ]
+        },
+        {
+          "rect": [
+            1024,
+            0,
+            512,
+            512
+          ],
+          "anchor": [
+            60,
+            234
+          ]
+        },
+        {
+          "rect": [
+            0,
+            512,
+            512,
+            512
+          ],
+          "anchor": [
+            55,
+            232
+          ]
+        },
+        {
+          "rect": [
+            512,
+            512,
+            512,
+            512
+          ],
+          "anchor": [
+            57,
+            236
+          ]
+        },
+        {
+          "rect": [
+            1024,
+            512,
+            512,
+            512
+          ],
+          "anchor": [
+            65,
+            242
+          ]
+        }
+      ]
+    },
+    {
+      "id": "AR07",
+      "clipId": "ar07",
+      "name": "Lance-fumée Écran",
+      "action": "Écran de fumée",
+      "placement": "ground",
+      "file": "ar07.png",
+      "sha256": "636ca6933947954f8e37802c02671130d9ec426b3e549284fc07923ef56ddf86",
+      "fps": 8,
+      "frames": [
+        {
+          "rect": [
+            0,
+            0,
+            512,
+            512
+          ],
+          "anchor": [
+            242,
+            477
+          ]
+        },
+        {
+          "rect": [
+            512,
+            0,
+            512,
+            512
+          ],
+          "anchor": [
+            246,
+            476
+          ]
+        },
+        {
+          "rect": [
+            1024,
+            0,
+            512,
+            512
+          ],
+          "anchor": [
+            238,
+            476
+          ]
+        },
+        {
+          "rect": [
+            0,
+            512,
+            512,
+            512
+          ],
+          "anchor": [
+            258,
+            455
+          ]
+        },
+        {
+          "rect": [
+            512,
+            512,
+            512,
+            512
+          ],
+          "anchor": [
+            260,
+            456
+          ]
+        },
+        {
+          "rect": [
+            1024,
+            512,
+            512,
+            512
+          ],
+          "anchor": [
+            252,
+            454
+          ]
+        }
+      ]
+    },
+    {
+      "id": "AR08",
+      "clipId": "ar08",
+      "name": "Torpille de rive",
+      "action": "Impact à la surface",
+      "placement": "ground",
+      "file": "ar08.png",
+      "sha256": "d8932a69ff0a16b273e4de54eeba32a3916609b51132b94337f4f5d6f8f6f2f9",
+      "fps": 11,
+      "frames": [
+        {
+          "rect": [
+            0,
+            0,
+            512,
+            512
+          ],
+          "anchor": [
+            254,
+            408
+          ]
+        },
+        {
+          "rect": [
+            512,
+            0,
+            512,
+            512
+          ],
+          "anchor": [
+            238,
+            409
+          ]
+        },
+        {
+          "rect": [
+            1024,
+            0,
+            512,
+            512
+          ],
+          "anchor": [
+            248,
+            408
+          ]
+        },
+        {
+          "rect": [
+            0,
+            512,
+            512,
+            512
+          ],
+          "anchor": [
+            264,
+            410
+          ]
+        },
+        {
+          "rect": [
+            512,
+            512,
+            512,
+            512
+          ],
+          "anchor": [
+            242,
+            410
+          ]
+        },
+        {
+          "rect": [
+            1024,
+            512,
+            512,
+            512
+          ],
+          "anchor": [
+            242,
+            408
+          ]
+        }
+      ]
+    },
+    {
+      "id": "AR09",
+      "clipId": "ar09",
+      "name": "Mortier Couronne",
+      "action": "Obus fumigène",
+      "placement": "ground",
+      "file": "ar09.png",
+      "sha256": "9598b310a82f6d4c59525085860ea8fe54c1c1b832cb6493d92b602f8862ac13",
+      "fps": 8,
+      "frames": [
+        {
+          "rect": [
+            0,
+            0,
+            512,
+            512
+          ],
+          "anchor": [
+            260,
+            475
+          ]
+        },
+        {
+          "rect": [
+            512,
+            0,
+            512,
+            512
+          ],
+          "anchor": [
+            255,
+            475
+          ]
+        },
+        {
+          "rect": [
+            1024,
+            0,
+            512,
+            512
+          ],
+          "anchor": [
+            262,
+            475
+          ]
+        },
+        {
+          "rect": [
+            0,
+            512,
+            512,
+            512
+          ],
+          "anchor": [
+            260,
+            476
+          ]
+        },
+        {
+          "rect": [
+            512,
+            512,
+            512,
+            512
+          ],
+          "anchor": [
+            252,
+            476
+          ]
+        },
+        {
+          "rect": [
+            1024,
+            512,
+            512,
+            512
+          ],
+          "anchor": [
+            259,
+            477
+          ]
+        }
+      ]
+    },
+    {
+      "id": "AR09",
+      "clipId": "ar09-explosif",
+      "name": "Mortier Couronne",
+      "action": "Charge explosive",
+      "placement": "ground",
+      "file": "ar09-explosif.png",
+      "sha256": "e6cadc092120b95fe7526c8d07b3c8b0eef83c7aaceb04886bc67fc5c8ad2cf2",
+      "fps": 11,
+      "frames": [
+        {
+          "rect": [
+            0,
+            0,
+            512,
+            512
+          ],
+          "anchor": [
+            260,
+            428
+          ]
+        },
+        {
+          "rect": [
+            512,
+            0,
+            512,
+            512
+          ],
+          "anchor": [
+            252,
+            424
+          ]
+        },
+        {
+          "rect": [
+            1024,
+            0,
+            512,
+            512
+          ],
+          "anchor": [
+            247,
+            424
+          ]
+        },
+        {
+          "rect": [
+            0,
+            512,
+            512,
+            512
+          ],
+          "anchor": [
+            267,
+            415
+          ]
+        },
+        {
+          "rect": [
+            512,
+            512,
+            512,
+            512
+          ],
+          "anchor": [
+            251,
+            415
+          ]
+        },
+        {
+          "rect": [
+            1024,
+            512,
+            512,
+            512
+          ],
+          "anchor": [
+            248,
+            414
+          ]
+        }
+      ]
+    },
+    {
+      "id": "AR10",
+      "clipId": "ar10",
+      "name": "Cisaille d’appui",
+      "action": "Fermeture des mâchoires",
+      "placement": "left",
+      "file": "ar10.png",
+      "sha256": "33baa7c0c8457313d584e74629b6c271eb4fb71ae950e4711fdd0d8db1f04092",
+      "fps": 8,
+      "frames": [
+        {
+          "rect": [
+            0,
+            0,
+            512,
+            512
+          ],
+          "anchor": [
+            14,
+            263
+          ]
+        },
+        {
+          "rect": [
+            512,
+            0,
+            512,
+            512
+          ],
+          "anchor": [
+            10,
+            270
+          ]
+        },
+        {
+          "rect": [
+            1024,
+            0,
+            512,
+            512
+          ],
+          "anchor": [
+            8,
+            266
+          ]
+        },
+        {
+          "rect": [
+            0,
+            512,
+            512,
+            512
+          ],
+          "anchor": [
+            14,
+            266
+          ]
+        },
+        {
+          "rect": [
+            512,
+            512,
+            512,
+            512
+          ],
+          "anchor": [
+            11,
+            268
+          ]
+        },
+        {
+          "rect": [
+            1024,
+            512,
+            512,
+            512
+          ],
+          "anchor": [
+            9,
+            262
+          ]
+        }
+      ]
+    },
+    {
+      "id": "AR11",
+      "clipId": "ar11",
+      "name": "Longue-portée Estran",
+      "action": "Impact lointain",
+      "placement": "ground",
+      "file": "ar11.png",
+      "sha256": "33dbcb810627e6c3c3bbfca94a89884b0d60ed41ff92dd6a6e0a9035bcde7ba7",
+      "fps": 9,
+      "frames": [
+        {
+          "rect": [
+            0,
+            0,
+            512,
+            512
+          ],
+          "anchor": [
+            202,
+            435
+          ]
+        },
+        {
+          "rect": [
+            512,
+            0,
+            512,
+            512
+          ],
+          "anchor": [
+            221,
+            434
+          ]
+        },
+        {
+          "rect": [
+            1024,
+            0,
+            512,
+            512
+          ],
+          "anchor": [
+            240,
+            432
+          ]
+        },
+        {
+          "rect": [
+            0,
+            512,
+            512,
+            512
+          ],
+          "anchor": [
+            262,
+            415
+          ]
+        },
+        {
+          "rect": [
+            512,
+            512,
+            512,
+            512
+          ],
+          "anchor": [
+            254,
+            420
+          ]
+        },
+        {
+          "rect": [
+            1024,
+            512,
+            512,
+            512
+          ],
+          "anchor": [
+            236,
+            418
+          ]
+        }
+      ]
+    },
+    {
+      "id": "AR12",
+      "clipId": "ar12",
+      "name": "Grenadier Dalle",
+      "action": "Charge de souffle",
+      "placement": "ground",
+      "file": "ar12.png",
+      "sha256": "e7771f49f98b1e19259075ac020378ef5226a85b4af30efa86fc4013cebec465",
+      "fps": 12,
+      "frames": [
+        {
+          "rect": [
+            0,
+            0,
+            512,
+            512
+          ],
+          "anchor": [
+            276,
+            435
+          ]
+        },
+        {
+          "rect": [
+            512,
+            0,
+            512,
+            512
+          ],
+          "anchor": [
+            250,
+            435
+          ]
+        },
+        {
+          "rect": [
+            1024,
+            0,
+            512,
+            512
+          ],
+          "anchor": [
+            232,
+            438
+          ]
+        },
+        {
+          "rect": [
+            0,
+            512,
+            512,
+            512
+          ],
+          "anchor": [
+            272,
+            317
+          ]
+        },
+        {
+          "rect": [
+            512,
+            512,
+            512,
+            512
+          ],
+          "anchor": [
+            256,
+            317
+          ]
+        },
+        {
+          "rect": [
+            1024,
+            512,
+            512,
+            512
+          ],
+          "anchor": [
+            247,
+            318
+          ]
+        }
+      ]
+    },
+    {
+      "id": "AR12",
+      "clipId": "ar12-neutralisant",
+      "name": "Grenadier Dalle",
+      "action": "Charge neutralisante",
+      "placement": "ground",
+      "file": "ar12-neutralisant.png",
+      "sha256": "1314b6f9f951d1f8cf2a68681c801a244bef67d57aead2a95044314f7a63f844",
+      "fps": 11,
+      "frames": [
+        {
+          "rect": [
+            0,
+            0,
+            512,
+            512
+          ],
+          "anchor": [
+            259,
+            418
+          ]
+        },
+        {
+          "rect": [
+            512,
+            0,
+            512,
+            512
+          ],
+          "anchor": [
+            260,
+            421
+          ]
+        },
+        {
+          "rect": [
+            1024,
+            0,
+            512,
+            512
+          ],
+          "anchor": [
+            260,
+            422
+          ]
+        },
+        {
+          "rect": [
+            0,
+            512,
+            512,
+            512
+          ],
+          "anchor": [
+            258,
+            418
+          ]
+        },
+        {
+          "rect": [
+            512,
+            512,
+            512,
+            512
+          ],
+          "anchor": [
+            258,
+            411
+          ]
+        },
+        {
+          "rect": [
+            1024,
+            512,
+            512,
+            512
+          ],
+          "anchor": [
+            252,
+            389
+          ]
+        }
+      ]
+    },
+    {
+      "id": "AR13",
+      "clipId": "ar13",
+      "name": "Émetteur Sourde",
+      "action": "Onde de brouillage",
+      "placement": "top",
+      "file": "ar13.png",
+      "sha256": "9bdc4679f99f8537c94e213568d75b723d728440101cd5633562d953a04812fb",
+      "fps": 9,
+      "frames": [
+        {
+          "rect": [
+            0,
+            0,
+            512,
+            512
+          ],
+          "anchor": [
+            258,
+            114
+          ]
+        },
+        {
+          "rect": [
+            512,
+            0,
+            512,
+            512
+          ],
+          "anchor": [
+            258,
+            114
+          ]
+        },
+        {
+          "rect": [
+            1024,
+            0,
+            512,
+            512
+          ],
+          "anchor": [
+            254,
+            114
+          ]
+        },
+        {
+          "rect": [
+            0,
+            512,
+            512,
+            512
+          ],
+          "anchor": [
+            262,
+            113
+          ]
+        },
+        {
+          "rect": [
+            512,
+            512,
+            512,
+            512
+          ],
+          "anchor": [
+            256,
+            114
+          ]
+        },
+        {
+          "rect": [
+            1024,
+            512,
+            512,
+            512
+          ],
+          "anchor": [
+            250,
+            114
+          ]
+        }
+      ]
+    },
+    {
+      "id": "AR14",
+      "clipId": "ar14",
+      "name": "Lance-harpon Ligne",
+      "action": "Déroulement du harpon",
+      "placement": "left",
+      "file": "ar14.png",
+      "sha256": "044f224480050fa5a1d5cd708865e9a60d018a8e1c82990b592bd320707b9990",
+      "fps": 10,
+      "frames": [
+        {
+          "rect": [
+            0,
+            0,
+            512,
+            512
+          ],
+          "anchor": [
+            15,
+            255
+          ]
+        },
+        {
+          "rect": [
+            512,
+            0,
+            512,
+            512
+          ],
+          "anchor": [
+            14,
+            254
+          ]
+        },
+        {
+          "rect": [
+            1024,
+            0,
+            512,
+            512
+          ],
+          "anchor": [
+            16,
+            252
+          ]
+        },
+        {
+          "rect": [
+            0,
+            512,
+            512,
+            512
+          ],
+          "anchor": [
+            15,
+            252
+          ]
+        },
+        {
+          "rect": [
+            512,
+            512,
+            512,
+            512
+          ],
+          "anchor": [
+            15,
+            251
+          ]
+        },
+        {
+          "rect": [
+            1024,
+            512,
+            512,
+            512
+          ],
+          "anchor": [
+            16,
+            252
+          ]
+        }
+      ]
+    },
+    {
+      "id": "AR15",
+      "clipId": "ar15",
+      "name": "Projecteur Lumen",
+      "action": "Montée du faisceau",
+      "placement": "left",
+      "file": "ar15.png",
+      "sha256": "5b1a2dbdc92d6c9f0e22c15e9b835d9764101605efabecd0fdf7bf3457592cea",
+      "fps": 12,
+      "frames": [
+        {
+          "rect": [
+            0,
+            0,
+            512,
+            512
+          ],
+          "anchor": [
+            51,
+            264
+          ]
+        },
+        {
+          "rect": [
+            512,
+            0,
+            512,
+            512
+          ],
+          "anchor": [
+            44,
+            264
+          ]
+        },
+        {
+          "rect": [
+            1024,
+            0,
+            512,
+            512
+          ],
+          "anchor": [
+            38,
+            262
+          ]
+        },
+        {
+          "rect": [
+            0,
+            512,
+            512,
+            512
+          ],
+          "anchor": [
+            49,
+            261
+          ]
+        },
+        {
+          "rect": [
+            512,
+            512,
+            512,
+            512
+          ],
+          "anchor": [
+            45,
+            261
+          ]
+        },
+        {
+          "rect": [
+            1024,
+            512,
+            512,
+            512
+          ],
+          "anchor": [
+            39,
+            261
+          ]
+        }
+      ]
+    },
+    {
+      "id": "AR16",
+      "clipId": "ar16",
+      "name": "Bouclier mobile Voûte",
+      "action": "Déploiement de la plaque",
+      "placement": "ground",
+      "file": "ar16.png",
+      "sha256": "dbd013e19543666ae49ea05b31474975376370584da93485200f9bd749add3f0",
+      "fps": 7,
+      "frames": [
+        {
+          "rect": [
+            0,
+            0,
+            512,
+            512
+          ],
+          "anchor": [
+            256,
+            466
+          ]
+        },
+        {
+          "rect": [
+            512,
+            0,
+            512,
+            512
+          ],
+          "anchor": [
+            254,
+            465
+          ]
+        },
+        {
+          "rect": [
+            1024,
+            0,
+            512,
+            512
+          ],
+          "anchor": [
+            252,
+            465
+          ]
+        },
+        {
+          "rect": [
+            0,
+            512,
+            512,
+            512
+          ],
+          "anchor": [
+            252,
+            465
+          ]
+        },
+        {
+          "rect": [
+            512,
+            512,
+            512,
+            512
+          ],
+          "anchor": [
+            252,
+            466
+          ]
+        },
+        {
+          "rect": [
+            1024,
+            512,
+            512,
+            512
+          ],
+          "anchor": [
+            252,
+            466
+          ]
+        }
+      ]
+    },
+    {
+      "id": "AR17",
+      "clipId": "ar17",
+      "name": "Sonde Défriche",
+      "action": "Contact de la sonde",
+      "placement": "center",
+      "file": "ar17.png",
+      "sha256": "6a04eebd7ee76eb69e2894378866e457bb3ea7230486b3459405594904c092dd",
+      "fps": 11,
+      "frames": [
+        {
+          "rect": [
+            0,
+            0,
+            512,
+            512
+          ],
+          "anchor": [
+            248,
+            268
+          ]
+        },
+        {
+          "rect": [
+            512,
+            0,
+            512,
+            512
+          ],
+          "anchor": [
+            247,
+            268
+          ]
+        },
+        {
+          "rect": [
+            1024,
+            0,
+            512,
+            512
+          ],
+          "anchor": [
+            253,
+            268
+          ]
+        },
+        {
+          "rect": [
+            0,
+            512,
+            512,
+            512
+          ],
+          "anchor": [
+            274,
+            268
+          ]
+        },
+        {
+          "rect": [
+            512,
+            512,
+            512,
+            512
+          ],
+          "anchor": [
+            272,
+            268
+          ]
+        },
+        {
+          "rect": [
+            1024,
+            512,
+            512,
+            512
+          ],
+          "anchor": [
+            258,
+            268
+          ]
+        }
+      ]
+    },
+    {
+      "id": "AR18",
+      "clipId": "ar18",
+      "name": "Lance-câble Secours",
+      "action": "Stabilisation de la nacelle",
+      "placement": "top",
+      "file": "ar18.png",
+      "sha256": "7d066f0ef783c3b0463381a49bcb39cab70b86587b39205294886f2a6ffc8c0b",
+      "fps": 7,
+      "frames": [
+        {
+          "rect": [
+            0,
+            0,
+            512,
+            512
+          ],
+          "anchor": [
+            252,
+            3
+          ]
+        },
+        {
+          "rect": [
+            512,
+            0,
+            512,
+            512
+          ],
+          "anchor": [
+            252,
+            2
+          ]
+        },
+        {
+          "rect": [
+            1024,
+            0,
+            512,
+            512
+          ],
+          "anchor": [
+            256,
+            2
+          ]
+        },
+        {
+          "rect": [
+            0,
+            512,
+            512,
+            512
+          ],
+          "anchor": [
+            256,
+            2
+          ]
+        },
+        {
+          "rect": [
+            512,
+            512,
+            512,
+            512
+          ],
+          "anchor": [
+            256,
+            2
+          ]
+        },
+        {
+          "rect": [
+            1024,
+            512,
+            512,
+            512
+          ],
+          "anchor": [
+            255,
+            2
+          ]
+        }
+      ]
+    }
+  ]
+}
