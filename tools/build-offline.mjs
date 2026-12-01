@@ -3,7 +3,7 @@ import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { resolve, dirname, relative, extname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const dataURL = file => `data:${({ '.png': 'image/png', '.svg': 'image/svg+xml' })[extname(file)]};base64,${readFileSync(file).toString('base64')}`;
+const dataURL = file => `data:${({ '.png': 'image/png', '.webp': 'image/webp', '.svg': 'image/svg+xml' })[extname(file)]};base64,${readFileSync(file).toString('base64')}`;
 const emitted = new Set(), modules = [];
 function bundle(file) {
   const id = relative(root, file).replaceAll('\\', '/');

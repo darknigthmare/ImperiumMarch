@@ -3,6 +3,7 @@ import { terrainAt, foundrySurfaceAt } from './simulation.mjs';
 import { drawFoundryAsset } from './foundry-assets.mjs';
 import { drawPaintedIndustrialCarrier, drawPaintedIndustrialCargo } from './painted-transport.mjs';
 import { drawPaintedFoundrySiteAsset, drawPaintedFoundryDeck, drawPaintedFoundrySteamOutlet } from './painted-foundry-sites.mjs';
+import { drawPaintedFoundrySteam } from './painted-foundry-steam.mjs';
 const drawSiteAsset = (ctx, options) => {
   if (!drawPaintedFoundrySiteAsset(ctx, options)) drawFoundryAsset(ctx, options);
 };
@@ -68,9 +69,12 @@ export function drawFoundrySite(renderer, s, t = s.elapsed) {
         // Labels and solid hazard bounds remain visible with reduced motion.
         const active = steam.phase === 'jet', height = active ? 196 : 45;
         c.fillStyle = active ? '#c5d1c22b' : '#e9b96625'; c.fillRect(steam.x - 135, y - height, 270, height);
-        for (let j = 0; j < 7; j++) {
-          const x = steam.x - 40 + j * 13;
-          line(c, x, y - 10, x + (j - 3) * 16, y - height + (renderer.options?.reducedMotion ? 0 : Math.sin(t * 8 + j) * 8), active ? '#d4d8c6a6' : '#c3b88b77', active ? 4 : 2);
+        const reducedMotion = renderer.combatReducedMotion || renderer.options?.reducedMotion;
+        if (!drawPaintedFoundrySteam(c, steam.phase, steam.x, y, reducedMotion ? 0 : t)) {
+          for (let j = 0; j < 7; j++) {
+            const x = steam.x - 40 + j * 13;
+            line(c, x, y - 10, x + (j - 3) * 16, y - height + (renderer.options?.reducedMotion ? 0 : Math.sin(t * 8 + j) * 8), active ? '#d4d8c6a6' : '#c3b88b77', active ? 4 : 2);
+          }
         }
         label(c, active ? 'JET DE VAPEUR · ZONE CHAUDE' : 'AVERTISSEMENT · VAPEUR IMMINENTE', steam.x, y - height - 15, 10, active ? '#f1c886' : '#e2b66c');
       }

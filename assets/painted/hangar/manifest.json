@@ -1,0 +1,54 @@
+{
+  "schema": 1,
+  "title": "Baie de maintenance 07",
+  "generator": "image_gen.imagegen",
+  "runtime": "src/painted-hangar.mjs",
+  "backdrops": 1,
+  "propSprites": 3,
+  "files": [
+    {
+      "key": "bay",
+      "path": "assets/painted/hangar/bay.png",
+      "dimensions": [
+        1774,
+        887
+      ],
+      "mode": "RGB",
+      "gitBlob": "4243a4e08b9ddc3c5fdab4f06ab04544e68c1a99",
+      "bytes": 2062649
+    },
+    {
+      "key": "chest",
+      "path": "assets/painted/hangar/chest.png",
+      "dimensions": [
+        2172,
+        724
+      ],
+      "mode": "RGBA",
+      "gitBlob": "a58bcc0e6a3a0bd22bf922672778a8899e563642",
+      "bytes": 1661877
+    },
+    {
+      "key": "stand",
+      "path": "assets/painted/hangar/stand.png",
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "gitBlob": "7bc25db58ce710586389ea603629af31bc9ad759",
+      "bytes": 1783551
+    },
+    {
+      "key": "crew",
+      "path": "assets/painted/hangar/crew.png",
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "gitBlob": "4eacef0c3cea890c30a07dc7af8ded20a00a9ad3",
+      "bytes": 1494688
+    }
+  ]
+}

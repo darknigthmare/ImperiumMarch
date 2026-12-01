@@ -8,6 +8,7 @@ import { drawRelaySite, drawRelayActor, drawRelayLabels } from './relay-renderer
 import { drawFoundrySite, drawFoundryCarrier, drawFoundryInstrument } from './foundry-renderer.mjs';
 import { drawWorkshopSite, drawWorkshopActors, drawWorkshopLabels, drawWorkshopInstrument } from './workshop-renderer.mjs';
 import { WALKERS } from './content.mjs';
+import { drawPaintedHangarPart } from './painted-hangar.mjs';
 import { drawPaintedWorld, worldPanoramaProjection } from './painted-worlds.mjs';
 import { drawPaintedCombatEnemy, drawPaintedCombatCivilian, drawPaintedCombatConvoy, drawCombatWeapon, combatMotion } from './painted-combat.mjs';
 import { ENEMY_WEAPON_RIGS, enemyWeaponPose } from './enemy-weapon-pose.mjs';
@@ -2264,29 +2265,31 @@ export class Renderer {
     this.prepare(960, 480); this.cameraX = 0;
     const c = this.ctx, t = time;
     c.clearRect(0, 0, 960, 480);
-    const bg = c.createLinearGradient(0, 0, 0, 480); bg.addColorStop(0, '#132a32'); bg.addColorStop(0.65, '#254048'); bg.addColorStop(1, '#0b222a');
-    c.fillStyle = bg; c.fillRect(0, 0, 960, 480);
-    for (let i = 0; i < 9; i++) {
-      const x = i * 124;
-      c.fillStyle = i % 2 ? '#142e37' : '#1b353e'; c.fillRect(x, 20, 114, 330);
-      line(c, x + 6, 28, x + 6, 347, '#41605d55', 1);
-      line(c, x + 110, 28, x + 110, 347, '#081f29', 5);
-      c.fillStyle = '#bdd1b230'; c.fillRect(x + 19, 49, 74, 4);
-    }
-    for (let i = 0; i < 4; i++) line(c, 0, 75 + i * 83, 960, 75 + i * 83, '#24444a', 6);
-    poly(c, [[0, 360], [960, 360], [960, 480], [0, 480]], '#1e373c');
-    for (let i = 0; i < 10; i++) line(c, 480 + (i - 4.5) * 63, 360, 480 + (i - 4.5) * 170, 480, '#6b7c692b', 1);
-    for (const y of [377, 405, 453]) line(c, 0, y, 960, y, '#8b94732b', 1);
-    for (let i = 0; i < 20; i++) {
-      const x = 23 + i * 49; poly(c, [[x, 443], [x + 22, 443], [x + 11, 451], [x - 11, 451]], '#a8a27360');
-    }
-    line(c, 95, 8, 95, 235, '#16313a', 10); line(c, 96, 232, 127, 263, '#627a6c', 6);
-    line(c, 866, 8, 866, 235, '#16313a', 10); line(c, 865, 232, 834, 263, '#627a6c', 6);
-    line(c, 0, 20, 960, 20, '#60776b', 8); line(c, 0, 15, 960, 15, '#a4aa8a44', 1);
-    for (const x of [165, 800]) {
-      c.save(); c.globalAlpha = 0.16;
-      const light = c.createLinearGradient(0, 52, 0, 430); light.addColorStop(0, '#e7dfb4'); light.addColorStop(1, 'transparent');
-      poly(c, [[x - 30, 48], [x + 30, 48], [x + 180, 420], [x - 150, 420]], light); c.restore();
+    if (!drawPaintedHangarPart(c, 'bay')) {
+      const bg = c.createLinearGradient(0, 0, 0, 480); bg.addColorStop(0, '#132a32'); bg.addColorStop(0.65, '#254048'); bg.addColorStop(1, '#0b222a');
+      c.fillStyle = bg; c.fillRect(0, 0, 960, 480);
+      for (let i = 0; i < 9; i++) {
+        const x = i * 124;
+        c.fillStyle = i % 2 ? '#142e37' : '#1b353e'; c.fillRect(x, 20, 114, 330);
+        line(c, x + 6, 28, x + 6, 347, '#41605d55', 1);
+        line(c, x + 110, 28, x + 110, 347, '#081f29', 5);
+        c.fillStyle = '#bdd1b230'; c.fillRect(x + 19, 49, 74, 4);
+      }
+      for (let i = 0; i < 4; i++) line(c, 0, 75 + i * 83, 960, 75 + i * 83, '#24444a', 6);
+      poly(c, [[0, 360], [960, 360], [960, 480], [0, 480]], '#1e373c');
+      for (let i = 0; i < 10; i++) line(c, 480 + (i - 4.5) * 63, 360, 480 + (i - 4.5) * 170, 480, '#6b7c692b', 1);
+      for (const y of [377, 405, 453]) line(c, 0, y, 960, y, '#8b94732b', 1);
+      for (let i = 0; i < 20; i++) {
+        const x = 23 + i * 49; poly(c, [[x, 443], [x + 22, 443], [x + 11, 451], [x - 11, 451]], '#a8a27360');
+      }
+      line(c, 95, 8, 95, 235, '#16313a', 10); line(c, 96, 232, 127, 263, '#627a6c', 6);
+      line(c, 866, 8, 866, 235, '#16313a', 10); line(c, 865, 232, 834, 263, '#627a6c', 6);
+      line(c, 0, 20, 960, 20, '#60776b', 8); line(c, 0, 15, 960, 15, '#a4aa8a44', 1);
+      for (const x of [165, 800]) {
+        c.save(); c.globalAlpha = 0.16;
+        const light = c.createLinearGradient(0, 52, 0, 430); light.addColorStop(0, '#e7dfb4'); light.addColorStop(1, 'transparent');
+        poly(c, [[x - 30, 48], [x + 30, 48], [x + 180, 420], [x - 150, 420]], light); c.restore();
+      }
     }
     // Keep one scale for the fleet: height is a meaningful chassis choice.
     const scale = Math.min(1.5, 326 / (Math.max(...WALKERS.map(w => w.height)) + 82));
@@ -2302,11 +2305,17 @@ export class Renderer {
     drawWalker(c, p, walker, t, { hangar: true });
     c.restore();
     // Small scale cues: service platforms, tool cases and a single crew silhouette.
-    plate(c, [[70, 397], [148, 397], [148, 422], [70, 422]], '#5b7569', '#28454a');
-    line(c, 82, 405, 137, 405, '#b6b58a', 3); line(c, 86, 412, 86, 422, '#8c9c7f', 2);
-    const crew = { x: 796, y: 394, h: 34, w: 18, facing: -1, phase: 'attack' };
-    this.drawHuman(crew, 0);
-    line(c, 762, 405, 762, 362, '#60796c', 3); line(c, 749, 362, 778, 362, '#b8b590', 4);
+    if (!drawPaintedHangarPart(c, 'chest')) {
+      plate(c, [[70, 397], [148, 397], [148, 422], [70, 422]], '#5b7569', '#28454a');
+      line(c, 82, 405, 137, 405, '#b6b58a', 3); line(c, 86, 412, 86, 422, '#8c9c7f', 2);
+    }
+    if (!drawPaintedHangarPart(c, 'crew')) {
+      const crew = { x: 796, y: 394, h: 34, w: 18, facing: -1, phase: 'attack' };
+      this.drawHuman(crew, 0);
+    }
+    if (!drawPaintedHangarPart(c, 'stand')) {
+      line(c, 762, 405, 762, 362, '#60796c', 3); line(c, 749, 362, 778, 362, '#b8b590', 4);
+    }
     const shade = c.createLinearGradient(0, 0, 960, 0); shade.addColorStop(0, '#071d24bb'); shade.addColorStop(0.25, 'transparent'); shade.addColorStop(0.78, 'transparent'); shade.addColorStop(1, '#071d2499');
     c.fillStyle = shade; c.fillRect(0, 0, 960, 480);
     label(c, 'BAIE 07 / MAINTENANCE', 30, 45, 10, '#b4bd9b');

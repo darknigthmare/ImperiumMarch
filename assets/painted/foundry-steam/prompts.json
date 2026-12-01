@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "generator": "image_gen.imagegen (built-in)",
+  "prompts": [
+    {
+      "atlas": "steam",
+      "prompt": "Use case: stylized-concept. Transparent game VFX sprite sheet for Ordre de Cendre, military industrial painted side-scrolling 2D game, Kharon basalt foundry, MI13 steam bridge. One rigorously aligned atlas with exactly SIX isolated steam sprites on a regular THREE-COLUMN by TWO-ROW grid, wide landscape aspect ratio 3:2. Each cell a distinct frame with empty gutter on every side. Row 1: three consecutive frames of a LOW, WIDE, faint warning hiss of pale straw-tinged steam, rising about one fourth its width from one short centered horizontal grate that is INVISIBLE. Row 2: three consecutive frames of a TALL, forceful opaque-at-core pearl grey steam eruption from the same invisible grate, almost as tall as it is wide; several energetic narrow vertical streams at base coalesce into soft, curling windless vapor at the top. Keep the three silhouettes similar for animation and subtly redistribute curls in every cell. Each FX centered horizontally in its own cell with its source at bottom center, all fully isolated on true transparent background with soft alpha fades, steel blue and warm cream highlights. Side-on orthographic painterly gouache game rendering, detailed graphic light and dark vapor folds, soft particulate edges. No hardware, no floor, no hard horizontal baseline, no shadows, text, diagrams, separators, labels, background, flames or sparks."
+    }
+  ]
+}
