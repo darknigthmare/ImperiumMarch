@@ -1,3 +1,4 @@
+import { CHRONICLE_ART } from './chronicle-art.mjs';
 import { CORPS_FILTERS, CORPS_STATUS, WALKER_CORPS, corpsChassis, corpsChassisById, walkerBlueprintSvg } from './walker-corps.mjs';
 
 const legsLabel = legs => `${legs} APPUIS`;
@@ -27,7 +28,7 @@ function dossier(chassis) {
       <div><p class="eyebrow">TENUE</p><ul>${chassis.strengths.map(item => `<li>${item}</li>`).join('')}</ul></div>
       <div><p class="eyebrow">VIGILANCE</p><ul>${chassis.weaknesses.map(item => `<li>${item}</li>`).join('')}</ul></div>
     </div>
-    <footer class="corps-illustration"><span>${chassis.illustration.id} · ${chassis.illustration.label}</span><small>À PRODUIRE</small><p>${chassis.illustration.brief}</p></footer>
+    <footer class="corps-illustration"><img class="chronicle-art" src="${CHRONICLE_ART[chassis.illustration.id]}" alt="${chassis.illustration.label}" loading="lazy" decoding="async"><span>${chassis.illustration.id} · ${chassis.illustration.label}</span><small>ILLUSTRATION</small><p>${chassis.illustration.brief}</p></footer>
   </article>`;
 }
 
@@ -46,5 +47,5 @@ export function renderWalkerCorps({ filter = 'all', selected = WALKER_CORPS[0].i
       <div class="corps-list">${list.map(item => card(item, chassis.id === item.id)).join('')}</div>
       ${dossier(chassis)}
     </div>
-    <p class="corps-note">Silhouettes originales, dessinées pour ce répertoire : aucun nom, aucune coque et aucun récit ne reprend une franchise existante. Les archétypes de marcheurs classiques servent de brief de fonction et de proportions. Les planches illustrées AW13–AW20 restent à produire.</p>`;
+    <p class="corps-note">Silhouettes originales, dessinées pour ce répertoire : aucun nom, aucune coque et aucun récit ne reprend une franchise existante. Les archétypes de marcheurs classiques servent de brief de fonction et de proportions. Chaque dossier présente sa planche peinte, de AW13 à AW20.</p>`;
 }

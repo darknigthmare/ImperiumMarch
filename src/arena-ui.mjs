@@ -1,10 +1,25 @@
 /** Rendu HTML du menu Affrontements. Aucune simulation, aucun état de campagne. */
 import { ARENA_RULES, ARENA_ROSTER, ARENA_ARENAS, ARENA_TOURNAMENT, ARENA_STORY, ARENA_ILLUSTRATIONS, ARENA_ILLUSTRATION_LOTS } from './arena.mjs';
 
+import { CHRONICLE_ART, ARENA_ART_LAYERS } from './chronicle-art.mjs';
+
 const escapeHTML = value => String(value).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const rosterById = id => ARENA_ROSTER.find(fighter => fighter.id === id);
 const arenaById = id => ARENA_ARENAS.find(arena => arena.id === id);
 const arenaName = id => rosterById(id)?.name || id;
+
+function illustrationImage(id) {
+  const item = ARENA_ILLUSTRATIONS.find(entry => entry.id === id);
+  if (!item || !CHRONICLE_ART[id]) return '';
+  return `<img class="chronicle-art" src="${CHRONICLE_ART[id]}" alt="${escapeHTML(item.title)}" loading="lazy" decoding="async">`;
+}
+
+function arenaLayers(id) {
+  const layers = ARENA_ART_LAYERS[id];
+  if (!layers) return '';
+  return `<details class="chronicle-layers"><summary>Plans et états de l’arène</summary>${layers.map(layer =>
+    `<figure><img class="chronicle-art" src="${layer.url}" alt="${escapeHTML(layer.label)}" loading="lazy" decoding="async"><figcaption>${escapeHTML(layer.label)}</figcaption></figure>`).join('')}</details>`;
+}
 
 export function illustrationLot(id) {
   return ARENA_ILLUSTRATIONS.find(entry => entry.id === id)?.lot || 'all';
@@ -40,13 +55,13 @@ function storyView(fighterId) {
       <p class="eyebrow">${escapeHTML(fighter.source.toUpperCase())} / ${escapeHTML(arena.planet.toUpperCase())}</p>
       <h3>${escapeHTML(fighter.name)} <em>${escapeHTML(fighter.epithet)}</em></h3>
       <p class="arena-arena-line">${escapeHTML(arena.name)} — ${escapeHTML(arena.rule)}</p>
-      <p>${escapeHTML(arc.intro)}</p>
+      ${illustrationImage('intro-' + arc.id)}<p>${escapeHTML(arc.intro)}</p>
       <blockquote>${escapeHTML(arc.introQuote)}</blockquote>
       <dl class="arena-counts"><div><dt>ADVERSAIRES À BATTRE</dt><dd>${arc.fights}</dd></div><div><dt>RIVAL</dt><dd>${escapeHTML(arenaName(arc.rival.opponent))}</dd></div><div><dt>GARDIEN</dt><dd>${escapeHTML(arc.guardian.opponent === arc.id ? 'Unité de réserve' : arenaName(arc.guardian.opponent))}</dd></div></dl>
       <ol class="arena-ladder">${ladder}</ol>
       <div class="arena-duel-card"><p class="small-caps">RIVAL / ${escapeHTML(arc.rival.title.toUpperCase())}</p><strong>${escapeHTML(arenaName(arc.rival.opponent))}</strong><p>${escapeHTML(arc.rival.why)}</p></div>
       <div class="arena-duel-card guardian"><p class="small-caps">GARDIEN / ${escapeHTML(arc.guardian.title.toUpperCase())}</p><strong>${escapeHTML(arc.guardian.opponent === arc.id ? 'Décret de réserve' : arenaName(arc.guardian.opponent))}</strong><p>${escapeHTML(arc.guardian.why)}</p></div>
-      <section class="arena-ending"><p class="eyebrow">ÉPILOGUE / ${escapeHTML(arc.ending.title.toUpperCase())}</p><p>${escapeHTML(arc.ending.body)}</p><p class="arena-ending-line">${escapeHTML(arc.ending.line)}</p><div class="arena-ending-actions"><span>Planche prévue : ${escapeHTML(arc.ending.illustration)}</span><button class="text-button" data-arena-illustration="${arc.ending.illustration}">Voir la description de l’illustration →</button></div></section>
+      <section class="arena-ending"><p class="eyebrow">ÉPILOGUE / ${escapeHTML(arc.ending.title.toUpperCase())}</p>${illustrationImage(arc.ending.illustration)}<p>${escapeHTML(arc.ending.body)}</p><p class="arena-ending-line">${escapeHTML(arc.ending.line)}</p><div class="arena-ending-actions"><span>Planche ${escapeHTML(arc.ending.illustration)}</span><button class="text-button" data-arena-illustration="${arc.ending.illustration}">Ouvrir la galerie →</button></div></section>
       <p class="arena-canon-note">${escapeHTML(fighter.unlock)} Les épilogues sont des pièces d’archive du banc d’essai : ils n’écrivent aucun fait de campagne.</p>
     </article></div>`;
 }
@@ -57,7 +72,7 @@ function galleryView(lotId) {
     .map(lot => `<button class="arena-lot ${lotId === lot.id ? 'active' : ''}" data-illustration-lot="${lot.id}" aria-pressed="${lotId === lot.id}">${escapeHTML(lot.label)} <small>${lot.actual}</small></button>`).join('');
   const activeLot = lots.find(lot => lot.id === lotId);
   const items = ARENA_ILLUSTRATIONS.filter(item => lotId === 'all' || item.lot === lotId);
-  return `<p class="arena-gallery-lede">Chaque planche est décrite par son usage, son cadrage, sa lumière et ses interdits de canon. Une image livrée ne vaut pas intégration : le statut reste « À produire » tant que le rendu en jeu, les collisions et la lisibilité ne sont pas reçus.</p><div class="arena-lots">${filters}</div>${activeLot ? `<p class="arena-lot-usage">${escapeHTML(activeLot.usage)}</p>` : ''}<div class="arena-illustrations">${items.map(item => `<article class="arena-illustration"><header><p class="small-caps">${escapeHTML(item.id)} / ${escapeHTML(item.format)}</p><h4>${escapeHTML(item.title)}</h4></header><p><strong>Cadrage.</strong> ${escapeHTML(item.composition)}</p><p><strong>Lumière.</strong> ${escapeHTML(item.light)}</p><p><strong>Canon.</strong> ${escapeHTML(item.canon)}</p><footer><span>${escapeHTML(item.status)}</span><span>${escapeHTML(ARENA_ILLUSTRATION_LOTS.find(lot => lot.id === item.lot)?.label || item.lot)}</span></footer></article>`).join('')}</div>`;
+  return `<p class="arena-gallery-lede">Les planches documentent les Sept Appuis, leurs combattants et leurs arènes. Le statut de réception concerne leur utilisation en duel.</p><div class="arena-lots">${filters}</div>${activeLot ? `<p class="arena-lot-usage">${escapeHTML(activeLot.usage)}</p>` : ''}<div class="arena-illustrations">${items.map(item => `<article class="arena-illustration">${illustrationImage(item.id)}<header><p class="small-caps">${escapeHTML(item.id)} / ${escapeHTML(item.format)}</p><h4>${escapeHTML(item.title)}</h4></header><p><strong>Cadrage.</strong> ${escapeHTML(item.composition)}</p><p><strong>Lumière.</strong> ${escapeHTML(item.light)}</p><p><strong>Canon.</strong> ${escapeHTML(item.canon)}</p>${arenaLayers(item.id)}<footer><span>Réception en duel · ${escapeHTML(item.status)}</span><span>${escapeHTML(ARENA_ILLUSTRATION_LOTS.find(lot => lot.id === item.lot)?.label || item.lot)}</span></footer></article>`).join('')}</div>`;
 }
 
 function rulesView() {
