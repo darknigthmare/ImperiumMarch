@@ -1,0 +1,254 @@
+[
+  {
+    "source": "sereis-19-20.png",
+    "missions": [
+      {
+        "id": "MI19",
+        "name": "Portillon de recensement",
+        "states": [
+          "Fermé",
+          "En levée",
+          "Passage libre"
+        ]
+      },
+      {
+        "id": "MI20",
+        "name": "Chambre d’enregistrement",
+        "states": [
+          "Scellée",
+          "Entrouverte",
+          "Ouverte"
+        ]
+      }
+    ],
+    "brief": [
+      "Sereis, frozen industrial refugee settlement, powder-blue ice, salt grey, violet shadows, small amber practical lights and yellowed canvas.",
+      "MI19",
+      "the same emergency family muster gate on sled runners with a fold-down amber pedestrian barrier, a mechanical ticket punch and a tightly furled awning, WITHOUT people",
+      "gate closed with folded barrier across path",
+      "barrier angled halfway up",
+      "barrier raised vertically with unobstructed passage",
+      "MI20",
+      "the same brutalist station lower-level witness-recording chamber entrance, frost-etched steel lintel, analog recorder box attached, heavy two-leaf iris door",
+      "shutters closed with amber recorder lit",
+      "shutters partly parted revealing a narrow shadow",
+      "open entrance with dark interior and recorder still attached"
+    ]
+  },
+  {
+    "source": "ilex-21-22.png",
+    "missions": [
+      {
+        "id": "MI21",
+        "name": "Balise du chemin résonant",
+        "states": [
+          "Repliée",
+          "En écoute",
+          "Voie signalée"
+        ]
+      },
+      {
+        "id": "MI22",
+        "name": "Support du jardin de mémoire",
+        "states": [
+          "Protégé",
+          "Consultable",
+          "Fissuré"
+        ]
+      }
+    ],
+    "brief": [
+      "Ilex. Khelt civilization. Smoked silica, milk-glass lamellae, dark green mineral structures with subtle patterned iridescence, functional and grown in layers, avoid fantasy magic.",
+      "MI21",
+      "the same low freestanding resonant waymarker, upright slim silica fins on a dark mineral plinth beside a footpath, directional vanes",
+      "folded dormant vanes",
+      "middle vane tilted and picking up soft resonance",
+      "three open wayfinding vanes aligned to the path",
+      "MI22",
+      "the same fragile memory-garden archive support, trained translucent layered mineral lamellae laced together with dark green tension bands",
+      "intact with closed protective leaves",
+      "protective leaves open to reveal a soft amber faceted recording core",
+      "outer leaves and core visibly cracked; lower plinth still standing"
+    ]
+  },
+  {
+    "source": "ilex-23-24.png",
+    "missions": [
+      {
+        "id": "MI23",
+        "name": "Table des délégations",
+        "states": [
+          "Libre",
+          "Premier dépôt",
+          "Deux délégations"
+        ]
+      },
+      {
+        "id": "MI24",
+        "name": "Relais de diffusion",
+        "states": [
+          "Replié",
+          "Premier canal",
+          "Réseau ouvert"
+        ]
+      }
+    ],
+    "brief": [
+      "Ilex. Mineral civic engineering of the Khelt. Smoked silica, milk-glass fins and dark green supports with worn leather clamps, subtle reflected light.",
+      "MI23",
+      "the same freestanding portable delegation meeting table, low asymmetrical oval of smoky glass on three bent dark mineral feet, Khelt civic craft. Fixed tabletop geometry, two contrasting removable palm-sized token sets",
+      "bare tabletop",
+      "first delegation's pale token set laid on left",
+      "second delegation's darker token set also laid on right",
+      "MI24",
+      "the same interplanetary public relay tripod, three smoked crystalline fins and mechanical signal yoke standing on a milky silica plinth",
+      "antenna fins folded in",
+      "partly spread antenna fins with one active channel",
+      "fully fanned fins with three softly luminous signal channels"
+    ]
+  },
+  {
+    "source": "meridien-25-26.png",
+    "missions": [
+      {
+        "id": "MI25",
+        "name": "Moissonneuse civile",
+        "states": [
+          "Coupe relevée",
+          "En travail",
+          "Coupe avariée"
+        ]
+      },
+      {
+        "id": "MI26",
+        "name": "Pompe civile",
+        "states": [
+          "Carter fermé",
+          "Trappe ouverte",
+          "Roue déposée"
+        ]
+      }
+    ],
+    "brief": [
+      "Méridien. Agricultural cooperative engineering, muted wheat, green irrigation-enamel, pale concrete, used olive metal and ochre canvas. Grounded retro-industrial sci-fi.",
+      "MI25",
+      "the same small civilian tracked grain harvester, square work cab, low cutter header facing left, dented wheat-yellow steel, olive-green engine",
+      "stowed cutter header raised clear of ground",
+      "cutter lowered to working height",
+      "cutter damaged with a clearly bent outside tine and cracked guard, chassis intact",
+      "MI26",
+      "the same civil pumping station, squat green-enamel double pump casing on a short concrete footing with a large front inspection hatch",
+      "hatch closed",
+      "hatch swung open showing a large ivory impeller",
+      "hatch open and impeller removed onto a maintenance cradle attached to the base"
+    ]
+  },
+  {
+    "source": "meridien-27-28.png",
+    "missions": [
+      {
+        "id": "MI27",
+        "name": "Barrière de reddition",
+        "states": [
+          "Fermée",
+          "En levée",
+          "Sortie libre"
+        ]
+      },
+      {
+        "id": "MI28",
+        "name": "Commande d’aiguillage",
+        "states": [
+          "Voie gauche",
+          "En bascule",
+          "Voie droite"
+        ]
+      }
+    ],
+    "brief": [
+      "Méridien. Agricultural cooperative, worn green canal enamel, grain yellow, grey concrete, dark iron, repairs made by farm mechanics.",
+      "MI27",
+      "the same freestanding portable checkpoint used for an agreed garrison exit, waist-high painted barrier arm between two posts on one concrete footing, hanging white cloth of parley on fixed left post",
+      "striped arm horizontal across the crossing",
+      "arm halfway raised to diagonal",
+      "arm parked vertically for safe passage",
+      "MI28",
+      "the same manual railway switch stand for a supply yard, side-on view compact rusted bolted base, tall lever and large asymmetrical green mechanical semaphore paddle, small piece of rail",
+      "lever leaning clearly left, semaphore left",
+      "lever perfectly upright during changeover",
+      "lever leaning clearly right, semaphore right"
+    ]
+  },
+  {
+    "source": "orthe-29-30.png",
+    "missions": [
+      {
+        "id": "MI29",
+        "name": "Berceau de calibration",
+        "states": [
+          "Mors ouverts",
+          "Serrage en cours",
+          "Mors fermés"
+        ]
+      },
+      {
+        "id": "MI30",
+        "name": "Fichier du bureau des charges",
+        "states": [
+          "Classé",
+          "Tiroirs ouverts",
+          "Liasses transférées"
+        ]
+      }
+    ],
+    "brief": [
+      "Orthe, capital industry. Matte gray institutional stone, blue-black steel, worn brass fittings, lived-in workshop details and warm ochre small lights.",
+      "MI29",
+      "the same empty walker calibration cradle from a capital assembly line, squat large rectangular blue-black bench, thick U-shaped clamps on top, slack cream instrument hoses and copper sockets",
+      "clamps wide open",
+      "clamps half closed",
+      "clamps closed around an empty measurement space",
+      "MI30",
+      "the same monumental brass-edged civic filing wall, a freestanding bureau of street index cards made of twenty deep drawers, battered blue-black and brass cabinet with off-white paper slips",
+      "all drawers closed",
+      "central three drawers pulled out with paper file bundles visible",
+      "same three drawers fully open with files transferred into a small archive carrier at the foot"
+    ]
+  },
+  {
+    "source": "orthe-31-32.png",
+    "missions": [
+      {
+        "id": "MI31",
+        "name": "Grille du corridor de secours",
+        "states": [
+          "Abaissée",
+          "En levée",
+          "Couloir ouvert"
+        ]
+      },
+      {
+        "id": "MI32",
+        "name": "Station de dépôt indépendante",
+        "states": [
+          "Trappe fermée",
+          "Dépôt en cours",
+          "Dépôt scellé"
+        ]
+      }
+    ],
+    "brief": [
+      "Orthe, capital public works. Blue-black and dull brass machinery, institutional stone bases, understated amber practicals, muted warm residential details.",
+      "MI31",
+      "the same emergency corridor gateway at a terrace district, a large fixed blue-black steel frame containing a brass-edged sliding public safety grille, no weapons",
+      "grille fully down with red indicator",
+      "grille lifted half up",
+      "grille fully up inside the top housing, amber passage lamp",
+      "MI32",
+      "the same independent evidence deposit station on Orthe, blue-black public workstation with brass handover hatch and a removable archival canister, civilian mechanical latches",
+      "hatch shut with no canister visible",
+      "hatch open with a pale sealed canister inserted halfway",
+      "canister fully seated behind a closing evidence window"
+    ]
+  }
+]

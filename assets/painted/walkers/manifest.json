@@ -1,17 +1,17 @@
 {
   "schema": 1,
-  "version": "0.15.3",
-  "date": "2026-11-16",
-  "title": "Six marcheurs jouables — pièces peintes articulées",
+  "version": "0.16.0",
+  "date": "2026-12-01",
+  "title": "Sept marcheurs jouables — pièces peintes articulées",
   "generator": "image_gen.imagegen (built-in)",
   "indexer": "tools/index-painted-walkers.py",
   "runtime": "src/painted-walkers.mjs",
   "layout": "src/painted-walker-layout.mjs",
   "rigAuthority": "src/production-assets.mjs",
   "anchorMeasurements": "assets/painted/walkers/anchors.json",
-  "atlases": 6,
-  "cells": 96,
-  "runtimeCells": 96,
+  "atlases": 7,
+  "cells": 112,
+  "runtimeCells": 112,
   "referenceCells": 0,
   "files": [
     {
@@ -2167,15 +2167,374 @@
         255
       ],
       "fullyTransparentPixels": 957918
+    },
+    {
+      "key": "WK14",
+      "name": "Sentinelle",
+      "path": "assets/painted/walkers/wk14.png",
+      "bytes": 1459082,
+      "sha256": "8ca5d28910b92c1de1896b2832d98920a991f638d2f05eda573523d07ae43c14",
+      "size": [
+        1263,
+        1246
+      ],
+      "grid": [
+        4,
+        4
+      ],
+      "frames": 16,
+      "cells": [
+        {
+          "name": "hull",
+          "cell": [
+            0,
+            0,
+            316,
+            312
+          ],
+          "ink": [
+            13,
+            74,
+            292,
+            211
+          ],
+          "source": [
+            11,
+            72,
+            296,
+            215
+          ]
+        },
+        {
+          "name": "hull-damaged",
+          "cell": [
+            316,
+            0,
+            316,
+            312
+          ],
+          "ink": [
+            328,
+            74,
+            293,
+            211
+          ],
+          "source": [
+            326,
+            72,
+            297,
+            215
+          ]
+        },
+        {
+          "name": "hull-braced",
+          "cell": [
+            632,
+            0,
+            315,
+            312
+          ],
+          "ink": [
+            644,
+            73,
+            292,
+            212
+          ],
+          "source": [
+            642,
+            71,
+            296,
+            216
+          ]
+        },
+        {
+          "name": "turret",
+          "cell": [
+            947,
+            0,
+            316,
+            312
+          ],
+          "ink": [
+            961,
+            148,
+            288,
+            103
+          ],
+          "source": [
+            959,
+            146,
+            292,
+            107
+          ]
+        },
+        {
+          "name": "upper",
+          "cell": [
+            0,
+            312,
+            316,
+            311
+          ],
+          "ink": [
+            10,
+            438,
+            296,
+            88
+          ],
+          "source": [
+            8,
+            436,
+            300,
+            92
+          ]
+        },
+        {
+          "name": "upper-damaged",
+          "cell": [
+            316,
+            312,
+            316,
+            311
+          ],
+          "ink": [
+            325,
+            438,
+            298,
+            88
+          ],
+          "source": [
+            323,
+            436,
+            302,
+            92
+          ]
+        },
+        {
+          "name": "lower",
+          "cell": [
+            632,
+            312,
+            315,
+            311
+          ],
+          "ink": [
+            644,
+            447,
+            289,
+            78
+          ],
+          "source": [
+            642,
+            445,
+            293,
+            82
+          ]
+        },
+        {
+          "name": "lower-damaged",
+          "cell": [
+            947,
+            312,
+            316,
+            311
+          ],
+          "ink": [
+            960,
+            446,
+            289,
+            79
+          ],
+          "source": [
+            958,
+            444,
+            293,
+            83
+          ]
+        },
+        {
+          "name": "hip",
+          "cell": [
+            0,
+            623,
+            316,
+            312
+          ],
+          "ink": [
+            41,
+            660,
+            234,
+            240
+          ],
+          "source": [
+            39,
+            658,
+            238,
+            244
+          ]
+        },
+        {
+          "name": "knee",
+          "cell": [
+            316,
+            623,
+            316,
+            312
+          ],
+          "ink": [
+            381,
+            688,
+            180,
+            186
+          ],
+          "source": [
+            379,
+            686,
+            184,
+            190
+          ]
+        },
+        {
+          "name": "foot",
+          "cell": [
+            632,
+            623,
+            315,
+            312
+          ],
+          "ink": [
+            641,
+            705,
+            295,
+            151
+          ],
+          "source": [
+            639,
+            703,
+            299,
+            155
+          ]
+        },
+        {
+          "name": "foot-damaged",
+          "cell": [
+            947,
+            623,
+            316,
+            312
+          ],
+          "ink": [
+            957,
+            704,
+            294,
+            152
+          ],
+          "source": [
+            955,
+            702,
+            298,
+            156
+          ]
+        },
+        {
+          "name": "foot-braced",
+          "cell": [
+            0,
+            935,
+            316,
+            311
+          ],
+          "ink": [
+            10,
+            1022,
+            294,
+            159
+          ],
+          "source": [
+            8,
+            1020,
+            298,
+            163
+          ]
+        },
+        {
+          "name": "radiator",
+          "cell": [
+            316,
+            935,
+            316,
+            311
+          ],
+          "ink": [
+            362,
+            950,
+            224,
+            270
+          ],
+          "source": [
+            360,
+            948,
+            228,
+            274
+          ]
+        },
+        {
+          "name": "radiator-damaged",
+          "cell": [
+            632,
+            935,
+            315,
+            311
+          ],
+          "ink": [
+            678,
+            950,
+            224,
+            270
+          ],
+          "source": [
+            676,
+            948,
+            228,
+            274
+          ]
+        },
+        {
+          "name": "radiator-repaired",
+          "cell": [
+            947,
+            935,
+            316,
+            311
+          ],
+          "ink": [
+            993,
+            950,
+            225,
+            270
+          ],
+          "source": [
+            991,
+            948,
+            229,
+            274
+          ]
+        }
+      ],
+      "alphaRange": [
+        0,
+        255
+      ],
+      "fullyTransparentPixels": 871684
     }
   ],
   "status": "Prototype de pièces articulées ; réception humaine et animation finale ouvertes.",
   "provenance": "PNG originaux conservés sans retouche ni rééchantillonnage. Prompts complets dans prompts.json. Mesures, cadrages et corrections optiques au rendu seulement.",
   "limits": [
-    "Seuls WK01, WK02, WK05, WK06, WK09 et WK10 disposent de ces atlas. Aucun châssis jouable supplémentaire.",
-    "96 cellules de pièces et états, pas 96 personnages ni 96 poses complètes de marche.",
+    "WK01, WK02, WK05, WK06, WK09, WK10 et WK14 disposent de ces atlas. Aucun châssis jouable supplémentaire.",
+    "112 cellules de pièces et états pour sept châssis assignables.",
     "Le rig et les pieds simulés pilotent les pièces. Les variantes lointaines réutilisent les cellules avec assombrissement au rendu.",
-    "Les vérins entre articulations restent procéduraux. Les impacts et réparations progressives du radiateur conservent le rendu vectoriel.",
+    "Les vérins entre articulations restent procéduraux. Le radiateur en réparation révèle progressivement la pièce restaurée.",
     "Le canon garde ses pivots et bouches physiques ; aucune modification du tir ou de sa dispersion.",
     "Les cycles finaux, hauteurs réglables, équipements spécialisés, six autres châssis et biomes restent à produire."
   ]

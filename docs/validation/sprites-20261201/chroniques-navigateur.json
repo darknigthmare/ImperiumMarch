@@ -1,0 +1,13 @@
+{
+  "kind": "real browser UI",
+  "mode": "source",
+  "browser": "158.0.8127.0",
+  "gallery": 35,
+  "stageLayersAndStates": 13,
+  "corps": 8,
+  "storiesOpened": [
+    "HAR"
+  ],
+  "pageErrors": [],
+  "requests": 252
+}

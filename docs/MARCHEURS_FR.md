@@ -30,7 +30,7 @@ Poste ouvert sur deux longues échasses. Il précède la colonne, marque les app
 2 appuis · 8,6 m · 21 t · 2 pilotes · double canon de menton.
 La machine de contrôle la plus répandue. Elle avance par bonds courts, s’arrête pour tirer, reprend son secteur. Genoux et chevilles découverts.
 *Archétype de référence :* marcheur de patrouille bipède (type AT-ST).
-**État : pilotable.** Assignable depuis le Hangar avant une sortie. Deux appuis réels à ±52 unités, coque de 70 unités, canon de menton à 92 unités. Aucun atlas peint : le rendu emploie ses pièces vectorielles de production.
+**État : pilotable.** Assignable depuis le Hangar avant une sortie. Deux appuis réels à ±52 unités, coque de 70 unités, canon de menton à 92 unités. Son atlas peint de seize pièces suit les pivots du rig de production.
 
 ### WK15 · C-11 Cormoran — veilleur de corridor
 2 appuis · 11,4 m · 18 t · 2 pilotes · canon long et marqueur de cible.
@@ -92,7 +92,7 @@ Huit portraits (AW13–AW20) et une planche comparée. Les briefs complets figur
 ## 5. Intégration et limites
 
 - **Livré :** données des huit châssis, silhouettes vectorielles de conception, filtres par nombre d’appuis, dossier détaillé et briefs d’illustration dans le Hangar.
-- **Pilotable :** WK14 Sentinelle — lot de production propre (`assets/production/sentinelle/`, 34 fichiers et manifeste d’empreintes), contacts réels issus de la simulation, assignation au départ, migration de parc additive et tests dédiés. Aucun atlas peint.
+- **Pilotable :** WK14 Sentinelle — lot de production propre (`assets/production/sentinelle/`, 34 fichiers et manifeste d’empreintes), contacts réels issus de la simulation, assignation au départ, migration de parc additive et tests dédiés. Atlas peint articulé de seize pièces.
 - **Conçu seulement pour les sept autres :** marche simulée, équilibrage, dégâts par composant, atlas peints, animation et assignation au départ.
 - **Intact :** les six profils peints (WK01, WK02, WK05, WK06, WK09, WK10) et leur lot 0.9, la sauvegarde v14, les 1 007 IDs et les 21 onglets de Bible, la campagne MI01–MI14.
 - Le répertoire ne crée aucune fiche de Bible et ne modifie aucun statut existant : « Conçu » reste distinct de « Prototype » et de « Vérifié ».

@@ -1,0 +1,2476 @@
+{
+  "schema": 1,
+  "source": "../catalogue-peint/manifest.json",
+  "records": [
+    {
+      "id": "FU01",
+      "name": "Scarabée de scorie",
+      "category": "Faune et flore",
+      "file": "biotope/fu01.webp",
+      "source": "biotope-pl01.png",
+      "sourceRect": [
+        10,
+        151,
+        484,
+        283
+      ],
+      "motion": "Palpation du sol",
+      "fps": 14,
+      "frames": 12,
+      "columns": 4,
+      "cell": [
+        300,
+        194
+      ],
+      "anchor": [
+        150,
+        172
+      ],
+      "sha256": "8afec58b584d70ba02255b6c2e0a46141a0602f2baf0587c1f33a23cb124a4b1"
+    },
+    {
+      "id": "FU02",
+      "name": "Courantier cendré",
+      "category": "Faune et flore",
+      "file": "biotope/fu02.webp",
+      "source": "biotope-pl01.png",
+      "sourceRect": [
+        527,
+        13,
+        471,
+        425
+      ],
+      "motion": "Foulée en suspension",
+      "fps": 18,
+      "frames": 12,
+      "columns": 4,
+      "cell": [
+        300,
+        275
+      ],
+      "anchor": [
+        150,
+        253
+      ],
+      "sha256": "1dd7424e671cdc2295e64ba58a573cc57563bca64e73d5725274b5934b96df5d"
+    },
+    {
+      "id": "FU03",
+      "name": "Vrille des galeries",
+      "category": "Faune et flore",
+      "file": "biotope/fu03.webp",
+      "source": "biotope-pl01.png",
+      "sourceRect": [
+        1039,
+        146,
+        492,
+        259
+      ],
+      "motion": "Ondulation des anneaux",
+      "fps": 14,
+      "frames": 12,
+      "columns": 4,
+      "cell": [
+        300,
+        179
+      ],
+      "anchor": [
+        150,
+        157
+      ],
+      "sha256": "8bb1e5f8b5fc7dc884a59a14eb8eebe901037d2ad185938f435e266f90c39223"
+    },
+    {
+      "id": "FL01",
+      "name": "Lichen de cendre",
+      "category": "Faune et flore",
+      "file": "biotope/fl01.webp",
+      "source": "biotope-pl01.png",
+      "sourceRect": [
+        13,
+        641,
+        483,
+        316
+      ],
+      "motion": "Frémissement des lobes",
+      "fps": 9,
+      "frames": 12,
+      "columns": 4,
+      "cell": [
+        300,
+        211
+      ],
+      "anchor": [
+        150,
+        189
+      ],
+      "sha256": "ceb78486d3ef8b7a7131306f11db96c4ed5bdf005edc8a83a0a409db0099ee11"
+    },
+    {
+      "id": "FL02",
+      "name": "Roseau de suie",
+      "category": "Faune et flore",
+      "file": "biotope/fl02.webp",
+      "source": "biotope-pl01.png",
+      "sourceRect": [
+        544,
+        519,
+        434,
+        495
+      ],
+      "motion": "Inclinaison des épis",
+      "fps": 13,
+      "frames": 12,
+      "columns": 4,
+      "cell": [
+        268,
+        300
+      ],
+      "anchor": [
+        134,
+        278
+      ],
+      "sha256": "0c5e2d7fff604d1c5f6c3f230b2a19cc3c9c47c7abc1979ebdc19453d1769a09"
+    },
+    {
+      "id": "FL03",
+      "name": "Racine de verre noir",
+      "category": "Faune et flore",
+      "file": "biotope/fl03.webp",
+      "source": "biotope-pl01.png",
+      "sourceRect": [
+        1044,
+        521,
+        474,
+        489
+      ],
+      "motion": "Flexion des pointes",
+      "fps": 10,
+      "frames": 12,
+      "columns": 4,
+      "cell": [
+        292,
+        300
+      ],
+      "anchor": [
+        146,
+        278
+      ],
+      "sha256": "6ce63c67968c4e4cb832f843375425eebccb916ef4d3b311f4bf6c0f9e6e9348"
+    },
+    {
+      "id": "FU04",
+      "name": "Raie de brume",
+      "category": "Faune et flore",
+      "file": "biotope/fu04.webp",
+      "source": "biotope-pl02.png",
+      "sourceRect": [
+        12,
+        53,
+        487,
+        408
+      ],
+      "motion": "Battement plané",
+      "fps": 13,
+      "frames": 12,
+      "columns": 4,
+      "cell": [
+        300,
+        258
+      ],
+      "anchor": [
+        150,
+        236
+      ],
+      "sha256": "203d2092ff66b6f63d705f0e939856f2f92a94ec93ee720eee0a63707f414af6"
+    },
+    {
+      "id": "FU05",
+      "name": "Crabe-porte",
+      "category": "Faune et flore",
+      "file": "biotope/fu05.webp",
+      "source": "biotope-pl02.png",
+      "sourceRect": [
+        528,
+        53,
+        467,
+        384
+      ],
+      "motion": "Ouverture des pinces",
+      "fps": 13,
+      "frames": 12,
+      "columns": 4,
+      "cell": [
+        300,
+        255
+      ],
+      "anchor": [
+        150,
+        233
+      ],
+      "sha256": "ed7f89895445383a85afa2dbf713ac2bd51aa4204e9e786838fceed32d5672d9"
+    },
+    {
+      "id": "FU06",
+      "name": "Anguille de nacre",
+      "category": "Faune et flore",
+      "file": "biotope/fu06.webp",
+      "source": "biotope-pl02.png",
+      "sourceRect": [
+        1043,
+        82,
+        475,
+        339
+      ],
+      "motion": "Nage sinueuse",
+      "fps": 16,
+      "frames": 12,
+      "columns": 4,
+      "cell": [
+        300,
+        227
+      ],
+      "anchor": [
+        150,
+        205
+      ],
+      "sha256": "bc9960c78f2c1fb2bcdbb1b97f429f92c8e9029e96b08f51cc50431f6e575f34"
+    },
+    {
+      "id": "FL04",
+      "name": "Mangrove à haubans",
+      "category": "Faune et flore",
+      "file": "biotope/fl04.webp",
+      "source": "biotope-pl02.png",
+      "sourceRect": [
+        12,
+        515,
+        489,
+        452
+      ],
+      "motion": "Balancement de la couronne",
+      "fps": 10,
+      "frames": 12,
+      "columns": 4,
+      "cell": [
+        300,
+        281
+      ],
+      "anchor": [
+        150,
+        259
+      ],
+      "sha256": "8b221051acb7a025bff0465e694f24f2e873117d500d2beff8f4636bc776c40f"
+    },
+    {
+      "id": "FL05",
+      "name": "Ruban lumineux",
+      "category": "Faune et flore",
+      "file": "biotope/fl05.webp",
+      "source": "biotope-pl02.png",
+      "sourceRect": [
+        567,
+        517,
+        409,
+        463
+      ],
+      "motion": "Ondulation des rubans",
+      "fps": 14,
+      "frames": 12,
+      "columns": 4,
+      "cell": [
+        270,
+        300
+      ],
+      "anchor": [
+        135,
+        278
+      ],
+      "sha256": "55ea897e3c12f6a0cb7399e9711ad50050246bca86bab33f5b4cc4b5bc53d456"
+    },
+    {
+      "id": "FL06",
+      "name": "Fleur de sel",
+      "category": "Faune et flore",
+      "file": "biotope/fl06.webp",
+      "source": "biotope-pl02.png",
+      "sourceRect": [
+        1064,
+        524,
+        439,
+        455
+      ],
+      "motion": "Oscillation des fleurs",
+      "fps": 12,
+      "frames": 12,
+      "columns": 4,
+      "cell": [
+        291,
+        300
+      ],
+      "anchor": [
+        145,
+        278
+      ],
+      "sha256": "bd787cf745645e8c21d536d3b5925be64cfe05712397f6e466e9ac592cfc9c2c"
+    },
+    {
+      "id": "FU10",
+      "name": "Mante de basalte",
+      "category": "Faune et flore",
+      "file": "biotope/fu10.webp",
+      "source": "biotope-pl04.png",
+      "sourceRect": [
+        7,
+        27,
+        471,
+        433
+      ],
+      "motion": "Repli des pattes ravisseuses",
+      "fps": 15,
+      "frames": 12,
+      "columns": 4,
+      "cell": [
+        300,
+        279
+      ],
+      "anchor": [
+        150,
+        257
+      ],
+      "sha256": "7c722ef3468645fa30928abe423c25fe1351d9471af5ac746ea0d7ab5a60d732"
+    },
+    {
+      "id": "FU11",
+      "name": "Ver de fournaise",
+      "category": "Faune et flore",
+      "file": "biotope/fu11.webp",
+      "source": "biotope-pl04.png",
+      "sourceRect": [
+        521,
+        82,
+        485,
+        349
+      ],
+      "motion": "Redressement du fouisseur",
+      "fps": 12,
+      "frames": 12,
+      "columns": 4,
+      "cell": [
+        300,
+        228
+      ],
+      "anchor": [
+        150,
+        206
+      ],
+      "sha256": "cc7ad532fa525a838e3d4540451e9e42060fc2bd35ce8309d74533b6a6c05cda"
+    },
+    {
+      "id": "FU12",
+      "name": "Voilier de suie",
+      "category": "Faune et flore",
+      "file": "biotope/fu12.webp",
+      "source": "biotope-pl04.png",
+      "sourceRect": [
+        1044,
+        42,
+        468,
+        413
+      ],
+      "motion": "Bascule de voilure",
+      "fps": 14,
+      "frames": 12,
+      "columns": 4,
+      "cell": [
+        300,
+        270
+      ],
+      "anchor": [
+        150,
+        248
+      ],
+      "sha256": "57f32a7be07bcdfe07d5675ba63efb6e5406a9c13e795829ef9377dcd4f3d9b7"
+    },
+    {
+      "id": "FL10",
+      "name": "Fougère de fonte",
+      "category": "Faune et flore",
+      "file": "biotope/fl10.webp",
+      "source": "biotope-pl04.png",
+      "sourceRect": [
+        29,
+        554,
+        463,
+        440
+      ],
+      "motion": "Inclinaison des frondes",
+      "fps": 13,
+      "frames": 12,
+      "columns": 4,
+      "cell": [
+        300,
+        287
+      ],
+      "anchor": [
+        150,
+        265
+      ],
+      "sha256": "2f1bb23f4a4b55b4434a826cc1d67439420d02f7aafa64e979371b4b5500a466"
+    },
+    {
+      "id": "FL11",
+      "name": "Mousse de scorie",
+      "category": "Faune et flore",
+      "file": "biotope/fl11.webp",
+      "source": "biotope-pl04.png",
+      "sourceRect": [
+        524,
+        626,
+        481,
+        303
+      ],
+      "motion": "Vibration des filaments",
+      "fps": 11,
+      "frames": 12,
+      "columns": 4,
+      "cell": [
+        300,
+        205
+      ],
+      "anchor": [
+        150,
+        183
+      ],
+      "sha256": "fbc574e8752935c2afcd60933c7497555d45495777a60b3d9551b5213be2e16a"
+    },
+    {
+      "id": "FL12",
+      "name": "Bulbe soufré",
+      "category": "Faune et flore",
+      "file": "biotope/fl12.webp",
+      "source": "biotope-pl04.png",
+      "sourceRect": [
+        1074,
+        530,
+        433,
+        470
+      ],
+      "motion": "Flexion autour des bulbes",
+      "fps": 12,
+      "frames": 12,
+      "columns": 4,
+      "cell": [
+        280,
+        300
+      ],
+      "anchor": [
+        140,
+        278
+      ],
+      "sha256": "de71d704b951b2e58626fc8581e8e740e6be239cdfd6cb3a4dd3793b9748f0ff"
+    },
+    {
+      "id": "FU13",
+      "name": "Harponneige",
+      "category": "Faune et flore",
+      "file": "biotope/fu13.webp",
+      "source": "biotope-pl05.png",
+      "sourceRect": [
+        0,
+        171,
+        534,
+        201
+      ],
+      "motion": "Battement de la queue",
+      "fps": 16,
+      "frames": 12,
+      "columns": 4,
+      "cell": [
+        300,
+        140
+      ],
+      "anchor": [
+        150,
+        118
+      ],
+      "sha256": "4eec41086976b46845f257b8f6adf754b7765f88524a22d375f0c9071134d515"
+    },
+    {
+      "id": "FU14",
+      "name": "Bœuf de givre",
+      "category": "Faune et flore",
+      "file": "biotope/fu14.webp",
+      "source": "biotope-pl05.png",
+      "sourceRect": [
+        534,
+        71,
+        490,
+        348
+      ],
+      "motion": "Respiration et hochement",
+      "fps": 10,
+      "frames": 12,
+      "columns": 4,
+      "cell": [
+        300,
+        226
+      ],
+      "anchor": [
+        150,
+        204
+      ],
+      "sha256": "4445721bdde79cc9a5343adb2f2ecc33292f940e79b346e62f94de7ca61b6826"
+    },
+    {
+      "id": "FU15",
+      "name": "Luciole salée",
+      "category": "Faune et flore",
+      "file": "biotope/fu15.webp",
+      "source": "biotope-pl05.png",
+      "sourceRect": [
+        1053,
+        75,
+        457,
+        315
+      ],
+      "motion": "Battement et lueur abdominale",
+      "fps": 20,
+      "frames": 12,
+      "columns": 4,
+      "cell": [
+        300,
+        220
+      ],
+      "anchor": [
+        150,
+        198
+      ],
+      "sha256": "a7bf8d2fba74fa94c102c3215a6540440f803a54db00e66fd47278aeabe84172"
+    },
+    {
+      "id": "FL13",
+      "name": "Saule de glace",
+      "category": "Faune et flore",
+      "file": "biotope/fl13.webp",
+      "source": "biotope-pl05.png",
+      "sourceRect": [
+        11,
+        535,
+        501,
+        424
+      ],
+      "motion": "Balancement des branches",
+      "fps": 10,
+      "frames": 12,
+      "columns": 4,
+      "cell": [
+        300,
+        261
+      ],
+      "anchor": [
+        150,
+        239
+      ],
+      "sha256": "cd5ec699676415b9fe856b4996e9ffc1323c6898ca3a09154a9927ed3aba02dc"
+    },
+    {
+      "id": "FL14",
+      "name": "Mousse aurore",
+      "category": "Faune et flore",
+      "file": "biotope/fl14.webp",
+      "source": "biotope-pl05.png",
+      "sourceRect": [
+        512,
+        618,
+        512,
+        328
+      ],
+      "motion": "Pulsation sous la glace",
+      "fps": 10,
+      "frames": 12,
+      "columns": 4,
+      "cell": [
+        300,
+        208
+      ],
+      "anchor": [
+        150,
+        186
+      ],
+      "sha256": "ee4057744d150ca322fc44d921e544c33228c8a2cb8900ce9c14a49b71abf957"
+    },
+    {
+      "id": "FL15",
+      "name": "Lichen de sel froid",
+      "category": "Faune et flore",
+      "file": "biotope/fl15.webp",
+      "source": "biotope-pl05.png",
+      "sourceRect": [
+        1049,
+        555,
+        472,
+        403
+      ],
+      "motion": "Frémissement des corolles",
+      "fps": 10,
+      "frames": 12,
+      "columns": 4,
+      "cell": [
+        300,
+        263
+      ],
+      "anchor": [
+        150,
+        241
+      ],
+      "sha256": "42155398964cd97eef91ced00da56d6ce23c0608b1d10ffeec68a6f0fe849c30"
+    },
+    {
+      "id": "FU16",
+      "name": "Lièvre de silice",
+      "category": "Faune et flore",
+      "file": "biotope/fu16.webp",
+      "source": "biotope-pl06.png",
+      "sourceRect": [
+        49,
+        105,
+        417,
+        317
+      ],
+      "motion": "Oreilles en alerte",
+      "fps": 14,
+      "frames": 12,
+      "columns": 4,
+      "cell": [
+        300,
+        239
+      ],
+      "anchor": [
+        150,
+        217
+      ],
+      "sha256": "43157377559f828e8fff45bbbc5153c5dd5932ef70b818e8c0e9243259031a68"
+    },
+    {
+      "id": "FU17",
+      "name": "Résonneuse",
+      "category": "Faune et flore",
+      "file": "biotope/fu17.webp",
+      "source": "biotope-pl06.png",
+      "sourceRect": [
+        535,
+        87,
+        433,
+        340
+      ],
+      "motion": "Rétraction des pavillons",
+      "fps": 12,
+      "frames": 12,
+      "columns": 4,
+      "cell": [
+        300,
+        245
+      ],
+      "anchor": [
+        150,
+        223
+      ],
+      "sha256": "91f8ebe4d25f3d9020b397690259145d17b353fa6247d62ed6ed08ef96745fd2"
+    },
+    {
+      "id": "FU18",
+      "name": "Aile-miroir",
+      "category": "Faune et flore",
+      "file": "biotope/fu18.webp",
+      "source": "biotope-pl06.png",
+      "sourceRect": [
+        1052,
+        48,
+        468,
+        444
+      ],
+      "motion": "Coup d’aile",
+      "fps": 14,
+      "frames": 12,
+      "columns": 4,
+      "cell": [
+        300,
+        287
+      ],
+      "anchor": [
+        150,
+        265
+      ],
+      "sha256": "6b22d7d9b4d63922686868faf6de4d28e529241c3bfb15d0ae98efa76bd75565"
+    },
+    {
+      "id": "FL16",
+      "name": "Jardin de silice",
+      "category": "Faune et flore",
+      "file": "biotope/fl16.webp",
+      "source": "biotope-pl06.png",
+      "sourceRect": [
+        15,
+        570,
+        496,
+        376
+      ],
+      "motion": "Oscillation des lamelles",
+      "fps": 12,
+      "frames": 12,
+      "columns": 4,
+      "cell": [
+        300,
+        238
+      ],
+      "anchor": [
+        150,
+        216
+      ],
+      "sha256": "cb08ace82a8a8f5b80c9404cb849e7c1aad5b97b1915c15bfeb783fdf3a252bd"
+    },
+    {
+      "id": "FL17",
+      "name": "Roseau prismatique",
+      "category": "Faune et flore",
+      "file": "biotope/fl17.webp",
+      "source": "biotope-pl06.png",
+      "sourceRect": [
+        588,
+        516,
+        428,
+        472
+      ],
+      "motion": "Balancement des tiges prismatiques",
+      "fps": 13,
+      "frames": 12,
+      "columns": 4,
+      "cell": [
+        276,
+        300
+      ],
+      "anchor": [
+        138,
+        278
+      ],
+      "sha256": "efa7abbe2c5f39e062a9cedbbfffd4075f1bfe1102124574ed63b863f3fe3e9e"
+    },
+    {
+      "id": "FL18",
+      "name": "Racine d’accord",
+      "category": "Faune et flore",
+      "file": "biotope/fl18.webp",
+      "source": "biotope-pl06.png",
+      "sourceRect": [
+        1016,
+        629,
+        514,
+        296
+      ],
+      "motion": "Vibration des radicelles",
+      "fps": 14,
+      "frames": 12,
+      "columns": 4,
+      "cell": [
+        300,
+        191
+      ],
+      "anchor": [
+        150,
+        169
+      ],
+      "sha256": "75369a026be2d5183f567fbbb0365cf467912ff0b80f476662816377a8eb31b9"
+    },
+    {
+      "id": "FU19",
+      "name": "Broute-canal",
+      "category": "Faune et flore",
+      "file": "biotope/fu19.webp",
+      "source": "biotope-pl07.png",
+      "sourceRect": [
+        28,
+        61,
+        507,
+        392
+      ],
+      "motion": "Broutage",
+      "fps": 11,
+      "frames": 12,
+      "columns": 4,
+      "cell": [
+        300,
+        242
+      ],
+      "anchor": [
+        150,
+        220
+      ],
+      "sha256": "8820b861c22f49e7bf77317a1085ce69656982991420d559164708b61ff7f146"
+    },
+    {
+      "id": "FU20",
+      "name": "Pique-grain",
+      "category": "Faune et flore",
+      "file": "biotope/fu20.webp",
+      "source": "biotope-pl07.png",
+      "sourceRect": [
+        535,
+        55,
+        434,
+        369
+      ],
+      "motion": "Observation au sol",
+      "fps": 12,
+      "frames": 12,
+      "columns": 4,
+      "cell": [
+        300,
+        262
+      ],
+      "anchor": [
+        150,
+        240
+      ],
+      "sha256": "57f85185ab0a0fea81e3c71b7bb9ad7e02bf4ab330c061708d500409aa1878ca"
+    },
+    {
+      "id": "FU21",
+      "name": "Rat des digues",
+      "category": "Faune et flore",
+      "file": "biotope/fu21.webp",
+      "source": "biotope-pl07.png",
+      "sourceRect": [
+        1024,
+        158,
+        486,
+        258
+      ],
+      "motion": "Reniflement",
+      "fps": 15,
+      "frames": 12,
+      "columns": 4,
+      "cell": [
+        300,
+        180
+      ],
+      "anchor": [
+        150,
+        158
+      ],
+      "sha256": "537efb5b9badab91c90c8b7fbe8bb3ee717b0bca2df1fea7773218826b5271e8"
+    },
+    {
+      "id": "FL19",
+      "name": "Blé de veille",
+      "category": "Faune et flore",
+      "file": "biotope/fl19.webp",
+      "source": "biotope-pl07.png",
+      "sourceRect": [
+        102,
+        453,
+        334,
+        545
+      ],
+      "motion": "Inclinaison des épis",
+      "fps": 13,
+      "frames": 12,
+      "columns": 4,
+      "cell": [
+        201,
+        300
+      ],
+      "anchor": [
+        100,
+        278
+      ],
+      "sha256": "2508dcf7cd20bee57f5940b88d26464039a0dac72b765a8e6e11113aec834c12"
+    },
+    {
+      "id": "FL20",
+      "name": "Jonc d’irrigation",
+      "category": "Faune et flore",
+      "file": "biotope/fl20.webp",
+      "source": "biotope-pl07.png",
+      "sourceRect": [
+        577,
+        473,
+        447,
+        520
+      ],
+      "motion": "Flexion des joncs",
+      "fps": 14,
+      "frames": 12,
+      "columns": 4,
+      "cell": [
+        264,
+        300
+      ],
+      "anchor": [
+        132,
+        278
+      ],
+      "sha256": "adb5a67718f93cbd527f14b210d9d5f99bdeb1c354ddf4a12a1704febef14ac6"
+    },
+    {
+      "id": "FL21",
+      "name": "Arbre-pompe",
+      "category": "Faune et flore",
+      "file": "biotope/fl21.webp",
+      "source": "biotope-pl07.png",
+      "sourceRect": [
+        1024,
+        463,
+        469,
+        527
+      ],
+      "motion": "Balancement de la couronne",
+      "fps": 10,
+      "frames": 12,
+      "columns": 4,
+      "cell": [
+        272,
+        300
+      ],
+      "anchor": [
+        136,
+        278
+      ],
+      "sha256": "59e08e30619029cde2c1b7aced2308defe0726d8fc94c90abeacdd22627c7a05"
+    },
+    {
+      "id": "FU22",
+      "name": "Corneille d’ardoise",
+      "category": "Faune et flore",
+      "file": "biotope/fu22.webp",
+      "source": "biotope-pl08.png",
+      "sourceRect": [
+        39,
+        73,
+        450,
+        356
+      ],
+      "motion": "Veille sur corniche",
+      "fps": 11,
+      "frames": 12,
+      "columns": 4,
+      "cell": [
+        300,
+        247
+      ],
+      "anchor": [
+        150,
+        225
+      ],
+      "sha256": "3614b9a9775669b9d512873ca9d8c1326ace45da5b64d602fdde4288de860596"
+    },
+    {
+      "id": "FU23",
+      "name": "Martre des gaines",
+      "category": "Faune et flore",
+      "file": "biotope/fu23.webp",
+      "source": "biotope-pl08.png",
+      "sourceRect": [
+        512,
+        141,
+        493,
+        249
+      ],
+      "motion": "Bond de la martre",
+      "fps": 17,
+      "frames": 12,
+      "columns": 4,
+      "cell": [
+        300,
+        173
+      ],
+      "anchor": [
+        150,
+        151
+      ],
+      "sha256": "7dd606371ba41fe9cc84fdc5407b497bbe3337bea6b03ca0ffb402c22125b92a"
+    },
+    {
+      "id": "FU24",
+      "name": "Nageur de citerne",
+      "category": "Faune et flore",
+      "file": "biotope/fu24.webp",
+      "source": "biotope-pl08.png",
+      "sourceRect": [
+        1031,
+        182,
+        485,
+        165
+      ],
+      "motion": "Nage en citerne",
+      "fps": 16,
+      "frames": 12,
+      "columns": 4,
+      "cell": [
+        300,
+        131
+      ],
+      "anchor": [
+        150,
+        109
+      ],
+      "sha256": "a50f39421147d7a853477f54276350da1202307e44b3a13ee114cfa45628dbaf"
+    },
+    {
+      "id": "FL22",
+      "name": "Lierre de façade",
+      "category": "Faune et flore",
+      "file": "biotope/fl22.webp",
+      "source": "biotope-pl08.png",
+      "sourceRect": [
+        91,
+        511,
+        319,
+        495
+      ],
+      "motion": "Frémissement du feuillage",
+      "fps": 13,
+      "frames": 12,
+      "columns": 4,
+      "cell": [
+        209,
+        300
+      ],
+      "anchor": [
+        104,
+        278
+      ],
+      "sha256": "3cd521c29addc5ab163c0e553366aa0e5c14b124dee27f8c37749a65c7dfb677"
+    },
+    {
+      "id": "FL23",
+      "name": "Platane de terrasse",
+      "category": "Faune et flore",
+      "file": "biotope/fl23.webp",
+      "source": "biotope-pl08.png",
+      "sourceRect": [
+        511,
+        491,
+        509,
+        517
+      ],
+      "motion": "Balancement de la couronne",
+      "fps": 10,
+      "frames": 12,
+      "columns": 4,
+      "cell": [
+        296,
+        300
+      ],
+      "anchor": [
+        148,
+        278
+      ],
+      "sha256": "f52f3db51106e09c175106d488c78b5b16b0175929edb39658d3da7c7105a525"
+    },
+    {
+      "id": "FL24",
+      "name": "Lentille des citernes",
+      "category": "Faune et flore",
+      "file": "biotope/fl24.webp",
+      "source": "biotope-pl08.png",
+      "sourceRect": [
+        1055,
+        593,
+        458,
+        374
+      ],
+      "motion": "Flottaison et dérive des racines",
+      "fps": 12,
+      "frames": 12,
+      "columns": 4,
+      "cell": [
+        300,
+        253
+      ],
+      "anchor": [
+        150,
+        231
+      ],
+      "sha256": "f292f5090c5a4bd6b18130f7eee2413fc8d307cf582078476d53c3d50f4d0408"
+    },
+    {
+      "id": "VE03",
+      "name": "Char d’escorte Ordinal",
+      "category": "Véhicules",
+      "file": "vehicules/ve03.webp",
+      "source": "vehicules-ve03.png",
+      "sourceRect": [
+        29,
+        121,
+        466,
+        282
+      ],
+      "motion": "Inspection en élévation",
+      "fps": 13,
+      "frames": 12,
+      "columns": 4,
+      "cell": [
+        300,
+        199
+      ],
+      "anchor": [
+        150,
+        177
+      ],
+      "sha256": "3d0e776723040a4e9c30221bd3c831ca2be92df0d69b592c7a22b5ba4a839774"
+    },
+    {
+      "id": "VE04",
+      "name": "Lanceur mobile Sceau",
+      "category": "Véhicules",
+      "file": "vehicules/ve04.webp",
+      "source": "vehicules-ve03.png",
+      "sourceRect": [
+        533,
+        121,
+        469,
+        280
+      ],
+      "motion": "Oscillation du berceau",
+      "fps": 12,
+      "frames": 12,
+      "columns": 4,
+      "cell": [
+        300,
+        197
+      ],
+      "anchor": [
+        150,
+        175
+      ],
+      "sha256": "4983719b97d023a759ffead2ce5fdc81086ee7ade3d48fe3fd83245ad6f4386f"
+    },
+    {
+      "id": "VE05",
+      "name": "Transport Litière",
+      "category": "Véhicules",
+      "file": "vehicules/ve05.webp",
+      "source": "vehicules-ve03.png",
+      "sourceRect": [
+        1048,
+        143,
+        463,
+        258
+      ],
+      "motion": "Roulement du transport",
+      "fps": 16,
+      "frames": 12,
+      "columns": 4,
+      "cell": [
+        300,
+        187
+      ],
+      "anchor": [
+        150,
+        165
+      ],
+      "sha256": "230d646e615bf97d0c2b36e40a66c904e1e1cacbd644b2da684393ea3fa1d5e4"
+    },
+    {
+      "id": "VE06",
+      "name": "Canonnier de ciel Foudre",
+      "category": "Véhicules",
+      "file": "vehicules/ve06.webp",
+      "source": "vehicules-ve03.png",
+      "sourceRect": [
+        11,
+        642,
+        481,
+        240
+      ],
+      "motion": "Maintien en vol",
+      "fps": 16,
+      "frames": 12,
+      "columns": 4,
+      "cell": [
+        300,
+        172
+      ],
+      "anchor": [
+        150,
+        150
+      ],
+      "sha256": "26bde54c34313f3a64c7c4de850cf9a7b7d22b44906e4f7a955d6bd963887944"
+    },
+    {
+      "id": "VE08",
+      "name": "Barge Croc",
+      "category": "Véhicules",
+      "file": "vehicules/ve08.webp",
+      "source": "vehicules-ve03.png",
+      "sourceRect": [
+        518,
+        617,
+        502,
+        247
+      ],
+      "motion": "Roulis du pont",
+      "fps": 12,
+      "frames": 12,
+      "columns": 4,
+      "cell": [
+        300,
+        170
+      ],
+      "anchor": [
+        150,
+        148
+      ],
+      "sha256": "9fac5e1bc864e312e9de8928e572ea6f476d71d0fd2fbc9c604de8655a549665"
+    },
+    {
+      "id": "VE09",
+      "name": "Moto de dune Éclat",
+      "category": "Véhicules",
+      "file": "vehicules/ve09.webp",
+      "source": "vehicules-ve09.png",
+      "sourceRect": [
+        46,
+        83,
+        644,
+        381
+      ],
+      "motion": "Rotation des roues et fourche",
+      "fps": 18,
+      "frames": 12,
+      "columns": 4,
+      "cell": [
+        300,
+        195
+      ],
+      "anchor": [
+        150,
+        173
+      ],
+      "sha256": "14ef2f86144ccc46fd71bfe4d0faf284a7bce5ccef399473a3041c3f6aac2696"
+    },
+    {
+      "id": "VE10",
+      "name": "Porte-drones Minerve",
+      "category": "Véhicules",
+      "file": "vehicules/ve10.webp",
+      "source": "vehicules-ve09.png",
+      "sourceRect": [
+        777,
+        30,
+        718,
+        438
+      ],
+      "motion": "Manœuvre de la grue",
+      "fps": 14,
+      "frames": 12,
+      "columns": 4,
+      "cell": [
+        300,
+        200
+      ],
+      "anchor": [
+        150,
+        178
+      ],
+      "sha256": "3055c05de71ad0d3b9ce4720e59e354c57bf8987233a933ab94a502067a92cbb"
+    },
+    {
+      "id": "VE11",
+      "name": "Foreuse Taret",
+      "category": "Véhicules",
+      "file": "vehicules/ve11.webp",
+      "source": "vehicules-ve09.png",
+      "sourceRect": [
+        14,
+        541,
+        736,
+        424
+      ],
+      "motion": "Battement de la tête de forage",
+      "fps": 17,
+      "frames": 12,
+      "columns": 4,
+      "cell": [
+        300,
+        191
+      ],
+      "anchor": [
+        150,
+        169
+      ],
+      "sha256": "02b5f808042cafcfd47d7bb15667681f5c5ca6eda4c5fe4ee0217a621cf72870"
+    },
+    {
+      "id": "VE13",
+      "name": "Char agricole Sillon",
+      "category": "Véhicules",
+      "file": "vehicules/ve13.webp",
+      "source": "vehicules-ve09.png",
+      "sourceRect": [
+        767,
+        579,
+        764,
+        384
+      ],
+      "motion": "Avance de la moissonneuse",
+      "fps": 14,
+      "frames": 12,
+      "columns": 4,
+      "cell": [
+        300,
+        173
+      ],
+      "anchor": [
+        150,
+        151
+      ],
+      "sha256": "efd8136e7eb74e42a4c076617f9d631321f7cde432d610b40d87d2497198c23f"
+    },
+    {
+      "id": "VE14",
+      "name": "Skiff de mémoire",
+      "category": "Véhicules",
+      "file": "vehicules/ve14.webp",
+      "source": "vehicules-ve14.png",
+      "sourceRect": [
+        98,
+        63,
+        578,
+        300
+      ],
+      "motion": "Stabilisation du patin",
+      "fps": 15,
+      "frames": 12,
+      "columns": 4,
+      "cell": [
+        300,
+        177
+      ],
+      "anchor": [
+        150,
+        155
+      ],
+      "sha256": "d468212e6536b62f175d6f2893855b434eb5ab26450b0536e9f902a6f52f6657"
+    },
+    {
+      "id": "VE15",
+      "name": "Porte-arche Khelt",
+      "category": "Véhicules",
+      "file": "vehicules/ve15.webp",
+      "source": "vehicules-ve14.png",
+      "sourceRect": [
+        808,
+        98,
+        658,
+        288
+      ],
+      "motion": "Transfert des appuis",
+      "fps": 14,
+      "frames": 12,
+      "columns": 4,
+      "cell": [
+        300,
+        156
+      ],
+      "anchor": [
+        150,
+        134
+      ],
+      "sha256": "a31cccad43d3f5be7db508a8487cf258a7d4bb8411f6eb00d9ade2d61eabb49c"
+    },
+    {
+      "id": "VE16",
+      "name": "Croiseur terrestre Décret",
+      "category": "Véhicules",
+      "file": "vehicules/ve16.webp",
+      "source": "vehicules-ve14.png",
+      "sourceRect": [
+        33,
+        512,
+        722,
+        423
+      ],
+      "motion": "Transfert du poids de commandement",
+      "fps": 13,
+      "frames": 12,
+      "columns": 4,
+      "cell": [
+        300,
+        194
+      ],
+      "anchor": [
+        150,
+        172
+      ],
+      "sha256": "449a561c6098dbb2b315ba092990d68771c9bf74e7fedee816bd1ae7e09b14d1"
+    },
+    {
+      "id": "VE18",
+      "name": "Nacelle Flambeau",
+      "category": "Véhicules",
+      "file": "vehicules/ve18.webp",
+      "source": "vehicules-ve14.png",
+      "sourceRect": [
+        861,
+        586,
+        616,
+        313
+      ],
+      "motion": "Sustentation de la navette",
+      "fps": 16,
+      "frames": 12,
+      "columns": 4,
+      "cell": [
+        300,
+        174
+      ],
+      "anchor": [
+        150,
+        152
+      ],
+      "sha256": "ed2c5605645aba05655fcd6d85bc38a35c613127470f15e99a39e79d28667359"
+    },
+    {
+      "id": "EN01",
+      "name": "Fusilier de garnison",
+      "category": "Ennemis",
+      "file": "unites/en01.webp",
+      "source": "ennemis-en01.png",
+      "sourceRect": [
+        17,
+        59,
+        484,
+        390
+      ],
+      "motion": "Reprise de visée derrière le muret",
+      "fps": 14,
+      "frames": 12,
+      "columns": 4,
+      "cell": [
+        300,
+        250
+      ],
+      "anchor": [
+        150,
+        228
+      ],
+      "sha256": "21257d0cdf987329f1a06cdbc3e31ca2bf66e0039f7eb95341b6238847bdd933"
+    },
+    {
+      "id": "EN02",
+      "name": "Équipe lance-roquettes",
+      "category": "Ennemis",
+      "file": "unites/en02.webp",
+      "source": "ennemis-en01.png",
+      "sourceRect": [
+        531,
+        31,
+        481,
+        423
+      ],
+      "motion": "Ajustement du tube",
+      "fps": 13,
+      "frames": 12,
+      "columns": 4,
+      "cell": [
+        300,
+        269
+      ],
+      "anchor": [
+        150,
+        247
+      ],
+      "sha256": "5fa7003a4e4a5abaf5b0b4a4f7486226f3a743230c35147432a9277895b8de96"
+    },
+    {
+      "id": "EN03",
+      "name": "Sapeur magnétique",
+      "category": "Ennemis",
+      "file": "unites/en03.webp",
+      "source": "ennemis-en01.png",
+      "sourceRect": [
+        1084,
+        112,
+        433,
+        336
+      ],
+      "motion": "Vérification de la charge",
+      "fps": 13,
+      "frames": 12,
+      "columns": 4,
+      "cell": [
+        300,
+        243
+      ],
+      "anchor": [
+        150,
+        221
+      ],
+      "sha256": "c0dca9af7c25aab1e9003066684892067b91649217b3c561be39baf7e2890cf9"
+    },
+    {
+      "id": "EN04",
+      "name": "Observateur d’artillerie",
+      "category": "Ennemis",
+      "file": "unites/en04.webp",
+      "source": "ennemis-en01.png",
+      "sourceRect": [
+        11,
+        511,
+        445,
+        458
+      ],
+      "motion": "Désignation de zone",
+      "fps": 12,
+      "frames": 12,
+      "columns": 4,
+      "cell": [
+        293,
+        300
+      ],
+      "anchor": [
+        146,
+        278
+      ],
+      "sha256": "611b97bab4de1a18879fa43d78c8af136c5102d2928785216975694366b20e46"
+    },
+    {
+      "id": "EN05",
+      "name": "Grenadier de tranchée",
+      "category": "Ennemis",
+      "file": "unites/en05.webp",
+      "source": "ennemis-en01.png",
+      "sourceRect": [
+        480,
+        521,
+        450,
+        450
+      ],
+      "motion": "Armé du lancer",
+      "fps": 16,
+      "frames": 12,
+      "columns": 4,
+      "cell": [
+        300,
+        300
+      ],
+      "anchor": [
+        150,
+        278
+      ],
+      "sha256": "9513a715813a4adb75107a1ed35c352a74d1cc5e12e40c903b7b69f6b9081d10"
+    },
+    {
+      "id": "EN06",
+      "name": "Médecin de section",
+      "category": "Ennemis",
+      "file": "unites/en06.webp",
+      "source": "ennemis-en01.png",
+      "sourceRect": [
+        930,
+        568,
+        593,
+        402
+      ],
+      "motion": "Portage coordonné",
+      "fps": 15,
+      "frames": 12,
+      "columns": 4,
+      "cell": [
+        300,
+        218
+      ],
+      "anchor": [
+        150,
+        196
+      ],
+      "sha256": "ae6ed72cace84513b266dbd53f3a9e1e3c1c096590ada9d911d35ac152e253c5"
+    },
+    {
+      "id": "EN07",
+      "name": "Tireur de la Cohorte",
+      "category": "Ennemis",
+      "file": "unites/en07.webp",
+      "source": "ennemis-en07.png",
+      "sourceRect": [
+        61,
+        32,
+        434,
+        465
+      ],
+      "motion": "Stabilisation de la lunette",
+      "fps": 11,
+      "frames": 12,
+      "columns": 4,
+      "cell": [
+        283,
+        300
+      ],
+      "anchor": [
+        141,
+        278
+      ],
+      "sha256": "61c48d3b795c21eacc3c5159494a0eb7f853fb0e59c1b78f6baccddd9224a9e4"
+    },
+    {
+      "id": "EN08",
+      "name": "Chasseur d’appuis",
+      "category": "Ennemis",
+      "file": "unites/en08.webp",
+      "source": "ennemis-en07.png",
+      "sourceRect": [
+        597,
+        8,
+        317,
+        490
+      ],
+      "motion": "Lecture des coordonnées",
+      "fps": 12,
+      "frames": 12,
+      "columns": 4,
+      "cell": [
+        210,
+        300
+      ],
+      "anchor": [
+        105,
+        278
+      ],
+      "sha256": "d910dbb6c6b13883828a0d77a072c7d562229acbe1fe0805e40f2c684fe2ade8"
+    },
+    {
+      "id": "EN09",
+      "name": "Garde à pavois",
+      "category": "Ennemis",
+      "file": "unites/en09.webp",
+      "source": "ennemis-en07.png",
+      "sourceRect": [
+        1074,
+        29,
+        403,
+        467
+      ],
+      "motion": "Appui sur le pavois",
+      "fps": 12,
+      "frames": 12,
+      "columns": 4,
+      "cell": [
+        265,
+        300
+      ],
+      "anchor": [
+        132,
+        278
+      ],
+      "sha256": "3d31f910de55ce9633d006c9b503d582880d5b4538690d0d559a195b8b2677e0"
+    },
+    {
+      "id": "EN10",
+      "name": "Drone Lynx",
+      "category": "Ennemis",
+      "file": "unites/en10.webp",
+      "source": "ennemis-en07.png",
+      "sourceRect": [
+        19,
+        592,
+        462,
+        267
+      ],
+      "motion": "Vol stationnaire du Lynx",
+      "fps": 18,
+      "frames": 12,
+      "columns": 4,
+      "cell": [
+        300,
+        192
+      ],
+      "anchor": [
+        150,
+        170
+      ],
+      "sha256": "dd0e45ee3735554b300c6bd6bb8e91b027a91b0446f832d850048fba4c4218f0"
+    },
+    {
+      "id": "EN11",
+      "name": "Drone de soudure détourné",
+      "category": "Ennemis",
+      "file": "unites/en11.webp",
+      "source": "ennemis-en07.png",
+      "sourceRect": [
+        519,
+        618,
+        479,
+        330
+      ],
+      "motion": "Approche du bras de soudure",
+      "fps": 15,
+      "frames": 12,
+      "columns": 4,
+      "cell": [
+        300,
+        220
+      ],
+      "anchor": [
+        150,
+        198
+      ],
+      "sha256": "11537528500b46ea9b92054f1e04369582933834a9dae4a818a90245e6b3ac4c"
+    },
+    {
+      "id": "EN12",
+      "name": "Technicien de sécurité",
+      "category": "Ennemis",
+      "file": "unites/en12.webp",
+      "source": "ennemis-en07.png",
+      "sourceRect": [
+        1132,
+        522,
+        300,
+        484
+      ],
+      "motion": "Inspection du terminal",
+      "fps": 12,
+      "frames": 12,
+      "columns": 4,
+      "cell": [
+        203,
+        300
+      ],
+      "anchor": [
+        101,
+        278
+      ],
+      "sha256": "4c64f17b438a43dab3b8885224f8920faa75b437fd31ec2d029f3ce30719a774"
+    },
+    {
+      "id": "EN13",
+      "name": "Tourelle sentinelle",
+      "category": "Ennemis",
+      "file": "unites/en13.webp",
+      "source": "ennemis-en13.png",
+      "sourceRect": [
+        35,
+        69,
+        445,
+        415
+      ],
+      "motion": "Recherche en élévation",
+      "fps": 14,
+      "frames": 12,
+      "columns": 4,
+      "cell": [
+        300,
+        283
+      ],
+      "anchor": [
+        150,
+        261
+      ],
+      "sha256": "5a3596bfefb5edad46b32a4530e5d5df70f32a5c56cbe3668104dc437d659c29"
+    },
+    {
+      "id": "EN14",
+      "name": "Brouilleur Orison",
+      "category": "Ennemis",
+      "file": "unites/en14.webp",
+      "source": "ennemis-en13.png",
+      "sourceRect": [
+        595,
+        0,
+        328,
+        481
+      ],
+      "motion": "Émission du brouilleur",
+      "fps": 13,
+      "frames": 12,
+      "columns": 4,
+      "cell": [
+        219,
+        300
+      ],
+      "anchor": [
+        109,
+        278
+      ],
+      "sha256": "54277f4812a535087da3f950b5e61d3235a7fcbe940e9641821e041345a773af"
+    },
+    {
+      "id": "EN15",
+      "name": "Chien mécanique de ronde",
+      "category": "Ennemis",
+      "file": "unites/en15.webp",
+      "source": "ennemis-en13.png",
+      "sourceRect": [
+        1047,
+        151,
+        395,
+        326
+      ],
+      "motion": "Patrouille mécanique",
+      "fps": 16,
+      "frames": 12,
+      "columns": 4,
+      "cell": [
+        300,
+        255
+      ],
+      "anchor": [
+        150,
+        233
+      ],
+      "sha256": "590a29f78efc82db712a4b005c927d863e169c1b9bf32e311b89008b9f0c058d"
+    },
+    {
+      "id": "EN16",
+      "name": "Mine téléguidée",
+      "category": "Ennemis",
+      "file": "unites/en16.webp",
+      "source": "ennemis-en13.png",
+      "sourceRect": [
+        61,
+        691,
+        345,
+        255
+      ],
+      "motion": "Veille de la balise",
+      "fps": 13,
+      "frames": 12,
+      "columns": 4,
+      "cell": [
+        300,
+        233
+      ],
+      "anchor": [
+        150,
+        211
+      ],
+      "sha256": "8800d0ea5a353ebc9847a5fcb1f447c736fcdbdd453e70af326cd58e6d512935"
+    },
+    {
+      "id": "EN17",
+      "name": "Harponneur des Brisants",
+      "category": "Ennemis",
+      "file": "unites/en17.webp",
+      "source": "ennemis-en13.png",
+      "sourceRect": [
+        449,
+        614,
+        603,
+        379
+      ],
+      "motion": "Mise en tension du harpon",
+      "fps": 14,
+      "frames": 12,
+      "columns": 4,
+      "cell": [
+        300,
+        205
+      ],
+      "anchor": [
+        150,
+        183
+      ],
+      "sha256": "d75e8b9a8bbb49d2003842d5687ca6f3f85133f126d1b484795d50b22ebb5c78"
+    },
+    {
+      "id": "EN18",
+      "name": "Abordeur à grappin",
+      "category": "Ennemis",
+      "file": "unites/en18.webp",
+      "source": "ennemis-en13.png",
+      "sourceRect": [
+        1054,
+        521,
+        476,
+        479
+      ],
+      "motion": "Traction au grappin",
+      "fps": 16,
+      "frames": 12,
+      "columns": 4,
+      "cell": [
+        298,
+        300
+      ],
+      "anchor": [
+        149,
+        278
+      ],
+      "sha256": "22f84d1a35e61c75ebbe267e6721e79ea55a69cc6721154ba92053bbbba78008"
+    },
+    {
+      "id": "EN19",
+      "name": "Tireur de quai",
+      "category": "Ennemis",
+      "file": "unites/en19.webp",
+      "source": "isolated/en19.png",
+      "sourceRect": [
+        63,
+        29,
+        416,
+        473
+      ],
+      "motion": "Alignement du tireur de quai",
+      "fps": 14,
+      "frames": 12,
+      "columns": 4,
+      "cell": [
+        269,
+        300
+      ],
+      "anchor": [
+        134,
+        278
+      ],
+      "sha256": "740b3808e4754f3df68b1c53ca8268950ee1f0176cdcfb95a83741f7c004d286"
+    },
+    {
+      "id": "EN20",
+      "name": "Détonateur pirate",
+      "category": "Ennemis",
+      "file": "unites/en20.webp",
+      "source": "isolated/en20.png",
+      "sourceRect": [
+        619,
+        24,
+        267,
+        478
+      ],
+      "motion": "Appel au détonateur",
+      "fps": 12,
+      "frames": 12,
+      "columns": 4,
+      "cell": [
+        187,
+        300
+      ],
+      "anchor": [
+        93,
+        278
+      ],
+      "sha256": "5377a755075952ffaf22f11cbb4fca277e7f002fe3d151845f18adc7863979c4"
+    },
+    {
+      "id": "EN21",
+      "name": "Guetteur des Rives",
+      "category": "Ennemis",
+      "file": "unites/en21.webp",
+      "source": "isolated/en21.png",
+      "sourceRect": [
+        1093,
+        11,
+        362,
+        491
+      ],
+      "motion": "Signal au miroir",
+      "fps": 12,
+      "frames": 12,
+      "columns": 4,
+      "cell": [
+        233,
+        300
+      ],
+      "anchor": [
+        116,
+        278
+      ],
+      "sha256": "576c94aa51531b94915f952d91b82b78a650e31076aac74947df5fb9a94b0a60"
+    },
+    {
+      "id": "EN22",
+      "name": "Saboteur des Rives",
+      "category": "Ennemis",
+      "file": "unites/en22.webp",
+      "source": "isolated/en22.png",
+      "sourceRect": [
+        36,
+        633,
+        443,
+        372
+      ],
+      "motion": "Pose du dispositif",
+      "fps": 13,
+      "frames": 12,
+      "columns": 4,
+      "cell": [
+        300,
+        259
+      ],
+      "anchor": [
+        150,
+        237
+      ],
+      "sha256": "24dc3a84f825900fac41b20ef0dea17090e2ed2e929aa2e7b4d10b745c1ac4c9"
+    },
+    {
+      "id": "EN23",
+      "name": "Franc-tireur du Talus",
+      "category": "Ennemis",
+      "file": "unites/en23.webp",
+      "source": "isolated/en23.png",
+      "sourceRect": [
+        509,
+        557,
+        500,
+        448
+      ],
+      "motion": "Prise de visée sur la crête",
+      "fps": 14,
+      "frames": 12,
+      "columns": 4,
+      "cell": [
+        300,
+        273
+      ],
+      "anchor": [
+        150,
+        251
+      ],
+      "sha256": "d5c14e16d900f5c44356b7f40f790abfbfc32fd46f044797dd8efd9ca2490b2d"
+    },
+    {
+      "id": "EN24",
+      "name": "Radical de la Rupture",
+      "category": "Ennemis",
+      "file": "unites/en24.webp",
+      "source": "isolated/en24.png",
+      "sourceRect": [
+        1063,
+        519,
+        429,
+        490
+      ],
+      "motion": "Consultation du boîtier",
+      "fps": 12,
+      "frames": 12,
+      "columns": 4,
+      "cell": [
+        268,
+        300
+      ],
+      "anchor": [
+        134,
+        278
+      ],
+      "sha256": "be423cfe14bf3dd35ba68553ecdde664fc0b544868ed818568a8329135b52970"
+    },
+    {
+      "id": "EN25",
+      "name": "Veilleur Khelt",
+      "category": "Ennemis",
+      "file": "unites/en25.webp",
+      "source": "ennemis-en25.png",
+      "sourceRect": [
+        56,
+        18,
+        427,
+        455
+      ],
+      "motion": "Signal de limite",
+      "fps": 12,
+      "frames": 12,
+      "columns": 4,
+      "cell": [
+        284,
+        300
+      ],
+      "anchor": [
+        142,
+        278
+      ],
+      "sha256": "1618960ba758d46c2ddf6ccf2b400ad428a55ab339ba33869d726e3ad7895634"
+    },
+    {
+      "id": "EN26",
+      "name": "Lanceur de résonance",
+      "category": "Ennemis",
+      "file": "unites/en26.webp",
+      "source": "ennemis-en25.png",
+      "sourceRect": [
+        600,
+        43,
+        315,
+        433
+      ],
+      "motion": "Mise en résonance",
+      "fps": 14,
+      "frames": 12,
+      "columns": 4,
+      "cell": [
+        230,
+        300
+      ],
+      "anchor": [
+        115,
+        278
+      ],
+      "sha256": "4791cc534ec5da6cfde81acb22c4fc713aab5ddb334315c537df87638a680bdc"
+    },
+    {
+      "id": "EN27",
+      "name": "Éclaireur de verre",
+      "category": "Ennemis",
+      "file": "unites/en27.webp",
+      "source": "ennemis-en25.png",
+      "sourceRect": [
+        1091,
+        56,
+        360,
+        411
+      ],
+      "motion": "Signal par réfraction",
+      "fps": 13,
+      "frames": 12,
+      "columns": 4,
+      "cell": [
+        268,
+        300
+      ],
+      "anchor": [
+        134,
+        278
+      ],
+      "sha256": "8243abf6288720d06d06aa88adf7b4b8794363f4d28fd6b80c3ecde6c7d981e5"
+    },
+    {
+      "id": "EN28",
+      "name": "Porte-voile Khelt",
+      "category": "Ennemis",
+      "file": "unites/en28.webp",
+      "source": "ennemis-en25.png",
+      "sourceRect": [
+        25,
+        520,
+        465,
+        474
+      ],
+      "motion": "Tension du voile",
+      "fps": 14,
+      "frames": 12,
+      "columns": 4,
+      "cell": [
+        295,
+        300
+      ],
+      "anchor": [
+        147,
+        278
+      ],
+      "sha256": "85ad811b3df33d4d6cdca7b0b3f96804130b7234911c50a96a774711ec378975"
+    },
+    {
+      "id": "EN29",
+      "name": "Milicien du Sillon",
+      "category": "Ennemis",
+      "file": "unites/en29.webp",
+      "source": "ennemis-en25.png",
+      "sourceRect": [
+        575,
+        533,
+        299,
+        460
+      ],
+      "motion": "Veille au poste",
+      "fps": 12,
+      "frames": 12,
+      "columns": 4,
+      "cell": [
+        210,
+        300
+      ],
+      "anchor": [
+        105,
+        278
+      ],
+      "sha256": "b9438bdac47d80de226f8b6ec927efa3a63972037a650548a379dd25742e1661"
+    },
+    {
+      "id": "EN30",
+      "name": "Équipe faucheuse",
+      "category": "Ennemis",
+      "file": "unites/en30.webp",
+      "source": "ennemis-en25.png",
+      "sourceRect": [
+        944,
+        551,
+        588,
+        431
+      ],
+      "motion": "Engin au ralenti",
+      "fps": 14,
+      "frames": 12,
+      "columns": 4,
+      "cell": [
+        300,
+        232
+      ],
+      "anchor": [
+        150,
+        210
+      ],
+      "sha256": "4c93f081efc2258a37876f365557d7ad0ff52ba8aad416757ab9833919e64251"
+    },
+    {
+      "id": "EN31",
+      "name": "Agent de purge",
+      "category": "Ennemis",
+      "file": "unites/en31.webp",
+      "source": "ennemis-en31.png",
+      "sourceRect": [
+        91,
+        16,
+        357,
+        480
+      ],
+      "motion": "Inspection de l’incinérateur",
+      "fps": 14,
+      "frames": 12,
+      "columns": 4,
+      "cell": [
+        234,
+        300
+      ],
+      "anchor": [
+        117,
+        278
+      ],
+      "sha256": "a84ed37dcc2562fbf8ed9afb5d00f3814435b2757f87f076f52ea3e9d1ee7090"
+    },
+    {
+      "id": "EN32",
+      "name": "Escouade sans insigne",
+      "category": "Ennemis",
+      "file": "unites/en32.webp",
+      "source": "ennemis-en31.png",
+      "sourceRect": [
+        527,
+        7,
+        482,
+        489
+      ],
+      "motion": "Dissipation de la fumée",
+      "fps": 15,
+      "frames": 12,
+      "columns": 4,
+      "cell": [
+        296,
+        300
+      ],
+      "anchor": [
+        148,
+        278
+      ],
+      "sha256": "fc31991c1ec075c044f1611412ac092e6b82e9b5384d95553e5985ffe1ef5797"
+    },
+    {
+      "id": "EN33",
+      "name": "Contrôleur de loyauté",
+      "category": "Ennemis",
+      "file": "unites/en33.webp",
+      "source": "ennemis-en31.png",
+      "sourceRect": [
+        1163,
+        9,
+        315,
+        487
+      ],
+      "motion": "Vérification du diagnostic",
+      "fps": 13,
+      "frames": 12,
+      "columns": 4,
+      "cell": [
+        210,
+        300
+      ],
+      "anchor": [
+        105,
+        278
+      ],
+      "sha256": "ad2edc79c58ba1b46f65d9a880a38afc4dce3a93aa516073e2274bd47ce23729"
+    },
+    {
+      "id": "EN34",
+      "name": "Canonnier de terrasse",
+      "category": "Ennemis",
+      "file": "unites/en34.webp",
+      "source": "ennemis-en31.png",
+      "sourceRect": [
+        16,
+        536,
+        492,
+        458
+      ],
+      "motion": "Visée depuis la terrasse",
+      "fps": 13,
+      "frames": 12,
+      "columns": 4,
+      "cell": [
+        300,
+        282
+      ],
+      "anchor": [
+        150,
+        260
+      ],
+      "sha256": "1752e6c8cd6183cd83a49e056fb4ee9216096656bca6b5838a97477668ac4f74"
+    },
+    {
+      "id": "EN35",
+      "name": "Essaim de reconnaissance",
+      "category": "Ennemis",
+      "file": "unites/en35.webp",
+      "source": "ennemis-en31.png",
+      "sourceRect": [
+        514,
+        541,
+        509,
+        374
+      ],
+      "motion": "Survol en formation",
+      "fps": 18,
+      "frames": 12,
+      "columns": 4,
+      "cell": [
+        300,
+        232
+      ],
+      "anchor": [
+        150,
+        210
+      ],
+      "sha256": "b170c08f962964d4d5a1ab2e299472905c4bf88ecbc1f73dc58d43089e55f33e"
+    },
+    {
+      "id": "EN36",
+      "name": "Porte-charge de la Cohorte",
+      "category": "Ennemis",
+      "file": "unites/en36.webp",
+      "source": "ennemis-en36.png",
+      "sourceRect": [
+        0,
+        57,
+        504,
+        413
+      ],
+      "motion": "Progression sous charge",
+      "fps": 14,
+      "frames": 12,
+      "columns": 4,
+      "cell": [
+        300,
+        254
+      ],
+      "anchor": [
+        150,
+        232
+      ],
+      "sha256": "def9cd794672c027b313e61f356d0c22a4b4fdb1e8d6eac41a7b097c25edd5cf"
+    },
+    {
+      "id": "EN37",
+      "name": "Commissaire des Poids",
+      "category": "Ennemis",
+      "file": "unites/en37.webp",
+      "source": "ennemis-en36.png",
+      "sourceRect": [
+        521,
+        117,
+        503,
+        361
+      ],
+      "motion": "Lecture du registre",
+      "fps": 11,
+      "frames": 12,
+      "columns": 4,
+      "cell": [
+        300,
+        228
+      ],
+      "anchor": [
+        150,
+        206
+      ],
+      "sha256": "a5334050ed215cbcc656a0ea71f80419eab762dd9c6039e5534db5e385bb896d"
+    },
+    {
+      "id": "EN38",
+      "name": "Escouade de reclassement",
+      "category": "Ennemis",
+      "file": "unites/en38.webp",
+      "source": "ennemis-en36.png",
+      "sourceRect": [
+        1024,
+        68,
+        512,
+        403
+      ],
+      "motion": "Appel au poste mobile",
+      "fps": 12,
+      "frames": 12,
+      "columns": 4,
+      "cell": [
+        300,
+        246
+      ],
+      "anchor": [
+        150,
+        224
+      ],
+      "sha256": "95f324f005b0e9ba0013b5260cb49fcb74cfda46e7348a6de305b568bd9f28e2"
+    },
+    {
+      "id": "EN39",
+      "name": "Chien de conduite",
+      "category": "Ennemis",
+      "file": "unites/en39.webp",
+      "source": "ennemis-en36.png",
+      "sourceRect": [
+        27,
+        610,
+        463,
+        328
+      ],
+      "motion": "Arrêt et orientation des oreilles",
+      "fps": 14,
+      "frames": 12,
+      "columns": 4,
+      "cell": [
+        300,
+        225
+      ],
+      "anchor": [
+        150,
+        203
+      ],
+      "sha256": "3b2328a94bd47c7535157509bee9c242bbd1615301406edada3667f35dbc6b42"
+    },
+    {
+      "id": "EN40",
+      "name": "Automate de tri",
+      "category": "Ennemis",
+      "file": "unites/en40.webp",
+      "source": "ennemis-en36.png",
+      "sourceRect": [
+        512,
+        558,
+        512,
+        383
+      ],
+      "motion": "Tri sur convoyeur",
+      "fps": 15,
+      "frames": 12,
+      "columns": 4,
+      "cell": [
+        300,
+        236
+      ],
+      "anchor": [
+        150,
+        214
+      ],
+      "sha256": "d0086aa9e3437e5a1f56cac20a0965aee65a3aebf7adca03ec9e076cafc5122c"
+    }
+  ]
+}

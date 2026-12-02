@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="fr">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Les cinq caisses de preuves de La Veilleuse</title>
+<style>
+:root{color-scheme:dark;font-family:system-ui,sans-serif;background:#11181c;color:#e7edee}*{box-sizing:border-box}body{margin:0}main{max-width:1080px;margin:auto;padding:clamp(1rem,4vw,3rem)}h1{font-size:clamp(1.8rem,5vw,3rem);line-height:1.1;margin:0 0 1rem}header p{max-width:70ch;line-height:1.55;color:#c0cece}h2{font-weight:600;margin:.5rem 0;font-size:1.3rem}#items{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:1rem}article{background:#1e292e;border:1px solid #415257;padding:1rem;border-radius:8px}canvas{width:100%;height:auto;aspect-ratio:1;display:block;background:radial-gradient(ellipse at 50% 91%,#47585a,#25343b 66%);border-radius:3px}select,button{padding:.6rem .7rem;font:inherit;line-height:1.25;background:#172125;color:inherit;border:1px solid #84999c;border-radius:.3rem}label{display:block;font-size:.9rem;color:#c8d5d5;line-height:1.7}select{width:100%}button{cursor:pointer;margin-top:.5rem}button:focus-visible,select:focus-visible{outline:3px solid #f7c77f}small{color:#bacbcf}footer{margin-top:1.5rem}a{color:#cbe7da}
+</style>
+<main><header><h1>Les cinq caisses de preuves de La Veilleuse</h1><p>Chaque caisse de preuve occupe deux places à l’arrimage. Sa disponibilité dépend des faits inscrits au dossier.</p></header><section id="items" aria-label="Sprites"></section><footer><a href="manifest.json">Consulter le manifeste</a></footer></main>
+<script id="records" type="application/json">[{"id":"PT01","label":"Journal de maintenance de Vesper","category":"PT01 · MI04 · 2 places","originMission":"MI04","evidence":"Copie du journal de maintenance. Une pièce a été remplacée avant l’incident sur ordre militaire.","source":"sources/caisses-techniques.png","sourceRect":[21,279,775,396],"scale":0.86,"seatCost":2,"states":[{"id":"caisse","label":"Caisse de transport","file":"sprites/pt01.png","sha256":"cddb8da2430606e535dcb948bbaf024ed405e4a7a897fd013ddcc07f8dd3e487"}]},{"id":"PT02","label":"Prélèvement et provenance d’Orison","category":"PT02 · MI10 · 2 places","originMission":"MI10","evidence":"Matière prélevée à Thyr, trois marquages copiés et copie du registre matériel d’Orison.","source":"sources/caisses-techniques.png","sourceRect":[824,62,509,613],"scale":0.86,"seatCost":2,"states":[{"id":"caisse","label":"Caisse de transport","file":"sprites/pt02.png","sha256":"b7574a80df3f5b245a4e340c918969e41912de914e5681925184cb45027f7ddd"}]},{"id":"PT03","label":"Chaîne industrielle de Kharon","category":"PT03 · MI13 · 2 places","originMission":"MI13","evidence":"Copies des deux marquages et du bordereau de fonderie, rapprochées par Tess après son analyse.","source":"sources/caisses-techniques.png","sourceRect":[1379,235,768,440],"scale":0.86,"seatCost":2,"states":[{"id":"caisse","label":"Caisse de transport","file":"sprites/pt03.png","sha256":"3f9d38d6196304651f4ab6d959f910cd7b88dd2a263814749b1a73bba0f513d1"}]},{"id":"TE01","label":"Témoignage privé de Leth","category":"TE01 · MI11 · 2 places","originMission":"MI11","evidence":"Trois signaux exploitables, copies de l’avertissement Khelt et de sa traduction impériale, puis témoignage privé consenti et achevé de Leth. La disponibilité du témoin se suit séparément.","source":"sources/caisses-temoignage-politique.png","sourceRect":[52,175,769,621],"scale":0.86,"seatCost":2,"states":[{"id":"caisse","label":"Caisse de transport","file":"sprites/te01.png","sha256":"723a3cbc11c180d4a08cc6730ed6a05c3280e0755079feb7d9a7895c070feffc"}]},{"id":"PO04","label":"Ordre de disparition et bordereau de colonne","category":"PO04 · MI16 · 2 places","originMission":"MI16","evidence":"Deux écoutes de Jun, copie du bordereau de colonne et certification de la clause 3 du rapport. La caisse devient disponible seulement si les trois actes sont accomplis.","source":"sources/caisses-temoignage-politique.png","sourceRect":[941,214,788,580],"scale":0.86,"seatCost":2,"states":[{"id":"caisse","label":"Caisse de transport","file":"sprites/po04.png","sha256":"3672d707e56fed319d8327ae0fc39e8cace22feb62d0af9696ff40716f204f47"}]}]</script>
+<script>
+'use strict';
+const root=document.getElementById('items');
+function element(tag,txt){const el=document.createElement(tag);if(txt!==undefined)el.textContent=txt;return el}
+for (const group of JSON.parse(document.getElementById('records').textContent)) {
+  const card=element('article');const canvas=element('canvas');canvas.width=512;canvas.height=512;
+  const ctx=canvas.getContext('2d');const label=element('label','État du sprite');
+  const select=element('select');const stateImgs=group.states.map((s,i)=>{
+    const option=element('option',s.label);option.value=i;select.append(option);
+    const img=new Image();img.src=s.file;return img
+  });
+  label.append(select);card.append(element('small',group.category),element('h2',group.label),canvas,label);
+  let version=0;let timer;let activeButton;
+  function reset(){++version;clearTimeout(timer);if(activeButton)activeButton.textContent=activeButton.dataset.play}
+  function draw(img,rect){
+    ctx.clearRect(0,0,512,512);
+    if(rect)ctx.drawImage(img,...rect,0,0,512,512);else ctx.drawImage(img,0,0,512,512)
+  }
+  function staticFrame(){reset();const gen=version,i=+select.value,img=stateImgs[i];canvas.setAttribute('aria-label',group.label+' · '+group.states[i].label);
+    img.decode().then(()=>{if(gen===version)draw(img)}).catch(()=>{canvas.replaceWith(element('p','Image illisible : '+group.states[i].file))})
+  }
+  select.addEventListener('change',staticFrame);staticFrame();
+  if(group.clip){
+    const clip=group.clip,img=new Image();img.src=clip.file;
+    for (const reverse of (clip.reverse?[false,true]:[false])){
+      const name=reverse?clip.reverse:clip.label;const b=element('button',name);b.type='button';b.dataset.play=name;card.append(b);
+      b.addEventListener('click',async()=>{
+        if(activeButton===b && b.textContent==='Arrêter'){staticFrame();return}
+        reset();activeButton=b;b.textContent='Arrêter';const gen=version;
+        try{await img.decode()}catch{if(gen===version)b.textContent='Image illisible';return}
+        if(version!==gen)return;
+        const rects=reverse?[...clip.frames].reverse():clip.frames;
+        function tick(i){
+          if(version!==gen)return;draw(img,rects[i]);canvas.setAttribute('aria-label',group.label+' · '+name);
+          if(i+1<rects.length){timer=setTimeout(()=>tick(i+1),1000/clip.fps)}
+          else{select.value=reverse?0:group.states.length-1;b.textContent=name;activeButton=null}
+        }tick(0)
+      })
+    }
+  }
+  root.append(card)
+}
+</script>
+</html>

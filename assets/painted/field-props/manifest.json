@@ -1,0 +1,69 @@
+{
+  "schema": 1,
+  "generator": "image_gen built-in",
+  "canonIds": [
+    "AS16",
+    "AS35",
+    "PR12",
+    "PR39",
+    "PX04",
+    "PX20",
+    "PX24"
+  ],
+  "atlasCount": 1,
+  "frameCount": 4,
+  "runtimeFrameCount": 4,
+  "referenceFrameCount": 0,
+  "files": [
+    {
+      "id": "props",
+      "path": "assets/painted/field-props/props.png",
+      "bytes": 892725,
+      "sha256": "7e40d3fadc7717fc4e5da63e28dd49d6b1380d30b0ea3e850f44393c393457b4",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "frames": 4,
+      "runtimeFrames": 4,
+      "referenceFrames": 0,
+      "originalBytesUnchanged": true
+    }
+  ],
+  "frames": {
+    "relay": {
+      "source": [
+        187,
+        11,
+        240,
+        650
+      ]
+    },
+    "wreck": {
+      "source": [
+        675,
+        361,
+        528,
+        283
+      ]
+    },
+    "terminal": {
+      "source": [
+        154,
+        712,
+        315,
+        494
+      ]
+    },
+    "supply": {
+      "source": [
+        701,
+        869,
+        441,
+        286
+      ]
+    }
+  },
+  "scope": "Generic relay and its wreck, field register and closed supply pickup. Terrain placement, simulation and dynamic labels remain renderer-driven."
+}

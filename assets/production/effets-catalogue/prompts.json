@@ -1,0 +1,32 @@
+{
+  "grid": {
+    "columns": 3,
+    "rows": 2,
+    "cell": [
+      512,
+      512
+    ]
+  },
+  "briefs": [
+    {
+      "file": "sources/ar09-explosif.png",
+      "brief": "Draw an original transparent sprite animation atlas for ORDRE DE CENDRE, 2D hand-painted gritty industrial science-fiction sidescroller. True alpha 1536 by 1024. EXACTLY SIX separated progressive frames in a regular grid, THREE equal columns, TWO rows, reading left to right. Each 512x512 tile contains just one complete effect surrounded by generous empty transparent margins. Same camera, origin, scale and lighting, distinct successive motion. No text, numbers, panels, grid lines, badges, watermarks or scenery. An expanding compact point-of-impact blast of a fictional sci-fi mortar shell. Six successive poses of a single impact of a round hitting ash-colored soil: pinprick orange flash, short amber starburst with upright grit, bright ragged orange-hot core, larger soot cloud with fading embers, grey splayed dirt fan and wisps, small broken trails of ash. Atlas of visual effects, no vehicle, gun, people, projectiles or environment. Every pose has the same ground contact point, advances the detonation, and has its own clear silhouette. Warm red clay and muted orange sparks, visually distinct from the smoke round."
+    },
+    {
+      "file": "ar12-neutralisant.png",
+      "brief": "Draw an original transparent sprite animation atlas for ORDRE DE CENDRE, 2D hand-painted gritty industrial science-fiction sidescroller. True alpha 1536 by 1024. EXACTLY SIX separated progressive frames in a regular grid, THREE equal columns, TWO rows, reading left to right. Each 512x512 tile contains just one complete effect surrounded by generous empty transparent margins. Same camera, origin, scale and lighting, distinct successive motion. No text, numbers, panels, grid lines, badges, watermarks or scenery. A short-lived fictional electrical suppression charge from the video game Grenadier Dalle. Six successive poses: tiny cold cyan spark, a thin fork crawling along an invisible floor, a growing low uneven pale blue branching field across the floor, blue-white low arcing dome of forked electricity, fading branches in muted celadon, three microscopic floating residual sparks. Muted painterly VFX atlas, only effect on transparent alpha; no dust plume, gun, people or environment. Emphasize fine irregular flashes along a low, horizontally extended shape, same ground contact center each cell."
+    },
+    {
+      "file": "ar04.png",
+      "brief": "Rail Vitrail. Six phases d’une impulsion horizontale bleu-blanc sur fond transparent, avec une amorce, un faisceau effilé, son apogée puis la dissipation des dernières étincelles. Départ à gauche dans chaque case."
+    },
+    {
+      "file": "ar09-explosif.png",
+      "brief": "Impact compact de poussière et de braises sur un sol implicite. Six étapes du point ambré aux fines volutes. Réserver une marge transparente autour de chaque état."
+    },
+    {
+      "file": "ar17.png",
+      "brief": "Sonde Défriche en métal gris et cuivre, vue de profil vers la droite. Six états consécutifs de prise de contact. Garder les étincelles et le corps au centre de chaque case, dans une marge transparente."
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+/** Full-resolution gallery editions, individually loaded for the selected dossier. */
+export const CHRONICLE_ART = Object.freeze({
+  'key-01': new URL('../assets/painted/chronicles/key-01.webp', import.meta.url).href,
+  'por-CER': new URL('../assets/painted/chronicles/por-CER.webp', import.meta.url).href,
+  'por-PRE': new URL('../assets/painted/chronicles/por-PRE.webp', import.meta.url).href,
+  'por-AUT': new URL('../assets/painted/chronicles/por-AUT.webp', import.meta.url).href,
+  'por-GUE': new URL('../assets/painted/chronicles/por-GUE.webp', import.meta.url).href,
+  'por-RIV': new URL('../assets/painted/chronicles/por-RIV.webp', import.meta.url).href,
+  'por-AIL': new URL('../assets/painted/chronicles/por-AIL.webp', import.meta.url).href,
+  'por-HAR': new URL('../assets/painted/chronicles/por-HAR.webp', import.meta.url).href,
+  'por-DEC': new URL('../assets/painted/chronicles/por-DEC.webp', import.meta.url).href,
+  'intro-CER': new URL('../assets/painted/chronicles/intro-CER.webp', import.meta.url).href,
+  'intro-PRE': new URL('../assets/painted/chronicles/intro-PRE.webp', import.meta.url).href,
+  'intro-AUT': new URL('../assets/painted/chronicles/intro-AUT.webp', import.meta.url).href,
+  'intro-GUE': new URL('../assets/painted/chronicles/intro-GUE.webp', import.meta.url).href,
+  'intro-RIV': new URL('../assets/painted/chronicles/intro-RIV.webp', import.meta.url).href,
+  'intro-AIL': new URL('../assets/painted/chronicles/intro-AIL.webp', import.meta.url).href,
+  'intro-HAR': new URL('../assets/painted/chronicles/intro-HAR.webp', import.meta.url).href,
+  'intro-DEC': new URL('../assets/painted/chronicles/intro-DEC.webp', import.meta.url).href,
+  'end-CER': new URL('../assets/painted/chronicles/end-CER.webp', import.meta.url).href,
+  'end-PRE': new URL('../assets/painted/chronicles/end-PRE.webp', import.meta.url).href,
+  'end-AUT': new URL('../assets/painted/chronicles/end-AUT.webp', import.meta.url).href,
+  'end-GUE': new URL('../assets/painted/chronicles/end-GUE.webp', import.meta.url).href,
+  'end-RIV': new URL('../assets/painted/chronicles/end-RIV.webp', import.meta.url).href,
+  'end-AIL': new URL('../assets/painted/chronicles/end-AIL.webp', import.meta.url).href,
+  'end-HAR': new URL('../assets/painted/chronicles/end-HAR.webp', import.meta.url).href,
+  'end-DEC': new URL('../assets/painted/chronicles/end-DEC.webp', import.meta.url).href,
+  'are-quarry': new URL('../assets/painted/chronicles/are-quarry.webp', import.meta.url).href,
+  'are-court': new URL('../assets/painted/chronicles/are-court.webp', import.meta.url).href,
+  'are-workshop': new URL('../assets/painted/chronicles/are-workshop.webp', import.meta.url).href,
+  'are-grove': new URL('../assets/painted/chronicles/are-grove.webp', import.meta.url).href,
+  'are-dike': new URL('../assets/painted/chronicles/are-dike.webp', import.meta.url).href,
+  'are-canyon': new URL('../assets/painted/chronicles/are-canyon.webp', import.meta.url).href,
+  'are-lock': new URL('../assets/painted/chronicles/are-lock.webp', import.meta.url).href,
+  'are-terrace': new URL('../assets/painted/chronicles/are-terrace.webp', import.meta.url).href,
+  'emb-01': new URL('../assets/painted/chronicles/emb-01.webp', import.meta.url).href,
+  'emb-02': new URL('../assets/painted/chronicles/emb-02.webp', import.meta.url).href,
+  'AW13': new URL('../assets/painted/chronicles/AW13.webp', import.meta.url).href,
+  'AW14': new URL('../assets/painted/chronicles/AW14.webp', import.meta.url).href,
+  'AW15': new URL('../assets/painted/chronicles/AW15.webp', import.meta.url).href,
+  'AW16': new URL('../assets/painted/chronicles/AW16.webp', import.meta.url).href,
+  'AW17': new URL('../assets/painted/chronicles/AW17.webp', import.meta.url).href,
+  'AW18': new URL('../assets/painted/chronicles/AW18.webp', import.meta.url).href,
+  'AW19': new URL('../assets/painted/chronicles/AW19.webp', import.meta.url).href,
+  'AW20': new URL('../assets/painted/chronicles/AW20.webp', import.meta.url).href,
+});
+
+export const ARENA_ART_LAYERS = Object.freeze({
+  'are-quarry': [
+    { label: 'Premier plan', url: new URL('../assets/painted/chronicles/are-quarry-front.webp', import.meta.url).href },
+    { label: 'Poussière', url: new URL('../assets/painted/chronicles/are-quarry-dust.webp', import.meta.url).href },
+  ],
+  'are-court': [
+    { label: 'Premier plan', url: new URL('../assets/painted/chronicles/are-court-front.webp', import.meta.url).href },
+  ],
+  'are-workshop': [
+    { label: 'Premier plan', url: new URL('../assets/painted/chronicles/are-workshop-front.webp', import.meta.url).href },
+  ],
+  'are-grove': [
+    { label: 'Premier plan', url: new URL('../assets/painted/chronicles/are-grove-front.webp', import.meta.url).href },
+  ],
+  'are-dike': [
+    { label: 'Premier plan', url: new URL('../assets/painted/chronicles/are-dike-front.webp', import.meta.url).href },
+    { label: 'Marée basse', url: new URL('../assets/painted/chronicles/are-dike-low.webp', import.meta.url).href },
+    { label: 'Marée haute', url: new URL('../assets/painted/chronicles/are-dike-high.webp', import.meta.url).href },
+  ],
+  'are-canyon': [
+    { label: 'Premier plan', url: new URL('../assets/painted/chronicles/are-canyon-front.webp', import.meta.url).href },
+  ],
+  'are-lock': [
+    { label: 'Premier plan', url: new URL('../assets/painted/chronicles/are-lock-front.webp', import.meta.url).href },
+    { label: 'Glace intacte', url: new URL('../assets/painted/chronicles/are-lock-intact.webp', import.meta.url).href },
+    { label: 'Glace fissurée', url: new URL('../assets/painted/chronicles/are-lock-cracked.webp', import.meta.url).href },
+  ],
+  'are-terrace': [
+    { label: 'Premier plan', url: new URL('../assets/painted/chronicles/are-terrace-front.webp', import.meta.url).href },
+  ],
+});

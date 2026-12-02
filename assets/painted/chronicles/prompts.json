@@ -1,0 +1,390 @@
+{
+  "generator": "image_gen.imagegen",
+  "sources": "src/arena.mjs, src/walker-corps.mjs, assets/painted",
+  "entries": [
+    {
+      "id": "key-01",
+      "lot": "key-art",
+      "group": "arena",
+      "transparent": false,
+      "prompt": "A single polished narrative game illustration for ORDRE DE CENDRE, an original analog military-industrial science fiction world. Expressive high-end narrative matte painting, tactile worn matte steel and working fabrics, hand-painted natural materials. Precise functional silhouettes, restrained warm ochre against petrol blue steel, subdued cinematic values, dramatic readable composition. Original designs only. No lettering, overlay, UI, written labels, logo, watermark, frames or captions. The French art brief below is authoritative. Deliver one finished illustration only; respect the silhouette, shot, light and canon.\n16:9 · 2560 × 1440 · PNG sans texte\nLa carrière aux sept pierres\nVue large à hauteur de coque. Sept blocs de taille s’élèvent en gradins dans une carrière de scories ; le quatrième porte les traces de pas et de marquage, le septième reste dans l’ombre. Huit silhouettes occupent les bords du cadre sans se faire face : Cerbère de profil à gauche, le Décret en arrière-plan à droite, les autres réparties en profondeur. Aucun logo, aucun titre.\nAube ocre, poussière en suspension, longues ombres vers la gauche, lampes de chantier encore allumées.\nLes pierres sont des blocs taillés, pas des rochers naturels. Aucune foule armée, aucune bannière impériale lisible.\n16:9 landscape composition."
+    },
+    {
+      "id": "por-CER",
+      "lot": "portraits",
+      "group": "arena",
+      "transparent": false,
+      "prompt": "A single polished narrative game illustration for ORDRE DE CENDRE, an original analog military-industrial science fiction world. Expressive high-end narrative matte painting, tactile worn matte steel and working fabrics, hand-painted natural materials. Precise functional silhouettes, restrained warm ochre against petrol blue steel, subdued cinematic values, dramatic readable composition. Original designs only. No lettering, overlay, UI, written labels, logo, watermark, frames or captions. The French art brief below is authoritative. Deliver one finished illustration only; respect the silhouette, shot, light and canon.\n1:1 · 1024 × 1024 · buste 3/4\nCerbère — le gardien relevé\nBuste en trois quarts avant, coque inclinée vers l’avant, trois solutions de tir visibles mais aucune braquée vers le spectateur. Le pochoir de l’unité est à moitié recouvert par une couche de peinture de commission. Un câble de relevage pend encore de l’épaule.\nRouille sourde, ocre cendré, une seule lampe de gouvernail allumée.\nPas de crane ni de trophée. La machine reste une machine de garde, pas un monstre biologique.\nCerbère. OP03 / marcheur de garde impérial. Design reference: Buste en trois quarts avant, coque inclinée vers l’avant, trois solutions de tir visibles mais aucune braquée vers le spectateur. Le pochoir de l’unité est à moitié recouvert par une couche de peinture de commission. Un câble de relevage pend encore de l’épaule.; Pas de crane ni de trophée. La machine reste une machine de garde, pas un monstre biologique.\nThe attached production atlas is a visual reference for the featured fighter's materials, silhouette, and mechanical anatomy. Assemble the logical parts in the requested shot.\nSquare 1:1 composition.",
+      "silhouetteReference": "CER"
+    },
+    {
+      "id": "por-PRE",
+      "lot": "portraits",
+      "group": "arena",
+      "transparent": false,
+      "prompt": "A single polished narrative game illustration for ORDRE DE CENDRE, an original analog military-industrial science fiction world. Expressive high-end narrative matte painting, tactile worn matte steel and working fabrics, hand-painted natural materials. Precise functional silhouettes, restrained warm ochre against petrol blue steel, subdued cinematic values, dramatic readable composition. Original designs only. No lettering, overlay, UI, written labels, logo, watermark, frames or captions. The French art brief below is authoritative. Deliver one finished illustration only; respect the silhouette, shot, light and canon.\n1:1 · 1024 × 1024 · buste 3/4\nPrétoire — le corridor vendu\nQuadrupède bas cadré de face, tourelle légèrement décalée, capteur supérieur net et verrou frontal visible. Un badge commercial d’Orison est collé sur la plaque, à côté d’un numéro de maintenance gratté.\nGris humide, vert salin, reflet de projecteur sur le verrou.\nLe capteur et le verrou restent des pièces distinctes, pas des yeux.\nPrétoire. VE12 / MI12, sécurité Orison. Design reference: Quadrupède bas cadré de face, tourelle légèrement décalée, capteur supérieur net et verrou frontal visible. Un badge commercial d’Orison est collé sur la plaque, à côté d’un numéro de maintenance gratté.; Le capteur et le verrou restent des pièces distinctes, pas des yeux.\nThe attached production atlas is a visual reference for the featured fighter's materials, silhouette, and mechanical anatomy. Assemble the logical parts in the requested shot.\nSquare 1:1 composition.",
+      "silhouetteReference": "PRE"
+    },
+    {
+      "id": "por-AUT",
+      "lot": "portraits",
+      "group": "arena",
+      "transparent": false,
+      "prompt": "A single polished narrative game illustration for ORDRE DE CENDRE, an original analog military-industrial science fiction world. Expressive high-end narrative matte painting, tactile worn matte steel and working fabrics, hand-painted natural materials. Precise functional silhouettes, restrained warm ochre against petrol blue steel, subdued cinematic values, dramatic readable composition. Original designs only. No lettering, overlay, UI, written labels, logo, watermark, frames or captions. The French art brief below is authoritative. Deliver one finished illustration only; respect the silhouette, shot, light and canon.\n1:1 · 1024 × 1024 · buste 3/4\nAutomate — l’ordre de dégagement\nL’automate est présenté sur son rail de treuil : on voit le chariot, le câble et la butée. Le canon est séparé du corps par un joint clair. Une étiquette de lot contesté est accrochée à la carcasse.\nCuivre terni, braises, vapeur fine, une lampe de balayage en diagonale.\nAucune jambe : il ne marche pas. Le câble fait partie de la silhouette.\nAutomate. MI14 / automate de sécurité d’atelier. Design reference: L’automate est présenté sur son rail de treuil : on voit le chariot, le câble et la butée. Le canon est séparé du corps par un joint clair. Une étiquette de lot contesté est accrochée à la carcasse.; Aucune jambe : il ne marche pas. Le câble fait partie de la silhouette.\nThe attached production atlas is a visual reference for the featured fighter's materials, silhouette, and mechanical anatomy. Assemble the logical parts in the requested shot.\nSquare 1:1 composition.",
+      "silhouetteReference": "AUT"
+    },
+    {
+      "id": "por-GUE",
+      "lot": "portraits",
+      "group": "arena",
+      "transparent": false,
+      "prompt": "A single polished narrative game illustration for ORDRE DE CENDRE, an original analog military-industrial science fiction world. Expressive high-end narrative matte painting, tactile worn matte steel and working fabrics, hand-painted natural materials. Precise functional silhouettes, restrained warm ochre against petrol blue steel, subdued cinematic values, dramatic readable composition. Original designs only. No lettering, overlay, UI, written labels, logo, watermark, frames or captions. The French art brief below is authoritative. Deliver one finished illustration only; respect the silhouette, shot, light and canon.\n1:1 · 1024 × 1024 · buste 3/4\nGuetteur-racine — l’habitude sans la bête\nLa bête émerge à moitié des racines, tête basse, membres antérieurs posés sur deux appuis distincts. Un fin liseré de projection marque le bord de l’ombre reconstituée, sans interface lisible.\nVert profond, membranes pâles, poussière soulevée par un seul pied.\nAnatomie de prédateur d’affût, pas de crocs de cinéma. Aucun sang, aucune blessure, aucun cadavre.\nGuetteur-racine. FU09 / prédateur d’affût de Thyr. Design reference: La bête émerge à moitié des racines, tête basse, membres antérieurs posés sur deux appuis distincts. Un fin liseré de projection marque le bord de l’ombre reconstituée, sans interface lisible.; Anatomie de prédateur d’affût, pas de crocs de cinéma. Aucun sang, aucune blessure, aucun cadavre.\nThe attached production atlas is a visual reference for the featured fighter's materials, silhouette, and mechanical anatomy. Assemble the logical parts in the requested shot.\nSquare 1:1 composition.",
+      "silhouetteReference": "GUE"
+    },
+    {
+      "id": "por-RIV",
+      "lot": "portraits",
+      "group": "arena",
+      "transparent": false,
+      "prompt": "A single polished narrative game illustration for ORDRE DE CENDRE, an original analog military-industrial science fiction world. Expressive high-end narrative matte painting, tactile worn matte steel and working fabrics, hand-painted natural materials. Precise functional silhouettes, restrained warm ochre against petrol blue steel, subdued cinematic values, dramatic readable composition. Original designs only. No lettering, overlay, UI, written labels, logo, watermark, frames or captions. The French art brief below is authoritative. Deliver one finished illustration only; respect the silhouette, shot, light and canon.\n1:1 · 1024 × 1024 · buste 3/4\nGuetteur des Rives — le regard qui recule\nSilhouette fine, miroir tenu à hauteur d’épaule, relais manuel dans l’autre main. Le corps est déjà tourné vers la sortie du cadre ; seul le regard revient vers le spectateur.\nBleu pétrole, pluie, lampe de quai derrière l’épaule.\nAucune arme lourde. Le miroir et le relais sont les seuls objets autorisés.\nGuetteur des Rives. EN21 / éclaireur de la Ligue des Rives. Design reference: Silhouette fine, miroir tenu à hauteur d’épaule, relais manuel dans l’autre main. Le corps est déjà tourné vers la sortie du cadre ; seul le regard revient vers le spectateur.; Aucune arme lourde. Le miroir et le relais sont les seuls objets autorisés.\nSquare 1:1 composition."
+    },
+    {
+      "id": "por-AIL",
+      "lot": "portraits",
+      "group": "arena",
+      "transparent": false,
+      "prompt": "A single polished narrative game illustration for ORDRE DE CENDRE, an original analog military-industrial science fiction world. Expressive high-end narrative matte painting, tactile worn matte steel and working fabrics, hand-painted natural materials. Precise functional silhouettes, restrained warm ochre against petrol blue steel, subdued cinematic values, dramatic readable composition. Original designs only. No lettering, overlay, UI, written labels, logo, watermark, frames or captions. The French art brief below is authoritative. Deliver one finished illustration only; respect the silhouette, shot, light and canon.\n1:1 · 1024 × 1024 · buste 3/4\nAile-miroir — la plongée sur optique\nAiles ouvertes au milieu d’une plongée, tête tournée vers une source lumineuse hors cadre. Les membranes réfléchissent une lampe que l’on ne voit pas. Une patte reste repliée, l’autre tendue.\nSilice fumée, reflets laiteux, nuit bleue, une seule tache chaude.\nAucune selle, aucun harnais. Le liseré de reconstitution reste discret.\nAile-miroir. FU18 / prédateur planeur d’Ilex. Design reference: Ailes ouvertes au milieu d’une plongée, tête tournée vers une source lumineuse hors cadre. Les membranes réfléchissent une lampe que l’on ne voit pas. Une patte reste repliée, l’autre tendue.; Aucune selle, aucun harnais. Le liseré de reconstitution reste discret.\nSquare 1:1 composition."
+    },
+    {
+      "id": "por-HAR",
+      "lot": "portraits",
+      "group": "arena",
+      "transparent": false,
+      "prompt": "A single polished narrative game illustration for ORDRE DE CENDRE, an original analog military-industrial science fiction world. Expressive high-end narrative matte painting, tactile worn matte steel and working fabrics, hand-painted natural materials. Precise functional silhouettes, restrained warm ochre against petrol blue steel, subdued cinematic values, dramatic readable composition. Original designs only. No lettering, overlay, UI, written labels, logo, watermark, frames or captions. The French art brief below is authoritative. Deliver one finished illustration only; respect the silhouette, shot, light and canon.\n1:1 · 1024 × 1024 · buste 3/4\nHarponneige — ce qui frappe sous le pied\nLa bête est cadrée à ras de glace, une partie du corps sous la surface translucide. Un appui mécanique isolé est visible au second plan, immobile. La gueule est fermée.\nBleu froid, sel, aurore pâle, fissures lumineuses dans la glace.\nPas de gerbes de sang. La glace se fissure, la bête ne mord pas le cadre.\nHarponneige. FU13 / prédateur sous glace de Sereis. Design reference: La bête est cadrée à ras de glace, une partie du corps sous la surface translucide. Un appui mécanique isolé est visible au second plan, immobile. La gueule est fermée.; Pas de gerbes de sang. La glace se fissure, la bête ne mord pas le cadre.\nSquare 1:1 composition."
+    },
+    {
+      "id": "por-DEC",
+      "lot": "portraits",
+      "group": "arena",
+      "transparent": false,
+      "prompt": "A single polished narrative game illustration for ORDRE DE CENDRE, an original analog military-industrial science fiction world. Expressive high-end narrative matte painting, tactile worn matte steel and working fabrics, hand-painted natural materials. Precise functional silhouettes, restrained warm ochre against petrol blue steel, subdued cinematic values, dramatic readable composition. Original designs only. No lettering, overlay, UI, written labels, logo, watermark, frames or captions. The French art brief below is authoritative. Deliver one finished illustration only; respect the silhouette, shot, light and canon.\n1:1 · 1024 × 1024 · buste 3/4\nDécret — le septième appui\nBuste de croiseur hexapode, trop large pour le cadre : les épaules sortent de l’image. Les relais de commandement sont visibles sur le flanc, une passerelle d’équipage reste ouverte.\nNoir bleuté, laiton usé, fenêtres allumées très loin derrière.\nLes six appuis ne tiennent pas dans le portrait : c’est voulu. Aucun visage, aucun emblème lisible.\nDécret. VE16 / croiseur terrestre de commandement. Design reference: Buste de croiseur hexapode, trop large pour le cadre : les épaules sortent de l’image. Les relais de commandement sont visibles sur le flanc, une passerelle d’équipage reste ouverte.; Les six appuis ne tiennent pas dans le portrait : c’est voulu. Aucun visage, aucun emblème lisible.\nSquare 1:1 composition."
+    },
+    {
+      "id": "intro-CER",
+      "lot": "intros",
+      "group": "arena",
+      "transparent": false,
+      "prompt": "A single polished narrative game illustration for ORDRE DE CENDRE, an original analog military-industrial science fiction world. Expressive high-end narrative matte painting, tactile worn matte steel and working fabrics, hand-painted natural materials. Precise functional silhouettes, restrained warm ochre against petrol blue steel, subdued cinematic values, dramatic readable composition. Original designs only. No lettering, overlay, UI, written labels, logo, watermark, frames or captions. The French art brief below is authoritative. Deliver one finished illustration only; respect the silhouette, shot, light and canon.\n16:9 · 1920 × 1080\nOuverture — la commission\nIntérieur de la carrière à l’aube. Cerbère se tient entre deux pierres, face à une table pliante où trois officiers consultent un formulaire. L’équipage de relève est debout, encore en combinaison de travail. Un câble de relevage traîne au sol.\nContre-jour ocre, poussière, lampes de table froides.\nAucun affrontement visible. La machine est candidate, pas condamnée.\nCerbère. OP03 / marcheur de garde impérial. Design reference: Buste en trois quarts avant, coque inclinée vers l’avant, trois solutions de tir visibles mais aucune braquée vers le spectateur. Le pochoir de l’unité est à moitié recouvert par une couche de peinture de commission. Un câble de relevage pend encore de l’épaule.; Pas de crane ni de trophée. La machine reste une machine de garde, pas un monstre biologique.\nThe attached production atlas is a visual reference for the featured fighter's materials, silhouette, and mechanical anatomy. Assemble the logical parts in the requested shot.\n16:9 landscape composition.",
+      "silhouetteReference": "CER"
+    },
+    {
+      "id": "intro-PRE",
+      "lot": "intros",
+      "group": "arena",
+      "transparent": false,
+      "prompt": "A single polished narrative game illustration for ORDRE DE CENDRE, an original analog military-industrial science fiction world. Expressive high-end narrative matte painting, tactile worn matte steel and working fabrics, hand-painted natural materials. Precise functional silhouettes, restrained warm ochre against petrol blue steel, subdued cinematic values, dramatic readable composition. Original designs only. No lettering, overlay, UI, written labels, logo, watermark, frames or captions. The French art brief below is authoritative. Deliver one finished illustration only; respect the silhouette, shot, light and canon.\n16:9 · 1920 × 1080\nOuverture — la démonstration\nCour dallée d’Orthe, Prétoire aligné sur une bande peinte au sol. Une équipe de maintenance déplie un manuel sur une caisse ; un représentant Orison filme avec un boîtier tenu à deux mains. La foule est loin derrière une rambarde.\nBlanc de projecteur, laiton, pierre polie, ombre nette.\nAucun décor de guerre. C’est une présentation commerciale.\nPrétoire. VE12 / MI12, sécurité Orison. Design reference: Quadrupède bas cadré de face, tourelle légèrement décalée, capteur supérieur net et verrou frontal visible. Un badge commercial d’Orison est collé sur la plaque, à côté d’un numéro de maintenance gratté.; Le capteur et le verrou restent des pièces distinctes, pas des yeux.\nThe attached production atlas is a visual reference for the featured fighter's materials, silhouette, and mechanical anatomy. Assemble the logical parts in the requested shot.\n16:9 landscape composition.",
+      "silhouetteReference": "PRE"
+    },
+    {
+      "id": "intro-AUT",
+      "lot": "intros",
+      "group": "arena",
+      "transparent": false,
+      "prompt": "A single polished narrative game illustration for ORDRE DE CENDRE, an original analog military-industrial science fiction world. Expressive high-end narrative matte painting, tactile worn matte steel and working fabrics, hand-painted natural materials. Precise functional silhouettes, restrained warm ochre against petrol blue steel, subdued cinematic values, dramatic readable composition. Original designs only. No lettering, overlay, UI, written labels, logo, watermark, frames or captions. The French art brief below is authoritative. Deliver one finished illustration only; respect the silhouette, shot, light and canon.\n16:9 · 1920 × 1080\nOuverture — le treuil\nAtelier de Kharon vu en contre-plongée. L’Automate est suspendu à son chariot au-dessus d’un lot emballé. Des mécaniciens regardent depuis une coursive, derrière une rambarde. Un câble marque une diagonale forte dans l’image.\nBraises, vapeur, cuivre, une seule lampe blanche sur le lot.\nLe lot contesté reste emballé. Aucun ouvrier ne porte d’arme.\nAutomate. MI14 / automate de sécurité d’atelier. Design reference: L’automate est présenté sur son rail de treuil : on voit le chariot, le câble et la butée. Le canon est séparé du corps par un joint clair. Une étiquette de lot contesté est accrochée à la carcasse.; Aucune jambe : il ne marche pas. Le câble fait partie de la silhouette.\nThe attached production atlas is a visual reference for the featured fighter's materials, silhouette, and mechanical anatomy. Assemble the logical parts in the requested shot.\n16:9 landscape composition.",
+      "silhouetteReference": "AUT"
+    },
+    {
+      "id": "intro-GUE",
+      "lot": "intros",
+      "group": "arena",
+      "transparent": false,
+      "prompt": "A single polished narrative game illustration for ORDRE DE CENDRE, an original analog military-industrial science fiction world. Expressive high-end narrative matte painting, tactile worn matte steel and working fabrics, hand-painted natural materials. Precise functional silhouettes, restrained warm ochre against petrol blue steel, subdued cinematic values, dramatic readable composition. Original designs only. No lettering, overlay, UI, written labels, logo, watermark, frames or captions. The French art brief below is authoritative. Deliver one finished illustration only; respect the silhouette, shot, light and canon.\n16:9 · 1920 × 1080\nOuverture — la clairière projetée\nClairière de Thyr au crépuscule. Un anneau de projecteurs dessine un cercle de sol utile ; au-delà, les racines se referment. L’ombre du Guetteur-racine n’est encore qu’une silhouette basse entre deux colonnes. Deux techniciens vérifient un câble au premier plan.\nVert filtré, brume basse, halo des projecteurs.\nAucune cage, aucun filet, aucun animal réel visible.\nGuetteur-racine. FU09 / prédateur d’affût de Thyr. Design reference: La bête émerge à moitié des racines, tête basse, membres antérieurs posés sur deux appuis distincts. Un fin liseré de projection marque le bord de l’ombre reconstituée, sans interface lisible.; Anatomie de prédateur d’affût, pas de crocs de cinéma. Aucun sang, aucune blessure, aucun cadavre.\nThe attached production atlas is a visual reference for the featured fighter's materials, silhouette, and mechanical anatomy. Assemble the logical parts in the requested shot.\n16:9 landscape composition.",
+      "silhouetteReference": "GUE"
+    },
+    {
+      "id": "intro-RIV",
+      "lot": "intros",
+      "group": "arena",
+      "transparent": false,
+      "prompt": "A single polished narrative game illustration for ORDRE DE CENDRE, an original analog military-industrial science fiction world. Expressive high-end narrative matte painting, tactile worn matte steel and working fabrics, hand-painted natural materials. Precise functional silhouettes, restrained warm ochre against petrol blue steel, subdued cinematic values, dramatic readable composition. Original designs only. No lettering, overlay, UI, written labels, logo, watermark, frames or captions. The French art brief below is authoritative. Deliver one finished illustration only; respect the silhouette, shot, light and canon.\n16:9 · 1920 × 1080\nOuverture — le miroir sur la digue\nDigue de Nacre sous la pluie. Le Guetteur des Rives tient un miroir incliné vers une lampe de quai ; un mât de relais est planté dans le béton. Au loin, la silhouette d’un autre combattant attend sous un auvent.\nBleu pétrole, reflets, pluie en fines diagonales.\nLa marée est basse et montante ; les repères de niveau restent lisibles.\nGuetteur des Rives. EN21 / éclaireur de la Ligue des Rives. Design reference: Silhouette fine, miroir tenu à hauteur d’épaule, relais manuel dans l’autre main. Le corps est déjà tourné vers la sortie du cadre ; seul le regard revient vers le spectateur.; Aucune arme lourde. Le miroir et le relais sont les seuls objets autorisés.\n16:9 landscape composition."
+    },
+    {
+      "id": "intro-AIL",
+      "lot": "intros",
+      "group": "arena",
+      "transparent": false,
+      "prompt": "A single polished narrative game illustration for ORDRE DE CENDRE, an original analog military-industrial science fiction world. Expressive high-end narrative matte painting, tactile worn matte steel and working fabrics, hand-painted natural materials. Precise functional silhouettes, restrained warm ochre against petrol blue steel, subdued cinematic values, dramatic readable composition. Original designs only. No lettering, overlay, UI, written labels, logo, watermark, frames or captions. The French art brief below is authoritative. Deliver one finished illustration only; respect the silhouette, shot, light and canon.\n16:9 · 1920 × 1080\nOuverture — les lampes du canyon\nCanyon d’Ilex la nuit. Une file de lampes éclaire des parois de silice ; l’Aile-miroir est déjà en l’air, ailes ouvertes, à mi-hauteur. Le sol du ring est vide et luisant.\nNuit bleue, reflets laiteux, lampes chaudes alignées.\nAucun public. Le canyon doit paraître plus grand que le ring.\nAile-miroir. FU18 / prédateur planeur d’Ilex. Design reference: Ailes ouvertes au milieu d’une plongée, tête tournée vers une source lumineuse hors cadre. Les membranes réfléchissent une lampe que l’on ne voit pas. Une patte reste repliée, l’autre tendue.; Aucune selle, aucun harnais. Le liseré de reconstitution reste discret.\n16:9 landscape composition."
+    },
+    {
+      "id": "intro-HAR",
+      "lot": "intros",
+      "group": "arena",
+      "transparent": false,
+      "prompt": "A single polished narrative game illustration for ORDRE DE CENDRE, an original analog military-industrial science fiction world. Expressive high-end narrative matte painting, tactile worn matte steel and working fabrics, hand-painted natural materials. Precise functional silhouettes, restrained warm ochre against petrol blue steel, subdued cinematic values, dramatic readable composition. Original designs only. No lettering, overlay, UI, written labels, logo, watermark, frames or captions. The French art brief below is authoritative. Deliver one finished illustration only; respect the silhouette, shot, light and canon.\n16:9 · 1920 × 1080\nOuverture — l’écluse gelée\nÉcluse de Sereis vue de la rive. La plaque de glace porte des repères de sécurité et une fissure ancienne. Une forme sombre passe sous la surface, sans être identifiable. Un marcheur reste à l’arrêt sur la berge.\nBleu froid, sel, aurore pâle, souffle visible.\nLa bête reste sous la glace. Aucun animal complet hors de l’eau.\nHarponneige. FU13 / prédateur sous glace de Sereis. Design reference: La bête est cadrée à ras de glace, une partie du corps sous la surface translucide. Un appui mécanique isolé est visible au second plan, immobile. La gueule est fermée.; Pas de gerbes de sang. La glace se fissure, la bête ne mord pas le cadre.\n16:9 landscape composition."
+    },
+    {
+      "id": "intro-DEC",
+      "lot": "intros",
+      "group": "arena",
+      "transparent": false,
+      "prompt": "A single polished narrative game illustration for ORDRE DE CENDRE, an original analog military-industrial science fiction world. Expressive high-end narrative matte painting, tactile worn matte steel and working fabrics, hand-painted natural materials. Precise functional silhouettes, restrained warm ochre against petrol blue steel, subdued cinematic values, dramatic readable composition. Original designs only. No lettering, overlay, UI, written labels, logo, watermark, frames or captions. The French art brief below is authoritative. Deliver one finished illustration only; respect the silhouette, shot, light and canon.\n16:9 · 1920 × 1080\nOuverture — la terrasse\nTerrasse d’Orthe à l’aube. Le Décret occupe presque toute la largeur ; les sept pierres du ring forment un escalier à ses pieds. Un officier monte la passerelle avec une mallette de contrat. La ville est très loin en contrebas.\nNoir bleuté, laiton, première lumière sur les fenêtres.\nLe croiseur n’écrase rien : il est simplement trop grand pour le rite.\nDécret. VE16 / croiseur terrestre de commandement. Design reference: Buste de croiseur hexapode, trop large pour le cadre : les épaules sortent de l’image. Les relais de commandement sont visibles sur le flanc, une passerelle d’équipage reste ouverte.; Les six appuis ne tiennent pas dans le portrait : c’est voulu. Aucun visage, aucun emblème lisible.\n16:9 landscape composition."
+    },
+    {
+      "id": "end-CER",
+      "lot": "endings",
+      "group": "arena",
+      "transparent": false,
+      "prompt": "A single polished narrative game illustration for ORDRE DE CENDRE, an original analog military-industrial science fiction world. Expressive high-end narrative matte painting, tactile worn matte steel and working fabrics, hand-painted natural materials. Precise functional silhouettes, restrained warm ochre against petrol blue steel, subdued cinematic values, dramatic readable composition. Original designs only. No lettering, overlay, UI, written labels, logo, watermark, frames or captions. The French art brief below is authoritative. Deliver one finished illustration only; respect the silhouette, shot, light and canon.\n16:9 · 1920 × 1080\nFin — tenir le centre d’un ring vide\nRing au petit matin, foule partie. Cerbère seul au centre, gouvernail allumé. Au premier plan, un ouvrier au pochoir repeint les noms de l’équipage sur le flanc de la coque. Les sept pierres sont vides.\nOcre pâle, ombre longue, une lampe.\nAucun trophée, aucune médaille. Le pochoir est un outil de chantier.\nCerbère. OP03 / marcheur de garde impérial. Design reference: Buste en trois quarts avant, coque inclinée vers l’avant, trois solutions de tir visibles mais aucune braquée vers le spectateur. Le pochoir de l’unité est à moitié recouvert par une couche de peinture de commission. Un câble de relevage pend encore de l’épaule.; Pas de crane ni de trophée. La machine reste une machine de garde, pas un monstre biologique.\nThe attached production atlas is a visual reference for the featured fighter's materials, silhouette, and mechanical anatomy. Assemble the logical parts in the requested shot.\n16:9 landscape composition.",
+      "silhouetteReference": "CER"
+    },
+    {
+      "id": "end-PRE",
+      "lot": "endings",
+      "group": "arena",
+      "transparent": false,
+      "prompt": "A single polished narrative game illustration for ORDRE DE CENDRE, an original analog military-industrial science fiction world. Expressive high-end narrative matte painting, tactile worn matte steel and working fabrics, hand-painted natural materials. Precise functional silhouettes, restrained warm ochre against petrol blue steel, subdued cinematic values, dramatic readable composition. Original designs only. No lettering, overlay, UI, written labels, logo, watermark, frames or captions. The French art brief below is authoritative. Deliver one finished illustration only; respect the silhouette, shot, light and canon.\n16:9 · 1920 × 1080\nFin — démonstration conforme\nCorridor de transit identique au ring : mêmes lampes, même largeur, même sol. Le Prétoire y est aligné, fraîchement repeint à la marque Orison. La plaque des noms a été dévissée et posée au sol, face contre terre.\nBlanc froid, sol brillant, aucune ombre humaine.\nAucun cadre humain. Le vide est le sujet.\nPrétoire. VE12 / MI12, sécurité Orison. Design reference: Quadrupède bas cadré de face, tourelle légèrement décalée, capteur supérieur net et verrou frontal visible. Un badge commercial d’Orison est collé sur la plaque, à côté d’un numéro de maintenance gratté.; Le capteur et le verrou restent des pièces distinctes, pas des yeux.\nThe attached production atlas is a visual reference for the featured fighter's materials, silhouette, and mechanical anatomy. Assemble the logical parts in the requested shot.\n16:9 landscape composition.",
+      "silhouetteReference": "PRE"
+    },
+    {
+      "id": "end-AUT",
+      "lot": "endings",
+      "group": "arena",
+      "transparent": false,
+      "prompt": "A single polished narrative game illustration for ORDRE DE CENDRE, an original analog military-industrial science fiction world. Expressive high-end narrative matte painting, tactile worn matte steel and working fabrics, hand-painted natural materials. Precise functional silhouettes, restrained warm ochre against petrol blue steel, subdued cinematic values, dramatic readable composition. Original designs only. No lettering, overlay, UI, written labels, logo, watermark, frames or captions. The French art brief below is authoritative. Deliver one finished illustration only; respect the silhouette, shot, light and canon.\n16:9 · 1920 × 1080\nFin — exécution conforme\nAtelier vide après la démonstration. L’Automate est seul sur son rail, lampe de balayage allumée au-dessus d’une caisse ouverte et vide. Un reçu posé sur un établi n’est pas signé.\nBraises éteintes, cuivre froid, une seule lampe.\nAucun ouvrier. Aucune célébration.\nAutomate. MI14 / automate de sécurité d’atelier. Design reference: L’automate est présenté sur son rail de treuil : on voit le chariot, le câble et la butée. Le canon est séparé du corps par un joint clair. Une étiquette de lot contesté est accrochée à la carcasse.; Aucune jambe : il ne marche pas. Le câble fait partie de la silhouette.\nThe attached production atlas is a visual reference for the featured fighter's materials, silhouette, and mechanical anatomy. Assemble the logical parts in the requested shot.\n16:9 landscape composition.",
+      "silhouetteReference": "AUT"
+    },
+    {
+      "id": "end-GUE",
+      "lot": "endings",
+      "group": "arena",
+      "transparent": false,
+      "prompt": "A single polished narrative game illustration for ORDRE DE CENDRE, an original analog military-industrial science fiction world. Expressive high-end narrative matte painting, tactile worn matte steel and working fabrics, hand-painted natural materials. Precise functional silhouettes, restrained warm ochre against petrol blue steel, subdued cinematic values, dramatic readable composition. Original designs only. No lettering, overlay, UI, written labels, logo, watermark, frames or captions. The French art brief below is authoritative. Deliver one finished illustration only; respect the silhouette, shot, light and canon.\n16:9 · 1920 × 1080\nFin — aucun spécimen prélevé\nClairière rendue au silence. Projecteurs éteints, racines refermées, une seule empreinte d’appui dans la terre meuble. Aucune bête visible.\nVert sombre, brume, première lumière.\nL’empreinte est mécanique et unique : elle ne suggère ni troupeau ni cadavre.\nGuetteur-racine. FU09 / prédateur d’affût de Thyr. Design reference: La bête émerge à moitié des racines, tête basse, membres antérieurs posés sur deux appuis distincts. Un fin liseré de projection marque le bord de l’ombre reconstituée, sans interface lisible.; Anatomie de prédateur d’affût, pas de crocs de cinéma. Aucun sang, aucune blessure, aucun cadavre.\nThe attached production atlas is a visual reference for the featured fighter's materials, silhouette, and mechanical anatomy. Assemble the logical parts in the requested shot.\n16:9 landscape composition.",
+      "silhouetteReference": "GUE"
+    },
+    {
+      "id": "end-RIV",
+      "lot": "endings",
+      "group": "arena",
+      "transparent": false,
+      "prompt": "A single polished narrative game illustration for ORDRE DE CENDRE, an original analog military-industrial science fiction world. Expressive high-end narrative matte painting, tactile worn matte steel and working fabrics, hand-painted natural materials. Precise functional silhouettes, restrained warm ochre against petrol blue steel, subdued cinematic values, dramatic readable composition. Original designs only. No lettering, overlay, UI, written labels, logo, watermark, frames or captions. The French art brief below is authoritative. Deliver one finished illustration only; respect the silhouette, shot, light and canon.\n16:9 · 1920 × 1080\nFin — le titre vacant\nRing vide sous la pluie. Le miroir du guetteur est resté posé sur la septième pierre. La foule quitte les gradins ; au loin, une silhouette observe depuis la digue. La marée monte dans la carrière.\nBleu pétrole, pluie, reflets du miroir.\nAucun vainqueur au centre. Le miroir ne reflète que le ciel.\nGuetteur des Rives. EN21 / éclaireur de la Ligue des Rives. Design reference: Silhouette fine, miroir tenu à hauteur d’épaule, relais manuel dans l’autre main. Le corps est déjà tourné vers la sortie du cadre ; seul le regard revient vers le spectateur.; Aucune arme lourde. Le miroir et le relais sont les seuls objets autorisés.\n16:9 landscape composition."
+    },
+    {
+      "id": "end-AIL",
+      "lot": "endings",
+      "group": "arena",
+      "transparent": false,
+      "prompt": "A single polished narrative game illustration for ORDRE DE CENDRE, an original analog military-industrial science fiction world. Expressive high-end narrative matte painting, tactile worn matte steel and working fabrics, hand-painted natural materials. Precise functional silhouettes, restrained warm ochre against petrol blue steel, subdued cinematic values, dramatic readable composition. Original designs only. No lettering, overlay, UI, written labels, logo, watermark, frames or captions. The French art brief below is authoritative. Deliver one finished illustration only; respect the silhouette, shot, light and canon.\n16:9 · 1920 × 1080\nFin — dossier non concluant\nCanyon dans le noir, projecteurs éteints. Une seule plongée figée, ailes ouvertes, sans sol visible. Les parois de silice renvoient un reflet incomplet de la bête.\nNuit bleue, une seule tache laiteuse.\nL’image doit paraître incomplète : c’est un échec de reconstitution, pas une scène héroïque.\nAile-miroir. FU18 / prédateur planeur d’Ilex. Design reference: Ailes ouvertes au milieu d’une plongée, tête tournée vers une source lumineuse hors cadre. Les membranes réfléchissent une lampe que l’on ne voit pas. Une patte reste repliée, l’autre tendue.; Aucune selle, aucun harnais. Le liseré de reconstitution reste discret.\n16:9 landscape composition."
+    },
+    {
+      "id": "end-HAR",
+      "lot": "endings",
+      "group": "arena",
+      "transparent": false,
+      "prompt": "A single polished narrative game illustration for ORDRE DE CENDRE, an original analog military-industrial science fiction world. Expressive high-end narrative matte painting, tactile worn matte steel and working fabrics, hand-painted natural materials. Precise functional silhouettes, restrained warm ochre against petrol blue steel, subdued cinematic values, dramatic readable composition. Original designs only. No lettering, overlay, UI, written labels, logo, watermark, frames or captions. The French art brief below is authoritative. Deliver one finished illustration only; respect the silhouette, shot, light and canon.\n16:9 · 1920 × 1080\nFin — la glace cède avant le titre\nÉcluse fissurée, eau noire au centre. Un appui mécanique isolé reste sur la rive ; la bête n’est pas visible. Des balises de sécurité clignotent sur la berge.\nBleu froid, fissures lumineuses, aurore absente.\nAucune machine détruite, aucun animal blessé. Le vide raconte l’interruption.\nHarponneige. FU13 / prédateur sous glace de Sereis. Design reference: La bête est cadrée à ras de glace, une partie du corps sous la surface translucide. Un appui mécanique isolé est visible au second plan, immobile. La gueule est fermée.; Pas de gerbes de sang. La glace se fissure, la bête ne mord pas le cadre.\n16:9 landscape composition."
+    },
+    {
+      "id": "end-DEC",
+      "lot": "endings",
+      "group": "arena",
+      "transparent": false,
+      "prompt": "A single polished narrative game illustration for ORDRE DE CENDRE, an original analog military-industrial science fiction world. Expressive high-end narrative matte painting, tactile worn matte steel and working fabrics, hand-painted natural materials. Precise functional silhouettes, restrained warm ochre against petrol blue steel, subdued cinematic values, dramatic readable composition. Original designs only. No lettering, overlay, UI, written labels, logo, watermark, frames or captions. The French art brief below is authoritative. Deliver one finished illustration only; respect the silhouette, shot, light and canon.\n16:9 · 1920 × 1080\nFin — le titre signé\nCarrière vide vue depuis la terrasse. Le Décret n’est plus qu’une silhouette au bord du cadre. Au premier plan, un formulaire posé sur une table, une signature fraîche, un cachet de la Cohorte. Les sept pierres sont désertes.\nAube grise, laiton, encre noire.\nAucun texte lisible sur le formulaire : la signature seule suffit.\nDécret. VE16 / croiseur terrestre de commandement. Design reference: Buste de croiseur hexapode, trop large pour le cadre : les épaules sortent de l’image. Les relais de commandement sont visibles sur le flanc, une passerelle d’équipage reste ouverte.; Les six appuis ne tiennent pas dans le portrait : c’est voulu. Aucun visage, aucun emblème lisible.\n16:9 landscape composition."
+    },
+    {
+      "id": "are-quarry",
+      "lot": "arenas",
+      "group": "arena",
+      "transparent": false,
+      "prompt": "A single polished narrative game illustration for ORDRE DE CENDRE, an original analog military-industrial science fiction world. Expressive high-end narrative matte painting, tactile worn matte steel and working fabrics, hand-painted natural materials. Precise functional silhouettes, restrained warm ochre against petrol blue steel, subdued cinematic values, dramatic readable composition. Original designs only. No lettering, overlay, UI, written labels, logo, watermark, frames or captions. The French art brief below is authoritative. Deliver one finished illustration only; respect the silhouette, shot, light and canon.\n16:9 · 1920 × 1080 · fond jouable en couches\nArène — Carrière des Cendres\nTrois plans : blocs de taille au premier plan, ring central sur sol de scories, gradins de carrière et poussière au loin. Sept pierres numérotées par leur taille, pas par un chiffre peint.\nAube ocre, ombres longues, lampes de chantier.\nPrévoir une couche de sol sans personnage, une couche de profondeur et une couche de poussière.\nPanoramic side-scrolling stage painting. Clearly separate near foreground, active ground plane and distant background by value. Straight walkable ground and readable empty fighting space.\n16:9 landscape composition."
+    },
+    {
+      "id": "are-court",
+      "lot": "arenas",
+      "group": "arena",
+      "transparent": false,
+      "prompt": "A single polished narrative game illustration for ORDRE DE CENDRE, an original analog military-industrial science fiction world. Expressive high-end narrative matte painting, tactile worn matte steel and working fabrics, hand-painted natural materials. Precise functional silhouettes, restrained warm ochre against petrol blue steel, subdued cinematic values, dramatic readable composition. Original designs only. No lettering, overlay, UI, written labels, logo, watermark, frames or captions. The French art brief below is authoritative. Deliver one finished illustration only; respect the silhouette, shot, light and canon.\n16:9 · 1920 × 1080 · fond jouable en couches\nArène — Cour des Appuis\nDallage poli, rambarde proche, tribune couverte, façade monumentale coupée en haut du cadre. Le ring est une bande peinte, sans obstacle.\nBlanc de projecteur, pierre grise, laiton.\nAucun emblème lisible. La foule reste derrière la rambarde.\nPanoramic side-scrolling stage painting. Clearly separate near foreground, active ground plane and distant background by value. Straight walkable ground and readable empty fighting space.\n16:9 landscape composition."
+    },
+    {
+      "id": "are-workshop",
+      "lot": "arenas",
+      "group": "arena",
+      "transparent": false,
+      "prompt": "A single polished narrative game illustration for ORDRE DE CENDRE, an original analog military-industrial science fiction world. Expressive high-end narrative matte painting, tactile worn matte steel and working fabrics, hand-painted natural materials. Precise functional silhouettes, restrained warm ochre against petrol blue steel, subdued cinematic values, dramatic readable composition. Original designs only. No lettering, overlay, UI, written labels, logo, watermark, frames or captions. The French art brief below is authoritative. Deliver one finished illustration only; respect the silhouette, shot, light and canon.\n16:9 · 1920 × 1080 · fond jouable en couches\nArène — Atelier des Mains noires\nPont roulant en diagonale, rail de treuil au sol, cuves et conduites en arrière-plan, caisse contestée sur le côté. Le ring est délimité par des plaques d’acier.\nBraises, vapeur, cuivre, une lampe blanche.\nLe câble du treuil doit rester visible et attaché.\nPanoramic side-scrolling stage painting. Clearly separate near foreground, active ground plane and distant background by value. Straight walkable ground and readable empty fighting space.\n16:9 landscape composition."
+    },
+    {
+      "id": "are-grove",
+      "lot": "arenas",
+      "group": "arena",
+      "transparent": false,
+      "prompt": "A single polished narrative game illustration for ORDRE DE CENDRE, an original analog military-industrial science fiction world. Expressive high-end narrative matte painting, tactile worn matte steel and working fabrics, hand-painted natural materials. Precise functional silhouettes, restrained warm ochre against petrol blue steel, subdued cinematic values, dramatic readable composition. Original designs only. No lettering, overlay, UI, written labels, logo, watermark, frames or captions. The French art brief below is authoritative. Deliver one finished illustration only; respect the silhouette, shot, light and canon.\n16:9 · 1920 × 1080 · fond jouable en couches\nArène — Clairière des racines\nColonnes vivantes, racines porteuses au sol, anneau de projecteurs, sous-bois dense. Une seule trouée laisse passer la lumière.\nVert filtré, membranes pâles, brume.\nLes racines doivent se lire comme des appuis physiques, pas comme un décor.\nPanoramic side-scrolling stage painting. Clearly separate near foreground, active ground plane and distant background by value. Straight walkable ground and readable empty fighting space.\n16:9 landscape composition."
+    },
+    {
+      "id": "are-dike",
+      "lot": "arenas",
+      "group": "arena",
+      "transparent": false,
+      "prompt": "A single polished narrative game illustration for ORDRE DE CENDRE, an original analog military-industrial science fiction world. Expressive high-end narrative matte painting, tactile worn matte steel and working fabrics, hand-painted natural materials. Precise functional silhouettes, restrained warm ochre against petrol blue steel, subdued cinematic values, dramatic readable composition. Original designs only. No lettering, overlay, UI, written labels, logo, watermark, frames or captions. The French art brief below is authoritative. Deliver one finished illustration only; respect the silhouette, shot, light and canon.\n16:9 · 1920 × 1080 · fond jouable en couches\nArène — Digue des Deux-Rives\nBéton mouillé, repères de marée, lampes de quai, eau noire de chaque côté. Le ring est une plateforme avec des flaques. Le niveau d’eau est un élément du terrain.\nBleu pétrole, pluie, reflets.\nPrévoir deux états de marée, basse et haute.\nPanoramic side-scrolling stage painting. Clearly separate near foreground, active ground plane and distant background by value. Straight walkable ground and readable empty fighting space.\n16:9 landscape composition."
+    },
+    {
+      "id": "are-canyon",
+      "lot": "arenas",
+      "group": "arena",
+      "transparent": false,
+      "prompt": "A single polished narrative game illustration for ORDRE DE CENDRE, an original analog military-industrial science fiction world. Expressive high-end narrative matte painting, tactile worn matte steel and working fabrics, hand-painted natural materials. Precise functional silhouettes, restrained warm ochre against petrol blue steel, subdued cinematic values, dramatic readable composition. Original designs only. No lettering, overlay, UI, written labels, logo, watermark, frames or captions. The French art brief below is authoritative. Deliver one finished illustration only; respect the silhouette, shot, light and canon.\n16:9 · 1920 × 1080 · fond jouable en couches\nArène — Canyon des reflets\nParois de silice, lampes alignées, sol luisant, vide au fond du canyon. Les reflets ne doivent pas créer de fausses plateformes.\nNuit bleue, reflets laiteux, lampes chaudes.\nLes reflets restent dans les parois, jamais sur le plan de collision.\nPanoramic side-scrolling stage painting. Clearly separate near foreground, active ground plane and distant background by value. Straight walkable ground and readable empty fighting space.\n16:9 landscape composition."
+    },
+    {
+      "id": "are-lock",
+      "lot": "arenas",
+      "group": "arena",
+      "transparent": false,
+      "prompt": "A single polished narrative game illustration for ORDRE DE CENDRE, an original analog military-industrial science fiction world. Expressive high-end narrative matte painting, tactile worn matte steel and working fabrics, hand-painted natural materials. Precise functional silhouettes, restrained warm ochre against petrol blue steel, subdued cinematic values, dramatic readable composition. Original designs only. No lettering, overlay, UI, written labels, logo, watermark, frames or captions. The French art brief below is authoritative. Deliver one finished illustration only; respect the silhouette, shot, light and canon.\n16:9 · 1920 × 1080 · fond jouable en couches\nArène — Glace de l’Écluse\nÉcluse gelée, rive de sel, balises de sécurité, fissures visibles sous la surface. Le ring est la plaque elle-même.\nBleu froid, aurore pâle, fissures lumineuses.\nPrévoir un état intact et un état fissuré, sans sang.\nPanoramic side-scrolling stage painting. Clearly separate near foreground, active ground plane and distant background by value. Straight walkable ground and readable empty fighting space.\n16:9 landscape composition."
+    },
+    {
+      "id": "are-terrace",
+      "lot": "arenas",
+      "group": "arena",
+      "transparent": false,
+      "prompt": "A single polished narrative game illustration for ORDRE DE CENDRE, an original analog military-industrial science fiction world. Expressive high-end narrative matte painting, tactile worn matte steel and working fabrics, hand-painted natural materials. Precise functional silhouettes, restrained warm ochre against petrol blue steel, subdued cinematic values, dramatic readable composition. Original designs only. No lettering, overlay, UI, written labels, logo, watermark, frames or captions. The French art brief below is authoritative. Deliver one finished illustration only; respect the silhouette, shot, light and canon.\n16:9 · 1920 × 1080 · fond jouable en couches\nArène — Terrasse du Décret\nTerrasse monumentale, sept pierres en escalier, ville très loin en contrebas, passerelle de commandement au premier plan. Le croiseur n’est pas dans le fond : le fond est fait pour lui.\nNoir bleuté, laiton, fenêtres lointaines.\nPrévoir un cadrage large qui laisse le croiseur entrer sans être rogné.\nPanoramic side-scrolling stage painting. Clearly separate near foreground, active ground plane and distant background by value. Straight walkable ground and readable empty fighting space.\n16:9 landscape composition."
+    },
+    {
+      "id": "emb-01",
+      "lot": "emblems",
+      "group": "arena",
+      "transparent": false,
+      "prompt": "A single polished narrative game illustration for ORDRE DE CENDRE, an original analog military-industrial science fiction world. Expressive high-end narrative matte painting, tactile worn matte steel and working fabrics, hand-painted natural materials. Precise functional silhouettes, restrained warm ochre against petrol blue steel, subdued cinematic values, dramatic readable composition. Original designs only. No lettering, overlay, UI, written labels, logo, watermark, frames or captions. The French art brief below is authoritative. Deliver one finished illustration only; respect the silhouette, shot, light and canon.\n1:1 · 1024 × 1024 · SVG possible\nEmblème du Septième Appui\nSept pierres empilées en escalier, la septième plus large, avec une marque d’appui gravée. Aucun texte, aucun laurier, aucun crâne. Le trait doit rester lisible à 32 px.\nLaiton usé sur fond sombre, une seule arête claire.\nEmblème du rite, pas de l’Empire : aucun aigle, aucun chiffre de corps.\n16:9 landscape composition."
+    },
+    {
+      "id": "emb-02",
+      "lot": "emblems",
+      "group": "arena",
+      "transparent": false,
+      "prompt": "A single polished narrative game illustration for ORDRE DE CENDRE, an original analog military-industrial science fiction world. Expressive high-end narrative matte painting, tactile worn matte steel and working fabrics, hand-painted natural materials. Precise functional silhouettes, restrained warm ochre against petrol blue steel, subdued cinematic values, dramatic readable composition. Original designs only. No lettering, overlay, UI, written labels, logo, watermark, frames or captions. The French art brief below is authoritative. Deliver one finished illustration only; respect the silhouette, shot, light and canon.\n16:9 · 2560 × 1440 · sans texte\nFond de bracket\nVue de la carrière en légère plongée, sept pierres disposées en colonne verticale, espaces vides prévus pour les portraits. Aucun combattant dessiné.\nAube ocre très désaturée, contraste faible pour laisser lire les portraits.\nLe fond doit rester compatible avec les portraits 1:1 et un texte clair par-dessus.\n16:9 landscape composition."
+    },
+    {
+      "id": "AW13",
+      "lot": "illustrations",
+      "group": "corps",
+      "transparent": false,
+      "prompt": "A single polished narrative game illustration for ORDRE DE CENDRE, an original analog military-industrial science fiction world. Expressive high-end narrative matte painting, tactile worn matte steel and working fabrics, hand-painted natural materials. Precise functional silhouettes, restrained warm ochre against petrol blue steel, subdued cinematic values, dramatic readable composition. Original designs only. No lettering, overlay, UI, written labels, logo, watermark, frames or captions. The French art brief below is authoritative. Deliver one finished illustration only; respect the silhouette, shot, light and canon.\n16:9 horizontal establishing plate. The attached flat side elevation is the shape guide for the commissioned machine. Translate its proportions and number of actual legs into detailed working metal, keep model distinct.\nWK13 CH-8 Chacal: Une selle mécanique ouverte sur deux longues échasses. Le pilote voit tout et ne peut rien encaisser : le Chacal existe pour renseigner, pas pour tenir. EXACTLY 2 articulated supporting legs, height 4.8m, 8 tonnes.\nChacal de trois quarts avant, pilote penché sur la mitrailleuse, sangle de harnais et poussière de Vesper ; échelle donnée par un technicien debout à hauteur de selle.",
+      "silhouetteReference": "AW13"
+    },
+    {
+      "id": "AW14",
+      "lot": "illustrations",
+      "group": "corps",
+      "transparent": false,
+      "prompt": "A single polished narrative game illustration for ORDRE DE CENDRE, an original analog military-industrial science fiction world. Expressive high-end narrative matte painting, tactile worn matte steel and working fabrics, hand-painted natural materials. Precise functional silhouettes, restrained warm ochre against petrol blue steel, subdued cinematic values, dramatic readable composition. Original designs only. No lettering, overlay, UI, written labels, logo, watermark, frames or captions. The French art brief below is authoritative. Deliver one finished illustration only; respect the silhouette, shot, light and canon.\n16:9 horizontal establishing plate. The attached flat side elevation is the shape guide for the commissioned machine. Translate its proportions and number of actual legs into detailed working metal, keep model distinct.\nWK14 S-3 Sentinelle: La cabine angulaire sur deux pattes d’oiseau : c’est la machine de contrôle la plus répandue du corps expéditionnaire. Elle voit loin, tourne court et paie chaque regard par des genoux exposés. EXACTLY 2 articulated supporting legs, height 8.6m, 21 tonnes.\nSentinelle en arrêt à un carrefour de Nacre, canon de menton braqué, deux visées rondes allumées, reflets mouillés et foule civile maintenue en retrait.",
+      "silhouetteReference": "AW14"
+    },
+    {
+      "id": "AW15",
+      "lot": "illustrations",
+      "group": "corps",
+      "transparent": false,
+      "prompt": "A single polished narrative game illustration for ORDRE DE CENDRE, an original analog military-industrial science fiction world. Expressive high-end narrative matte painting, tactile worn matte steel and working fabrics, hand-painted natural materials. Precise functional silhouettes, restrained warm ochre against petrol blue steel, subdued cinematic values, dramatic readable composition. Original designs only. No lettering, overlay, UI, written labels, logo, watermark, frames or captions. The French art brief below is authoritative. Deliver one finished illustration only; respect the silhouette, shot, light and canon.\n16:9 horizontal establishing plate. The attached flat side elevation is the shape guide for the commissioned machine. Translate its proportions and number of actual legs into detailed working metal, keep model distinct.\nWK15 C-11 Cormoran: Une tête étroite au bout d’un long fût. Le Cormoran domine les toits et les digues, mais son équilibre tient à un transfert de masse interminable : le moindre contact sur une jambe se lit dans toute la coque. EXACTLY 2 articulated supporting legs, height 11.4m, 18 tonnes.\nCormoran debout sur un viaduc au crépuscule, tête inclinée vers un convoi, longue jambe en appui unique, halo de projecteur et câbles du viaduc au premier plan.",
+      "silhouetteReference": "AW15"
+    },
+    {
+      "id": "AW16",
+      "lot": "illustrations",
+      "group": "corps",
+      "transparent": false,
+      "prompt": "A single polished narrative game illustration for ORDRE DE CENDRE, an original analog military-industrial science fiction world. Expressive high-end narrative matte painting, tactile worn matte steel and working fabrics, hand-painted natural materials. Precise functional silhouettes, restrained warm ochre against petrol blue steel, subdued cinematic values, dramatic readable composition. Original designs only. No lettering, overlay, UI, written labels, logo, watermark, frames or captions. The French art brief below is authoritative. Deliver one finished illustration only; respect the silhouette, shot, light and canon.\n16:9 horizontal establishing plate. The attached flat side elevation is the shape guide for the commissioned machine. Translate its proportions and number of actual legs into detailed working metal, keep model distinct.\nWK16 B-30 Bison: Une soute blindée sur quatre piliers, une tête basse à canons de proue. Le Bison ne se faufile pas : il choisit son axe, l’annonce par son pas, et tout ce qui reste dessous est écrasé. EXACTLY 4 articulated supporting legs, height 14.2m, 96 tonnes.\nBison de profil écrasant une barricade de Vesper, trappe de soute ouverte et section en cours d’embarquement, poussière dense et silhouettes minuscules des défenseurs.",
+      "silhouetteReference": "AW16"
+    },
+    {
+      "id": "AW17",
+      "lot": "illustrations",
+      "group": "corps",
+      "transparent": false,
+      "prompt": "A single polished narrative game illustration for ORDRE DE CENDRE, an original analog military-industrial science fiction world. Expressive high-end narrative matte painting, tactile worn matte steel and working fabrics, hand-painted natural materials. Precise functional silhouettes, restrained warm ochre against petrol blue steel, subdued cinematic values, dramatic readable composition. Original designs only. No lettering, overlay, UI, written labels, logo, watermark, frames or captions. The French art brief below is authoritative. Deliver one finished illustration only; respect the silhouette, shot, light and canon.\n16:9 horizontal establishing plate. The attached flat side elevation is the shape guide for the commissioned machine. Translate its proportions and number of actual legs into detailed working metal, keep model distinct.\nWK17 T-4 Tisserand: Une capsule ventrue sur quatre pattes obliques, si basse qu’elle disparaît derrière un muret. Le Tisserand grimpe, se plaque et attend ; sa menace commence quand l’adversaire ne le voit plus. EXACTLY 4 articulated supporting legs, height 5.6m, 26 tonnes.\nTisserand accroché à une paroi de quai, quatre pattes ancrées dans les éboulis, capsule fendue par la lumière d’un projecteur, adversaires cherchant la menace au-dessus d’eux.",
+      "silhouetteReference": "AW17"
+    },
+    {
+      "id": "AW18",
+      "lot": "illustrations",
+      "group": "corps",
+      "transparent": false,
+      "prompt": "A single polished narrative game illustration for ORDRE DE CENDRE, an original analog military-industrial science fiction world. Expressive high-end narrative matte painting, tactile worn matte steel and working fabrics, hand-painted natural materials. Precise functional silhouettes, restrained warm ochre against petrol blue steel, subdued cinematic values, dramatic readable composition. Original designs only. No lettering, overlay, UI, written labels, logo, watermark, frames or captions. The French art brief below is authoritative. Deliver one finished illustration only; respect the silhouette, shot, light and canon.\n16:9 horizontal establishing plate. The attached flat side elevation is the shape guide for the commissioned machine. Translate its proportions and number of actual legs into detailed working metal, keep model distinct.\nWK18 BL-9 Baliste: Un affût sur quatre jambes courtes, un fauconneau dorsal pointé vers le ciel et une bêche qui mord le sol. La Baliste se déplace pour une seule raison : changer de ligne de tir. EXACTLY 4 articulated supporting legs, height 7.8m, 44 tonnes.\nBaliste en batterie sur un replat de Thyr, fauconneau dorsal incliné, bêche plantée dans la terre meuble, serviteurs passant une charge, fumée de la salve précédente.",
+      "silhouetteReference": "AW18"
+    },
+    {
+      "id": "AW19",
+      "lot": "illustrations",
+      "group": "corps",
+      "transparent": false,
+      "prompt": "A single polished narrative game illustration for ORDRE DE CENDRE, an original analog military-industrial science fiction world. Expressive high-end narrative matte painting, tactile worn matte steel and working fabrics, hand-painted natural materials. Precise functional silhouettes, restrained warm ochre against petrol blue steel, subdued cinematic values, dramatic readable composition. Original designs only. No lettering, overlay, UI, written labels, logo, watermark, frames or captions. The French art brief below is authoritative. Deliver one finished illustration only; respect the silhouette, shot, light and canon.\n16:9 horizontal establishing plate. The attached flat side elevation is the shape guide for the commissioned machine. Translate its proportions and number of actual legs into detailed working metal, keep model distinct.\nWK19 BR-2 Broyeur: Épaules hautes, avant blindé, pattes antérieures épaisses et postérieures courtes : le Broyeur est dessiné pour tomber vers l’avant. Tout son poids travaille dans un seul geste. EXACTLY 4 articulated supporting legs, height 10.2m, 78 tonnes.\nBroyeur lancé dans une palissade de Kharon, bélier d’épaule enfoncé, plaques arrachées, deux pilotes cramponnés ; le mouvement doit se lire dans la poussière et les éclats.",
+      "silhouetteReference": "AW19"
+    },
+    {
+      "id": "AW20",
+      "lot": "illustrations",
+      "group": "corps",
+      "transparent": false,
+      "prompt": "A single polished narrative game illustration for ORDRE DE CENDRE, an original analog military-industrial science fiction world. Expressive high-end narrative matte painting, tactile worn matte steel and working fabrics, hand-painted natural materials. Precise functional silhouettes, restrained warm ochre against petrol blue steel, subdued cinematic values, dramatic readable composition. Original designs only. No lettering, overlay, UI, written labels, logo, watermark, frames or captions. The French art brief below is authoritative. Deliver one finished illustration only; respect the silhouette, shot, light and canon.\n16:9 horizontal establishing plate. The attached flat side elevation is the shape guide for the commissioned machine. Translate its proportions and number of actual legs into detailed working metal, keep model distinct.\nWK20 MU-6 Mulet: Six pattes courtes sous une coque allongée, une tourelle de toit et un treuil à l’arrière. Le Mulet est le seul châssis du répertoire à pouvoir franchir une pente chargée et repartir sans aide. EXACTLY 6 articulated supporting legs, height 9.4m, 64 tonnes.\nMulet franchissant une passerelle de Nacre, six pattes sur deux niveaux, section arrimée sous la coque, treuil tendu vers un blessé ; houle et embruns visibles sous le tablier.",
+      "silhouetteReference": "AW20"
+    },
+    {
+      "id": "are-quarry-front",
+      "lot": "foreground",
+      "group": "arena-layer",
+      "transparent": true,
+      "prompt": "Use case: stylized-concept. One game-ready transparent foreground overlay for ORDRE DE CENDRE, an industrial military sci-fi duelling stage. This is an isolated hand-painted connected set of near-field edge props. Wide horizontal 16:9 format, genuine RGBA alpha channel, artwork confined to the lowest QUARTER of the image and bottom corners, leaving the top three quarters transparent. Darker foregrounds, soft-edged chiaroscuro, intricate painterly matte materials. No backdrop, wall, sky, far scenery, written marks, whole room, solid fill, people or combatants. At the bottom corners only, close silhouetted chipped parallelepiped cut-slag barriers and a small cluster of chipped stone slabs, with the empty flat central ring visible between them."
+    },
+    {
+      "id": "are-court-front",
+      "lot": "foreground",
+      "group": "arena-layer",
+      "transparent": true,
+      "prompt": "Use case: stylized-concept. One game-ready transparent foreground overlay for ORDRE DE CENDRE, an industrial military sci-fi duelling stage. This is an isolated hand-painted connected set of near-field edge props. Wide horizontal 16:9 format, genuine RGBA alpha channel, artwork confined to the lowest QUARTER of the image and bottom corners, leaving the top three quarters transparent. Darker foregrounds, soft-edged chiaroscuro, intricate painterly matte materials. No backdrop, wall, sky, far scenery, written marks, whole room, solid fill, people or combatants. Two distinct lengths of low oil-dark balustrade with polished brass caps on the front edge, left and right of a wide stepped central gap. Omit the audience."
+    },
+    {
+      "id": "are-workshop-front",
+      "lot": "foreground",
+      "group": "arena-layer",
+      "transparent": true,
+      "prompt": "Use case: stylized-concept. One game-ready transparent foreground overlay for ORDRE DE CENDRE, an industrial military sci-fi duelling stage. This is an isolated hand-painted connected set of near-field edge props. Wide horizontal 16:9 format, genuine RGBA alpha channel, artwork confined to the lowest QUARTER of the image and bottom corners, leaving the top three quarters transparent. Darker foregrounds, soft-edged chiaroscuro, intricate painterly matte materials. No backdrop, wall, sky, far scenery, written marks, whole room, solid fill, people or combatants. A low front-edge bolted steel trestle, two thin cable conduits fixed to the floor, a short coil and one weighted stop; clear central path. Tactile flaked metal under amber furnace light."
+    },
+    {
+      "id": "are-grove-front",
+      "lot": "foreground",
+      "group": "arena-layer",
+      "transparent": true,
+      "prompt": "Use case: stylized-concept. One game-ready transparent foreground overlay for ORDRE DE CENDRE, an industrial military sci-fi duelling stage. This is an isolated hand-painted connected set of near-field edge props. Wide horizontal 16:9 format, genuine RGBA alpha channel, artwork confined to the lowest QUARTER of the image and bottom corners, leaving the top three quarters transparent. Darker foregrounds, soft-edged chiaroscuro, intricate painterly matte materials. No backdrop, wall, sky, far scenery, written marks, whole room, solid fill, people or combatants. Living trunk roots arch in from each bottom corner with visible load-bearing joints, fibrous dark wood, ochre spores, warm green translucency from above. Clear central gap."
+    },
+    {
+      "id": "are-dike-front",
+      "lot": "foreground",
+      "group": "arena-layer",
+      "transparent": true,
+      "prompt": "Use case: stylized-concept. One game-ready transparent foreground overlay for ORDRE DE CENDRE, an industrial military sci-fi duelling stage. This is an isolated hand-painted connected set of near-field edge props. Wide horizontal 16:9 format, genuine RGBA alpha channel, artwork confined to the lowest QUARTER of the image and bottom corners, leaving the top three quarters transparent. Darker foregrounds, soft-edged chiaroscuro, intricate painterly matte materials. No backdrop, wall, sky, far scenery, written marks, whole room, solid fill, people or combatants. Separate ends of low salt-stained concrete parapet with bollard, tide peg and two tied roping loops. Wet glints. No pool stretching across the central gap."
+    },
+    {
+      "id": "are-canyon-front",
+      "lot": "foreground",
+      "group": "arena-layer",
+      "transparent": true,
+      "prompt": "Use case: stylized-concept. One game-ready transparent foreground overlay for ORDRE DE CENDRE, an industrial military sci-fi duelling stage. This is an isolated hand-painted connected set of near-field edge props. Wide horizontal 16:9 format, genuine RGBA alpha channel, artwork confined to the lowest QUARTER of the image and bottom corners, leaving the top three quarters transparent. Darker foregrounds, soft-edged chiaroscuro, intricate painterly matte materials. No backdrop, wall, sky, far scenery, written marks, whole room, solid fill, people or combatants. Near-edge angular smoke-silica slabs and battered lamp sockets on rocky ledges in the bottom corners only. Blue-mauve highlights. No extra platforms across the defined combat floor."
+    },
+    {
+      "id": "are-lock-front",
+      "lot": "foreground",
+      "group": "arena-layer",
+      "transparent": true,
+      "prompt": "Use case: stylized-concept. One game-ready transparent foreground overlay for ORDRE DE CENDRE, an industrial military sci-fi duelling stage. This is an isolated hand-painted connected set of near-field edge props. Wide horizontal 16:9 format, genuine RGBA alpha channel, artwork confined to the lowest QUARTER of the image and bottom corners, leaving the top three quarters transparent. Darker foregrounds, soft-edged chiaroscuro, intricate painterly matte materials. No backdrop, wall, sky, far scenery, written marks, whole room, solid fill, people or combatants. A pale near-edge salt crust, a worn bollard at one side and low fractured ice floes hugging the bottom edge. Leave central ground readable, keep the icy shapes delicate and low."
+    },
+    {
+      "id": "are-terrace-front",
+      "lot": "foreground",
+      "group": "arena-layer",
+      "transparent": true,
+      "prompt": "Use case: stylized-concept. One game-ready transparent foreground overlay for ORDRE DE CENDRE, an industrial military sci-fi duelling stage. This is an isolated hand-painted connected set of near-field edge props. Wide horizontal 16:9 format, genuine RGBA alpha channel, artwork confined to the lowest QUARTER of the image and bottom corners, leaving the top three quarters transparent. Darker foregrounds, soft-edged chiaroscuro, intricate painterly matte materials. No backdrop, wall, sky, far scenery, written marks, whole room, solid fill, people or combatants. The near edge of a monumental industrial command catwalk, horizontally layered girders and muted brass balusters at the lower corners. A vast open central field for a land cruiser."
+    },
+    {
+      "id": "are-quarry-dust",
+      "lot": "atmosphere",
+      "group": "arena-layer",
+      "transparent": true,
+      "prompt": "One wide low horizontal veil of warm fine ochre stone dust for an original painted sci-fi quarry arena. A genuinely transparent RGBA effects sprite cutout. Only two naturally tapering softly illuminated wafts curling in from the bottom left and lower right margins, sparse floating motes catching dawn light, most of the middle clear. Dust fanned out by a low wind moving left to right above the cut stone floor. Restrained near-transparent opacity, cinematic matte-painted particulate gradients. Landscape 16:9. No background color, fog rectangle, ground, terrain, stone objects, text, UI or figures."
+    }
+  ]
+}

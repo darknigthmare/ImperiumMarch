@@ -1,0 +1,325 @@
+{
+  "schema": 1,
+  "mission": "MI15",
+  "planet": "PL04",
+  "title": "Sous le même numéro",
+  "status": "Kit graphique de production",
+  "frameSize": [
+    512,
+    512
+  ],
+  "anchor": [
+    256,
+    494
+  ],
+  "items": [
+    {
+      "id": "sas",
+      "label": "Sas de calibration",
+      "category": "Installation",
+      "source": "sources/sas.png",
+      "sourceSha256": "38c98c314965bf261cb3714eb461d9c63e05d9945244ffffe5ecd9005fa18aa4",
+      "states": [
+        {
+          "id": "verrouille",
+          "label": "Vantaux fermés",
+          "file": "sprites/sas-verrouille.png",
+          "sourceRect": [
+            0,
+            0,
+            724,
+            724
+          ],
+          "sourceAnchor": [
+            356,
+            670
+          ]
+        },
+        {
+          "id": "entrouvert",
+          "label": "Passage entrouvert",
+          "file": "sprites/sas-entrouvert.png",
+          "sourceRect": [
+            724,
+            0,
+            724,
+            724
+          ],
+          "sourceAnchor": [
+            360,
+            670
+          ]
+        },
+        {
+          "id": "ouvert",
+          "label": "Passage ouvert",
+          "file": "sprites/sas-ouvert.png",
+          "sourceRect": [
+            1448,
+            0,
+            724,
+            724
+          ],
+          "sourceAnchor": [
+            365,
+            671
+          ]
+        }
+      ]
+    },
+    {
+      "id": "banc",
+      "label": "Banc de tolérance thermique",
+      "category": "Installation",
+      "source": "sources/banc.png",
+      "sourceSha256": "df02a7c28b04b95bce633a62b638664476ec18a31790e627d318d94dc4b958b0",
+      "states": [
+        {
+          "id": "repos",
+          "label": "Banc au repos",
+          "file": "sprites/banc-repos.png",
+          "sourceRect": [
+            0,
+            0,
+            724,
+            724
+          ],
+          "sourceAnchor": [
+            354,
+            550
+          ]
+        },
+        {
+          "id": "chauffe",
+          "label": "Éléments en chauffe",
+          "file": "sprites/banc-chauffe.png",
+          "sourceRect": [
+            724,
+            0,
+            724,
+            724
+          ],
+          "sourceAnchor": [
+            355,
+            550
+          ]
+        },
+        {
+          "id": "refroidissement",
+          "label": "Purge de refroidissement",
+          "file": "sprites/banc-refroidissement.png",
+          "sourceRect": [
+            1448,
+            0,
+            724,
+            724
+          ],
+          "sourceAnchor": [
+            356,
+            550
+          ]
+        }
+      ]
+    },
+    {
+      "id": "copieur",
+      "label": "Lecteur de schémas",
+      "category": "Équipement de preuve",
+      "source": "sources/copieur.png",
+      "sourceSha256": "d7a108ca44eb06d3e4efc0bcc5fba4ed3f9d67ed2194eacfbe888f6156076a17",
+      "states": [
+        {
+          "id": "veille",
+          "label": "Lecteur en veille",
+          "file": "sprites/copieur-veille.png",
+          "sourceRect": [
+            0,
+            0,
+            724,
+            724
+          ],
+          "sourceAnchor": [
+            345,
+            579
+          ]
+        },
+        {
+          "id": "lecture",
+          "label": "Schéma en lecture",
+          "file": "sprites/copieur-lecture.png",
+          "sourceRect": [
+            724,
+            0,
+            724,
+            724
+          ],
+          "sourceAnchor": [
+            348,
+            579
+          ]
+        },
+        {
+          "id": "ejection",
+          "label": "Cassette éjectée",
+          "file": "sprites/copieur-ejection.png",
+          "sourceRect": [
+            1448,
+            0,
+            724,
+            724
+          ],
+          "sourceAnchor": [
+            348,
+            579
+          ]
+        }
+      ]
+    },
+    {
+      "id": "aline",
+      "label": "Docteure Aline Serrat · PN09",
+      "category": "Personnage",
+      "source": "sources/aline.png",
+      "sourceSha256": "060f2149a5d59d45a6c6309a00e1b99150dc117159e5379553b3f531ec961b0a",
+      "states": [
+        {
+          "id": "attente",
+          "label": "Attente au laboratoire",
+          "file": "sprites/aline-attente.png",
+          "sourceRect": [
+            0,
+            0,
+            724,
+            724
+          ],
+          "sourceAnchor": [
+            365,
+            716
+          ]
+        },
+        {
+          "id": "designation",
+          "label": "Désignation du lecteur",
+          "file": "sprites/aline-designation.png",
+          "sourceRect": [
+            724,
+            0,
+            724,
+            724
+          ],
+          "sourceAnchor": [
+            245,
+            715
+          ]
+        },
+        {
+          "id": "transport",
+          "label": "Transport des schémas",
+          "file": "sprites/aline-transport.png",
+          "sourceRect": [
+            1448,
+            0,
+            724,
+            724
+          ],
+          "sourceAnchor": [
+            340,
+            714
+          ]
+        }
+      ]
+    }
+  ],
+  "clips": [
+    {
+      "id": "ouverture-sas",
+      "label": "Ouverture du sas",
+      "file": "sas-ouverture.png",
+      "frameSize": [
+        320,
+        320
+      ],
+      "anchor": [
+        160,
+        309
+      ],
+      "frames": [
+        [
+          0,
+          0,
+          320,
+          320
+        ],
+        [
+          320,
+          0,
+          320,
+          320
+        ],
+        [
+          640,
+          0,
+          320,
+          320
+        ],
+        [
+          960,
+          0,
+          320,
+          320
+        ],
+        [
+          0,
+          320,
+          320,
+          320
+        ],
+        [
+          320,
+          320,
+          320,
+          320
+        ],
+        [
+          640,
+          320,
+          320,
+          320
+        ],
+        [
+          960,
+          320,
+          320,
+          320
+        ],
+        [
+          0,
+          640,
+          320,
+          320
+        ],
+        [
+          320,
+          640,
+          320,
+          320
+        ],
+        [
+          640,
+          640,
+          320,
+          320
+        ],
+        [
+          960,
+          640,
+          320,
+          320
+        ]
+      ],
+      "fps": 12,
+      "loop": false,
+      "reverse": "Fermeture"
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { PAINTED_WALKER_LAYOUT } from '../src/painted-walker-layout.mjs';
-import { WALKERS, ENEMY_TYPES } from '../src/content.mjs';
+import { PLAYABLE_WALKERS as WALKERS, ENEMY_TYPES } from '../src/content.mjs';
 import { PRODUCTION_PART_NAMES, productionPartGeometry, productionLegPose } from '../src/production-assets.mjs';
 import { createGame, updateGame, radiatorBounds } from '../src/simulation.mjs';
 import { Renderer, drawWalker } from '../src/renderer.mjs';
@@ -73,7 +73,7 @@ test('painted walker source anchors retain the vector rig units and resolve to a
   assert.equal(JSON.stringify(PAINTED_WALKER_LAYOUT), saved, 'No caller can mutate the authored frames through accessors');
 });
 
-test('normal walker rendering preserves each true foot, limb endpoint, depth order and radiator bounds for all six chassis', () => {
+test('normal walker rendering preserves each true foot, limb endpoint, depth order and radiator bounds for all playable chassis', () => {
   setPaintedWalkerImages(standIns());
   for (const walker of WALKERS) {
     const state = createGame({ walkerId: walker.id, missionId: 'MI01', seed: 1533 });
@@ -138,7 +138,7 @@ test('public player shots retain their existing spread, pivot and physical muzzl
   }
 });
 
-test('damage and brace select their own pieces while continuous radiator repair retains vector feedback', () => {
+test('damage and brace select their own pieces while continuous radiator repair reveals the restored fins', () => {
   setPaintedWalkerImages(standIns());
   for (const walker of WALKERS) {
     const state = createGame({ walkerId: walker.id, missionId: 'MI01' });
@@ -153,7 +153,8 @@ test('damage and brace select their own pieces while continuous radiator repair 
     assert.ok(imageCalls(drawState(state)).some(call => frameName(call) === 'radiator-repaired'));
     state.player.radiator.repairing = true; state.player.radiator.repairProgress = .5;
     record = walkerRecorder(); const before = JSON.stringify(state); rendererFor(record).drawRadiator(state, 1);
-    assert.equal(imageCalls(record).length, 0, 'Repairing fins use their continuous vector state');
+    assert.deepEqual(imageCalls(record).map(frameName), ['radiator-damaged', 'radiator-repaired']);
+    assert.ok(record.calls.some(call => call.method === 'clip'), 'The restored fins are revealed progressively');
     assert.ok(record.calls.some(call => call.method === 'fillRect' && call.args[2] === 22 && call.args[3] === 4), 'Half-completed repair progress remains visible');
     assert.equal(JSON.stringify(state), before); assert.ok(record.balanced());
   }
@@ -161,7 +162,7 @@ test('damage and brace select their own pieces while continuous radiator repair 
 
 test('missing or failed painted atlases preserve the complete vector walker and reject stale image callbacks', async () => {
   const statuses = await loadPaintedWalkers({ loadImage: async () => { throw new Error('controlled decoding failure'); } });
-  assert.equal(Object.keys(statuses).length, 6); assert.ok(Object.values(statuses).every(status => status.state === 'failed'));
+  assert.equal(Object.keys(statuses).length, WALKERS.length); assert.ok(Object.values(statuses).every(status => status.state === 'failed'));
   for (const walker of WALKERS) {
     const state = createGame({ walkerId: walker.id, missionId: 'MI01' }), before = JSON.stringify(state), record = drawState(state);
     assert.equal(imageCalls(record).length, 0); assert.ok(record.calls.some(call => call.method === 'fill'));

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="fr">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Orthe · les trois sites de MI32</title>
+<style>
+:root{color-scheme:dark;font-family:system-ui,sans-serif;background:#11181c;color:#e7edee}*{box-sizing:border-box}body{margin:0}main{max-width:1080px;margin:auto;padding:clamp(1rem,4vw,3rem)}h1{font-size:clamp(1.8rem,5vw,3rem);line-height:1.1;margin:0 0 1rem}header p{max-width:70ch;line-height:1.55;color:#c0cece}h2{font-weight:600;margin:.5rem 0;font-size:1.3rem}#items{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:1rem}article{background:#1e292e;border:1px solid #415257;padding:1rem;border-radius:8px}canvas{width:100%;height:auto;aspect-ratio:1;display:block;background:radial-gradient(ellipse at 50% 91%,#47585a,#25343b 66%);border-radius:3px}select,button{padding:.6rem .7rem;font:inherit;line-height:1.25;background:#172125;color:inherit;border:1px solid #84999c;border-radius:.3rem}label{display:block;font-size:.9rem;color:#c8d5d5;line-height:1.7}select{width:100%}button{cursor:pointer;margin-top:.5rem}button:focus-visible,select:focus-visible{outline:3px solid #f7c77f}small{color:#bacbcf}footer{margin-top:1.5rem}a{color:#cbe7da}
+</style>
+<main><header><h1>Orthe · les trois sites de MI32</h1><p>La bible d’Après le fracas désigne trois sites à tenir. Le sectionneur et la rampe sont des interprétations graphiques pour la production. Leurs états décrivent les images disponibles. L’aperçu réutilise la station de preuves du catalogue de campagne.</p></header><section id="items" aria-label="Sprites"></section><footer><a href="manifest.json">Consulter le manifeste</a></footer></main>
+<script id="records" type="application/json">[{"id":"sectionneur","mission":"MI32","planet":"PL08","label":"Arrêt des terraformes","category":"Orthe · site de mission","frameSize":[512,512],"anchor":[256,490],"scale":1,"states":[{"id":"sectionneur-1","label":"Circuit en service","file":"sprites/mi32-sectionneur-1.png","sourceRect":[0,0,512,512],"sourceAnchor":[256,480]},{"id":"sectionneur-2","label":"Coupure en cours","file":"sprites/mi32-sectionneur-2.png","sourceRect":[512,0,512,512],"sourceAnchor":[256,480]},{"id":"sectionneur-3","label":"Circuit consigné","file":"sprites/mi32-sectionneur-3.png","sourceRect":[1024,0,512,512],"sourceAnchor":[256,480]}],"source":"sources/halte-et-evacuation.png","sourceSha256":"3758fe1a73e9fcac003c0b119e76eeed7c07e88b644045db4bac409a389c5846"},{"id":"station-de-depot-independante","mission":"MI32","missionTitle":"Après le fracas","planet":"PL08","label":"Station de dépôt indépendante","category":"MI32 · Après le fracas","source":"../interactions-mi19-mi32/sources/orthe-31-32.png","sourceSha256":"87f0d1dbf72d3d912d98d2429e58b28da87b72e13e3e23c968afd9194b29af18","frameSize":[512,512],"anchor":[256,490],"scale":1,"states":[{"id":"trappe-fermee","label":"Trappe fermée","file":"../interactions-mi19-mi32/sprites/mi32-station-de-depot-independante-1.png","sourceRect":[0,512,512,512],"sourceAnchor":[260,426]},{"id":"depot-en-cours","label":"Dépôt en cours","file":"../interactions-mi19-mi32/sprites/mi32-station-de-depot-independante-2.png","sourceRect":[512,512,512,512],"sourceAnchor":[253,426]},{"id":"depot-scelle","label":"Dépôt scellé","file":"../interactions-mi19-mi32/sprites/mi32-station-de-depot-independante-3.png","sourceRect":[1024,512,512,512],"sourceAnchor":[246,426]}]},{"id":"rampe","mission":"MI32","planet":"PL08","label":"Voie d’évacuation","category":"Orthe · site de mission","frameSize":[512,512],"anchor":[256,490],"scale":1,"states":[{"id":"rampe-1","label":"Rampe repliée","file":"sprites/mi32-rampe-1.png","sourceRect":[0,512,512,512],"sourceAnchor":[256,411]},{"id":"rampe-2","label":"Rampe en déploiement","file":"sprites/mi32-rampe-2.png","sourceRect":[512,512,512,512],"sourceAnchor":[256,411]},{"id":"rampe-3","label":"Passage accessible","file":"sprites/mi32-rampe-3.png","sourceRect":[1024,512,512,512],"sourceAnchor":[256,411]}],"source":"sources/halte-et-evacuation.png","sourceSha256":"3758fe1a73e9fcac003c0b119e76eeed7c07e88b644045db4bac409a389c5846"}]</script>
+<script>
+'use strict';
+const root=document.getElementById('items');
+function element(tag,txt){const el=document.createElement(tag);if(txt!==undefined)el.textContent=txt;return el}
+for (const group of JSON.parse(document.getElementById('records').textContent)) {
+  const card=element('article');const canvas=element('canvas');canvas.width=512;canvas.height=512;
+  const ctx=canvas.getContext('2d');const label=element('label','État du sprite');
+  const select=element('select');const stateImgs=group.states.map((s,i)=>{
+    const option=element('option',s.label);option.value=i;select.append(option);
+    const img=new Image();img.src=s.file;return img
+  });
+  label.append(select);card.append(element('small',group.category),element('h2',group.label),canvas,label);
+  let version=0;let timer;let activeButton;
+  function reset(){++version;clearTimeout(timer);if(activeButton)activeButton.textContent=activeButton.dataset.play}
+  function draw(img,rect){
+    ctx.clearRect(0,0,512,512);
+    if(rect)ctx.drawImage(img,...rect,0,0,512,512);else ctx.drawImage(img,0,0,512,512)
+  }
+  function staticFrame(){reset();const gen=version,i=+select.value,img=stateImgs[i];canvas.setAttribute('aria-label',group.label+' · '+group.states[i].label);
+    img.decode().then(()=>{if(gen===version)draw(img)}).catch(()=>{canvas.replaceWith(element('p','Image illisible : '+group.states[i].file))})
+  }
+  select.addEventListener('change',staticFrame);staticFrame();
+  if(group.clip){
+    const clip=group.clip,img=new Image();img.src=clip.file;
+    for (const reverse of (clip.reverse?[false,true]:[false])){
+      const name=reverse?clip.reverse:clip.label;const b=element('button',name);b.type='button';b.dataset.play=name;card.append(b);
+      b.addEventListener('click',async()=>{
+        if(activeButton===b && b.textContent==='Arrêter'){staticFrame();return}
+        reset();activeButton=b;b.textContent='Arrêter';const gen=version;
+        try{await img.decode()}catch{if(gen===version)b.textContent='Image illisible';return}
+        if(version!==gen)return;
+        const rects=reverse?[...clip.frames].reverse():clip.frames;
+        function tick(i){
+          if(version!==gen)return;draw(img,rects[i]);canvas.setAttribute('aria-label',group.label+' · '+name);
+          if(i+1<rects.length){timer=setTimeout(()=>tick(i+1),1000/clip.fps)}
+          else{select.value=reverse?0:group.states.length-1;b.textContent=name;activeButton=null}
+        }tick(0)
+      })
+    }
+  }
+  root.append(card)
+}
+</script>
+</html>

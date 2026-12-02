@@ -1,5 +1,7 @@
 # ORDRE DE CENDRE
 
+[Sprites peints du 1ᵉʳ décembre 2026 · contenu, catalogue et vérifications](docs/SPRITES_2026-12-01.md)
+
 ### Chaque pas laisse une trace.
 
 **Nom de code : ImperiumMarch · Version 0.15.11 · Français**

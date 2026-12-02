@@ -1,0 +1,480 @@
+{
+  "schema": 1,
+  "mission": "MI16",
+  "planet": "PL04",
+  "sourceParts": "sources/decoupe.json",
+  "reference": "docs/MI16_TRANCHE_VERTICALE.md",
+  "coordinates": "Pixels, origine supérieure gauche. Ancrage en coordonnées de cellule.",
+  "use": "Planches de production. Le portique et la rampe suivent une progression de 0 à 1. Les autres poses décrivent des états discrets.",
+  "frameCount": 31,
+  "groups": [
+    {
+      "id": "portique",
+      "title": "Portique du quai",
+      "file": "portique.png",
+      "cell": [
+        440,
+        320
+      ],
+      "anchor": [
+        220,
+        304
+      ],
+      "frames": [
+        {
+          "id": "MI16-PORTIQUE-00",
+          "rect": [
+            0,
+            0,
+            440,
+            320
+          ],
+          "label": "Fermé",
+          "progress": 0.0
+        },
+        {
+          "id": "MI16-PORTIQUE-01",
+          "rect": [
+            440,
+            0,
+            440,
+            320
+          ],
+          "label": "Levée 1/8",
+          "progress": 0.125
+        },
+        {
+          "id": "MI16-PORTIQUE-02",
+          "rect": [
+            880,
+            0,
+            440,
+            320
+          ],
+          "label": "Levée 2/8",
+          "progress": 0.25
+        },
+        {
+          "id": "MI16-PORTIQUE-03",
+          "rect": [
+            0,
+            320,
+            440,
+            320
+          ],
+          "label": "Levée 3/8",
+          "progress": 0.375
+        },
+        {
+          "id": "MI16-PORTIQUE-04",
+          "rect": [
+            440,
+            320,
+            440,
+            320
+          ],
+          "label": "Levée 4/8",
+          "progress": 0.5
+        },
+        {
+          "id": "MI16-PORTIQUE-05",
+          "rect": [
+            880,
+            320,
+            440,
+            320
+          ],
+          "label": "Levée 5/8",
+          "progress": 0.625
+        },
+        {
+          "id": "MI16-PORTIQUE-06",
+          "rect": [
+            0,
+            640,
+            440,
+            320
+          ],
+          "label": "Levée 6/8",
+          "progress": 0.75
+        },
+        {
+          "id": "MI16-PORTIQUE-07",
+          "rect": [
+            440,
+            640,
+            440,
+            320
+          ],
+          "label": "Levée 7/8",
+          "progress": 0.875
+        },
+        {
+          "id": "MI16-PORTIQUE-08",
+          "rect": [
+            880,
+            640,
+            440,
+            320
+          ],
+          "label": "Ouvert",
+          "progress": 1.0
+        }
+      ]
+    },
+    {
+      "id": "passerelle",
+      "title": "Rampe d’embarquement",
+      "file": "passerelle.png",
+      "cell": [
+        440,
+        320
+      ],
+      "anchor": [
+        96,
+        304
+      ],
+      "frames": [
+        {
+          "id": "MI16-PASSERELLE-00",
+          "rect": [
+            0,
+            0,
+            440,
+            320
+          ],
+          "label": "Relevée",
+          "progress": 0.0,
+          "angleDeg": 57.0,
+          "hinge": [
+            96,
+            251
+          ]
+        },
+        {
+          "id": "MI16-PASSERELLE-01",
+          "rect": [
+            440,
+            0,
+            440,
+            320
+          ],
+          "label": "Descente 1/8",
+          "progress": 0.125,
+          "angleDeg": 54.83,
+          "hinge": [
+            96,
+            251
+          ]
+        },
+        {
+          "id": "MI16-PASSERELLE-02",
+          "rect": [
+            880,
+            0,
+            440,
+            320
+          ],
+          "label": "Descente 2/8",
+          "progress": 0.25,
+          "angleDeg": 48.65,
+          "hinge": [
+            96,
+            251
+          ]
+        },
+        {
+          "id": "MI16-PASSERELLE-03",
+          "rect": [
+            0,
+            320,
+            440,
+            320
+          ],
+          "label": "Descente 3/8",
+          "progress": 0.375,
+          "angleDeg": 39.41,
+          "hinge": [
+            96,
+            251
+          ]
+        },
+        {
+          "id": "MI16-PASSERELLE-04",
+          "rect": [
+            440,
+            320,
+            440,
+            320
+          ],
+          "label": "Descente 4/8",
+          "progress": 0.5,
+          "angleDeg": 28.5,
+          "hinge": [
+            96,
+            251
+          ]
+        },
+        {
+          "id": "MI16-PASSERELLE-05",
+          "rect": [
+            880,
+            320,
+            440,
+            320
+          ],
+          "label": "Descente 5/8",
+          "progress": 0.625,
+          "angleDeg": 17.59,
+          "hinge": [
+            96,
+            251
+          ]
+        },
+        {
+          "id": "MI16-PASSERELLE-06",
+          "rect": [
+            0,
+            640,
+            440,
+            320
+          ],
+          "label": "Descente 6/8",
+          "progress": 0.75,
+          "angleDeg": 8.35,
+          "hinge": [
+            96,
+            251
+          ]
+        },
+        {
+          "id": "MI16-PASSERELLE-07",
+          "rect": [
+            440,
+            640,
+            440,
+            320
+          ],
+          "label": "Descente 7/8",
+          "progress": 0.875,
+          "angleDeg": 2.17,
+          "hinge": [
+            96,
+            251
+          ]
+        },
+        {
+          "id": "MI16-PASSERELLE-08",
+          "rect": [
+            880,
+            640,
+            440,
+            320
+          ],
+          "label": "Déployée",
+          "progress": 1.0,
+          "angleDeg": 0.0,
+          "hinge": [
+            96,
+            251
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pesee",
+      "title": "Poste de compte",
+      "file": "pesee.png",
+      "cell": [
+        440,
+        320
+      ],
+      "anchor": [
+        220,
+        304
+      ],
+      "frames": [
+        {
+          "id": "MI16-PESEE-00",
+          "rect": [
+            0,
+            0,
+            440,
+            320
+          ],
+          "label": "Plateau libre",
+          "slots": 0
+        },
+        {
+          "id": "MI16-PESEE-01",
+          "rect": [
+            440,
+            0,
+            440,
+            320
+          ],
+          "label": "Caisse de preuves",
+          "slots": 2
+        },
+        {
+          "id": "MI16-PESEE-02",
+          "rect": [
+            880,
+            0,
+            440,
+            320
+          ],
+          "label": "Pièces de rechange",
+          "slots": 1
+        },
+        {
+          "id": "MI16-PESEE-03",
+          "rect": [
+            0,
+            320,
+            440,
+            320
+          ],
+          "label": "Passager debout",
+          "slots": 1
+        },
+        {
+          "id": "MI16-PESEE-04",
+          "rect": [
+            440,
+            320,
+            440,
+            320
+          ],
+          "label": "Brancard de Juno Sark",
+          "slots": 2
+        }
+      ]
+    },
+    {
+      "id": "passager",
+      "title": "Embarquement individuel",
+      "file": "passager.png",
+      "cell": [
+        440,
+        320
+      ],
+      "anchor": [
+        220,
+        304
+      ],
+      "frames": [
+        {
+          "id": "MI16-PASSAGER-00",
+          "rect": [
+            0,
+            0,
+            440,
+            320
+          ],
+          "label": "En attente"
+        },
+        {
+          "id": "MI16-PASSAGER-01",
+          "rect": [
+            440,
+            0,
+            440,
+            320
+          ],
+          "label": "Siège libre"
+        },
+        {
+          "id": "MI16-PASSAGER-02",
+          "rect": [
+            880,
+            0,
+            440,
+            320
+          ],
+          "label": "Passager assis"
+        }
+      ]
+    },
+    {
+      "id": "secours",
+      "title": "Brancard et poste de rapport",
+      "file": "secours.png",
+      "cell": [
+        440,
+        320
+      ],
+      "anchor": [
+        220,
+        304
+      ],
+      "frames": [
+        {
+          "id": "MI16-SECOURS-00",
+          "rect": [
+            0,
+            0,
+            440,
+            320
+          ],
+          "label": "Brancard libre"
+        },
+        {
+          "id": "MI16-SECOURS-01",
+          "rect": [
+            440,
+            0,
+            440,
+            320
+          ],
+          "label": "Juno Sark installé"
+        },
+        {
+          "id": "MI16-SECOURS-02",
+          "rect": [
+            880,
+            0,
+            440,
+            320
+          ],
+          "label": "Carnet d’embarquement"
+        },
+        {
+          "id": "MI16-SECOURS-03",
+          "rect": [
+            0,
+            320,
+            440,
+            320
+          ],
+          "label": "Console des trois clauses"
+        }
+      ]
+    },
+    {
+      "id": "veilleuse",
+      "title": "La Veilleuse",
+      "file": "veilleuse.png",
+      "cell": [
+        440,
+        320
+      ],
+      "anchor": [
+        220,
+        304
+      ],
+      "frames": [
+        {
+          "id": "MI16-VEILLEUSE-00",
+          "rect": [
+            0,
+            0,
+            440,
+            320
+          ],
+          "label": "Remorqueur au sol"
+        }
+      ]
+    }
+  ]
+}

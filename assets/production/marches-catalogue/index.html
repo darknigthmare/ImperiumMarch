@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Marches des châssis · Ordre de Cendre</title>
+  <style>
+    :root { color-scheme:dark; font-family:system-ui,sans-serif; color:#ebe7dc; background:#171d1e }
+    * { box-sizing:border-box }
+    body { margin:0 }
+    main { max-width:65rem; margin:0 auto; padding:clamp(1rem,4vw,3rem) }
+    a { color:#edc083; text-underline-offset:.2em }
+    h1 { margin:1rem 0 1.5rem; font-size:clamp(1.75rem,5vw,3rem); font-weight:650 }
+    .controls { display:flex; flex-wrap:wrap; gap:1rem; align-items:end }
+    label { display:grid; gap:.4rem; font-size:.88rem; color:#d3d0c2 }
+    select,button { padding:.7rem; font:inherit; background:#2a3536; color:#f9f1df; border:1px solid #7a847b; border-radius:.25rem }
+    button { cursor:pointer }
+    .stage { margin:1.1rem 0; display:grid; place-items:center; background:#404b4e; border:1px solid #5c6867 }
+    canvas { width:min(100%,42rem); height:auto; display:block }
+    .playback { display:flex; align-items:center; flex-wrap:wrap; gap:1rem }
+    input { accent-color:#edc083; width:min(13rem,72vw) }
+    footer { margin-top:1.5rem; display:flex; gap:1.5rem; flex-wrap:wrap }
+  </style>
+</head>
+<body>
+<main>
+  <a href="../catalogue-peint/index.html">Retour au catalogue peint</a>
+  <h1>Marches des châssis</h1>
+  <div class="controls">
+    <label>Châssis<select id="rig">
+      <option value="wk03" data-legs="2">WK03 · Héron H-15</option>
+      <option value="wk04" data-legs="2">WK04 · Linceul L-7</option>
+      <option value="wk07" data-legs="4">WK07 · Loutre LT-6</option>
+      <option value="wk08" data-legs="4">WK08 · Cataphracte CT-13</option>
+      <option value="wk11" data-legs="6">WK11 · Mégalithe MG-22</option>
+      <option value="wk12" data-legs="6">WK12 · Noria N-9</option>
+      <option value="wk13" data-legs="2">WK13 · Chacal CH-8</option>
+      <option value="wk15" data-legs="2">WK15 · Cormoran C-11</option>
+      <option value="wk16" data-legs="4">WK16 · Bison B-30</option>
+      <option value="wk17" data-legs="4">WK17 · Tisserand T-4</option>
+      <option value="wk18" data-legs="4">WK18 · Baliste BL-9</option>
+      <option value="wk19" data-legs="4">WK19 · Broyeur BR-2</option>
+      <option value="wk20" data-legs="6">WK20 · Mulet MU-6</option>
+    </select></label>
+    <label>Mouvement ou état<select id="sequence">
+      <option value="0">Marche avant</option><option value="12">Marche arrière</option>
+      <option value="24">Ancrage</option><option value="25">Endommagé</option><option value="26">Radiateur réparé</option>
+    </select></label>
+  </div>
+  <div class="stage"><canvas id="view" width="448" height="360" aria-label="Aperçu de la pose peinte"></canvas></div>
+  <p id="status" role="status"></p>
+  <div class="playback">
+    <button id="toggle" type="button">Pause</button>
+    <label>Pose<input type="range" id="frame" min="1" max="12" value="1"></label>
+    <output id="number" for="frame"></output>
+  </div>
+  <footer>
+    <a id="sheet" href="wk03.webp">Planche de poses WebP</a>
+    <a id="source" href="../catalogue-peint/rig-wk03.png">Pièces originales PNG</a>
+    <a href="manifest.json">Coordonnées et appuis</a>
+  </footer>
+</main>
+<script>
+const byId = id => document.getElementById(id);
+const rig = byId('rig'), sequence = byId('sequence'), frame = byId('frame'), toggle = byId('toggle');
+const view = byId('view'), ctx = view.getContext('2d');
+let painting, active = !matchMedia('(prefers-reduced-motion: reduce)').matches, last = 0;
+const isCycle = () => Number(sequence.value) < 24;
+
+function refresh() {
+  const count = isCycle() ? 12 : 1;
+  frame.max = count;
+  if (Number(frame.value) > count) frame.value = 1;
+  frame.disabled = count === 1;
+  toggle.disabled = count === 1 || !painting;
+  toggle.textContent = active && isCycle() ? 'Pause' : 'Lire';
+  byId('number').textContent = frame.value + ' / ' + count;
+  ctx.clearRect(0, 0, view.width, view.height);
+  if (!painting) return;
+  const cell = Number(sequence.value) + Number(frame.value) - 1;
+  ctx.drawImage(painting, cell % 6 * 448, Math.floor(cell / 6) * 360, 448, 360, 0, 0, 448, 360);
+}
+
+function chooseRig() {
+  const name = rig.value, image = new Image();
+  painting = null;
+  frame.value = 1;
+  refresh();
+  byId('status').textContent = 'Chargement de la planche…';
+  byId('sheet').href = name + '.webp';
+  byId('source').href = '../catalogue-peint/rig-' + name + '.png';
+  image.onload = () => {
+    if (rig.value !== name) return;
+    painting = image;
+    byId('status').textContent = '';
+    last = performance.now();
+    refresh();
+  };
+  image.onerror = () => {
+    if (rig.value === name) byId('status').textContent = 'Planche indisponible. Vérifier la présence de ' + name + '.webp.';
+  };
+  image.src = name + '.webp';
+}
+
+function animate(time) {
+  if (painting && active && isCycle() && !document.hidden) {
+    const stepSeconds = { 2: .62, 4: .68, 6: .58 }[rig.selectedOptions[0].dataset.legs];
+    const ms = stepSeconds * 1000 / 6;
+    if (time - last >= ms) {
+      frame.value = Number(frame.value) % 12 + 1;
+      last = time - (time - last) % ms;
+      refresh();
+    }
+  }
+  requestAnimationFrame(animate);
+}
+rig.addEventListener('change', chooseRig);
+sequence.addEventListener('change', () => { frame.value = 1; last = performance.now(); refresh(); });
+toggle.addEventListener('click', () => { active = !active; last = performance.now(); refresh(); });
+frame.addEventListener('input', () => { active = false; refresh(); });
+chooseRig();
+requestAnimationFrame(animate);
+</script>
+</body>
+</html>

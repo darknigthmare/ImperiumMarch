@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "canonIds": [
+    "AS22",
+    "PR05",
+    "PX14",
+    "PX17",
+    "PX23"
+  ],
+  "generator": "image_gen built-in",
+  "atlasCount": 1,
+  "frameCount": 2,
+  "runtimeFrameCount": 2,
+  "referenceFrameCount": 0,
+  "files": [
+    {
+      "id": "projectiles",
+      "path": "assets/painted/projectiles/projectiles.png",
+      "bytes": 225374,
+      "sha256": "865e961dae56e99fa60c756468e4473fc4e8e21374ecdb3131fd1f56819cd357",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "frames": 2,
+      "runtimeFrames": 2,
+      "referenceFrames": 0,
+      "originalBytesUnchanged": true
+    }
+  ],
+  "frames": {
+    "bullet": {
+      "source": [
+        97,
+        327,
+        1053,
+        49
+      ]
+    },
+    "rocket": {
+      "source": [
+        126,
+        902,
+        1024,
+        103
+      ]
+    }
+  },
+  "reuse": "Flight ribbons and rocket glow keep the existing simulation. Smoke masks from the existing smoke atlas are reused for trail points and Vesper chimneys. Tints are applied by the renderer."
+}

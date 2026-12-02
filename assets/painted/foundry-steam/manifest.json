@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "generator": "image_gen built-in",
+  "canonIds": [
+    "AS19",
+    "AS22",
+    "PR96",
+    "PX115"
+  ],
+  "atlasCount": 1,
+  "frameCount": 6,
+  "runtimeFrameCount": 6,
+  "referenceFrameCount": 0,
+  "files": [
+    {
+      "id": "steam",
+      "path": "assets/painted/foundry-steam/steam.png",
+      "bytes": 1840449,
+      "sha256": "87cf14a88d918a0a4fd789ccb59147aff142bab0a988552fdf7c427ff1415a6a",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "mode": "RGBA",
+      "frames": 6,
+      "runtimeFrames": 6,
+      "referenceFrames": 0,
+      "originalBytesUnchanged": true
+    }
+  ],
+  "frameOrder": [
+    "warning-0",
+    "warning-1",
+    "warning-2",
+    "jet-0",
+    "jet-1",
+    "jet-2"
+  ],
+  "sourceLayout": "Measured rectangles in src/painted-foundry-steam.mjs",
+  "motion": "Five poses per second in a 0,1,2,1 loop on the existing render clock. Reduced motion fixes frame 0 of the active phase.",
+  "scope": "MI13 bridge steam only. The simulated warning and jet select the two strips. The original hazard bounds, labels and grate remain under their existing code paths. No steam is drawn at rest or when isolated."
+}

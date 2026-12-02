@@ -1,5 +1,7 @@
 # Sprites restant à produire après la 0.15.11
 
+Les cinq lots de cet inventaire ont été intégrés le 1ᵉʳ décembre 2026. [Voir les ressources et les contrôles](SPRITES_2026-12-01.md).
+
 Lecture ciblée du commit applicatif `2dbdd01279cd21c305d5811905e05c362d15d82e`, effectuée le 17 novembre 2026. Les cinq lots ci-dessous concernent des formes procédurales encore visibles lorsque les images actuelles sont chargées. Ce document propose des travaux futurs : aucun de ces lots n’est produit ou reçu ici. Les priorités proposées ne modifient ni les statuts ni les critères de la [Bible](../data/bible.json).
 
 ## 1. Accessoires génériques de terrain — P1

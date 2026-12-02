@@ -1,5 +1,5 @@
 {
-  "version": "0.15.7",
+  "version": "0.16.0",
   "format": "Independent Python zipfile verification",
   "completed": true,
   "entries": 1,
@@ -12,19 +12,25 @@
     0,
     0
   ],
-  "htmlBytes": 170475459,
-  "zipBytes": 125016849,
-  "htmlSha256": "ecf7eb97d83481c9dc1661f55017ef0d1f0b0a3f42980af98415db4941ab5b94",
-  "zipSha256": "87b79009d6c1b57865954bcdae67524f7a6b68459e9b51226634b47dae470817",
-  "crc32": "4818945a",
+  "htmlBytes": 268554196,
+  "zipBytes": 197555954,
+  "htmlSha256": "38472e87f39d3742bb8a3dea77797e436bbdc36df267afcd4f1dde49f3be20c1",
+  "zipSha256": "5135ea90717ca07516b8ed3cc881d2af1a547d6e38ff90a6072e98cd31320119",
+  "crc32": "bf1d50bc",
   "extractedHtmlIdentical": true,
   "zipfileTestzip": null,
   "distribution": "GitHub Release",
   "gitTracked": false,
   "withinGitHubReleaseAssetLimit": true,
   "runtime": {
-    "node": "24.22.1",
+    "node": "24.22.3",
     "zlib": "1.3.2.1-motley-285e94b"
   },
-  "note": "Local build; the release workflow verifies the exact HTML again and identifies its own source commit and archive bytes."
+  "source": {
+    "version": "0.16.0",
+    "commit": "8a2f7693e5bf8814b6592bbac805b2c37dccd7e1",
+    "tree": "92ec51643d4f0f4f9bea3f0945536cc51170d1f9",
+    "workingTree": "clean"
+  },
+  "note": "Verified local archive and standalone HTML produced from the runtime source commit."
 }

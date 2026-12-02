@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="fr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quai de Kharon · MI16 · Ordre de Cendre</title>
+<style>
+:root{color-scheme:dark;background:#171c1e;color:#f3eadc;font:1rem/1.5 system-ui,sans-serif}*{box-sizing:border-box}body{margin:0}main{max-width:80rem;margin:auto;padding:clamp(1rem,4vw,3.5rem)}h1{font-family:Georgia,serif;font-weight:normal;font-size:clamp(2.4rem,7vw,5rem);line-height:1.03;margin:.2rem 0 1rem}.code{font-size:.85rem;letter-spacing:.14em;color:#e2b983}.deck{max-width:60ch;color:#c8cdc9;font-size:1.1rem}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr));gap:1.2rem;margin:2rem 0}article{border:1px solid #545951;border-radius:.4rem;overflow:hidden;background:#222829}h2{font-weight:550;font-size:1.1rem;margin:0}article>div{padding:1rem 1.2rem}canvas{width:100%;height:auto;display:block;background:radial-gradient(ellipse at 50% 70%,#53564c,#30383b 65%,#232b2d);border-block:1px solid #545951}input[type=range]{width:100%;accent-color:#e3b271;cursor:pointer}label{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;margin-bottom:.4rem}output{color:#edc58c}.control{min-height:5.4rem}a{color:#edc58c}p{margin:.3rem 0}a:focus-visible,input:focus-visible{outline:2px solid #fff3ca;outline-offset:4px}.error{background:#451e19;padding:.5rem}
+</style>
+<main>
+<p class="code">ORDRE DE CENDRE · KHARON · MI16</p>
+<h1>Le quai de chargement</h1>
+<p class="deck">Inspecter la rampe, les chargements, les postes de l’équipage et le remorqueur La Veilleuse dans « Le rapport qui ne part pas ».</p>
+<section class="grid" aria-label="États du quai"></section>
+<p><a href="manifest.json">Manifeste des sprites et points d’ancrage</a></p>
+<noscript>Activez JavaScript pour parcourir les sprites, ou ouvrez les planches <a href="portique.png">portique</a>, <a href="passerelle.png">passerelle</a> et <a href="pesee.png">pesée</a>.</noscript>
+</main>
+<script>
+/* __GROUPS__ */
+const gallery = document.querySelector('.grid');
+for (const group of groups) {
+  const article = document.createElement('article');
+  const title = document.createElement('h2');
+  const heading = document.createElement('div');
+  const canvas = document.createElement('canvas');
+  const controls = document.createElement('div');
+  const label = document.createElement('label');
+  const output = document.createElement('output');
+  const slider = document.createElement('input');
+  const image = new Image();
+  title.textContent = group.title;
+  heading.append(title);
+  controls.className = 'control';
+  canvas.width = group.cell[0];
+  canvas.height = group.cell[1];
+  canvas.setAttribute('role','img');
+  slider.id = 'etat-' + group.id;
+  slider.type = 'range';
+  slider.min = 0;
+  slider.max = group.frames.length - 1;
+  slider.value = 0;
+  if (group.frames.length === 1) slider.hidden = true;
+  slider.setAttribute('aria-label',group.title);
+  label.htmlFor = slider.id;
+  label.append(document.createTextNode('État'), output);
+  controls.append(label,slider);
+  article.append(heading,canvas,controls);
+  gallery.append(article);
+  function paint() {
+    const frame = group.frames[Number(slider.value)];
+    output.textContent = frame.label;
+    canvas.setAttribute('aria-label',group.title + ' · ' + frame.label);
+    slider.setAttribute('aria-valuetext',frame.label);
+    if (!image.naturalWidth) return;
+    const ctx = canvas.getContext('2d');
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    ctx.drawImage(image,...frame.rect,0,0,canvas.width,canvas.height);
+  }
+  slider.addEventListener('input',paint);
+  image.onload = paint;
+  image.onerror = () => {
+    slider.disabled = true;
+    output.textContent = 'Planche indisponible';
+    controls.classList.add('error');
+  };
+  paint();
+  image.src = group.file;
+}
+</script>
+</html>

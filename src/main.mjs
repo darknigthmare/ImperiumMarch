@@ -10,6 +10,10 @@ import { foundrySummary } from './foundry-renderer.mjs';
 import { workshopSummary } from './workshop-renderer.mjs';
 import { loadPaintedSprites, paintedSpriteStatus } from './painted-sprites.mjs';
 import { loadPaintedCombat, paintedCombatStatus } from './painted-combat.mjs';
+import { loadPaintedHangar, paintedHangarStatus } from './painted-hangar.mjs';
+import { loadPaintedFieldProps, paintedFieldPropsStatus } from './painted-field-props.mjs';
+import { loadPaintedFoundrySteam, paintedFoundrySteamStatus } from './painted-foundry-steam.mjs';
+import { loadPaintedProjectiles, paintedProjectilesStatus } from './painted-projectiles.mjs';
 import { loadPaintedWalkers, paintedWalkerStatus } from './painted-walkers.mjs';
 import { loadPaintedThyr, paintedThyrStatus } from './painted-thyr.mjs';
 import { loadPaintedCerbere, paintedCerbereStatus } from './painted-cerbere.mjs';
@@ -63,6 +67,10 @@ const hangarRenderer = new Renderer($('hangar-canvas'));
 loadPaintedSprites();
 loadPaintedCombat();
 loadPaintedWalkers();
+loadPaintedHangar();
+loadPaintedFieldProps();
+loadPaintedFoundrySteam();
+loadPaintedProjectiles();
 loadPaintedThyr();
 loadPaintedCerbere();
 loadPaintedTransport();
@@ -1308,5 +1316,5 @@ $('boot').hidden = true; $('menu').hidden = false;
 requestAnimationFrame(frame);
 // Read-only observation hook for the automated browser suite, never a player menu.
 if (new URLSearchParams(location.search).get('test') === '1') {
-  window.__IMPERIUM_TEST__ = Object.freeze({ snapshot: () => ({ game: game ? structuredClone(game) : null, campaign: structuredClone(campaign), activeMode, campaignReplay, campaignBlocked, campaignWarning, cameraX: renderer.cameraX, paused, inGame, view, settings: { ...settings }, storageAvailable, paintedSprites: paintedSpriteStatus(), paintedCombatSprites: paintedCombatStatus(), paintedWalkerSprites: paintedWalkerStatus(), paintedThyrSprites: paintedThyrStatus(), paintedCerbereSprite: paintedCerbereStatus(), paintedTransportSprites: paintedTransportStatus(), paintedRelaySprites: paintedRelayStatus(), paintedNacreSprites: paintedNacreStatus(), paintedChemicalSprites: paintedChemicalStatus(), paintedVoiceSprites: paintedVoiceStatus(), paintedNacreSiteSprites: paintedNacreSiteAssetSnapshot(), paintedVesperSprites: paintedVesperStatus(), paintedRouteSprites: paintedRouteStatus(), paintedFoundrySiteSprites: paintedFoundrySitesStatus(), paintedWorlds: paintedWorldStatus(), paintedNacrePeople: paintedNacrePeopleStatus(), paintedNacreCivilians: paintedNacreCivilianStatus(), paintedNacreScenery: paintedNacreSceneryStatus(), paintedThyrScenery: paintedThyrSceneryStatus(), paintedKharonScenery: paintedKharonSceneryStatus(), paintedParticles: paintedParticlesStatus(), paintedParticleImpacts: paintedParticleImpactsStatus(), paintedVesperIndustry: paintedVesperIndustryStatus(), paintedWalkerFx: paintedWalkerFxStatus(), paintedVesperScenery: paintedVesperSceneryStatus() }) });
+  window.__IMPERIUM_TEST__ = Object.freeze({ snapshot: () => ({ game: game ? structuredClone(game) : null, campaign: structuredClone(campaign), activeMode, campaignReplay, campaignBlocked, campaignWarning, cameraX: renderer.cameraX, paused, inGame, view, settings: { ...settings }, storageAvailable, paintedHangar: paintedHangarStatus(), paintedFieldProps: paintedFieldPropsStatus(), paintedFoundrySteam: paintedFoundrySteamStatus(), paintedProjectiles: paintedProjectilesStatus(), paintedSprites: paintedSpriteStatus(), paintedCombatSprites: paintedCombatStatus(), paintedWalkerSprites: paintedWalkerStatus(), paintedThyrSprites: paintedThyrStatus(), paintedCerbereSprite: paintedCerbereStatus(), paintedTransportSprites: paintedTransportStatus(), paintedRelaySprites: paintedRelayStatus(), paintedNacreSprites: paintedNacreStatus(), paintedChemicalSprites: paintedChemicalStatus(), paintedVoiceSprites: paintedVoiceStatus(), paintedNacreSiteSprites: paintedNacreSiteAssetSnapshot(), paintedVesperSprites: paintedVesperStatus(), paintedRouteSprites: paintedRouteStatus(), paintedFoundrySiteSprites: paintedFoundrySitesStatus(), paintedWorlds: paintedWorldStatus(), paintedNacrePeople: paintedNacrePeopleStatus(), paintedNacreCivilians: paintedNacreCivilianStatus(), paintedNacreScenery: paintedNacreSceneryStatus(), paintedThyrScenery: paintedThyrSceneryStatus(), paintedKharonScenery: paintedKharonSceneryStatus(), paintedParticles: paintedParticlesStatus(), paintedParticleImpacts: paintedParticleImpactsStatus(), paintedVesperIndustry: paintedVesperIndustryStatus(), paintedWalkerFx: paintedWalkerFxStatus(), paintedVesperScenery: paintedVesperSceneryStatus() }) });
 }

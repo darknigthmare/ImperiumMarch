@@ -19,7 +19,7 @@ NAMES = ['hull', 'hull-damaged', 'hull-braced', 'turret',
          'hip', 'knee', 'foot', 'foot-damaged',
          'foot-braced', 'radiator', 'radiator-damaged', 'radiator-repaired']
 RIGS = json.loads(subprocess.check_output(['node', '--input-type=module', '-e',
-    "import {PRODUCTION_RIGS} from './src/production-assets.mjs'; console.log(JSON.stringify(PRODUCTION_RIGS));"], cwd=ROOT, text=True))
+    "import {PRODUCTION_RIGS,SENTINELLE_RIG} from './src/production-assets.mjs'; console.log(JSON.stringify({...PRODUCTION_RIGS,WK14:SENTINELLE_RIG}));"], cwd=ROOT, text=True))
 MEASURED = json.loads((OUT / 'anchors.json').read_text())['rigs']
 rounded = lambda values: [round(float(v), 8) for v in values]
 pixel_edge = lambda value: math.floor(value + .5)
@@ -105,7 +105,7 @@ for key, rig in RIGS.items():
         'cells': cells, 'alphaRange': list(alpha.getextrema()), 'fullyTransparentPixels': histogram[0]})
 
 (ROOT/'src/painted-walker-layout.mjs').write_text('/** Measured original PNG cells and mechanical anchors. No PNG pixels are modified. */\nexport const PAINTED_WALKER_LAYOUT = '+json.dumps(layout, ensure_ascii=False, indent=2)+';\n')
-manifest = {'schema': 1, 'version': '0.15.3', 'date': '2026-11-16', 'title': 'Six marcheurs jouables — pièces peintes articulées',
+manifest = {'schema': 1, 'version': '0.16.0', 'date': '2026-12-01', 'title': 'Sept marcheurs jouables — pièces peintes articulées',
     'generator': 'image_gen.imagegen (built-in)', 'indexer': 'tools/index-painted-walkers.py',
     'runtime': 'src/painted-walkers.mjs', 'layout': 'src/painted-walker-layout.mjs',
     'rigAuthority': 'src/production-assets.mjs', 'anchorMeasurements': 'assets/painted/walkers/anchors.json',
@@ -113,10 +113,10 @@ manifest = {'schema': 1, 'version': '0.15.3', 'date': '2026-11-16', 'title': 'Si
     'referenceCells': 0, 'files': files,
     'status': 'Prototype de pièces articulées ; réception humaine et animation finale ouvertes.',
     'provenance': 'PNG originaux conservés sans retouche ni rééchantillonnage. Prompts complets dans prompts.json. Mesures, cadrages et corrections optiques au rendu seulement.',
-    'limits': ['Seuls WK01, WK02, WK05, WK06, WK09 et WK10 disposent de ces atlas. Aucun châssis jouable supplémentaire.',
-        '96 cellules de pièces et états, pas 96 personnages ni 96 poses complètes de marche.',
+    'limits': ['WK01, WK02, WK05, WK06, WK09, WK10 et WK14 disposent de ces atlas. Aucun châssis jouable supplémentaire.',
+        '112 cellules de pièces et états pour sept châssis assignables.',
         'Le rig et les pieds simulés pilotent les pièces. Les variantes lointaines réutilisent les cellules avec assombrissement au rendu.',
-        'Les vérins entre articulations restent procéduraux. Les impacts et réparations progressives du radiateur conservent le rendu vectoriel.',
+        'Les vérins entre articulations restent procéduraux. Le radiateur en réparation révèle progressivement la pièce restaurée.',
         'Le canon garde ses pivots et bouches physiques ; aucune modification du tir ou de sa dispersion.',
         'Les cycles finaux, hauteurs réglables, équipements spécialisés, six autres châssis et biomes restent à produire.']}
 (OUT/'manifest.json').write_text(json.dumps(manifest, ensure_ascii=False, indent=2)+'\n')

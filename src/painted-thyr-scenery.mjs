@@ -1,4 +1,5 @@
 /** Thyr terrain and forest-floor presentation. No simulation or saved-state writes. */
+import { tintedSprite } from './painted-tint.mjs';
 import { PAINTED_THYR_SCENERY_LAYOUT } from './painted-thyr-scenery-layout.mjs';
 
 export const PAINTED_THYR_SCENERY_URLS = Object.freeze({
@@ -51,7 +52,7 @@ export function paintedThyrSceneryFrame(part) {
 }
 function fail(key) { images.delete(key); statuses.set(key, { state: 'failed' }); }
 
-export function drawPaintedThyrSceneryPart(ctx, { part, x = 0, y = 0, width, height, scale = 1, rotation = 0 } = {}) {
+export function drawPaintedThyrSceneryPart(ctx, { part, x = 0, y = 0, width, height, scale = 1, rotation = 0, tint } = {}) {
   const frame = paintedThyrSceneryFrame(part), image = images.get(frame?.atlas);
   if (!frame || !image || typeof ctx?.drawImage !== 'function') return false;
   const sx = scale * (width ?? frame.size[0]) / frame.size[0], sy = scale * (height ?? frame.size[1]) / frame.size[1];
@@ -59,7 +60,14 @@ export function drawPaintedThyrSceneryPart(ctx, { part, x = 0, y = 0, width, hei
   ctx.save();
   try {
     ctx.imageSmoothingEnabled = true; ctx.translate(x, y); if (rotation) ctx.rotate(rotation); ctx.scale(sx, sy);
-    ctx.drawImage(image, ...frame.source, ...frame.target); return true;
+    if (tint) {
+      const texture = tintedSprite(ctx, image, frame.source, tint);
+      if (!texture) return false;
+      ctx.drawImage(texture, ...frame.target);
+    } else {
+      ctx.drawImage(image, ...frame.source, ...frame.target);
+    }
+    return true;
   } catch { fail(frame.atlas); return false; }
   finally { ctx.restore(); }
 }
