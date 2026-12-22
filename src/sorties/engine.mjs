@@ -73,7 +73,8 @@ export const hasLoad = (s, id) => s.sortie.loads[id].at !== null && s.sortie.loa
 export function sortieCapacity(s) { const c = rulesOf(s).capacity; return typeof c === 'function' ? c(s) : c || 0; }
 export function sortieSlots(s) {
   const loads = rulesOf(s).loads || [];
-  return peopleOf(s).filter(p => p.state === 'aboard').reduce((n, p) => n + p.slots, 0)
+  const seated = rulesOf(s).seated || ['aboard']; // Elsewhere than in the walker, a called person holds the seat while walking to it.
+  return peopleOf(s).filter(p => seated.includes(p.state) && !p.destroyed).reduce((n, p) => n + p.slots, 0)
     + loads.filter(load => hasLoad(s, load.id)).reduce((n, load) => n + load.slots, 0);
 }
 export const freeSlots = s => sortieCapacity(s) - sortieSlots(s);
@@ -103,11 +104,13 @@ const inLane = part => !Object.hasOwn(part, 'state') || part.state === 'walking'
 export function sortieShotHits(s, part, shot) {
   if (!inLane(part)) return false;
   if (!rulesOf(s).parts.find(item => item.id === part.id)?.wall) return true;
+  if (shot.team !== 'player') return defended(s).includes(part);
   const { aimX, aimY } = s.player;
   if (s.enemies.some(e => !e.dead && e.active && Math.abs(aimX - e.x) < e.w / 2 + 20 && Math.abs(aimY - e.y) < e.h / 2 + 20)) return false; // A unit in front takes the shot.
-  return shot.team === 'player' && Math.abs(s.player.aimX - part.x) < part.w / 2 + 12 && Math.abs(s.player.aimY - part.y) < part.h / 2 + 12;
+  return Math.abs(s.player.aimX - part.x) < part.w / 2 + 12 && Math.abs(s.player.aimY - part.y) < part.h / 2 + 12;
 }
-export const sortieTargets = s => peopleOf(s).filter(p => p.state === 'walking' && !p.destroyed);
+const defended = s => (rulesOf(s).defended?.(s) || []).map(id => s.sortie.parts[id]).filter(part => !part.destroyed);
+export const sortieTargets = s => [...peopleOf(s).filter(p => p.state === 'walking' && !p.destroyed), ...defended(s)];
 
 /** Everything a mission file may change, in one place. Every change carries the simulated date. */
 export function acts(s, runtime) {
@@ -134,6 +137,7 @@ export function acts(s, runtime) {
     move(id, goalX) { const p = scene.parts[id]; if (!p.destroyed && p.departedAt === null) { p.goalX = goalX; p.departedAt = now(); } },
     heat(amount) { s.player.heat = clamp(s.player.heat + amount, 0, 100); if (s.player.heat >= 100) s.player.overheated = true; },
     gauge(id, value) { scene.gauges[id] = clamp(value, rules.gauges[id].min, rules.gauges[id].max); },
+    hurt(id, damage) { hitSortiePart(s, scene.people[id] || scene.parts[id], damage, runtime); },
     fail: text => runtime.finish(s, false, text),
   };
   return api;
@@ -196,6 +200,9 @@ export function chooseSortie(s, choice, runtime) {
   s.campaign.phase = 'active'; rulesOf(s).onChoice?.(s, choice, acts(s, runtime)); refreshSortieFacts(s);
 }
 
+/** The way out opens with the report, or later when the mission still has a door to close. */
+export const sortieOpen = s => done(s, 'report') && (!rulesOf(s).exitJob || done(s, rulesOf(s).exitJob));
+
 export function updateSortie(s, dt, runtime) {
   const rules = rulesOf(s), scene = s.sortie, api = acts(s, runtime), stable = anchored(s), radius = s.mission.sortie.interactionRadius;
   for (const body of [...Object.values(scene.parts), ...Object.values(scene.people)]) body.flash = Math.max(0, body.flash - dt);
@@ -240,8 +247,8 @@ export function updateSortie(s, dt, runtime) {
   }
   rules.tick?.(s, dt, api);
   refreshSortieFacts(s);
-  if (s.campaign.phase !== 'complete') s.campaign.phase = s.campaign.reportTransmitted ? 'extract' : 'active';
-  s.extraction.active = s.campaign.reportTransmitted;
+  if (s.campaign.phase !== 'complete') s.campaign.phase = sortieOpen(s) ? 'extract' : 'active';
+  s.extraction.active = sortieOpen(s);
 }
 export function sortieObjectives(s) {
   return rulesOf(s).objectives(s).map(([id, label, current, target = 1]) => ({ id, label, current: Number(current), target, complete: Number(current) >= target }));

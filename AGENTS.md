@@ -7,7 +7,7 @@ Le jeu s’appelle **ORDRE DE CENDRE**. Signature : **Chaque pas laisse une trac
 - `data/bible.json` est la source des fiches de conception et du classeur. Garder les IDs stables.
 - `docs/BIBLE_FR.md`, `docs/CAMPAIGN_FR.md` et `docs/ART_DIRECTION.md` développent le canon du projet.
 - `src/content.mjs` décrit uniquement les données actuellement utilisées par le prototype.
-- `src/campaign.mjs` gère les dossiers MI01–MI15, leur progression et la migration additive des sauvegardes v1 à v14 vers v15 ; les opérations OP01–OP03 restent indépendantes.
+- `src/campaign.mjs` gère les dossiers MI01–MI16, leur progression et la migration additive des sauvegardes v1 à v14 vers v15 ; les opérations OP01–OP03 restent indépendantes.
 - L’onglet Prototype précise la différence entre le comportement actuel et le comportement final conçu.
 
 ## Développement
@@ -307,8 +307,10 @@ Le jeu s’appelle **ORDRE DE CENDRE**. Signature : **Chaque pas laisse une trac
 - Le classeur se met à jour avec `python3 tools/build-bible-openpyxl.py` (openpyxl), qui remplace l'exigence de `@oai/artifact-tool` signalée en 0.16. Lancer `--check` après chaque changement de `data/bible.json`.
 - Aucun statut n'est promu. Le dossier reste v14.
 
-## Sorties communes et MI15 — 0.20
+## Sorties communes, MI15 et MI16 — 0.20
 
+- `docs/CAMPAIGN_MISSION_16.md` décrit MI16. `src/sorties/kit.mjs` fournit les textes communs (bilan, archives, hangar) à partir des mêmes faits. `src/sorties/ledger.mjs` recalcule cale, équipage et défection depuis les rapports ; le dossier n’en garde qu’une copie vérifiée. Une mission y contribue par `ledger(state, rapport)`, jamais en écrivant le dossier.
+- `src/painted-sorties.mjs` est produit par `python3 tools/index-sortie-sprites.py` : ne pas le modifier à la main. Une pièce `painted` montre un dessin au repos, pendant le travail, puis achevé.
 - `docs/CAMPAIGN_MISSION_15.md` décrit MI15. À partir d'elle, une mission est une déclaration dans `src/sorties/miXX.mjs`, inscrite dans `src/sorties/index.mjs` et `src/content.mjs` (`type: 'sortie'`). `engine.mjs` reste le seul à écrire positions, dates, pertes et places ; `validation.mjs` est le validateur unique. Ne pas créer un moteur ou un validateur par mission.
 - La déclaration n'est jamais sauvegardée. Changer un nombre, une position ou un identifiant d'une mission publiée invalide ses reprises : ne changer que la prose.
 - Le contexte d'une sortie se recalcule depuis les rapports terminés seulement, jamais depuis la confiance ou les pièces.

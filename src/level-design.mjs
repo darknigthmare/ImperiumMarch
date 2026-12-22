@@ -78,6 +78,10 @@ export const LEVEL_PLANS = Object.freeze({
   MI15: { beats: [[0, 'approach'], [1250, 'reveal'], [2250, 'arena'], [2430, 'rest'], [2750, 'reveal'], [3450, 'arena'], [3700, 'rest'], [4000, 'reveal'], [4780, 'arena'], [5000, 'rest'], [5900, 'exit']],
     far: [['columns', 420], ['furnace', 1080], ['columns', 1800], ['kiln', 2550], ['columns', 3200], ['furnace', 3850], ['columns', 4500], ['hoppers', 5060], ['furnace', 5760], ['columns', 6300]],
     set: [['columns', 860]] },
+  // The quay: two halls of waiting people and crates, then the open berth where the ship sits.
+  MI16: { beats: [[0, 'approach'], [800, 'reveal'], [1400, 'arena'], [2130, 'rest'], [3380, 'reveal'], [4500, 'reveal'], [5100, 'rest'], [5450, 'exit']],
+    far: [['columns', 420], ['furnace', 1080], ['hoppers', 1620], ['columns', 2300], ['kiln', 3000], ['columns', 3700], ['furnace', 4300], ['columns', 4980], ['hoppers', 5700]],
+    set: [] },
 });
 
 const IGNORED = new Set(['player', 'walker', 'mission', 'enemies', 'convoy', 'decision', 'events', 'projectiles', 'particles', 'objectives']);

@@ -25,7 +25,7 @@ La 0.16.1 satisfait la **conception narrative** de ce périmètre, pas sa produc
 
 | Élément | État | Preuve |
 | --- | --- | --- |
-| Campagne MI01–MI15 | **Prototype** jouable, dossier v15, reprises et migrations | `src/campaign.mjs`, fixtures v1–v14, `npm test` |
+| Campagne MI01–MI16 | **Prototype** jouable, dossier v15, reprises et migrations | `src/campaign.mjs`, fixtures v1–v14, `npm test` |
 | Sept châssis assignables (dont WK14) | **Prototype** ; six avec rendu peint, WK14 vectoriel | `PLAYABLE_WALKERS`, `tests/sentinelle.test.mjs` |
 | Trois opérations indépendantes OP01–OP03 | **Prototype** | onglet Prototype |
 | Combat : tir, roquettes, ancrage, chaleur, radiateur, kits, réserves | **Prototype** | `src/simulation.mjs`, tests |
@@ -42,7 +42,7 @@ La 0.16.1 satisfait la **conception narrative** de ce périmètre, pas sa produc
 
 | Domaine | Conçu | Livré | Manque |
 | --- | ---: | ---: | --- |
-| Missions de campagne | 32 | 14 | 18 missions MI15–MI32 (dialogues, niveaux, états, réceptions) |
+| Missions de campagne | 32 | 16 | 16 missions MI17–MI32 (dialogues, niveaux, états, réceptions) |
 | Contrats de campagne | 16 | 0 | `CT01`–`CT16` : accès, fenêtres, conséquences |
 | Épreuves de châssis | 8 | 0 | `CT17`–`CT24` ; sept châssis `WK13`, `WK15`–`WK20` sans marche ni tir |
 | Châssis | 12 (`WK01`–`WK12`) + `WK14` | 6 jouables peints + `WK14` vectoriel | aptitudes de tunnel, secours, amphibie, franchissement |

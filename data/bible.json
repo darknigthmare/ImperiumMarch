@@ -7,7 +7,7 @@
     "date": "2026-12-22",
     "language": "fr-FR",
     "owner": "Darknigthmare",
-    "scope": "MI01–MI15 jouables au stade prototype ; MI16–MI32, les seize contrats de campagne et les huit épreuves de châssis restent conçus. La 0.16 a établi le canon de la Continuité ; le complément de chronique 0.16.1 ajoute 63 fiches d’histoire et de lore : quatre principes de monde et de fin, quatre systèmes de journal, de calendrier, de cargaison et de résolution, trois factions, douze personnes dont l’équipage, quarante entrées de chronique, de langue, de rite, de lieu et d’archive, et le détail des quatre fins. La campagne se situe en EC 61 ; 1 177 fiches, 20 onglets de conception, 133 critères initiaux conservés, 26 critères QA de tranche à produire (QA232–QA257) et 20 critères QA MI16 à produire (QA258–QA277). Aucun statut promu, aucune fiche ni aucun ID retiré, aucune mission rendue jouable.",
+    "scope": "MI01–MI16 jouables au stade prototype ; MI17–MI32, les seize contrats de campagne et les huit épreuves de châssis restent conçus. La 0.16 a établi le canon de la Continuité ; le complément de chronique 0.16.1 ajoute 63 fiches d’histoire et de lore : quatre principes de monde et de fin, quatre systèmes de journal, de calendrier, de cargaison et de résolution, trois factions, douze personnes dont l’équipage, quarante entrées de chronique, de langue, de rite, de lieu et d’archive, et le détail des quatre fins. La campagne se situe en EC 61 ; 1 177 fiches, 20 onglets de conception, 133 critères initiaux conservés, 26 critères QA de tranche à produire (QA232–QA257) et 20 critères QA MI16 à produire (QA258–QA277). Aucun statut promu, aucune fiche ni aucun ID retiré, aucune mission rendue jouable.",
     "statusDefinitions": {
       "Conçu": "Spécifié dans la bible, sans revendication d’implémentation complète.",
       "Prototype": "Livrable partiel disponible. L’onglet Prototype et les reçus de production précisent son intégration, sa portée et les critères encore ouverts.",
@@ -17,7 +17,7 @@
     "balanceDisclaimer": "Dimensions, charges et valeurs de gameplay décrites ici sont des hypothèses à calibrer.",
     "qualityDisclaimer": "AAA est une ambition de qualité, pas une description du niveau de finition du prototype.",
     "sheetCount": 20,
-    "recordCount": 1180,
+    "recordCount": 1182,
     "release": {
       "playableCampaignMissions": [
         "MI01",
@@ -34,7 +34,8 @@
         "MI12",
         "MI13",
         "MI14",
-        "MI15"
+        "MI15",
+        "MI16"
       ],
       "standaloneOperations": [
         "OP01",
@@ -42,7 +43,7 @@
         "OP03"
       ],
       "campaignMissionDesigns": 32,
-      "remainingCampaignMissionDesigns": 17,
+      "remainingCampaignMissionDesigns": 16,
       "saveFormatVersion": 15,
       "playableWalkerIds": [
         "WK01",
@@ -2973,7 +2974,7 @@
     },
     {
       "name": "Campagne",
-      "description": "32 missions principales : MI01–MI14 jouables au stade prototype ; 18 autres conçues. OP01–OP03 restent autonomes.",
+      "description": "32 missions principales : MI01–MI16 jouables au stade prototype ; 16 autres conçues. OP01–OP03 restent autonomes.",
       "columns": [
         {
           "key": "id",
@@ -3193,10 +3194,10 @@
           "planet": "PL04",
           "title": "Le rapport qui ne part pas",
           "order": "Remettre les pièces, témoins et journaux au vaisseau de commandement.",
-          "play": "Préparer deux voies de sortie et répartir un poids fini entre caisses de preuves, personnes et pièces de rechange. Une colonne de trois cent quarante charges attend au hangar voisin ; l’ordre de disparition d’Aline circule déjà dans les transmissions.",
+          "play": "Compter les demandes, écouter la radio au risque d’être repéré, puis répartir seize places entre caisses de preuves (deux), caisses de pièces (une), personnes (une) et brancards (deux). Obtenir l’accord de Hela, dicter trois clauses dont chacune ferme une liste, répondre au vaisseau de commandement et couvrir la rampe. Une colonne de trois cent quarante charges attend au hangar voisin.",
           "truth": "Le Directoire ne veut ni procès ni témoins. Le rapport signé doit déclarer « continuité rétablie » ; la navette n’a pas de place pour tout, et chaque caisse montée retire une place.",
           "consequence": "Défection opérationnelle. Ce qui monte à bord existe et est nommé ; ce qui reste est compté et poursuivi par la Cohorte. Perte des dépôts impériaux.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "MI17",
@@ -9962,6 +9963,14 @@
           "expected": "La minuterie, le nombre de places et le sort de chacun sont compris sans aide pendant la sortie.",
           "priority": "P1",
           "status": "À produire"
+        },
+        {
+          "id": "QA279",
+          "area": "Essai humain MI16",
+          "scenario": "Faire remplir la soute à une personne qui n’a pas lu la fiche de mission.",
+          "expected": "Le coût de chaque place et ce que ferme chaque clause sont compris avant la réponse finale.",
+          "priority": "P1",
+          "status": "À produire"
         }
       ]
     },
@@ -11189,6 +11198,15 @@
           "implemented": "Un moteur commun lit une déclaration par mission : pièces, personnes, travaux, alertes, minuteries, places. Un seul validateur recalcule les faits d’un point de reprise ou d’un rapport. Le dossier v15 ajoute la cale, cinq membres d’équipage, l’état des dépôts et le dernier échec, sans réécrire un rapport.",
           "limits": "La cale, les dépôts et le journal sont vides jusqu’aux missions qui les utilisent.",
           "path": "src/sorties/engine.mjs ; src/sorties/validation.mjs ; src/campaign.mjs",
+          "status": "Prototype"
+        },
+        {
+          "id": "PX124",
+          "link": "MI16 ; PO04 ; SY142",
+          "name": "MI16 — Le rapport qui ne part pas",
+          "implemented": "Seizième mission : seize places, six caisses de preuves possibles, quatre de pièces, huit personnes nommées et ceux ramenés du quatrième bureau. Écoutes, bordereau de colonne, accord de Hela, trois clauses, Cohorte et charge de brèche, équipage blessé, réparation de coque, rampe couverte. La défection, la cale et l’état de l’équipage passent dans le dossier.",
+          "limits": "La colonne de trois cent quarante charges ne peut pas être libérée : elle est vue, copiée et inscrite. Voix et réception humaine ouvertes.",
+          "path": "src/sorties/mi16.mjs ; src/sorties/ledger.mjs",
           "status": "Prototype"
         }
       ]

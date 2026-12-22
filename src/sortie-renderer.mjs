@@ -7,6 +7,7 @@ import { alertReady, sortieForceAlert, sortieJobs, sortieRules, sortieSummary } 
 import { drawWorkshopAsset } from './workshop-assets.mjs';
 import { drawPaintedNacreCivilian } from './painted-nacre-civilians.mjs';
 import { drawPaintedLaboratory } from './painted-laboratory.mjs';
+import { drawPaintedSortie } from './painted-sorties.mjs';
 import { bakedPiece, levelKitReady } from './level-kit.mjs';
 
 const W = 1600, HALL = 430;
@@ -61,6 +62,9 @@ function drawHatch(c, x, y) {
 }
 
 const rubble = (c, x, y, w, color = '#2c3032') => { for (let k = 0; k < 7; k++) { const px = x + (noise(x + k) - .5) * w, r = 5 + noise(k + x * 3) * 9; poly(c, [[px - r, y], [px - r * .4, y - r], [px + r * .7, y - r * .7], [px + r, y]], k % 2 ? color : '#4b4d49'); } };
+/** A crate already carried away, or not yet available, is neither drawn nor named. */
+const standing = (s, part) => { const rule = artOf(s, part.id); return !(rule.shown && !rule.shown(s)) && !(rule.takeAway && jobDone(s, rule.job)); };
+const jobOf = (s, part) => artOf(s, part.id).job || 'operate';
 /** One drawing per declared `art`. x is the centre of the body, y its base. */
 const ART = {
   door(c, s, part, x, y) {
@@ -75,7 +79,7 @@ const ART = {
     if (part.destroyed) rubble(c, x, y, 130);
   },
   valve(c, s, part, x, y) { drawWorkshopAsset(c, { part: 'valve', state: part.destroyed ? 'destroyed' : jobDone(s, part.id) ? 'isolated' : 'open', x, y, width: part.w, height: part.h, progress: s.sortie.jobs[part.id]?.progress || 0 }); },
-  desk(c, s, part, x, y) { drawWorkshopAsset(c, { part: 'workshop-control', state: part.destroyed ? 'destroyed' : jobBusy(s, 'operate') ? 'working' : jobDone(s, 'operate') ? 'stopped' : 'idle', x, y, width: part.w, height: part.h, progress: s.sortie.jobs.operate?.progress || 0 }); },
+  desk(c, s, part, x, y) { drawWorkshopAsset(c, { part: 'workshop-control', state: part.destroyed ? 'destroyed' : jobBusy(s, jobOf(s, part)) ? 'working' : jobDone(s, jobOf(s, part)) ? 'stopped' : 'idle', x, y, width: part.w, height: part.h, progress: s.sortie.jobs[jobOf(s, part)]?.progress || 0 }); },
   copier(c, s, part, x, y) {
     if (part.destroyed) { rubble(c, x, y, 110); return; }
     if (!drawPaintedLaboratory(c, jobDone(s, 'schemas') ? 'copieur-ejection' : jobBusy(s, 'schemas') ? 'copieur-lecture' : 'copieur-veille', x, y, part.h * .92)) { c.fillStyle = '#6a6252'; c.fillRect(x - part.w / 2, y - part.h * .6, part.w, part.h * .6); }
@@ -89,6 +93,33 @@ const ART = {
       c.fillStyle = out ? '#8d8c74' : '#73786c'; c.fillRect(px, py + out, w / 2 - 8, (h - 10) / 4 - 4); c.fillStyle = '#d8cfae'; c.fillRect(px + 6, py + 4 + out, 16, 5);
     }
   },
+  // A production sprite per state of its job: at rest, being worked on, finished.
+  painted(c, s, part, x, y) {
+    const rule = artOf(s, part.id), list = typeof rule.sprites === 'function' ? rule.sprites(s) : rule.sprites, finished = jobDone(s, rule.job);
+    if (!standing(s, part)) return;
+    if (part.destroyed) { rubble(c, x, y, part.w); return; }
+    const name = list[finished ? list.length - 1 : jobBusy(s, rule.job) ? Math.min(1, list.length - 1) : 0];
+    if (!drawPaintedSortie(c, name, x, y, rule.drawH || part.h)) { c.fillStyle = '#5b5f58'; c.fillRect(x - part.w / 2, y - part.h, part.w, part.h); c.strokeStyle = '#1b2225'; c.lineWidth = 2; c.strokeRect(x - part.w / 2, y - part.h, part.w, part.h); }
+  },
+  // People counted as charges, standing behind a rail. They are part of the place, not simulated.
+  crowd(c, s, part, x, y) {
+    for (let k = 0; k < 13; k++) { const px = x - part.w / 2 + 14 + k * (part.w - 28) / 12;
+      if (!drawPaintedNacreCivilian(c, crowdActor(k, px, y), { role: 'resident', time: 0, reducedMotion: true, groundY: y - (k % 3) * 2 })) { c.fillStyle = '#40453f'; c.fillRect(px - 5, y - 38, 10, 38); } }
+    c.fillStyle = '#11181c30'; c.fillRect(x - part.w / 2, y - 46, part.w, 46);
+    for (const h of [14, 30]) line(c, x - part.w / 2 - 6, y - h, x + part.w / 2 + 6, y - h, '#8f8a6f', 3);
+    for (let px = x - part.w / 2 - 6; px <= x + part.w / 2 + 7; px += 72) line(c, px, y, px, y - 34, '#6c7468', 4);
+  },
+  // Lowered until its closing is covered; the plate really follows the work.
+  ramp(c, s, part, x, y) {
+    const work = s.sortie.jobs.ramp, step = Math.round(8 * (1 - (work?.progress || 0)));
+    if (part.destroyed) { rubble(c, x, y, 150); return; }
+    if (!drawPaintedSortie(c, `passerelle-${step}`, x + part.w / 2, y, 0, { scale: .5, facing: -1, pivot: 0 })) line(c, x - part.w / 2, y - 6, x + part.w / 2, y - 26 - (8 - step) * 14, '#6d6a5c', 10);
+  },
+  ship(c, s, part, x, y) {
+    if (part.destroyed) { rubble(c, x, y, part.w); return; }
+    if (!drawPaintedSortie(c, 'veilleuse-0', x, y, 0, { width: part.w, facing: -1 })) { c.fillStyle = '#8a806a'; c.fillRect(x - part.w / 2, y - part.h * .8, part.w, part.h * .6); }
+    if (s.sortie.gauges.hull < 100) { const gx = x + part.w * .3, g = c.createRadialGradient(gx, y - 70, 2, gx, y - 70, 38); g.addColorStop(0, s.sortie.gauges.hull > 50 ? '#1b1d1ecc' : '#d9743fcc'); g.addColorStop(1, '#1b1d1e00'); c.fillStyle = g; c.fillRect(gx - 40, y - 110, 80, 80); }
+  },
   // A covered body: the sheet and the number, nothing else.
   body(c, s, part, x, y) {
     poly(c, [[x - 32, y], [x - 30, y - 9], [x - 20, y - 15], [x - 8, y - 11], [x + 12, y - 13], [x + 27, y - 9], [x + 33, y]], '#a9a695');
@@ -96,6 +127,7 @@ const ART = {
   },
 };
 
+const crowdActor = (k, x, y) => ({ id: `colonne-${k}`, role: 'resident', homeId: 'sortie', alive: true, x, y: y - 19, w: 22, h: 38, phase: 'waiting' });
 export function drawSortieSite(renderer, s, t = s.elapsed) {
   const c = renderer.ctx;
   for (const part of Object.values(s.sortie.parts)) if (renderer.visible(part.x, 220)) {
@@ -127,12 +159,22 @@ function actorOf(p) {
   if (!actor) { actor = { id: p.id, role: 'resident', homeId: 'sortie', alive: true }; actors.set(p, actor); }
   return Object.assign(actor, { x: p.x, y: p.y, h: Math.max(36, p.h), w: p.w, phase: p.state === 'walking' ? 'moving' : 'waiting', alive: !p.destroyed });
 }
+/** The pose is one drawing; while the person really walks it takes the rhythm of the ground covered. */
+function drawLook(renderer, s, rules, p, y, t) {
+  const look = rules.looks?.[p.id]; if (!look) return false;
+  const c = renderer.ctx, name = typeof look === 'function' ? look(s) : look, lying = p.slots === 2, stride = p.state === 'walking' && !renderer.combatReducedMotion ? Math.sin(p.x * .28) : 0;
+  const facing = p.goalX !== null && p.goalX < p.x ? -1 : 1, rise = lying ? 0 : Math.abs(stride) * 2.2, options = { facing, tilt: lying ? 0 : stride * .035 };
+  renderer.drawShadow(p.x, y, lying ? 34 : 14, 3);
+  return drawPaintedSortie(c, name, p.x, y - rise, lying ? 36 : 46, options) || drawPaintedLaboratory(c, name, p.x, y - rise, 46, { facing });
+}
 export function drawSortieActors(renderer, s, t = s.elapsed) {
   const c = renderer.ctx, rules = sortieRules(s.missionId);
+  for (const item of rules.figures || []) if (renderer.visible(item.x, 90)) drawPaintedSortie(c, item.sprite(s), item.x, groundUnder(s, item.x), item.h);
   for (const p of Object.values(s.sortie.people)) {
     if (!['here', 'walking'].includes(p.state) || !renderer.visible(p.x, 90)) continue;
     const y = p.y + p.h / 2;
-    if (p.slots === 2) { // Stretcher case: two poles, a blanket, a head. It never stands.
+    if (!p.destroyed && drawLook(renderer, s, rules, p, y, t)) { /* Named person with a production portrait of the whole body. */ }
+    else if (p.slots === 2) { // Stretcher case: two poles, a blanket, a head. It never stands.
       line(c, p.x - 30, y - 9, p.x + 30, y - 9, '#8b8468', 3); for (const d of [-24, 24]) line(c, p.x + d, y - 9, p.x + d, y, '#5e5f55', 3);
       poly(c, [[p.x - 22, y - 10], [p.x - 20, y - 19], [p.x + 8, y - 21], [p.x + 18, y - 14], [p.x + 20, y - 10]], p.destroyed ? '#77776b' : '#8fa39a');
       if (!p.destroyed) { c.beginPath(); c.arc(p.x + 25, y - 16, 5.5, 0, Math.PI * 2); c.fillStyle = '#b89a7e'; c.fill(); }
@@ -148,12 +190,12 @@ export function drawSortieLabels(renderer, s) {
   const c = renderer.ctx, jobs = sortieJobs(s), near = jobs.filter(job => Math.abs(job.x - s.player.x) <= s.mission.sortie.interactionRadius).sort((a, b) => Math.abs(a.x - s.player.x) - Math.abs(b.x - s.player.x))[0];
   const busy = jobs.find(job => job.work?.working) || near;
   for (const part of Object.values(s.sortie.parts)) {
-    if (!renderer.visible(part.x, 120) || busy && Math.abs(busy.x - part.x) < 175 || Math.abs(part.x - s.player.x) > 700 || artOf(s, part.id).art === 'body') continue;
+    if (!standing(s, part) || !renderer.visible(part.x, 120) || busy && Math.abs(busy.x - part.x) < 175 || Math.abs(part.x - s.player.x) > 700 || artOf(s, part.id).art === 'body') continue;
     if (Math.abs(part.x - s.player.x) < s.player.width / 2 + 90) continue; // Behind the hull.
     label(c, artOf(s, part.id).label, part.x, part.y - part.h / 2 - 16, 10, part.destroyed ? INK.lost : INK.edge, 250);
   }
   for (const p of Object.values(s.sortie.people)) if (['here', 'walking'].includes(p.state) && renderer.visible(p.x, 60))
-    label(c, `${p.id.startsWith('c-') ? p.id.slice(2) : (sortieRules(s.missionId).people(s.campaign.context).find(item => item.id === p.id)?.name || '').split(' ')[0].toLocaleUpperCase('fr-FR')}${p.destroyed ? ' · MORT' : ''}`, p.x, p.y - p.h / 2 - 12, 10, p.destroyed ? INK.lost : p.state === 'walking' ? INK.mint : INK.amber, 78);
+    label(c, `${p.id.startsWith('c-') ? p.id.slice(2) : (sortieRules(s.missionId).people(s.campaign.context).find(item => item.id === p.id)?.name || '').replace(/^(Père|Sœur) /, '').split(' ')[0].toLocaleUpperCase('fr-FR')}${p.destroyed ? ' · MORT' : ''}`, p.x, p.y - p.h / 2 - 12, 10, p.destroyed ? INK.lost : p.state === 'walking' ? INK.mint : INK.amber, 78);
   if (busy && s.status === 'playing' && !s.decision.active) {
     const x = Math.max(renderer.cameraX + 190, Math.min(renderer.cameraX + W - 190, busy.x)), top = s.player.y - s.player.height / 2 - 78;
     c.fillStyle = '#18232be8'; c.fillRect(x - 176, top - 17, 352, busy.work?.working ? 40 : 26); line(c, x - 176, top - 17, x + 176, top - 17, INK.amber, 1); line(c, x, top + (busy.work?.working ? 23 : 9), x, s.player.y - s.player.height / 2, '#e1b37055', 1);
@@ -167,7 +209,7 @@ export function drawSortieInstrument(renderer, s) {
   label(c, v.stage, x, y + 20, 12, '#e3c798', 795); v.lines.forEach((text, i) => label(c, text, x, y + 40 + i * 19, 9, '#c2d2be', 795));
 }
 export function drawSortieMarkers(c, s, toX, by) {
-  for (const part of Object.values(s.sortie.parts)) { c.fillStyle = part.destroyed ? INK.lost : jobDone(s, part.id) ? INK.mint : '#d8b883'; if (artOf(s, part.id).art !== 'body') c.fillRect(toX(part.x) - 1.5, by - 3, 3, 7); }
+  for (const part of Object.values(s.sortie.parts)) if (standing(s, part)) { c.fillStyle = part.destroyed ? INK.lost : jobDone(s, part.id) ? INK.mint : '#d8b883'; if (artOf(s, part.id).art !== 'body') c.fillRect(toX(part.x) - 1.5, by - 3, 3, 7); }
   for (const p of Object.values(s.sortie.people)) if (['here', 'walking'].includes(p.state)) { c.beginPath(); c.arc(toX(p.x), by - 7, 1.7, 0, Math.PI * 2); c.fillStyle = p.destroyed ? INK.lost : INK.amber; c.fill(); }
   for (const e of s.enemies) { const alert = sortieForceAlert(s, e.id); if (!e.dead && alert && alertReady(s, alert.id)) { c.beginPath(); c.arc(toX(e.x), by + 8, 2.4, 0, Math.PI * 2); c.fillStyle = '#d88e73'; c.fill(); } }
 }

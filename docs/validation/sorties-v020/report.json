@@ -6,6 +6,10 @@
     "MI15": {
       "withoutImages": 39,
       "withImages": 85
+    },
+    "MI16": {
+      "withoutImages": 31,
+      "withImages": 69
     }
   },
   "views": [
@@ -13,32 +17,55 @@
       "file": "MI15-021s.jpg",
       "elapsed": 21.08,
       "x": 1491,
-      "sha256": "8638a65400c7191b8e82be7544a27927ef2e3547070f7844b89740bd626564cf"
+      "sha256": "40d280f54b28248beaf7aec24307e8106cd0be58cef9055276d5e051eff1c394"
     },
     {
       "file": "MI15-069s.jpg",
       "elapsed": 69.35,
       "x": 2784,
-      "sha256": "7541ef60fa7f39065ac48df49fa0bb6609ec94756816bda954b2ada656c750b7"
+      "sha256": "029112f267e96fba9819eed17f201efe3f3a11a99d80be58dce45c7801ccf184"
     },
     {
       "file": "MI15-118s.jpg",
       "elapsed": 117.62,
       "x": 3066,
-      "sha256": "ff1c83b23bc8402f32a62117a69ec874bdb44f621068db3dc8e948b66be68ed4"
+      "sha256": "5caa15d3e7f1b46e8a19b1f65c71f44aea633d05e5d5813a43ba3facd6b01e5a"
     },
     {
       "file": "MI15-166s.jpg",
       "elapsed": 165.67,
       "x": 4491,
-      "sha256": "6189d3b7e13187e4cc45128b88ceaffdfa8bcdae45ad1f8804f7c7108fc75490"
+      "sha256": "a000e23b083d83477f8a1be0a7620831f835c858a506711a1287eb869b1ad021"
     },
     {
       "file": "MI15-214s.jpg",
       "elapsed": 213.67,
       "x": 4570,
-      "sha256": "ea3f02ae69ca7438cf0121327062a0c1fd284c20dfc0a216ecdd70e0b7eba035"
+      "sha256": "93d500eaef6baee8ccd3f5f3fbc42b6ce4beb63739b2edca25a39261bc895e17"
+    },
+    {
+      "file": "MI16-021s.jpg",
+      "elapsed": 21.08,
+      "x": 1264,
+      "sha256": "76f020a39600f9ae9fd6f32c2ae3d270be10c3092d19f8ed407edbba21aa428c"
+    },
+    {
+      "file": "MI16-069s.jpg",
+      "elapsed": 69.35,
+      "x": 2341,
+      "sha256": "bad0eab66b4f2844d21b46a7a61f07ddd5476a518d771e2416ef3754962981ca"
+    },
+    {
+      "file": "MI16-118s.jpg",
+      "elapsed": 117.62,
+      "x": 4199,
+      "sha256": "a40367a3b209351d961e8abdab66cadb6b60a41d269641e287e9e82ad7a7a18b"
+    },
+    {
+      "file": "MI16-166s.jpg",
+      "elapsed": 165.67,
+      "x": 4605,
+      "sha256": "e4eab8115fa78f1de9f963a0b7edaeb33594e22de67d6f48571046b286fb3cdb"
     }
-  ],
-  "sheets": 12
+  ]
 }

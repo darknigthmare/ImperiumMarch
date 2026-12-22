@@ -2,7 +2,7 @@
  * One validator for every shared sortie. A save is accepted only when its dates, bodies,
  * people, capacity and facts could have been produced by the engine from the same declarations.
  */
-import { sortieRules, sortieFacts, sortieObjectives, sortieCapacity, sortieSlots, sortieRoster } from './engine.mjs';
+import { sortieRules, sortieFacts, sortieObjectives, sortieCapacity, sortieSlots, sortieRoster, sortieOpen } from './engine.mjs';
 
 const STEP = .06; // One clamped simulation frame plus rounding.
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
@@ -88,7 +88,7 @@ export function validateSortieMission(value, template) {
   validateScene(value, template, value.status === 'won');
   const live = value.objectives.filter(goal => goal.id !== 'extract');
   need(same(live, sortieObjectives(value)), 'objectifs contraires aux faits');
-  need(value.extraction.active === value.campaign.reportTransmitted, 'sortie ouverte sans compte rendu');
+  need(value.extraction.active === sortieOpen(value), 'sortie ouverte sans compte rendu');
   need(value.stats.collateral === value.campaign.peopleLost && value.stats.kills === value.enemies.filter(e => e.dead).length, 'pertes comptées');
 }
 

@@ -488,6 +488,24 @@ export const CAMPAIGN_MISSIONS = [
       defy: 'Inscrire sa cellule vide et garder Aline à bord' },
     intro: 'KHARON // QUATRIÈME BUREAU, NIVEAU 1 · 02:40',
   },
+  {
+    id: 'MI16', number: '16', campaign: true, act: 'II — Le coût du silence',
+    name: 'Le rapport qui ne part pas', planetId: 'PL04', planet: 'Kharon',
+    biome: 'QUAI 4 ET HANGAR DE RELÈVE', length: 6100, difficulty: 'SEIZE PLACES, TROIS CLAUSES', duration: '6–10 min',
+    faction: 'Cohorte de Holt', accent: '#e0b06a', sky: ['#1a2129', '#574a4a', '#c39a7c'],
+    description: 'La Veilleuse est à quai avec seize places libres. Les caisses de preuves sont au dépôt, des gens attendent devant la rampe, et une colonne de trois cent quarante charges patiente dans le hangar voisin. Le vaisseau de commandement veut les pièces, les témoins et deux mots au bas du rapport.',
+    briefing: '« Vous remettez les pièces, les témoins et les journaux. Le rapport porte la formule réglementaire. La colonne du hangar partira à réception, ce n’est pas votre affaire. » — Major Holt',
+    hint: 'Comptez d’abord au poste de pesée. Jun peut écouter deux fois ; la seconde écoute attire la Cohorte, comme un tir. Arrimez les caisses et appelez les gens un par un : ils marchent jusqu’à la rampe et peuvent mourir en chemin. La première clause ferme la liste des gens, la deuxième ferme la soute. Après votre réponse, restez ancré devant la rampe pendant sa fermeture.',
+    type: 'sortie', evidenceX: 1700, decisionX: 4640, extractionX: 5740,
+    evidenceLabel: 'BORDEREAU DE LA COLONNE', civilianPositions: [],
+    supplyPositions: [620, 2060, 3400], enemyPlan: [],
+    sortie: { interactionRadius: 105, walkSpeed: 88 },
+    decision: { title: 'Deux mots au bas du rapport',
+      body: 'Le vaisseau de commandement attend la formule et la livraison.',
+      obey: 'Écrire « continuité rétablie » et livrer gens et caisses',
+      defy: 'Couper la balise et partir avec ce qui est à bord' },
+    intro: 'KHARON // QUAI 4, HANGAR DE RELÈVE · 3 CENDRE EC 61',
+  },
 ];
 
 export const ALL_MISSIONS = [...MISSIONS, ...CAMPAIGN_MISSIONS];

@@ -20,13 +20,13 @@ function clearLine(s, target) {
  * Plays any sortie with public commands only.
  * order(jobs, s) returns the wanted job id, or null to walk to `approach(s)`.
  */
-export function pilotSortie(s, { choice = 'defy', pick, approach, stopAt = null, observe = null, maxFrames = 90000, standOff = 420, destroy = null, fight = true, patient = true } = {}) {
+export function pilotSortie(s, { choice = 'defy', pick, approach, stopAt = null, observe = null, maxFrames = 90000, standOff = 420, destroy = null, fight = true, patient = true, hunt = 760 } = {}) {
   for (let frame = 0; frame < maxFrames && s.status === 'playing'; frame++) {
     if (stopAt?.(s)) break;
     if (s.decision.active) { commandGame(s, 'choice', choice); continue; }
-    const p = s.player, unit = fight ? s.enemies.filter(e => !e.dead && e.active && Math.abs(e.x - p.x) < 760).sort((a, b) => Math.abs(a.x - p.x) - Math.abs(b.x - p.x))[0] : null;
+    const p = s.player, unit = fight ? s.enemies.filter(e => !e.dead && e.active && Math.abs(e.x - p.x) < hunt).sort((a, b) => Math.abs(a.x - p.x) - Math.abs(b.x - p.x))[0] : null;
     const wreck = destroy?.(s), foe = wreck || unit, jobs = sortieJobs(s), job = jobs.find(item => item.id === pick?.(jobs, s)) || null, working = jobs.some(item => item.work?.working);
-    const goal = s.campaign.reportTransmitted ? s.extraction.x : job ? job.x : approach?.(s) ?? p.x;
+    const goal = s.extraction.active ? s.extraction.x : job ? job.x : approach?.(s) ?? p.x;
     let move = 0, fire = false;
     const vent = p.heat > 74 || p.overheated;
     if (foe && !(working && !wreck)) {

@@ -6,6 +6,7 @@
 import { WALKERS, PLAYABLE_WALKERS, DIFFICULTIES, ENEMY_TYPES } from './content.mjs';
 import { sortieContextFor, sortieReceipt, sortieReceiptKeys, validateSortieMission, validateSortieProgress, validateSortieReceipt } from './sorties/validation.mjs';
 import { sortieRules } from './sorties/engine.mjs';
+import { shipLedger } from './sorties/ledger.mjs';
 import { SORTIE_IDS, createGame, channelTideAt, terrainAt, dikeSupportReady, ambulanceStopClear } from './simulation.mjs';
 
 import { createDepartureDossier, departureContextFor, departureDossierFromGame, validateDepartureMission, validateDepartureFacts, validateDepartureReceipt } from './departure-validation.mjs';
@@ -985,7 +986,8 @@ function validateReceipt(receipt) {
 
 const CREW_STATES = ['indemne', 'éraflé', 'blessé', 'critique', 'mort'];
 function validateShip(campaign) {
-  const { ship, authority, depots } = campaign, withdrawal = campaign.completed.MI16;
+  // The hold, the state of the crew and the break with the Empire are copies of what the reports say.
+  const { ship, authority, depots } = campaign, ledger = shipLedger(campaign.completed, SORTIE_IDS);
   requireValue(ship.places === 20 && ship.reserved === 4 && ship.cargo.length <= 16, 'cale de La Veilleuse');
   for (const entry of ship.cargo) {
     requireValue(isObject(entry) && ['id', 'kind', 'ref', 'slots', 'since'].every(key => own(entry, key)) && Object.keys(entry).every(key => ['id', 'kind', 'ref', 'name', 'slots', 'since'].includes(key)), 'entrée de cale');
@@ -994,8 +996,9 @@ function validateShip(campaign) {
   }
   requireValue(new Set(ship.cargo.map(entry => entry.id)).size === ship.cargo.length && ship.cargo.reduce((n, entry) => n + entry.slots, 0) <= ship.places - ship.reserved, 'cale surchargée');
   boolean(authority.defected, 'défection'); boolean(depots.sealed, 'dépôts');
-  requireValue(authority.defected === (withdrawal?.defected === true) && depots.sealed === authority.defected, 'défection sans retrait de Kharon');
-  requireValue(withdrawal || ship.cargo.length === 0, 'cale remplie avant le retrait');
+  requireValue(authority.defected === ledger.defected && depots.sealed === authority.defected, 'défection sans retrait de Kharon');
+  requireValue(JSON.stringify(ship.cargo) === JSON.stringify(ledger.cargo), 'cale contraire aux rapports');
+  for (const [id, seen] of Object.entries(ledger.crew)) requireValue(campaign.crew[id].alive === seen.alive && campaign.crew[id].state === seen.state, `équipage contraire aux rapports : ${id}`);
   requireValue(campaign.journal.length === 0, 'journal des faits non ouvert');
   const failure = campaign.lastFailure;
   requireValue(failure === null || isObject(failure) && SORTIE_IDS.includes(failure.missionId) && typeof failure.reason === 'string' && Number.isFinite(failure.elapsed) && Object.keys(failure).length === 3, 'dernier échec');
@@ -1723,7 +1726,9 @@ export function finishCampaignMission(campaign, game, options = {}) {
     const rules = sortieRules(game.missionId), effect = rules.consequences(mission);
     next.authority.suspicion = clamp(next.authority.suspicion + effect.suspicion, 0, 100);
     for (const [id, change] of Object.entries(effect.trust)) next.crew[id].trust = clamp(next.crew[id].trust + change, 0, 100);
-    rules.apply?.(next, receipt);
+    const ledger = shipLedger(next.completed, SORTIE_IDS);
+    next.ship.cargo = ledger.cargo; next.authority.defected = ledger.defected; next.depots.sealed = ledger.defected;
+    for (const [id, seen] of Object.entries(ledger.crew)) Object.assign(next.crew[id], seen);
   } else if (game.missionId === 'MI14') {
     next.world.kharon.workshop = workshopDossierFromGame(game);
     next.authority.suspicion = clamp(next.authority.suspicion + (mission.strikePreserved ? 3 : 0), 0, 100);
