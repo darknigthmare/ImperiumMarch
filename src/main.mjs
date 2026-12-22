@@ -8,36 +8,38 @@ import { relaySummary } from './relay-renderer.mjs';
 import { RELAY_COMMAND_EXCERPT } from './relay-simulation.mjs';
 import { foundrySummary } from './foundry-renderer.mjs';
 import { workshopSummary } from './workshop-renderer.mjs';
-import { loadPaintedSprites, paintedSpriteStatus } from './painted-sprites.mjs';
-import { loadPaintedCombat, paintedCombatStatus } from './painted-combat.mjs';
-import { loadPaintedHangar, paintedHangarStatus } from './painted-hangar.mjs';
-import { loadPaintedFieldProps, paintedFieldPropsStatus } from './painted-field-props.mjs';
-import { loadPaintedFoundrySteam, paintedFoundrySteamStatus } from './painted-foundry-steam.mjs';
-import { loadPaintedProjectiles, paintedProjectilesStatus } from './painted-projectiles.mjs';
-import { loadPaintedWalkers, paintedWalkerStatus } from './painted-walkers.mjs';
-import { loadPaintedThyr, paintedThyrStatus } from './painted-thyr.mjs';
-import { loadPaintedCerbere, paintedCerbereStatus } from './painted-cerbere.mjs';
-import { loadPaintedTransport, paintedTransportStatus } from './painted-transport.mjs';
-import { loadPaintedRelay, paintedRelayStatus } from './painted-relay.mjs';
-import { loadPaintedNacre, paintedNacreStatus } from './painted-nacre.mjs';
-import { loadPaintedChemical, paintedChemicalStatus } from './painted-chemical.mjs';
-import { loadPaintedVoice, paintedVoiceStatus } from './painted-voice.mjs';
-import { loadPaintedNacreSiteAssets, paintedNacreSiteAssetSnapshot } from './painted-nacre-sites.mjs';
-import { loadPaintedVesper, paintedVesperStatus } from './painted-vesper.mjs';
-import { loadPaintedRoute, paintedRouteStatus } from './painted-route.mjs';
-import { loadPaintedFoundrySites, paintedFoundrySitesStatus } from './painted-foundry-sites.mjs';
-import { loadPaintedWorlds, paintedWorldStatus } from './painted-worlds.mjs';
-import { loadPaintedNacrePeople, paintedNacrePeopleStatus } from './painted-nacre-people.mjs';
-import { loadPaintedNacreCivilians, paintedNacreCivilianStatus } from './painted-nacre-civilians.mjs';
-import { loadPaintedNacreScenery, paintedNacreSceneryStatus } from './painted-nacre-scenery.mjs';
-import { loadPaintedThyrScenery, paintedThyrSceneryStatus } from './painted-thyr-scenery.mjs';
-import { loadPaintedKharonScenery, paintedKharonSceneryStatus } from './painted-kharon-scenery.mjs';
-import { loadPaintedParticles, paintedParticlesStatus } from './painted-particles.mjs';
-import { loadPaintedParticleImpacts, paintedParticleImpactsStatus } from './painted-particle-impacts.mjs';
-import { loadPaintedVesperIndustry, paintedVesperIndustryStatus } from './painted-vesper-industry.mjs';
-import { loadPaintedWalkerFx, paintedWalkerFxStatus } from './painted-walker-fx.mjs';
-import { loadPaintedVesperScenery, paintedVesperSceneryStatus } from './painted-vesper-scenery.mjs';
+import { paintedSpriteStatus } from './painted-sprites.mjs';
+import { paintedCombatStatus } from './painted-combat.mjs';
+import { paintedHangarStatus } from './painted-hangar.mjs';
+import { paintedFieldPropsStatus } from './painted-field-props.mjs';
+import { paintedFoundrySteamStatus } from './painted-foundry-steam.mjs';
+import { paintedProjectilesStatus } from './painted-projectiles.mjs';
+import { paintedWalkerStatus } from './painted-walkers.mjs';
+import { paintedThyrStatus } from './painted-thyr.mjs';
+import { paintedCerbereStatus } from './painted-cerbere.mjs';
+import { paintedTransportStatus } from './painted-transport.mjs';
+import { paintedRelayStatus } from './painted-relay.mjs';
+import { paintedNacreStatus } from './painted-nacre.mjs';
+import { paintedChemicalStatus } from './painted-chemical.mjs';
+import { paintedVoiceStatus } from './painted-voice.mjs';
+import { paintedNacreSiteAssetSnapshot } from './painted-nacre-sites.mjs';
+import { paintedVesperStatus } from './painted-vesper.mjs';
+import { paintedRouteStatus } from './painted-route.mjs';
+import { paintedFoundrySitesStatus } from './painted-foundry-sites.mjs';
+import { paintedWorldStatus } from './painted-worlds.mjs';
+import { paintedNacrePeopleStatus } from './painted-nacre-people.mjs';
+import { paintedNacreCivilianStatus } from './painted-nacre-civilians.mjs';
+import { paintedNacreSceneryStatus } from './painted-nacre-scenery.mjs';
+import { paintedThyrSceneryStatus } from './painted-thyr-scenery.mjs';
+import { paintedKharonSceneryStatus } from './painted-kharon-scenery.mjs';
+import { paintedParticlesStatus } from './painted-particles.mjs';
+import { paintedParticleImpactsStatus } from './painted-particle-impacts.mjs';
+import { paintedVesperIndustryStatus } from './painted-vesper-industry.mjs';
+import { paintedWalkerFxStatus } from './painted-walker-fx.mjs';
+import { paintedVesperSceneryStatus } from './painted-vesper-scenery.mjs';
 import { AudioEngine } from './audio.mjs';
+import { GraphicsGovernor, GRAPHICS_SETTINGS } from './atmosphere-model.mjs';
+import { streamCore, streamPlanet, streamEverything, streamingStatus } from './streaming.mjs';
 import { CONTROL_ACTIONS, normalizeBindings, bindingLabel, remapBinding, keyboardActions, GamepadInput, defaultBindings, formatControlText } from './controls.mjs';
 import { createCampaign, readCampaign, writeCampaign, beginCampaignMission, checkpointCampaign, restoreCampaignGame, finishCampaignMission, serviceCampaignWalker, repairCampaignPipe, campaignRepairCost, serializeCampaign, parseCampaign, nextCampaignMissionId } from './campaign.mjs';
 import { renderArenaView, illustrationLot } from './arena-ui.mjs';
@@ -47,12 +49,13 @@ import { corpsChassis } from './walker-corps.mjs';
 const $ = id => document.getElementById(id);
 const all = selector => [...document.querySelectorAll(selector)];
 const clamp = (n, a, b) => Math.max(a, Math.min(b, n));
-const defaults = { difficulty: 'normal', assist: true, shake: true, motion: matchMedia('(prefers-reduced-motion: reduce)').matches, contrast: false, volume: 55, walkerId: 'WK01', missionId: 'op01' };
+const defaults = { difficulty: 'normal', assist: true, shake: true, motion: matchMedia('(prefers-reduced-motion: reduce)').matches, contrast: false, volume: 55, graphics: 'auto', walkerId: 'WK01', missionId: 'op01' };
 function load(key, fallback) { try { const v = JSON.parse(localStorage.getItem(key)); return v && typeof v === 'object' && !Array.isArray(v) ? v : fallback; } catch { return fallback; } }
 const saved = load('imperium.settings.v1', {});
 const settings = { ...defaults, bindings: normalizeBindings(saved.bindings) };
 for (const key of ['assist', 'shake', 'motion', 'contrast']) if (typeof saved[key] === 'boolean') settings[key] = saved[key];
 if (Object.hasOwn(DIFFICULTIES, saved.difficulty)) settings.difficulty = saved.difficulty;
+if (GRAPHICS_SETTINGS.includes(saved.graphics)) settings.graphics = saved.graphics;
 if (Number.isFinite(saved.volume)) settings.volume = clamp(saved.volume, 0, 100);
 if (PLAYABLE_WALKERS.some(w => w.id === saved.walkerId)) settings.walkerId = saved.walkerId;
 if (MISSIONS.some(m => m.id === saved.missionId)) settings.missionId = saved.missionId;
@@ -64,41 +67,16 @@ const escapeHTML = value => String(value).replace(/[&<>"']/g, c => ({ '&': '&amp
 const audio = new AudioEngine();
 const renderer = new Renderer($('game-canvas'));
 const hangarRenderer = new Renderer($('hangar-canvas'));
-loadPaintedSprites();
-loadPaintedCombat();
-loadPaintedWalkers();
-loadPaintedHangar();
-loadPaintedFieldProps();
-loadPaintedFoundrySteam();
-loadPaintedProjectiles();
-loadPaintedThyr();
-loadPaintedCerbere();
-loadPaintedTransport();
-loadPaintedRelay();
-loadPaintedNacre();
-loadPaintedChemical();
-loadPaintedVoice();
-loadPaintedNacreSiteAssets();
-loadPaintedVesper();
-loadPaintedRoute();
-loadPaintedFoundrySites();
-loadPaintedWorlds();
-loadPaintedNacrePeople();
-loadPaintedNacreCivilians();
-loadPaintedNacreScenery();
-loadPaintedThyrScenery();
-loadPaintedKharonScenery();
-loadPaintedParticles();
-loadPaintedParticleImpacts();
-loadPaintedVesperIndustry();
-loadPaintedWalkerFx();
-loadPaintedVesperScenery();
+// The observation hook keeps every atlas so its suites can compare all lots at once.
+const observed = new URLSearchParams(location.search).get('test') === '1';
+streamCore();
 let game = null, view = 'campaign', archive = 'doctrine', inGame = false, paused = false, lastTime = 0, hudTick = 0, lastEventId = 0, radioUntil = 0, resultRecorded = false, radioQueue = [];
 let campaignStorage;
 try { campaignStorage = window.localStorage; } catch { campaignStorage = null; }
 const loadedCampaign = readCampaign(campaignStorage);
 let campaign = loadedCampaign.campaign, campaignBlocked = loadedCampaign.blocked === true, campaignWarning = loadedCampaign.warning || '';
 let selectedCampaignId = nextCampaignMissionId(campaign) || CAMPAIGN_MISSIONS.at(-1).id, pendingCampaignId = selectedCampaignId;
+if (observed) streamEverything(); else streamPlanet(CAMPAIGN_MISSIONS.find(m => m.id === pendingCampaignId).planetId);
 let activeMode = 'operations', pendingMode = 'operations', campaignReplay = false, pendingReplay = false, lastCampaignSaveAt = -1, decisionCheckpointTaken = false, pendingImport = null;
 const keys = new Set(), touch = {};
 const gamepad = new GamepadInput();
@@ -795,6 +773,7 @@ function applySettings() {
   $('difficulty').value = settings.difficulty;
   for (const key of ['assist', 'shake', 'motion', 'contrast']) $(key).checked = settings[key];
   $('volume').value = settings.volume;
+  $('graphics').value = settings.graphics;
   document.body.classList.toggle('reduced-motion', settings.motion);
   document.body.classList.toggle('high-contrast', settings.contrast);
   document.body.classList.toggle('manual-gait', !settings.assist);
@@ -802,10 +781,11 @@ function applySettings() {
   renderBindings();
   if (game?.status === 'playing') commandGame(game, 'assist', settings.assist);
 }
-for (const key of ['difficulty', 'assist', 'shake', 'motion', 'contrast', 'volume']) $(key).addEventListener('input', () => { settings[key] = key === 'difficulty' ? $(key).value : key === 'volume' ? Number($(key).value) : $(key).checked; applySettings(); saveSettings(); });
+for (const key of ['difficulty', 'assist', 'shake', 'motion', 'contrast', 'volume', 'graphics']) $(key).addEventListener('input', () => { settings[key] = key === 'difficulty' || key === 'graphics' ? $(key).value : key === 'volume' ? Number($(key).value) : $(key).checked; applySettings(); saveSettings(); });
 
 function showBriefing() {
   const m = pendingMode === 'campaign' ? CAMPAIGN_MISSIONS.find(m => m.id === pendingCampaignId) : selectedMission(), w = selectedWalker();
+  streamPlanet(m.planetId); // Reading the briefing covers most of the loading time.
   $('briefing-planet').textContent = `${pendingMode === 'campaign' ? 'MISSION' : 'SIMULATION'} ${m.number} / ${m.planet.toUpperCase()} / ${m.biome}`;
   $('briefing-title').textContent = m.name; $('briefing-quote').textContent = m.briefing;
   $('briefing-description').textContent = m.description; $('briefing-tip').textContent = pendingMode === 'campaign' && pendingReplay ? `${controlsText(m.hint)} Relecture : votre dossier, vos ressources et vos choix conservés restent ceux de la première réussite.` : pendingMode === 'campaign' && campaign.checkpoint ? `${controlsText(m.hint)} Ce départ recommence la mission. Fermez ce briefing et choisissez « Reprendre » pour utiliser la dernière liaison.` : controlsText(m.hint);
@@ -879,6 +859,7 @@ function startMission() {
 function enterMission(nextGame) {
   closeDialogs(); clearInput();
   game = nextGame;
+  streamPlanet(game.planetId, { exclusive: !observed }); governor.reset(); lastDrawnAt = 0;
   settings.walkerId = game.walkerId; settings.assist = game.assist; settings.difficulty = game.difficultyId;
   applySettings(); saveSettings();
   inGame = true; paused = false; lastEventId = game.elapsed > 0 ? game.eventId : 0; resultRecorded = false; hudTick = 0;
@@ -1285,6 +1266,15 @@ function syncThermalHUD() {
   $('weapon-lock').textContent = p.overheated ? 'ARMEMENT VERROUILLÉ · REPRISE SOUS 48 %' : p.venting ? 'VENTILATION · TIR SUSPENDU' : 'ARMEMENT DISPONIBLE';
   $('weapon-lock').classList.toggle('thermal-locked', p.overheated || p.venting);
 }
+const governor = new GraphicsGovernor();
+let lastDrawnAt = 0;
+/** Only consecutive mission frames measure rendering; menus and pauses reset the sample. */
+function graphicsTier(now) {
+  if (settings.graphics !== 'auto') return settings.graphics;
+  const interval = lastDrawnAt && !paused ? now - lastDrawnAt : 0;
+  lastDrawnAt = now;
+  return governor.sample(interval);
+}
 function frame(now) {
   const dt = Math.min((now - (lastTime || now)) / 1000, .05); lastTime = now;
   try {
@@ -1296,7 +1286,7 @@ function frame(now) {
         const failedSortie = ['MI06', 'MI07', 'MI08', 'MI09', 'MI10', 'MI11', 'MI12', 'MI13', 'MI14'].includes(game.missionId) && game.status === 'lost' && campaign.checkpoint?.status !== 'lost';
         if (fuelChanged || failedSortie || (game.status === 'playing' && game.elapsed - lastCampaignSaveAt >= 8)) captureCampaign();
       }
-      renderer.render(game, { shake: settings.shake && !settings.motion, reducedMotion: settings.motion, highContrast: settings.contrast, tideInstrument: false, departureInstrument: false, foundryInstrument: false, workshopInstrument: false, interactionPrompt: false, pointer });
+      renderer.render(game, { shake: settings.shake && !settings.motion, reducedMotion: settings.motion, highContrast: settings.contrast, tideInstrument: false, departureInstrument: false, foundryInstrument: false, workshopInstrument: false, interactionPrompt: false, pointer, graphics: graphicsTier(now) });
       if (!paused) { audio.update(game); events(); }
       syncThermalHUD();
       hudTick += dt; if (hudTick > .1) { updateHUD(); hudTick = 0; }
@@ -1315,6 +1305,6 @@ applySettings(); renderMissionCards(); renderHangarUI(); renderCampaignUI(); sho
 $('boot').hidden = true; $('menu').hidden = false;
 requestAnimationFrame(frame);
 // Read-only observation hook for the automated browser suite, never a player menu.
-if (new URLSearchParams(location.search).get('test') === '1') {
-  window.__IMPERIUM_TEST__ = Object.freeze({ snapshot: () => ({ game: game ? structuredClone(game) : null, campaign: structuredClone(campaign), activeMode, campaignReplay, campaignBlocked, campaignWarning, cameraX: renderer.cameraX, paused, inGame, view, settings: { ...settings }, storageAvailable, paintedHangar: paintedHangarStatus(), paintedFieldProps: paintedFieldPropsStatus(), paintedFoundrySteam: paintedFoundrySteamStatus(), paintedProjectiles: paintedProjectilesStatus(), paintedSprites: paintedSpriteStatus(), paintedCombatSprites: paintedCombatStatus(), paintedWalkerSprites: paintedWalkerStatus(), paintedThyrSprites: paintedThyrStatus(), paintedCerbereSprite: paintedCerbereStatus(), paintedTransportSprites: paintedTransportStatus(), paintedRelaySprites: paintedRelayStatus(), paintedNacreSprites: paintedNacreStatus(), paintedChemicalSprites: paintedChemicalStatus(), paintedVoiceSprites: paintedVoiceStatus(), paintedNacreSiteSprites: paintedNacreSiteAssetSnapshot(), paintedVesperSprites: paintedVesperStatus(), paintedRouteSprites: paintedRouteStatus(), paintedFoundrySiteSprites: paintedFoundrySitesStatus(), paintedWorlds: paintedWorldStatus(), paintedNacrePeople: paintedNacrePeopleStatus(), paintedNacreCivilians: paintedNacreCivilianStatus(), paintedNacreScenery: paintedNacreSceneryStatus(), paintedThyrScenery: paintedThyrSceneryStatus(), paintedKharonScenery: paintedKharonSceneryStatus(), paintedParticles: paintedParticlesStatus(), paintedParticleImpacts: paintedParticleImpactsStatus(), paintedVesperIndustry: paintedVesperIndustryStatus(), paintedWalkerFx: paintedWalkerFxStatus(), paintedVesperScenery: paintedVesperSceneryStatus() }) });
+if (observed) {
+  window.__IMPERIUM_TEST__ = Object.freeze({ snapshot: () => ({ game: game ? structuredClone(game) : null, campaign: structuredClone(campaign), activeMode, campaignReplay, campaignBlocked, campaignWarning, cameraX: renderer.cameraX, paused, inGame, view, settings: { ...settings }, storageAvailable, atmosphere: renderer.atmosphere?.status() || null, streaming: streamingStatus(), paintedHangar: paintedHangarStatus(), paintedFieldProps: paintedFieldPropsStatus(), paintedFoundrySteam: paintedFoundrySteamStatus(), paintedProjectiles: paintedProjectilesStatus(), paintedSprites: paintedSpriteStatus(), paintedCombatSprites: paintedCombatStatus(), paintedWalkerSprites: paintedWalkerStatus(), paintedThyrSprites: paintedThyrStatus(), paintedCerbereSprite: paintedCerbereStatus(), paintedTransportSprites: paintedTransportStatus(), paintedRelaySprites: paintedRelayStatus(), paintedNacreSprites: paintedNacreStatus(), paintedChemicalSprites: paintedChemicalStatus(), paintedVoiceSprites: paintedVoiceStatus(), paintedNacreSiteSprites: paintedNacreSiteAssetSnapshot(), paintedVesperSprites: paintedVesperStatus(), paintedRouteSprites: paintedRouteStatus(), paintedFoundrySiteSprites: paintedFoundrySitesStatus(), paintedWorlds: paintedWorldStatus(), paintedNacrePeople: paintedNacrePeopleStatus(), paintedNacreCivilians: paintedNacreCivilianStatus(), paintedNacreScenery: paintedNacreSceneryStatus(), paintedThyrScenery: paintedThyrSceneryStatus(), paintedKharonScenery: paintedKharonSceneryStatus(), paintedParticles: paintedParticlesStatus(), paintedParticleImpacts: paintedParticleImpactsStatus(), paintedVesperIndustry: paintedVesperIndustryStatus(), paintedWalkerFx: paintedWalkerFxStatus(), paintedVesperScenery: paintedVesperSceneryStatus() }) });
 }

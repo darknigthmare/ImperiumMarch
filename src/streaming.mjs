@@ -1,0 +1,97 @@
+/**
+ * World streaming: shared atlases load at start, each planet's atlases load when a mission
+ * there is likely or chosen, and another planet's atlases are released on deployment.
+ * Drawing never waits: until a lot is ready, its module keeps its vector fallback.
+ */
+import { loadPaintedSprites, clearPaintedSprites } from './painted-sprites.mjs';
+import { loadPaintedCombat } from './painted-combat.mjs';
+import { loadPaintedHangar } from './painted-hangar.mjs';
+import { loadPaintedFieldProps } from './painted-field-props.mjs';
+import { loadPaintedFoundrySteam } from './painted-foundry-steam.mjs';
+import { loadPaintedProjectiles } from './painted-projectiles.mjs';
+import { loadPaintedWalkers } from './painted-walkers.mjs';
+import { loadPaintedThyr, clearPaintedThyr } from './painted-thyr.mjs';
+import { loadPaintedCerbere, clearPaintedCerbere } from './painted-cerbere.mjs';
+import { loadPaintedTransport, clearPaintedTransport } from './painted-transport.mjs';
+import { loadPaintedRelay, clearPaintedRelay } from './painted-relay.mjs';
+import { loadPaintedNacre, clearPaintedNacre } from './painted-nacre.mjs';
+import { loadPaintedChemical, clearPaintedChemical } from './painted-chemical.mjs';
+import { loadPaintedVoice, clearPaintedVoice } from './painted-voice.mjs';
+import { loadPaintedNacreSiteAssets, clearPaintedNacreSites } from './painted-nacre-sites.mjs';
+import { loadPaintedVesper, clearPaintedVesper } from './painted-vesper.mjs';
+import { loadPaintedRoute, clearPaintedRoute } from './painted-route.mjs';
+import { loadPaintedFoundrySites, clearPaintedFoundrySites } from './painted-foundry-sites.mjs';
+import { loadPaintedWorlds } from './painted-worlds.mjs';
+import { loadPaintedNacrePeople, clearPaintedNacrePeople } from './painted-nacre-people.mjs';
+import { loadPaintedNacreCivilians, clearPaintedNacreCivilians } from './painted-nacre-civilians.mjs';
+import { loadPaintedNacreScenery, clearPaintedNacreScenery } from './painted-nacre-scenery.mjs';
+import { loadPaintedThyrScenery, clearPaintedThyrScenery } from './painted-thyr-scenery.mjs';
+import { loadPaintedKharonScenery, clearPaintedKharonScenery } from './painted-kharon-scenery.mjs';
+import { loadPaintedParticles } from './painted-particles.mjs';
+import { loadPaintedParticleImpacts } from './painted-particle-impacts.mjs';
+import { loadPaintedVesperIndustry, clearPaintedVesperIndustry } from './painted-vesper-industry.mjs';
+import { loadPaintedWalkerFx } from './painted-walker-fx.mjs';
+import { loadPaintedVesperScenery, clearPaintedVesperScenery } from './painted-vesper-scenery.mjs';
+
+const CORE = [loadPaintedWalkers, loadPaintedCombat, loadPaintedHangar, loadPaintedWorlds, loadPaintedFieldProps, loadPaintedProjectiles, loadPaintedParticles, loadPaintedParticleImpacts, loadPaintedWalkerFx];
+// [load, release]. A lot without release is one small sheet that stays in memory once loaded.
+const LOTS = Object.freeze({
+  'cerbere': [loadPaintedCerbere, clearPaintedCerbere],
+  'chemical': [loadPaintedChemical, clearPaintedChemical],
+  'foundry-sites': [loadPaintedFoundrySites, clearPaintedFoundrySites],
+  'foundry-steam': [loadPaintedFoundrySteam, null],
+  'kharon-scenery': [loadPaintedKharonScenery, clearPaintedKharonScenery],
+  'nacre': [loadPaintedNacre, clearPaintedNacre],
+  'nacre-civilians': [loadPaintedNacreCivilians, clearPaintedNacreCivilians],
+  'nacre-people': [loadPaintedNacrePeople, clearPaintedNacrePeople],
+  'nacre-scenery': [loadPaintedNacreScenery, clearPaintedNacreScenery],
+  'nacre-sites': [loadPaintedNacreSiteAssets, clearPaintedNacreSites],
+  'relay': [loadPaintedRelay, clearPaintedRelay],
+  'route': [loadPaintedRoute, clearPaintedRoute],
+  'sprites': [loadPaintedSprites, clearPaintedSprites],
+  'thyr': [loadPaintedThyr, clearPaintedThyr],
+  'thyr-scenery': [loadPaintedThyrScenery, clearPaintedThyrScenery],
+  'transport': [loadPaintedTransport, clearPaintedTransport],
+  'vesper': [loadPaintedVesper, clearPaintedVesper],
+  'vesper-industry': [loadPaintedVesperIndustry, clearPaintedVesperIndustry],
+  'vesper-scenery': [loadPaintedVesperScenery, clearPaintedVesperScenery],
+  'voice': [loadPaintedVoice, clearPaintedVoice],
+});
+export const PLANET_LOTS = Object.freeze({
+  PL01: ['vesper', 'vesper-scenery', 'vesper-industry', 'transport'],
+  PL02: ['nacre', 'nacre-sites', 'nacre-people', 'nacre-civilians', 'nacre-scenery'],
+  PL03: ['thyr', 'thyr-scenery', 'route', 'chemical', 'voice', 'relay', 'cerbere'],
+  PL04: ['kharon-scenery', 'foundry-sites', 'foundry-steam', 'transport', 'sprites'],
+});
+const active = new Map();
+
+/** Decoding before a lot is declared ready moves the cost out of the first drawn frame. */
+function decodedImage(url) {
+  return new Promise((resolve, reject) => {
+    if (typeof globalThis.Image !== 'function') { reject(new Error('Image decoding unavailable')); return; }
+    const image = new globalThis.Image();
+    image.onload = () => { if (image.decode) image.decode().then(() => resolve(image), () => resolve(image)); else resolve(image); };
+    image.onerror = () => reject(new Error('Painted atlas failed to load'));
+    image.src = url;
+  });
+}
+const start = (name, loadImage) => {
+  if (!active.has(name)) active.set(name, LOTS[name][0]({ loadImage }));
+  return active.get(name);
+};
+
+export function streamCore({ loadImage = decodedImage } = {}) { return Promise.all(CORE.map(load => load({ loadImage }))); }
+
+/** exclusive releases the atlases that only other planets use; prefetching keeps them. */
+export function streamPlanet(planetId, { exclusive = false, loadImage = decodedImage } = {}) {
+  const wanted = PLANET_LOTS[planetId];
+  if (!wanted) return Promise.resolve([]);
+  if (exclusive) for (const name of [...active.keys()]) {
+    const release = LOTS[name][1];
+    if (wanted.includes(name) || !release) continue;
+    release(); active.delete(name);
+  }
+  return Promise.all(wanted.map(name => start(name, loadImage)));
+}
+export function streamEverything(options) { return Promise.all(Object.keys(PLANET_LOTS).map(planetId => streamPlanet(planetId, options))); }
+export const streamingStatus = () => [...active.keys()].sort();

@@ -30,6 +30,7 @@ import { drawPaintedImpactParticle } from './painted-particle-impacts.mjs';
 import { drawPaintedFieldProp } from './painted-field-props.mjs';
 import { drawPaintedVesperIndustryPart, drawPaintedVesperIndustryMaintenance } from './painted-vesper-industry.mjs';
 import { drawPaintedMuzzleFlash, drawPaintedVentPuff } from './painted-walker-fx.mjs';
+import { SceneAtmosphere } from './scene-atmosphere.mjs';
 import { drawPaintedNacreSitePart, drawPaintedNacreSiteGate, drawPaintedNacreSiteGateControl,
   drawPaintedNacreSitePump, drawPaintedNacreSiteValve, drawPaintedNacreSiteLatch, drawPaintedNacreSiteWinch,
   drawPaintedNacreSiteDeck, drawPaintedNacreSiteDepartureRamp, nacreSiteDamageState } from './painted-nacre-sites.mjs';
@@ -161,6 +162,7 @@ export class Renderer {
     if (this.canvas.width !== Math.round(width * dpr) || this.canvas.height !== Math.round(height * dpr)) {
       this.canvas.width = Math.round(width * dpr); this.canvas.height = Math.round(height * dpr);
     }
+    if (this.screen) { this.ctx = this.screen; this.screen = null; } // A lit frame was interrupted.
     this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     this.ctx.lineCap = 'round'; this.ctx.lineJoin = 'round';
   }
@@ -168,16 +170,25 @@ export class Renderer {
   render(s, options = {}) {
     this.prepare(W, H);
     this.combatReducedMotion = Boolean(options.reducedMotion);
-    const c = this.ctx;
+    let c = this.ctx;
     const targetCamera = clamp(s.player.x - W * 0.33, 0, s.mission.length - W + 100);
     if (this.lastGame !== s) { this.cameraX = targetCamera; this.lastGame = s; }
     else this.cameraX = mix(this.cameraX, targetCamera, options.reducedMotion ? 1 : 0.12);
     const t = options.reducedMotion ? 0 : s.elapsed;
     c.clearRect(0, 0, W, H);
+    const air = options.graphics && options.graphics !== 'classic' ? (this.atmosphere ||= new SceneAtmosphere(this)) : null;
+    air?.begin(s, options);
     this.drawBackground(s, t);
-    c.save();
-    if (options.shake !== false && !options.reducedMotion && s.cameraShake > 0.01) c.translate(Math.sin(t * 127) * s.cameraShake * 6, Math.cos(t * 97) * s.cameraShake * 4);
-    c.translate(-this.cameraX, 0);
+    air?.drawFar();
+    const shake = options.shake !== false && !options.reducedMotion && s.cameraShake > 0.01;
+    const enterWorld = () => {
+      this.ctx.save();
+      if (shake) this.ctx.translate(Math.sin(t * 127) * s.cameraShake * 6, Math.cos(t * 97) * s.cameraShake * 4);
+      this.ctx.translate(-this.cameraX, 0);
+    };
+    // With light enabled, solid matter is drawn on its own layer: its alpha is the occluder.
+    if (air?.lit) { this.screen = c; c = this.ctx = air.sceneLayer(); }
+    enterWorld();
     this.drawTerrain(s, t);
     if (s.campaign) this.drawCampaignLandmarks(s, t);
     if (s.channel) this.drawChannel(s, t);
@@ -215,6 +226,11 @@ export class Renderer {
     this.drawShots(s);
     this.drawParticles(s);
     this.drawForeground(s, t);
+    if (air) {
+      c.restore();
+      if (this.screen) { c = this.ctx = this.screen; this.screen = null; }
+      air.composite(); enterWorld();
+    }
     if (s.train) this.drawTrainLabels(s);
     if (s.network) this.drawNetworkLabels(s);
     if (s.industrial) this.drawIndustrialLabels(s);

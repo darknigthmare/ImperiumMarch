@@ -74,3 +74,5 @@ export function drawPaintedWorld(ctx, { planetId, ...options } = {}) {
     return false;
   } finally { ctx.restore(); }
 }
+
+export const paintedWorldImage = planetId => images.get(planetId) || null;

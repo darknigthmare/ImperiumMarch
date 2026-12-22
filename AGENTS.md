@@ -279,6 +279,16 @@ Le jeu s’appelle **ORDRE DE CENDRE**. Signature : **Chaque pas laisse une trac
 - Les cultures, les rites et les langues servent l'écriture : les Khelt comptent par douze, le khelt se parle par résonances, la Veillée se fait une nuit avec un objet de métier. Ne pas les expliquer dans une réplique ; les faire exister.
 
 <!-- BEGIN:shared-ai-tooling -->
+## Atmosphère, lumière et streaming — 0.17
+
+- `docs/ATMOSPHERE_V017.md` décrit la chaîne. `src/atmosphere-model.mjs` est l'unique état météo : nuages, pluie, vent, brume, soleil et éclairs le lisent. C'est une fonction pure de la mission et du temps simulé ; aucun champ n'entre dans le dossier v14 et aucune règle (marée, visée, visibilité, dégâts) ne dépend de la météo.
+- `src/gpu-atmosphere.mjs` (WebGL2) et `src/scene-atmosphere.mjs` composent dans le Canvas existant. Ils ne s'activent que si `render` reçoit `graphics` : les outils de réception et les preuves historiques gardent le rendu `classic`. Sans WebGL2 ni cibles flottantes, seule la météo 2D subsiste.
+- Les PNG restent inchangés : le masque de ciel est calculé à l'exécution depuis le panorama décodé. Une nouvelle planète demande une entrée `CLIMATES` et une entrée `PLANET_LOTS`.
+- Les sources de lumière viennent des tirs, particules, télégraphes et de la chaleur simulés (`sceneLights`). Ne pas ajouter de lumière qui signalerait un événement inexistant. Les textes de mission se dessinent après la lumière.
+- `src/streaming.mjs` possède tous les chargements peints. Un lot dessiné sur une nouvelle planète doit figurer dans `PLANET_LOTS`, sinon son repli vectoriel apparaît. `?test=1` charge tous les lots.
+- La réduction des mouvements fige nuages et brume et retire précipitations et éclairs ; les repères renforcés réduisent de moitié l'ombrage et la brume.
+- Contrôles : `tests/atmosphere.test.mjs`, puis les contrôles de construction et d'interface. Les performances sur un GPU réel restent à mesurer ; Chromium sans GPU ne les établit pas.
+
 ## Outils de développement IA
 
 Ce dépôt peut utiliser [Spec Kit](https://github.com/github/spec-kit),
