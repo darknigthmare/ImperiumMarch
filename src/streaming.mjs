@@ -77,7 +77,7 @@ const CONTRACT_LOTS = Object.freeze({
   all: ['sortie-common', 'nacre-civilians', 'sprites', 'laboratory'], PL01: ['sortie-CTPL01', 'motions-CTPL01', 'route', 'foundry-sites'], PL02: ['relay', 'sortie-CTPL06'], PL03: ['route', 'chemical'], PL04: ['motions-CTPL04', 'foundry-sites', 'sortie-CTPL04'], PL05: ['nacre-sites', 'motions-CTPL05'], PL06: ['sortie-CTPL06', 'foundry-sites'], PL07: ['sortie-CTPL07'],
 });
 /** Each training ground adds its adversaries and the few sheets it borrows. */
-const EXERCISE_LOTS = Object.freeze({ EX01: [], EX02: ['sortie-PL07', 'nacre-civilians'], EX03: ['foundry-sites'], EX04: ['relay'], EX05: ['sortie-PL07'], EX06: ['nacre-civilians'], EX07: ['route'], EX08: ['sortie-PL07'], EX09: [], EX10: [], EX11: [], EX12: ['vesper-scenery'], EX13: ['nacre-civilians'], EX14: ['nacre-civilians'] });
+const EXERCISE_LOTS = Object.freeze({ EX01: [], EX02: ['sortie-PL07', 'nacre-civilians'], EX03: ['foundry-sites'], EX04: ['relay'], EX05: ['sortie-PL07'], EX06: ['nacre-civilians'], EX07: ['route'], EX08: ['sortie-PL07'], EX09: [], EX10: [], EX11: [], EX12: ['vesper-scenery'], EX13: ['nacre-civilians'], EX14: ['nacre-civilians'], EX15: [], EX16: [], EX17: [], EX18: [], EX19: ['foundry-sites'], EX20: [], EX21: ['relay', 'chemical', 'sortie-PL05', 'vesper'] });
 const exerciseLots = (planetId, id) => [...new Set([...PLANET_LOTS[planetId], ...EXERCISE_LOTS[id], `motions-${id}`])];
 export const contractLots = planetId => [...new Set([...PLANET_LOTS[planetId], ...CONTRACT_LOTS.all, ...(CONTRACT_LOTS[planetId] || [])])];
 const active = new Map();

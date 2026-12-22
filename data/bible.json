@@ -3,7 +3,7 @@
     "title": "ORDRE DE CENDRE",
     "tagline": "Chaque pas laisse une trace.",
     "codename": "ImperiumMarch",
-    "version": "0.30.0",
+    "version": "0.31.0",
     "date": "2026-12-22",
     "language": "fr-FR",
     "owner": "Darknigthmare",
@@ -672,7 +672,7 @@
           "counterplay": "Réduire l’allure ou couper un projecteur peut éviter un combat inutile.",
           "acceptance": "Toutes les créatures ne poursuivent pas le joueur jusqu’à la fin de la carte.",
           "priority": "P1",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "SY20",
@@ -681,7 +681,7 @@
           "counterplay": "Incendier un passage peut rendre l’air dangereux et couper un trajet de fuite.",
           "acceptance": "Les espèces ont une fonction écologique et des réactions cohérentes sur leur planète.",
           "priority": "P2",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "SY21",
@@ -852,7 +852,7 @@
           "counterplay": "Une créature territoriale cesse de poursuivre hors de sa zone; la chaleur et le bruit ont une portée bornée.",
           "acceptance": "Une scène explique une réaction écologique sans imposer l’élimination de l’espèce.",
           "priority": "P1",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "SY40",
@@ -4430,7 +4430,7 @@
           "ecology": "Détritivore des déchets minéraux encore tièdes.",
           "behavior": "Se regroupe près des radiateurs en refroidissement.",
           "gameplay": "Les retirer doucement limite l’encrassement; un feu disperserait le groupe vers les habitations.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "FU02",
@@ -4439,7 +4439,7 @@
           "ecology": "Herbivore rapide des plaines de poussière.",
           "behavior": "Fuit les pas irréguliers et traverse parfois la route des convois.",
           "gameplay": "Ralentir le convoi et ouvrir un passage évite un carambolage.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "FU03",
@@ -4448,7 +4448,7 @@
           "ecology": "Fouisseur qui maintient les sols aérés près des bassins.",
           "behavior": "Ressort à la vibration d’un piétinement prolongé.",
           "gameplay": "Capteurs de sol annoncent son tunnel; détourner les appuis évite un effondrement.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "FU04",
@@ -4457,7 +4457,7 @@
           "ecology": "Filtreuse planante utilisant les courants salins côtiers.",
           "behavior": "Suit les panaches chauds sans attaquer.",
           "gameplay": "Sa présence révèle un courant de brume qui masque les capteurs.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "FU05",
@@ -4466,7 +4466,7 @@
           "ecology": "Omnivore construisant des abris dans les débris de quai.",
           "behavior": "Défend l’entrée de son refuge mais abandonne une sortie libre.",
           "gameplay": "Déplacer l’obstacle sans écraser la colonie ouvre une route.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "FU06",
@@ -4475,7 +4475,7 @@
           "ecology": "Prédateur électrique des chenaux peu profonds.",
           "behavior": "Attirée par une fuite d’énergie dans l’eau.",
           "gameplay": "Couper un circuit et sortir les pieds du chenal rompt sa poursuite.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "FU07",
@@ -4511,7 +4511,7 @@
           "ecology": "Charognard thermique des conduites chaudes.",
           "behavior": "Se poste sur la coque après un long arrêt moteur.",
           "gameplay": "Refroidir une zone désignée l’attire loin des pièces fragiles.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "FU11",
@@ -4520,7 +4520,7 @@
           "ecology": "Fouisseur extrêmophile suivant les veines chaudes.",
           "behavior": "Surgit quand une conduite rompue change son habitat.",
           "gameplay": "Fermer la fuite stoppe les rencontres répétées.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "FU12",
@@ -4529,7 +4529,7 @@
           "ecology": "Planeur nourri par des insectes de panache.",
           "behavior": "Fuit les jets de vapeur et indique leur arrivée.",
           "gameplay": "Lire son déplacement donne un indice naturel avant une éruption de conduite.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "FU13",
@@ -4538,7 +4538,7 @@
           "ecology": "Prédateur sous glace sensible aux sources chaudes.",
           "behavior": "Percute sous les appuis restés immobiles trop longtemps.",
           "gameplay": "Écoute de sol, refroidissement et déplacement sur crêtes épaisses.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "FU14",
@@ -4547,7 +4547,7 @@
           "ecology": "Herbivore à sabots larges suivant les fronts de dégel.",
           "behavior": "Se fige en troupeau face au bruit métallique.",
           "gameplay": "Une cadence lente et un couloir libre évitent la panique sur la glace.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "FU15",
@@ -4556,7 +4556,7 @@
           "ecology": "Petit organisme lumineux des grottes tièdes.",
           "behavior": "Se concentre près d’une sortie d’air naturelle.",
           "gameplay": "Indique un refuge ou une cavité sous la surface.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "FU16",
@@ -4565,7 +4565,7 @@
           "ecology": "Brouteur de mousses minérales au bord des cités.",
           "behavior": "S’immobilise dans les reflets plutôt que fuir loin.",
           "gameplay": "Observation utile pour distinguer fausses cibles et signatures militaires.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "FU17",
@@ -4574,7 +4574,7 @@
           "ecology": "Colonies animales fixées échangeant des vibrations.",
           "behavior": "Amplifie certains rythmes et se rétracte sous le choc.",
           "gameplay": "Traverser à cadence adaptée préserve le jardin et réduit le bruit de la machine.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "FU18",
@@ -4583,7 +4583,7 @@
           "ecology": "Prédateur de petits planeurs, utilisant les ascendances des canyons.",
           "behavior": "Plonge sur les optiques brillantes puis remonte.",
           "gameplay": "Éteindre les projecteurs ou traverser sous couvert interrompt ses attaques.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "FU19",
@@ -4592,7 +4592,7 @@
           "ecology": "Grand herbivore domestiqué nettoyant les algues des canaux.",
           "behavior": "Reste près de son gardien et craint les explosions.",
           "gameplay": "Protéger ses passages garde les canaux fonctionnels.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "FU20",
@@ -4601,7 +4601,7 @@
           "ecology": "Oiseau colonial des silos et champs.",
           "behavior": "Des nuées se déplacent avant une machine agricole en approche.",
           "gameplay": "Lecture de paysage; risque d’obstruction temporaire des optiques sans dégât gratuit.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "FU21",
@@ -4610,7 +4610,7 @@
           "ecology": "Petit omnivore des infrastructures d’irrigation.",
           "behavior": "Quitte les conduites avant une montée d’eau.",
           "gameplay": "Indice environnemental de surpression à confirmer par scanner.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "FU22",
@@ -4619,7 +4619,7 @@
           "ecology": "Oiseau urbain nichant dans les corniches chaudes.",
           "behavior": "Suit les convois et s’envole avant les tirs de terrasse.",
           "gameplay": "Renforce la lecture du monde et les indices d’activité militaire.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "FU23",
@@ -4628,7 +4628,7 @@
           "ecology": "Prédateur urbain contrôlant les petits rongeurs.",
           "behavior": "Fuit un bâtiment lorsqu’une alimentation y chauffe anormalement.",
           "gameplay": "Indice secondaire d’un générateur clandestin.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "FU24",
@@ -4637,7 +4637,7 @@
           "ecology": "Animal filtrant des réserves d’eau entretenu par les habitants.",
           "behavior": "Décline quand une purge chimique commence.",
           "gameplay": "Échantillon vivant et état de quartier associés au maintien du réseau.",
-          "status": "Conçu"
+          "status": "Prototype"
         }
       ]
     },
@@ -4689,7 +4689,7 @@
           "ecology": "Croûte orange fixant les poussières sur la pierre.",
           "interaction": "Sa disparition expose le sol et accroît le brouillard local après passage.",
           "risk": "Ne pousse pas instantanément pour refermer une route.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "FL02",
@@ -4698,7 +4698,7 @@
           "ecology": "Grandes tiges des bassins filtrants industriels.",
           "interaction": "Cache les soldats et révèle les fuites par changement de couleur.",
           "risk": "Les brûler relâche les polluants accumulés.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "FL03",
@@ -4707,7 +4707,7 @@
           "ecology": "Réseau profond consolidant les talus de minerai.",
           "interaction": "Signale un sol stable mais protège aussi une galerie.",
           "risk": "Arracher la racine fragilise un talus au lieu de donner simplement du butin.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "FL04",
@@ -4716,7 +4716,7 @@
           "ecology": "Arbres côtiers avec racines tendues entre les berges.",
           "interaction": "Couverture et maintien des îlots; privilégier les intervalles naturels.",
           "risk": "Une racine rompue modifie durablement le passage à marée haute.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "FL05",
@@ -4725,7 +4725,7 @@
           "ecology": "Algue bioluminescente des eaux peu profondes.",
           "interaction": "Agitation lumineuse révèle patins et nageurs dans la nuit.",
           "risk": "Ce signal concerne tous les camps et certains animaux.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "FL06",
@@ -4734,7 +4734,7 @@
           "ecology": "Plante des digues accumulant le sel dans ses feuilles pâles.",
           "interaction": "Indique la limite habituelle de la marée et une anomalie de pompe.",
           "risk": "La carte ne doit pas en faire un marqueur exact sans observation.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "FL07",
@@ -4770,7 +4770,7 @@
           "ecology": "Frondes sombres autour des sources chaudes.",
           "interaction": "Leur inclinaison signale un flux de vapeur imminent.",
           "risk": "Résiste à la chaleur ambiante, pas au contact direct de lave.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "FL11",
@@ -4779,7 +4779,7 @@
           "ecology": "Tapis isolant colonisant les roches refroidies.",
           "interaction": "Amortit le bruit mais masque parfois une croûte fragile.",
           "risk": "Sonder avant d’engager un châssis lourd.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "FL12",
@@ -4788,7 +4788,7 @@
           "ecology": "Plante de fissure stockant des composés irritants.",
           "interaction": "Rupture sous le pied crée un nuage qui brouille vision et respiration.",
           "risk": "Le nuage suit le vent; aucun poison magique traversant tout blindage.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "FL13",
@@ -4797,7 +4797,7 @@
           "ecology": "Arbre bas aux branches souples dans les vallées tièdes.",
           "interaction": "Indique un sol moins gelé et protège les petites équipes du vent.",
           "risk": "N’est pas un appui fiable pour une machine lourde.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "FL14",
@@ -4806,7 +4806,7 @@
           "ecology": "Tapis luminescent sous la glace fine.",
           "interaction": "Rend visibles des fissures et cavités en lumière basse.",
           "risk": "Son éclat varie avec température; le scanner reste nécessaire.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "FL15",
@@ -4815,7 +4815,7 @@
           "ecology": "Colonies pâles à croissance lente près des refuges.",
           "interaction": "Sert de repère de niveau ancien pour les observateurs.",
           "risk": "Préserver les colonies permet de dater un changement climatique.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "FL16",
@@ -4824,7 +4824,7 @@
           "ecology": "Organismes en lamelles cultivés autour des archives.",
           "interaction": "Filtrent le son et rendent une approche lente presque silencieuse.",
           "risk": "Les lamelles brisées sont un dommage culturel et écologique.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "FL17",
@@ -4833,7 +4833,7 @@
           "ecology": "Tiges réfractantes dans les ravins humides.",
           "interaction": "Déforment les observations optiques sans déplacer les cibles réelles.",
           "risk": "Conserver un retour de capteur fiable pour éviter des tirs injustifiables.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "FL18",
@@ -4842,7 +4842,7 @@
           "ecology": "Réseau symbiotique consolidant les pistes résonantes.",
           "interaction": "Son état détermine certains trajets des skiffs.",
           "risk": "La réparation demande des habitants compétents, pas une simple trousse mécanique.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "FL19",
@@ -4851,7 +4851,7 @@
           "ecology": "Céréale haute adaptée aux jours longs.",
           "interaction": "Cache de petites unités; flammes et chenilles peuvent détruire la récolte.",
           "risk": "Une perte de champ affecte les stocks comptés dans le secteur.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "FL20",
@@ -4860,7 +4860,7 @@
           "ecology": "Plante des canaux employée comme filtre et fourrage.",
           "interaction": "Signale les changements de débit et offre un matériau de réparation locale.",
           "risk": "Récolte limitée et repousse lente cohérente avec les saisons.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "FL21",
@@ -4869,7 +4869,7 @@
           "ecology": "Arbre cultivé dont les racines stabilisent les digues.",
           "interaction": "Les grandes racines délimitent des voies sûres hors champs.",
           "risk": "Leur destruction augmente le risque de rupture après la mission.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "FL22",
@@ -4878,7 +4878,7 @@
           "ecology": "Plante urbaine entretenue sur les murs chauds.",
           "interaction": "Relie visuellement les lieux habités; les feuilles brûlées révèlent un tir récent.",
           "risk": "Pas de camouflage absolu pour une machine de dix mètres.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "FL23",
@@ -4887,7 +4887,7 @@
           "ecology": "Grand arbre planté dans les quartiers anciens.",
           "interaction": "Fait écran aux observateurs et marque les places de rassemblement.",
           "risk": "Ses racines imposent des limitations de charge aux dalles voisines.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "FL24",
@@ -4896,7 +4896,7 @@
           "ecology": "Végétation aquatique des réseaux communautaires.",
           "interaction": "Sa couleur permet aux habitants de repérer une purge chimique.",
           "risk": "Un indicateur de contamination exige confirmation pour devenir preuve.",
-          "status": "Conçu"
+          "status": "Prototype"
         }
       ]
     },
@@ -10213,6 +10213,22 @@
           "expected": "Personne ne tire par erreur faute d’avoir compris que le combat est fini.",
           "priority": "P1",
           "status": "À produire"
+        },
+        {
+          "id": "QA293",
+          "area": "Lecture des bêtes",
+          "scenario": "Faire jouer la reconstitution 20 à cinq personnes sans l’indice.",
+          "expected": "Quatre comprennent que les rats annoncent l’eau avant qu’elle arrive.",
+          "priority": "P1",
+          "status": "À produire"
+        },
+        {
+          "id": "QA294",
+          "area": "Retenue",
+          "scenario": "Observer dix joueurs sur les reconstitutions 15 à 21.",
+          "expected": "La plupart cessent de tirer sur les animaux après le premier terrain, sans consigne.",
+          "priority": "P2",
+          "status": "À produire"
         }
       ]
     },
@@ -11755,6 +11771,33 @@
           "implemented": "Trois phases sans barre de vie : canons, appuis, relais. La coque ne compte pas. À la fin, huit personnes sortent et le bilan les compte.",
           "limits": "Durée et difficulté non réglées par une personne.",
           "path": "src/vehicle-simulation.mjs",
+          "status": "Prototype"
+        },
+        {
+          "id": "PX159",
+          "link": "FU01–FU06 ; FU10–FU24 ; SY19 ; SY39",
+          "name": "Vingt et un animaux",
+          "implemented": "Chaque espèce a un habitat, une perception bornée (bruit, chaleur, pas), une réaction et un retour au calme. Les petites bêtes évitent l’ombre d’un pied. Aucune ne poursuit le marcheur hors de sa zone, aucune n’est un ennemi à abattre.",
+          "limits": "Présents dans les reconstitutions 15 à 21, pas encore dans les missions.",
+          "path": "src/biotope.mjs ; src/biotope-simulation.mjs",
+          "status": "Prototype"
+        },
+        {
+          "id": "PX160",
+          "link": "FL01–FL06 ; FL10–FL24 ; SY20",
+          "name": "Vingt et une plantes",
+          "implemented": "Écran, support, signe avant un danger, croûte fragile ou réserve de polluants. Une plante brisée ne repousse pas pendant la sortie et rend ce qu’elle tenait.",
+          "limits": "Le vent est constant dans la simulation et ne suit pas la météo affichée.",
+          "path": "src/biotope-simulation.mjs ; src/biotope-renderer.mjs",
+          "status": "Prototype"
+        },
+        {
+          "id": "PX161",
+          "link": "SY39",
+          "name": "Relevé à l’arrêt",
+          "implemented": "Immobile et sans tirer, le marcheur relève l’espèce la plus proche. Certains relevés servent : les rats font évacuer le canal, les lucioles mènent à un abri.",
+          "limits": "Les relevés restent dans le bilan ; ils n’entrent pas au dossier de campagne.",
+          "path": "src/biotope-simulation.mjs ; src/exercise-ui.mjs",
           "status": "Prototype"
         }
       ]

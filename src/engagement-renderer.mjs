@@ -20,7 +20,7 @@ function rubble(c, x, y, w) { for (let i = 0; i < 9; i++) { const k = Math.sin(i
 const LOOKS = {
   feed: ['mi18-batteries-1', 0, 54], bridge: ['pl07-6', 170, 0], roof: ['foundry-sites/cranes/idle', 320, 0], circuit: ['relay/consoles/post-working', 0, 58, 'relay/consoles/post-idle'], barge: ['nacre/veille-aval/waiting', 230, 0],
   parley: ['vesper/machinery/radio-available', 0, 56, 'vesper/machinery/radio-contacted'], stock: ['transport/cargo/sealed', 112, 0], home: ['vesper/housing/active', 150, 0], granary: ['pl07-5', 0, 140],
-  marker: ['route/terminals/marker-local', 0, 66], pump: ['mi26-1', 0, 66, 'mi26-2'], bracelets: ['route/terminals/terminal-working', 0, 58, 'route/terminals/terminal-idle'], archive: ['mi30-1', 0, 78, 'mi30-3'], lever: ['mi28-1', 0, 54, 'mi28-3'],
+  marker: ['route/terminals/marker-local', 0, 66], pump: ['mi26-1', 0, 66, 'mi26-2'], leak: ['nacre-sites/hydraulics/control-normal', 0, 66], cooler: ['foundry-sites/thermal/deck-hot', 150, 0, 'foundry-sites/thermal/deck-cooled'], conduit: ['foundry-sites/valves/warning', 0, 86, 'foundry-sites/valves/closed'], valve: ['chemical/valves/normal', 0, 76, 'chemical/valves/operated'], generator: ['relay/consoles/post-working', 0, 58, 'relay/consoles/post-idle'], den: ['pl05-5', 190, 0], bracelets: ['route/terminals/terminal-working', 0, 58, 'route/terminals/terminal-idle'], archive: ['mi30-1', 0, 78, 'mi30-3'], lever: ['mi28-1', 0, 54, 'mi28-3'],
 };
 const RUBBLE = 'vesper-scenery/props/slate-rubble';
 const DRAWN = {
@@ -48,7 +48,7 @@ export function drawEngagementSites(view, s, t) {
   const c = view.ctx, g = s.engagement;
   for (const e of s.enemies) if (e.perch && view.visible(e.x, 260)) support(c, e, groundUnder(s, e.x) - e.perch, groundUnder(s, e.x));
   for (const site of g.sites) {
-    if (!view.visible(site.x, 260)) continue; const y = groundUnder(s, site.x);
+    if (!view.visible(site.x, 260) || site.hidden) continue; const y = groundUnder(s, site.x);
     if (site.destroyed) { rubble(c, site.x, y, site.w); continue; }
     if (DRAWN[site.kind]) { DRAWN[site.kind](c, site, y); continue; }
     const [name, width, height, worked] = LOOKS[site.kind], spent = site.done || site.kind === 'archive' && site.docs < 4;
@@ -98,6 +98,13 @@ export function drawEngagementRigs(view, s, t) {
   }
 }
 /** Ground signs of a vehicle: a corridor before a pass, a trembling circle before the drill, the water under the barge. */
+/** Water let into the ground: stone lips, depth, a moving surface. */
+export function drawBasin(c, s, zone, at, still, tint = null) {
+  const [a, b] = zone, y = groundUnder(s, at), g = c.createLinearGradient(0, y - 6, 0, y + 74); g.addColorStop(0, '#4b727a'); g.addColorStop(.25, '#274750'); g.addColorStop(1, '#0b1c22'); c.fillStyle = '#1b2629'; c.fillRect(a - 12, y - 12, b - a + 24, 90); c.fillStyle = g; c.fillRect(a, y - 6, b - a, 84);
+  for (const x of [a, b]) { c.fillStyle = '#59645f'; c.fillRect(x - 14, y - 14, 28, 92); c.fillStyle = '#8b9489'; c.fillRect(x - 17, y - 17, 34, 7); }
+  for (let row = 0; row < 4; row++) { c.strokeStyle = `rgba(196,218,214,${.5 - row * .11})`; c.lineWidth = 2 - row * .3; c.beginPath(); for (let x = a + 16; x <= b - 16; x += 10) { const w = y - 5 + row * 14 + (still ? 0 : Math.sin(x * .045 + row * 2 + s.elapsed * (1.5 - row * .2)) * 2.4); if ((x + row * 37) % 90 < 20) c.moveTo(x, w); else c.lineTo(x, w); } c.stroke(); }
+  if (tint) { c.fillStyle = tint; c.fillRect(a, y - 6, b - a, 84); }
+}
 export function drawVehicleGround(view, s) {
   const c = view.ctx, still = view.combatReducedMotion;
   for (const e of s.enemies) {
@@ -105,9 +112,7 @@ export function drawVehicleGround(view, s) {
     if (e.lane) { c.save(); for (let x = e.lane[0] - e.lane[1]; x <= e.lane[0] + e.lane[1]; x += 44) { const y = groundUnder(s, x); c.globalAlpha = .35 + .5 * (e.telegraph || .6); c.fillStyle = INK.red; c.beginPath(); c.moveTo(x - 12, y - 8); c.lineTo(x + e.facing * 12, y - 3); c.lineTo(x - 12, y + 2); c.closePath(); c.fill(); } c.restore(); }
     if (e.type === 'VE11' && ['under', 'rise'].includes(e.mode)) { const y = groundUnder(s, e.x), k = e.mode === 'rise' ? e.telegraph : 0; for (let i = 0; i < 7; i++) { const x = e.x + (i - 3) * 17, up = 5 + (still ? 3 : Math.abs(Math.sin(s.elapsed * 9 + i * 2)) * (6 + k * 16)); c.fillStyle = i % 2 ? '#7c6450' : '#4e4138'; c.beginPath(); c.moveTo(x - 11, y + 2); c.lineTo(x, y - up); c.lineTo(x + 11, y + 2); c.closePath(); c.fill(); } if (k) { c.save(); c.strokeStyle = INK.red; c.lineWidth = 3; c.setLineDash([12, 7]); c.beginPath(); c.ellipse(e.x, y - 3, 100, 14, 0, 0, 7); c.stroke(); c.restore(); } }
     if (e.type === 'VE08' && e.zone) { // A cut in the bank: stone lips, dark water, a moving surface.
-      const [a, b] = e.zone, y = groundUnder(s, e.spawnX), g = c.createLinearGradient(0, y - 6, 0, y + 74); g.addColorStop(0, '#4b727a'); g.addColorStop(.25, '#274750'); g.addColorStop(1, '#0b1c22'); c.fillStyle = '#1b2629'; c.fillRect(a - 12, y - 12, b - a + 24, 90); c.fillStyle = g; c.fillRect(a, y - 6, b - a, 84);
-      for (const x of [a, b]) { c.fillStyle = '#59645f'; c.fillRect(x - 14, y - 14, 28, 92); c.fillStyle = '#8b9489'; c.fillRect(x - 17, y - 17, 34, 7); }
-      for (let row = 0; row < 4; row++) { c.strokeStyle = `rgba(196,218,214,${.5 - row * .11})`; c.lineWidth = 2 - row * .3; c.beginPath(); for (let x = a + 16; x <= b - 16; x += 10) { const w = y - 5 + row * 14 + (still ? 0 : Math.sin(x * .045 + row * 2 + s.elapsed * (1.5 - row * .2)) * 2.4); if ((x + row * 37) % 90 < 20) c.moveTo(x, w); else c.lineTo(x, w); } c.stroke(); }
+      drawBasin(c, s, e.zone, e.spawnX, still);
     }
   }
 }
@@ -147,7 +152,7 @@ const STATE = { surrendered: 'RENDU', calm: 'APAISÉ', immobilised: 'IMMOBILISÉ
 export function drawEngagementLabels(view, s) {
   const c = view.ctx, g = s.engagement;
   for (const rig of g.rigs) if (!rig.destroyed && !rig.over && rig.mode !== 'away' && !(rig.type === 'VE18' && rig.safe) && view.visible(rig.x, 120)) { const y = rig.y - rig.h / 2 - 26, text = rig.safe ? 'À L’ABRI' : rig.blocked ? 'VOIE BARRÉE' : RIG_STATE[rig.mode] || ''; label(c, `${rig.name.toUpperCase()}${text ? ` · ${text}` : ''}`, rig.x, y, INK.blue); c.fillStyle = '#10191bd0'; c.fillRect(rig.x - 46, y + 5, 92, 6); c.fillStyle = INK.blue; c.fillRect(rig.x - 45, y + 6, 90 * rig.hp / rig.maxHp, 4); if (rig.mode === 'stalled') { c.fillStyle = INK.amber; c.fillRect(rig.x - 45, y + 13, 90 * Math.min(1, rig.clock / 6), 3); } }
-  for (const site of g.sites) if (site.label && !site.destroyed && view.visible(site.x, 60)) { const top = groundUnder(s, site.x) - Math.max(site.h, LOOKS[site.kind]?.[2] || 0) - 14; label(c, site.kind === 'archive' ? `${site.label} · ${site.docs} / 6` : site.label, site.x, top, site.done ? '#a6c3aa' : INK.amber); if (site.hp < site.maxHp) { c.fillStyle = INK.dark; c.fillRect(site.x - 26, top + 4, 52, 4); c.fillStyle = INK.amber; c.fillRect(site.x - 26, top + 4, 52 * site.hp / site.maxHp, 4); } }
+  for (const site of g.sites) if (site.label && !site.destroyed && !site.hidden && view.visible(site.x, 60)) { const top = groundUnder(s, site.x) - Math.max(site.h, LOOKS[site.kind]?.[2] || 0) - 14; label(c, site.kind === 'archive' ? `${site.label} · ${site.docs} / 6` : site.label, site.x, top, site.done ? '#a6c3aa' : INK.amber); if (site.hp < site.maxHp) { c.fillStyle = INK.dark; c.fillRect(site.x - 26, top + 4, 52, 4); c.fillStyle = INK.amber; c.fillRect(site.x - 26, top + 4, 52 * site.hp / site.maxHp, 4); } }
   for (const e of s.enemies) { const def = UNITS[e.type]; if (!def || e.dead || e.cloak || !unitPresent(s, e) || !view.visible(e.x, 40) || ['climb', 'plant', 'grip'].includes(e.mode)) continue; const far = Math.abs(e.x - s.player.x) > 760 && !STATE[e.mode]; if (far) continue; label(c, STATE[e.mode] || def.name.toUpperCase(), e.x, e.y - e.h / 2 - (e.kind === 'infantry' && e.w < 40 ? 44 : 40), STATE[e.mode] ? '#a6c3aa' : INK.pale); }
 }
 /** What is being done to the walker right now, in words, with the time or the share left. */

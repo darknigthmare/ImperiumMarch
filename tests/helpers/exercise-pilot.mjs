@@ -32,6 +32,12 @@ export function pilotExercise(s, options = {}) {
     const giant = alive.find(e => e.type === 'VE16' && e.stage === 1 && e.phase === 'attack'); if (giant) { input.brace = true; input.move = 0; }
     if (g.people.some(person => person.role === 'crew' && person.alive && !person.safe)) input.move = 0;
     const ring = g.zones.find(zone => Math.abs(zone.x - p.x) < zone.r + 60); if (ring && !g.effects.haul) input.move = p.x < ring.x ? -1 : 1;
+    if (g.nature && !target) { // Stops near what it has not written down, lets the herds and the crab go, never stands long on ice.
+      const n = g.nature, ice = n.hazards.find(item => item.kind === 'ice' && p.x > item.zone[0] - 40 && p.x < item.zone[1] + 40), here = n.creatures.filter(a => a.alive && a.mode !== 'gone' && Math.abs(a.x - p.x) < 400);
+      const wait = here.some(a => ['FU02', 'FU05', 'FU14'].includes(a.type) && !['done'].includes(a.mode) && a.x > p.x - 150) || here.some(a => !n.notes[a.type]) && !(ice && n.stillFor > 2.2);
+      if (ice && n.stillFor > 2.2) note.go = s.elapsed + .8; const steam = n.hazards.some(item => item.kind === 'steam' && Math.abs(item.x - p.x) < 260 && Math.abs(item.x - p.x) > 90 && item.x > p.x && item.state !== 'idle');
+      if ((wait || steam || g.people.some(person => person.alive && !person.safe && person.state === 'walking' && person.x > p.x - 60 && person.x < p.x + 340)) && !(note.go > s.elapsed)) input.move = 0; if (n.creatures.some(a => a.mode === 'rise' && Math.abs(a.x - p.x) < 150)) input.move = 1;
+    }
     if (alive.some(e => ['grip', 'climb', 'plant'].includes(e.mode)) && !note.hold) input.move = 1;
     if (target?.type === 'EN09') input.move = 1;
     input.vent = p.overheated || p.heat > 82;

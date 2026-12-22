@@ -5,6 +5,7 @@
 import { ADVERSARIES } from './adversaries.mjs';
 import { VEHICLES } from './vehicles.mjs';
 import { vehicleRules, makeParts } from './vehicle-simulation.mjs';
+import { createNature, updateNature, natureFootfall, natureGoal, natureReport, loudNoise, livingTargets, livingScreens, hitCreature } from './biotope-simulation.mjs';
 
 const sign = (value, fallback = 1) => value > 0 ? 1 : value < 0 ? -1 : fallback;
 const near = (a, b, r) => Math.abs(a - b) < r;
@@ -24,6 +25,7 @@ export function createEngagement(s, api) {
     rigs: [], devices: [], zones: [], clouds: [], casualties: [], alerts: {}, job: null, count: 0, noiseAt: -99, noiseX: 0, evacuated: 0, executed: 0,
     effects: { marked: -1, angle: -1, dazzled: -1, locked: -1, localUntil: -1, link: 0, track: 0, jam: false, tether: null, boarder: null, haul: null },
   };
+  s.engagement.nature = rule.nature ? createNature(s, rule.nature, api) : null;
   s.engagement.rigs = (rule.rigs || []).map((rig, i) => VEHICLE.createRig(s, rig, i, api));
 }
 /** Fields that only the training grounds give to a unit. */
@@ -47,7 +49,7 @@ export function sightBlocked(s, ax, ay, bx, by) {
   const g = s.engagement; if (!g) return false;
   const crosses = (x, y, w, h) => { const t0 = (x - w / 2 - ax) / (bx - ax || 1e-6), t1 = (x + w / 2 - ax) / (bx - ax || 1e-6), a = Math.max(0, Math.min(t0, t1)), b = Math.min(1, Math.max(t0, t1));
     if (a >= b) return false; const ya = ay + (by - ay) * a, yb = ay + (by - ay) * b; return Math.min(ya, yb) < y + h / 2 && Math.max(ya, yb) > y - h / 2; };
-  return g.sites.some(site => OPAQUE.includes(site.kind) && !site.destroyed && crosses(site.x, site.y, site.w, site.h)) || g.clouds.some(cloud => crosses(cloud.x, cloud.y, cloud.w, cloud.h));
+  return g.sites.some(site => OPAQUE.includes(site.kind) && !site.destroyed && crosses(site.x, site.y, site.w, site.h)) || livingScreens(s).some(a => !near(a.x, ax, 200) && !near(a.x, bx, 200) && crosses(a.x, a.y, a.w, a.h)) || g.clouds.some(cloud => crosses(cloud.x, cloud.y, cloud.w, cloud.h));
 }
 const seen = (s, e) => !sightBlocked(s, e.x, e.y - e.h * .3, s.player.x, s.player.y);
 const roofed = s => s.engagement.sites.some(site => site.kind === 'roof' && !site.destroyed && near(site.x, s.player.x, site.w / 2 + 30));
@@ -55,7 +57,7 @@ const roofed = s => s.engagement.sites.some(site => site.kind === 'roof' && !sit
 function device(s, kind, x, more, api) { const g = s.engagement, item = { id: `engin-${++g.count}`, kind, x, y: api.ground(s, x) - 8, w: 26, h: 18, hp: 12, r: 90, damage: 40, fuse: null, site: null, ...more }; g.devices.push(item); return item; }
 /** One blast for everything that stands there, whoever set it. */
 function boom(s, x, y, r, damage, api) {
-  const g = s.engagement, p = s.player, share = (tx, ty, w) => { const d = Math.hypot(tx - x, ty - y); return d < r + w / 2 ? Math.max(.25, 1 - d / (r + w / 2)) : 0; };
+  loudNoise(s, x); const g = s.engagement, p = s.player, share = (tx, ty, w) => { const d = Math.hypot(tx - x, ty - y); return d < r + w / 2 ? Math.max(.25, 1 - d / (r + w / 2)) : 0; };
   api.particles(s, x, y, 'blast', 18); api.particles(s, x, y, 'smoke', 8); api.emit(s, 'explosion', '', x, y);
   s.cameraShake = Math.max(s.cameraShake, .4 * Math.max(0, 1 - Math.abs(x - p.x) / 1100));
   const foot = p.feet.reduce((a, b) => Math.abs(a.x - x) < Math.abs(b.x - x) ? a : b), hit = Math.max(share(foot.x, foot.y, 20), share(p.x, p.y + p.height / 2, p.width));
@@ -63,6 +65,7 @@ function boom(s, x, y, r, damage, api) {
   for (const e of s.enemies) if (!e.dead && unitPresent(s, e) && share(e.x, e.y, e.w)) api.hitEnemy(s, e, damage * share(e.x, e.y, e.w), true);
   for (const site of g.sites) if (share(site.x, site.y, site.w)) hitSite(s, site, damage * share(site.x, site.y, site.w), api);
   for (const rig of g.rigs) if (!rig.destroyed && !rig.safe && share(rig.x, rig.y, rig.w * .6)) VEHICLE.hitRig(s, rig, damage * share(rig.x, rig.y, rig.w * .6), api);
+  for (const a of livingTargets(s, true)) if (share(a.x, a.y, a.w)) hitCreature(s, a, damage * share(a.x, a.y, a.w), api, false);
   for (const person of g.people) if (exposed(person) && share(person.x, person.y, 18)) api.hitPerson(s, person, damage * share(person.x, person.y, 18));
 }
 const exposed = person => person.alive && !person.safe && !['aboard', 'loaded', 'lifted', 'gone'].includes(person.state);
@@ -89,7 +92,7 @@ export function hitDevice(s, item, damage, api) {
   if (item.kind === 'speaker') api.emit(s, 'radio', 'Le haut-parleur se tait. Plus personne n’appelle.');
   if (item.kind === 'barrier') { free(s, person => person.role === 'load' && person.state === 'waiting'); api.emit(s, 'radio', 'La barrière est ouverte. Ils sortent de la file.'); }
 }
-export const shotNoise = (s, x) => { s.engagement.noiseAt = s.elapsed; s.engagement.noiseX = x; };
+export const shotNoise = (s, x) => { s.engagement.noiseAt = s.elapsed; s.engagement.noiseX = x; loudNoise(s, x); };
 
 /** Asked before any damage. Hitting someone who has given up is recorded, and it is not a kill. */
 export function struckUnit(s, e, damage, api) {
@@ -122,7 +125,7 @@ function openSorter(s, api) { free(s, person => person.role === 'sort' && person
 export const outOfFire = (s, e) => Boolean(s.engagement) && (e.mode === 'surrendered' || e.mode === 'calm' && e.type !== 'EN34' || e.mode === 'confiscated');
 /** A bearer's plate, on the side he faces. */
 export const shieldsOf = s => s.engagement ? s.enemies.filter(e => e.type === 'EN09' && !e.dead && !OVER.has(e.mode)).map(e => ({ x: e.x + e.facing * 21, y: e.y - 2, w: 12, h: 58, bearer: e })) : [];
-export const solidSites = s => s.engagement.sites.filter(site => !site.destroyed && !['roof', 'bridge', 'track', 'pad'].includes(site.kind));
+export const solidSites = s => s.engagement.sites.filter(site => !site.destroyed && !site.hidden && !['roof', 'bridge', 'track', 'pad', 'den'].includes(site.kind));
 export function strideFactor(s) { return s.engagement?.effects.tether ? .45 : s.engagement?.effects.haul ? .6 : 1; }
 export const gunLocked = s => Boolean(s.engagement) && s.engagement.effects.locked > s.elapsed;
 export const aimSpread = s => s.engagement && s.engagement.effects.dazzled > s.elapsed ? .16 : 0;
@@ -141,8 +144,8 @@ export function engagementFootfall(s, foot, api) {
   for (const item of [...g.devices]) if (near(item.x, foot.x, item.kind === 'charge' ? 34 : 22) && item.kind !== 'grenade') { g.devices = g.devices.filter(other => other !== item); if (item.kind === 'charge') boom(s, item.x, item.y, item.r, item.damage, api); else { g.devices.push(item); hitDevice(s, item, 99, api); } }
   for (const e of s.enemies) if (e.type === 'EN16' && !e.dead && near(e.x, foot.x, 42)) { e.dead = true; s.stats.kills++; boom(s, e.x, e.y, 84, e.damage, api); }
   for (const e of s.enemies) if (e.type === 'VE09' && !e.dead && near(e.x, foot.x, 24)) api.hitEnemy(s, e, 99, true);
-  VEHICLE.rigFootfall(s, foot, api);
-  for (const person of g.people) if (exposed(person) && ['leave', 'flee', 'bail', 'crew'].includes(person.role) && near(person.x, foot.x, 24)) api.hitPerson(s, person, 90);
+  VEHICLE.rigFootfall(s, foot, api); natureFootfall(s, foot, api);
+  for (const person of g.people) if (exposed(person) && ['leave', 'flee', 'bail', 'crew', 'keeper', 'warned', 'shelter'].includes(person.role) && near(person.x, foot.x, 24)) api.hitPerson(s, person, 90);
   for (const site of g.sites) if (!site.destroyed && ['wall', 'feed', 'track', 'debris'].includes(site.kind) && near(site.x, foot.x, site.w / 2 + 10)) hitSite(s, site, site.kind === 'track' ? 120 / s.player.feet.length : 60, api);
 }
 
@@ -399,6 +402,8 @@ export const ADVERSARY_BRAINS = Object.freeze(Object.keys(BRAINS));
 const VEHICLE = vehicleRules({ walk, aim, rest, shoot, leave, surrender, device, boom, living, exposed, siteOf });
 Object.assign(BRAINS, VEHICLE.BRAINS);
 export const hitRig = VEHICLE.hitRig;
+export const targetLife = (s, blast) => livingTargets(s, blast);
+export const hitLife = (s, a, damage, api, byWalker) => hitCreature(s, a, damage, api, byWalker);
 export const breakPart = VEHICLE.breakPart;
 export const VEHICLE_BRAINS = Object.freeze(Object.keys(VEHICLE.BRAINS));
 export const targetRigs = s => s.engagement.rigs.filter(rig => !rig.destroyed && !rig.safe && !['left', 'away'].includes(rig.mode));
@@ -432,7 +437,7 @@ export function updateEngagement(s, dt, api) {
   for (const zone of [...g.zones]) if (s.elapsed >= zone.at) { boom(s, zone.x + (zone.shots > 1 ? (zone.shots - 2) * 60 : 0), api.ground(s, zone.x) - 12, zone.r, zone.damage, api); if (--zone.shots > 0) zone.at = s.elapsed + .22; else g.zones = g.zones.filter(item => item !== zone); }
   for (const item of [...g.devices]) if (item.fuse && s.elapsed >= item.fuse) { g.devices = g.devices.filter(other => other !== item); boom(s, item.x, item.y, item.r, item.damage, api); }
   g.clouds = g.clouds.filter(cloud => cloud.until > s.elapsed);
-  VEHICLE.updateRigs(s, dt, api); VEHICLE.updateHaul(s, dt, api);
+  updateNature(s, dt, api); VEHICLE.updateRigs(s, dt, api); VEHICLE.updateHaul(s, dt, api);
   fx.jam = s.enemies.some(e => e.type === 'EN14' && !e.dead && Math.abs(e.x - p.x) < e.range);
   if (!(fx.linked > s.elapsed - .1)) fx.link = Math.max(0, fx.link - dt / 5);
   if (fx.tether) {
@@ -452,7 +457,7 @@ export function updateEngagement(s, dt, api) {
     else { job.progress = Math.min(1, job.progress + dt / job.time); if (job.progress >= 1) { g.job = null; complete(s, at, job.kind, api); } }
   }
 }
-const COMPLETED = { parley: 'Guetteur : « Vous n’avez pas tiré. Alors je n’ai rien vu. »', marker: 'La borne répond, plus bas. Vous pouvez passer.', pump: 'Milicien : « Elle tourne. Alors passez. »', circuit: 'Circuit isolé. Il peut lever la main, il ne tient plus rien.', bracelets: 'Les bracelets sont muets.', lever: 'Aiguillage bloqué.' };
+const COMPLETED = { parley: 'Guetteur : « Vous n’avez pas tiré. Alors je n’ai rien vu. »', marker: 'La borne répond, plus bas. Vous pouvez passer.', pump: 'Milicien : « Elle tourne. Alors passez. »', circuit: 'Circuit isolé. Il peut lever la main, il ne tient plus rien.', bracelets: 'Les bracelets sont muets.', lever: 'Aiguillage bloqué.', valve: 'Vanne fermée. L’eau va s’éclaircir.', conduit: 'Conduite fermée. Il redescend.', cooler: 'Le bac se remplit. Elles descendent vers le froid.', leak: 'Courant coupé. L’eau s’éteint.', generator: 'Générateur arrêté. Quelqu’un viendra demander pourquoi.' };
 function complete(s, at, kind, api) {
   if (kind === 'unit') { at.mode = 'confiscated'; free(s, person => person.role === 'read'); for (const person of s.engagement.people) if (person.state === 'revoked' && person.alive) { person.state = 'walking'; person.goalX = person.x - 620; } api.emit(s, 'objective', 'Registre saisi. Les numéros n’appellent plus personne.'); return; }
   at.done = s.elapsed; api.emit(s, 'objective', COMPLETED[at.kind]);
@@ -460,7 +465,7 @@ function complete(s, at, kind, api) {
 function workNearby(s) {
   const g = s.engagement, p = s.player, clerk = s.enemies.find(e => e.type === 'EN37' && !unitOver(s, e) && near(e.x, p.x, 170));
   if (clerk) return { kind: 'unit', id: clerk.id, time: 2.5, reach: 190, prompt: 'Prendre le registre' };
-  const site = g.sites.filter(item => item.work && !item.done && !item.destroyed && near(item.x, p.x, LIMITS.work)).sort((a, b) => Math.abs(a.x - p.x) - Math.abs(b.x - p.x))[0];
+  const site = g.sites.filter(item => item.work && !item.done && !item.destroyed && !item.hidden && near(item.x, p.x, LIMITS.work)).sort((a, b) => Math.abs(a.x - p.x) - Math.abs(b.x - p.x))[0];
   if (!site || site.kind === 'parley' && (g.alerts.signal !== undefined || s.stats.shots > 0)) return null;
   return { kind: 'site', id: site.id, time: site.work, reach: LIMITS.work + 20, prompt: site.prompt };
 }
@@ -481,6 +486,7 @@ export function interactEngagement(s, api) {
 
 export function engagementObjectives(s) {
   const goals = s.mission.engagement.goals.map(goal => {
+    if (goal.life || goal.notes) return natureGoal(s, goal);
     const site = goal.site && siteOf(s, goal.site), units = s.enemies.filter(e => goal.units.includes(e.type)), lost = site?.destroyed;
     const rig = goal.rig && s.engagement.rigs.find(item => item.type === goal.rig); if (rig) { const wrecked = rig.destroyed || rig.over, done = wrecked || rig.safe; return { id: goal.id, label: wrecked ? `${goal.label} : perdu` : goal.label, current: done ? 1 : 0, target: 1, complete: done, lost: Boolean(wrecked) }; }
     if (goal.role) { const crew = s.engagement.people.filter(person => person.role === goal.role), out = crew.length > 0 && crew.every(person => !person.alive || person.safe), dead = crew.filter(person => !person.alive).length; return { id: goal.id, label: dead ? `${goal.label} : ${dead} mort${dead > 1 ? 's' : ''}` : goal.label, current: out ? 1 : 0, target: 1, complete: out, lost: dead > 0 }; }
@@ -496,11 +502,12 @@ const ENDINGS = { surrendered: 'rendu', left: 'parti', calm: 'apaisé', immobili
 export function engagementReport(s) {
   const g = s.engagement, units = s.enemies.filter(e => unitPresent(s, e) || hidden(e) || e.dead || e.mode === 'left').map(e => ({ type: e.type, name: unitName(e), end: e.dead ? 'neutralisé' : ENDINGS[e.mode] || 'laissé derrière' }));
   return { units, down: units.filter(u => u.end === 'neutralisé').length, spared: units.filter(u => ['rendu', 'parti', 'apaisé', 'immobilisé', 'désarmé'].includes(u.end)).length, people: g.people.length,
-    lost: g.people.filter(person => !person.alive || person.state === 'gone').length, sites: g.sites.filter(site => site.destroyed && !['wall', 'feed', 'lever', 'debris', 'rock'].includes(site.kind)).map(site => site.label || site.id), evacuated: g.evacuated, executed: g.executed, docs: g.sites.find(site => site.docs !== undefined)?.docs ?? null,
+    lost: g.people.filter(person => !person.alive || person.state === 'gone').length, sites: g.sites.filter(site => site.destroyed && !['wall', 'feed', 'lever', 'debris', 'rock', 'leak', 'generator', 'valve', 'cooler', 'conduit'].includes(site.kind)).map(site => site.label || site.id), nature: natureReport(s), evacuated: g.evacuated, executed: g.executed, docs: g.sites.find(site => site.docs !== undefined)?.docs ?? null,
     rigs: g.rigs.map(rig => ({ type: rig.type, name: rig.name, end: rig.destroyed ? 'perdu' : rig.safe ? 'arrivé' : 'laissé derrière', load: rig.load && rig.safe ? rig.load : 0, of: rig.load, unit: rig.unit })), sowing: s.enemies.some(e => e.type === 'VE13') ? g.alerts.harvest === undefined : null };
 }
 export function engagementOutcome(s) {
-  const r = engagementReport(s), bits = [`${r.down} adversaire${r.down > 1 ? 's' : ''} neutralisé${r.down > 1 ? 's' : ''}, ${r.spared} qui ${r.spared > 1 ? 'ont' : 'a'} cessé sans mourir.`];
+  const r = engagementReport(s), bits = r.nature && !r.units.length ? [] : [`${r.down} adversaire${r.down > 1 ? 's' : ''} neutralisé${r.down > 1 ? 's' : ''}, ${r.spared} qui ${r.spared > 1 ? 'ont' : 'a'} cessé sans mourir.`];
+  if (r.nature) { bits.unshift(`${r.nature.seen} espèce${r.nature.seen > 1 ? 's' : ''} relevée${r.nature.seen > 1 ? 's' : ''} sur ${r.nature.species}.`); if (r.nature.harmed) bits.push(`${r.nature.harmed} ${r.nature.harmed > 1 ? 'bêtes perdues' : 'bête perdue'}.`); }
   if (r.people) bits.push(r.lost ? `${r.lost} personne${r.lost > 1 ? 's' : ''} perdue${r.lost > 1 ? 's' : ''} sur ${r.people}.` : `Les ${r.people} personnes sont vivantes.`);
   for (const rig of r.rigs) bits.push(`${rig.name} : ${rig.end}.`); if (r.sowing === false) bits.push('Le Sillon ne sèmera pas cette saison.');
   if (r.sites.length) bits.push(`Perdu : ${r.sites.join(', ').toLowerCase()}.`); if (r.executed) bits.push(`${r.executed} homme${r.executed > 1 ? 's' : ''} touché${r.executed > 1 ? 's' : ''} après reddition.`); if (r.docs !== null) bits.push(`${r.docs} dossier${r.docs > 1 ? 's' : ''} sur 6 à lire.`);

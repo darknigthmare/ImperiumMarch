@@ -396,6 +396,14 @@ Le jeu s’appelle **ORDRE DE CENDRE**. Signature : **Chaque pas laisse une trac
 - Un véhicule ami vit dans `s.engagement.rigs`. Sa coque, son chargement et son équipage restent trois faits : perdre l'une ne supprime pas les autres.
 - VE01 et VE07 n'ont pas de boucle peinte ; ils utilisent leur image fixe.
 
+## Faune et flore — 0.31
+
+- `docs/BIOTOPE_V031.md` décrit la tranche. `src/biotope.mjs` est le catalogue, `src/biotope-simulation.mjs` les règles (`ROUTINES`, une entrée par animal), `src/biotope-renderer.mjs` le dessin (il n'écrit rien).
+- Les êtres vivants sont dans `s.engagement.nature.creatures`, jamais dans `s.enemies`. Une espèce a un habitat, une perception bornée, un signe, une réaction et un retour au calme ; aucune ne suit le marcheur jusqu'au bout de la carte.
+- Aucun objectif ne demande de tuer. Une perte ferme un objectif comme perdu et ne bloque pas la sortie.
+- Tout champ d'une espèce doit être un nombre fini : un `y` invalide échappe aux tests de distance et reçoit tous les souffles.
+- Thyr garde sa faune propre dans MI09 (FU07–FU09, FL07–FL09).
+
 ## Outils de développement IA
 
 Ce dépôt peut utiliser [Spec Kit](https://github.com/github/spec-kit),

@@ -6,7 +6,7 @@ import { sightFactor, smoked, unitHeld, platesOf, hitPlate, addCloud, hookEnemy,
 import { ADVERSARIES } from './adversaries.mjs';
 import { VEHICLES } from './vehicles.mjs';
 import { partOnLine } from './vehicle-simulation.mjs';
-import { createEngagement, dressUnit, unitPresent, sightBlocked, engagementPeople, hitSite, hitDevice, shotNoise, struckUnit, unitDown, outOfFire, shieldsOf, solidSites, strideFactor, gunLocked, aimSpread, enemyShotLanded, engagementFootfall, updateAdversary, updateEngagement, engagementInteraction, interactEngagement, engagementObjectives, engagementOutcome, hitRig, breakPart, targetRigs, screensOf } from './engagement-simulation.mjs';
+import { targetLife, hitLife, createEngagement, dressUnit, unitPresent, sightBlocked, engagementPeople, hitSite, hitDevice, shotNoise, struckUnit, unitDown, outOfFire, shieldsOf, solidSites, strideFactor, gunLocked, aimSpread, enemyShotLanded, engagementFootfall, updateAdversary, updateEngagement, engagementInteraction, interactEngagement, engagementObjectives, engagementOutcome, hitRig, breakPart, targetRigs, screensOf } from './engagement-simulation.mjs';
 import { createChemicalMission, chemicalSurface, chemicalSolids, refreshChemicalFacts, chemicalInteraction,
   interactChemicalMission, chooseChemicalMission, chemicalFootfall, hitChemicalPart, updateChemicalMission,
   chemicalObjectives } from './chemical-simulation.mjs';
@@ -34,7 +34,7 @@ const sortieRuntime = { terrainAt, emit, finish, damagePlayer };
 const chemicalRuntime = { terrainAt, emit };
 const voiceRuntime = { terrainAt, emit };
 const armsRuntime = { random, emit, particles, ground: groundUnder, present: enemyPresent, rocket: s => fire(s, true), shoot: launch };
-const engagementRuntime = { random, emit, particles, ground: groundUnder, held: unitHeld, hitEnemy, hitPerson: hitCivilian, hurt: damagePlayer,
+const engagementRuntime = { random, emit, particles, ground: groundUnder, held: unitHeld, hitEnemy, hitPerson: hitCivilian, hurt: damagePlayer, hitSite: (s, site, damage) => hitSite(s, site, damage, engagementRuntime),
   shot: (s, shot) => s.projectiles.push({ id: `enemy-shot-${++s.entityId}`, prevX: shot.x, prevY: shot.y, team: 'enemy', type: 'bullet', radius: 2, trail: [], ...shot }) };
 /** Ground units the microphone places outside the picture. */
 export const listenGround = s => heardUnits(s, enemyPresent);
@@ -1491,10 +1491,10 @@ function explosion(s, shot, direct = null) {
       shot.damage * (shot.team === 'enemy' ? s.difficulty.damage : 1) * .55 * Math.max(.25, 1 - d / (radius + part.w / 2)));
   }
   if (s.engagement) {
-    for (const part of [...solidSites(s), ...engagementPeople(s), ...s.engagement.devices, ...targetRigs(s)]) {
+    for (const part of [...solidSites(s), ...engagementPeople(s), ...s.engagement.devices, ...targetRigs(s), ...targetLife(s, true)]) {
       const d = dist(shot.x, shot.y, part.x, part.y), damage = shot.damage * .5 * Math.max(.25, 1 - d / (radius + part.w / 2));
       if (part === direct || d >= radius + part.w / 2) continue;
-      if (part.friend) hitRig(s, part, damage, engagementRuntime, shot.team === 'player'); else if (part.alive !== undefined) hitCivilian(s, part, damage); else if (part.kind && part.r) hitDevice(s, part, damage, engagementRuntime); else hitSite(s, part, damage, engagementRuntime);
+      if (part.life) hitLife(s, part, damage, engagementRuntime, shot.team === 'player'); else if (part.friend) hitRig(s, part, damage, engagementRuntime, shot.team === 'player'); else if (part.alive !== undefined) hitCivilian(s, part, damage); else if (part.kind && part.r) hitDevice(s, part, damage, engagementRuntime); else hitSite(s, part, damage, engagementRuntime);
     }
   }
   if (shot.team === 'player') {
@@ -1576,6 +1576,7 @@ function updateProjectiles(s, dt) {
     if (s.channel) for (const part of [...s.channel.winches.filter(w => !w.released), ...s.channel.barges, s.channel.boat, s.channel.fuel]) {
       if (!part.destroyed && !part.arrived && !part.collected) test(part, 'channel');
     }
+    if (s.engagement) for (const a of targetLife(s)) test(a, 'life');
     if (s.engagement) for (const site of solidSites(s)) if (['wall', 'rock'].includes(site.kind) || shot.team === 'player') test(site, 'site');
     if (s.engagement && shot.team === 'enemy') { for (const rig of targetRigs(s)) test(rig, 'rig'); for (const screen of screensOf(s)) if (!shot.gravity) test(screen, 'shield'); }
     for (const plate of platesOf(s)) test(plate, 'plate');
@@ -1598,6 +1599,7 @@ function updateProjectiles(s, dt) {
       if (hit.kind === 'relay') { hitRelay(s, hit.entity, shot.damage); s.stats.hits++; }
       if (hit.kind === 'civilian') hitCivilian(s, hit.entity, shot.damage);
       if (hit.kind === 'device') hitDevice(s, hit.entity, shot.damage, engagementRuntime);
+      if (hit.kind === 'life') hitLife(s, hit.entity, shot.damage, engagementRuntime, shot.team === 'player');
       if (hit.kind === 'site') hitSite(s, hit.entity, shot.damage, engagementRuntime);
       if (hit.kind === 'rig') hitRig(s, hit.entity, shot.damage, engagementRuntime, shot.team === 'player');
       if (hit.kind === 'shield') particles(s, shot.x, shot.y, 'spark', 5);

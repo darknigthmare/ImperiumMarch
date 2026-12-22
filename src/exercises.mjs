@@ -113,5 +113,62 @@ export const EXERCISES = Object.freeze([
     units: [{ type: 'rifle', x: 1420 }, { type: 'rifle', x: 1520 }, { type: 'VE16', x: 2900 }],
     sites: [{ id: 'muret', kind: 'wall', x: 1900, w: 90, h: 70, hp: 320 }],
     goals: [{ id: 'cruiser', units: ['VE16'], label: 'Faire taire le croiseur' }, { id: 'crew', units: [], role: 'crew', label: 'Laisser sortir l’équipage' }] }, { supplyPositions: [1300, 2250], difficulty: 'UNE CHOSE À LA FOIS' }),
+  ground('15', 'Le bassin qui respire', 'PL01', 'Vesper', 'BASSIN FILTRANT', 'Vie sauvage', '#e9ad67', ['#1c2a37', '#8e6b5e', '#dab38b'], {
+    difficulty: 'S’ARRÊTER POUR VOIR', description: 'Un bassin de décantation que plus personne n’entretient, sauf ce qui y vit. Un homme attend dans les roseaux.',
+    briefing: '« Tu veux savoir si l’eau est bonne ? Regarde qui la boit. » — Rada Moll',
+    hint: 'À l’arrêt et sans tirer, vous relevez une espèce proche. Laissez passer les courantiers. Ne piétinez pas le même endroit.' }, {
+    units: [{ type: 'rifle', x: 2500 }], sites: [{ id: 'maison', kind: 'home', x: 1330, w: 120, h: 78, hp: 260, label: 'HABITÉ' }],
+    nature: { life: [{ type: 'FL01', x: 560, n: 3, gap: 150 }, { type: 'FU01', x: 960, n: 6, gap: 22, to: 1290 }, { type: 'FU02', x: 1700, n: 4, gap: 74, to: 380 }, { type: 'FL02', x: 2210, n: 3, gap: 88 }, { type: 'FL03', x: 2860, n: 3, gap: 170 }, { type: 'FU03', x: 3180 }] },
+    goals: [{ id: 'cross', life: 'FU02', label: 'Laisser traverser les courantiers' }, { id: 'notes', notes: true, label: 'Relever les espèces' }] }),
+  ground('16', 'Ce que l’eau attire', 'PL02', 'Nacre', 'CHENAL AUX RUBANS', 'Vie sauvage', '#82c9c8', ['#132b38', '#406a72', '#b2c5b9'], {
+    difficulty: 'LIRE L’EAU', description: 'Un câble fuit dans le chenal. Les anguilles suivent le courant, la brume suit les raies, et une porte refuse de bouger.',
+    briefing: '« Ma mère disait : si ça brille, retire ton pied. » — Mara',
+    hint: 'La fuite est au milieu du chenal : coupez-la. Devant le crabe, reculez et attendez. La mangrove tient la passerelle.' }, {
+    units: [], sites: [{ id: 'fuite', kind: 'leak', x: 1760, w: 40, h: 56, hp: 120, work: 3, prompt: 'Couper le courant', label: 'FUITE' }, { id: 'passerelle', kind: 'bridge', x: 2760, w: 150, h: 70, hp: 300, label: 'PASSERELLE' }],
+    people: [{ x: 2640, to: 2960, n: 4, when: 2250, role: 'leave' }],
+    nature: { hazards: [{ kind: 'fog', home: 860, x: 860, drift: 160 }, { kind: 'water', zone: [1400, 2100] }],
+      life: [{ type: 'FU04', x: 760, n: 3, gap: 110 }, { type: 'FL06', x: 1130, n: 3, gap: 84, link: 'fuite' }, { type: 'FL05', x: 1500, n: 4, gap: 150 }, { type: 'FU06', x: 1860, n: 2, gap: 90, zone: [1430, 2070], link: 'fuite' }, { type: 'FL04', x: 2560, link: 'passerelle' }, { type: 'FU05', x: 3420, to: 3580 }] },
+    goals: [{ id: 'leak', life: 'FU06', site: 'fuite', label: 'Couper le courant dans l’eau' }, { id: 'crab', life: 'FU05', label: 'Laisser le crabe déplacer sa porte' }, { id: 'notes', notes: true, label: 'Relever les espèces' }] }),
+  ground('17', 'Chaud, froid', 'PL04', 'Kharon', 'CONDUITES BASSES', 'Vie sauvage', '#d08a5c', ['#2a2227', '#6d4238', '#c07a4d'], {
+    difficulty: 'SUIVRE LA CHALEUR', description: 'Les conduites percées ont fait un pays. Ce qui y vit cherche la chaleur, et vous en portez.',
+    briefing: '« Le voilier part, je m’arrête. Dix ans que je fais ça. » — Aline Serrat',
+    hint: 'La fougère se couche et le voilier s’écarte avant chaque jet. Le bac froid attire les mantes. La vanne au bout fait redescendre le ver.' }, {
+    units: [], sites: [{ id: 'bac', kind: 'cooler', x: 2330, w: 130, h: 26, hp: 200, work: 3, prompt: 'Ouvrir le bac de refroidissement', label: 'BAC FROID' }, { id: 'conduite', kind: 'conduit', x: 3500, w: 60, h: 60, hp: 240, work: 3, prompt: 'Fermer la conduite', label: 'CONDUITE' }],
+    nature: { hazards: [{ kind: 'steam', x: 1160, period: 8.5 }, { kind: 'steam', x: 3300, period: 9, offset: 3, site: 'conduite' }],
+      life: [{ type: 'FL10', x: 820, n: 3, gap: 120 }, { type: 'FU12', x: 1160, n: 2, gap: 60 }, { type: 'FL11', x: 1580, n: 2, gap: 190 }, { type: 'FU10', x: 2060, n: 2, gap: 80, link: 'bac' }, { type: 'FL12', x: 2620, n: 3, gap: 120 }, { type: 'FU11', x: 3200, zone: [2950, 3700], link: 'conduite' }] },
+    goals: [{ id: 'mantis', life: 'FU10', label: 'Attirer les mantes vers le froid' }, { id: 'worm', life: 'FU11', site: 'conduite', label: 'Fermer la conduite que suit le ver' }, { id: 'notes', notes: true, label: 'Relever les espèces' }] }),
+  ground('18', 'Sous la glace fine', 'PL05', 'Sereis', 'LAC DE DÉGEL', 'Vie sauvage', '#b6cdd6', ['#2b3b4a', '#6f8794', '#b9c8cc'], {
+    difficulty: 'NE PAS PESER', description: 'Un troupeau passe, la glace est mince, et cinq personnes cherchent un creux où tenir la nuit.',
+    briefing: '« Les lucioles, c’est de l’air. L’air, c’est un toit. » — Tess Ardan',
+    hint: 'N’ouvrez pas le feu près du troupeau. Sur la glace, ne restez pas immobile plus de trois secondes. Relevez les lucioles : les autres suivront.' }, {
+    units: [], sites: [{ id: 'creux', kind: 'den', x: 3190, w: 170, h: 96, hp: 0, label: 'CREUX TIÈDE' }],
+    people: [{ x: 3480, to: 3170, n: 5, role: 'shelter' }],
+    nature: { hazards: [{ kind: 'ice', zone: [2040, 2800] }],
+      life: [{ type: 'FL15', x: 560, n: 3, gap: 120 }, { type: 'FL13', x: 960, n: 2, gap: 260 }, { type: 'FU14', x: 1580, n: 4, gap: 108, to: 420 }, { type: 'FL14', x: 2120, n: 4, gap: 180 }, { type: 'FU13', x: 2400, zone: [2040, 2800] }, { type: 'FU15', x: 3190, n: 7, up: 80 }] },
+    goals: [{ id: 'herd', life: 'FU14', label: 'Laisser passer le troupeau' }, { id: 'shelter', units: [], role: 'shelter', label: 'Trouver un abri aux cinq personnes' }, { id: 'notes', notes: true, label: 'Relever les espèces' }] }),
+  ground('19', 'Le jardin écoute', 'PL06', 'Ilex', 'JARDIN DE SILICE', 'Vie sauvage', '#c9a7d8', ['#2c2438', '#7a6488', '#cdb4c6'], {
+    difficulty: 'PASSER SANS BRISER', description: 'Un jardin cultivé pour avaler le bruit. Des fusils de l’autre côté, une piste au milieu, un prédateur au-dessus.',
+    briefing: '« Six ans pour une lamelle. Vous, vous avez deux secondes. » — Tava',
+    hint: 'Marchez par poussées : des pas espacés ne réveillent pas les résonneuses. Après un tir, passez sous l’arche ou attendez quatre secondes.' }, {
+    units: [{ type: 'rifle', x: 1640 }, { type: 'drone', x: 3520 }, { type: 'rifle', x: 3740 }], sites: [{ id: 'piste', kind: 'track', x: 3010, w: 60, h: 14, hp: 60, label: 'PISTE' }, { id: 'arche', kind: 'roof', x: 3330, w: 260, h: 250, hp: 900, label: 'COUVERT' }],
+    nature: { life: [{ type: 'FU16', x: 680, n: 3, gap: 190 }, { type: 'FL17', x: 1250, n: 3, gap: 90 }, { type: 'FU17', x: 1960, n: 3, gap: 130 }, { type: 'FL16', x: 2380, n: 5, gap: 104 }, { type: 'FL18', x: 2920, link: 'piste' }, { type: 'FU18', x: 3400 }] },
+    goals: [{ id: 'garden', life: 'FL16', keep: 3, label: 'Garder trois massifs du jardin' }, { id: 'notes', notes: true, label: 'Relever les espèces' }] }),
+  ground('20', 'Avant l’eau', 'PL07', 'Méridien', 'CANAL DE LA DERNIÈRE HERSE', 'Vie sauvage', '#d9b86a', ['#3b3a35', '#8a7c5c', '#d5bd84'], {
+    difficulty: 'CROIRE LES BÊTES', description: 'Une nuée quitte le silo, un broute-canal avance, des rats sortent d’un tuyau. Chacun annonce quelque chose.',
+    briefing: '« Quand les rats montent, on monte. On discute après. » — Ilan',
+    hint: 'Le blé nourrit des gens : longez-le. Ne tirez pas près du broute-canal. Après les rats, vous avez dix secondes pour prévenir ceux du canal.' }, {
+    units: [{ type: 'VE13', x: 1900 }], sites: [{ id: 'silo', kind: 'granary', x: 1360, w: 120, h: 130, hp: 320, label: 'SILO' }],
+    people: [{ x: 2330, n: 1, role: 'keeper' }, { x: 3310, to: 3510, n: 4, role: 'warned' }],
+    nature: { hazards: [{ kind: 'water', zone: [2440, 3480] }, { kind: 'surge', zone: [2960, 3480], tree: 3620, when: 2960 }],
+      life: [{ type: 'FL19', x: 560, n: 5, gap: 104 }, { type: 'FU20', x: 1300, n: 9, gap: 14, up: 148 }, { type: 'FU19', x: 2440, to: 2860 }, { type: 'FL20', x: 2560, n: 4, gap: 230 }, { type: 'FU21', x: 3180, n: 5, gap: 24, to: 3720 }, { type: 'FL21', x: 3620 }] },
+    goals: [{ id: 'canal', life: 'FU19', label: 'Laisser nettoyer le canal' }, { id: 'warn', units: [], role: 'warned', label: 'Prévenir ceux du canal' }, { id: 'notes', notes: true, label: 'Relever les espèces' }] }),
+  ground('21', 'Les bêtes de la ville', 'PL08', 'Orthe', 'QUARTIER DES CITERNES', 'Vie urbaine', '#c9b59a', ['#2d2f38', '#6c6470', '#b7a794'], {
+    difficulty: 'ÉCOUTER LES MURS', description: 'Du lierre brûlé, des corneilles qui se lèvent, une martre en plein jour. La ville sait avant le registre.',
+    briefing: '« Ils ont des capteurs partout. Nous, on a des corneilles. » — Sera Vey, journal de bord',
+    hint: 'Les corneilles partent avant le tir de la terrasse. La martre montre le mur qui chauffe. Fermez la purge avant que la citerne se taise.' }, {
+    units: [{ type: 'EN34', x: 2480, perch: 150 }], sites: [{ id: 'maison-1', kind: 'home', x: 640, w: 120, h: 78, hp: 260, label: 'HABITÉ' }, { id: 'maison-2', kind: 'home', x: 1040, w: 120, h: 78, hp: 260, label: 'HABITÉ' }, { id: 'groupe', kind: 'generator', x: 1190, w: 44, h: 56, hp: 140, work: 3, prompt: 'Arrêter le générateur caché', label: 'GÉNÉRATEUR', hidden: true }, { id: 'alimentation', kind: 'feed', x: 2330, w: 44, h: 54, hp: 110, label: 'ALIMENTATION' }, { id: 'vanne', kind: 'valve', x: 3640, w: 50, h: 60, hp: 200, work: 3, prompt: 'Fermer la purge', label: 'PURGE' }],
+    nature: { hazards: [{ kind: 'water', zone: [2960, 3560], tank: true }, { kind: 'purge', when: 2560, site: 'vanne', time: 40 }],
+      life: [{ type: 'FL22', x: 640, n: 2, gap: 400 }, { type: 'FU23', x: 1100, to: 560, link: 'groupe' }, { type: 'FL23', x: 1660 }, { type: 'FU22', x: 2380, n: 5, gap: 34, up: 196 }, { type: 'FL24', x: 3040, n: 4, gap: 140 }, { type: 'FU24', x: 3120, n: 5, gap: 80, zone: [3000, 3520] }] },
+    goals: [{ id: 'heat', life: 'FU23', site: 'groupe', label: 'Trouver ce qui chauffe le mur' }, { id: 'purge', life: 'FU24', site: 'vanne', label: 'Fermer la purge de la citerne' }, { id: 'notes', notes: true, label: 'Relever les espèces' }] }),
 ]);
 export const EXERCISE_IDS = EXERCISES.map(item => item.id);

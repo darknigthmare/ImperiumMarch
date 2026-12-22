@@ -5,7 +5,7 @@ LOTS = {'PL05': ['FU14', 'FU15', 'EN31', 'EN38', 'EN39'], 'PL06': ['FU16', 'FU17
 # Adversaries of each training ground, taken from its unit list so that none is forgotten.
 import re
 for block in re.split(r"\n  ground\(", open(os.path.join(ROOT, 'src/exercises.mjs')).read())[1:]:
-    LOTS['EX' + block[1:3]] = sorted(set(re.findall(r"type: '((?:EN|VE)\d\d)'", block)))
+    LOTS['EX' + block[1:3]] = sorted(set(re.findall(r"type: '((?:EN|VE|FU|FL)\d\d)'", block)))
 records = {r['id']: r for r in json.load(open(os.path.join(ROOT, P + 'manifest.json')))['records']}
 WALKER = 'assets/production/marches-catalogue/'  # Walk loops of whole chassis: the first twelve cells are the forward gait.
 WALKERS = {'CTPL04': ['WK12']}

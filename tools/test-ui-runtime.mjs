@@ -208,6 +208,11 @@ await check('a vehicle ground lists what to protect and reports its load', async
   await h.data('view', 'operations'); await h.data('mission', 'EX14'); await h.click('deploy'); await h.click('launch'); h.frames(60); assert.equal(h.snapshot().game.enemies.at(-1).parts.length, 5);
 });
 
+await check('an observation ground names its species and reports what was written down', async () => {
+  const h = harness(); await h.data('view', 'operations'); await h.data('mission', 'EX18'); assert.match(h.ids.get('exercise-cards').innerHTML, /6 ESPÈCES/); assert.match(h.ids.get('exercise-sheet').innerHTML, /Bœuf de givre/);
+  await h.click('deploy'); await h.click('launch'); h.frames(240); assert.ok(h.snapshot().game.engagement.nature.creatures.length > 15); assert.equal(h.snapshot().game.enemies.length, 0);
+});
+
 await check('decision, debrief, pipe repair and replay leave one official dossier', async () => {
   const values = new Map([[CAMPAIGN_SAVE_KEY, serializeCampaign(nearDecisionDossier())]]), h = harness(values);
   await h.click('campaign-resume'); h.frames(2); assert.equal(h.ids.get('decision-dialog').open, true);
