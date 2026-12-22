@@ -12,6 +12,9 @@ import { foundrySummary } from './foundry-renderer.mjs';
 import { workshopSummary } from './workshop-renderer.mjs';
 import { SORTIE_IDS } from './sorties/index.mjs';
 import { nameOf } from './sorties/kit.mjs';
+import { factsOf, renderFacts } from './facts.mjs';
+import { missionDate, missionTransit } from './calendar.mjs';
+import { SHIP_SEATS, seatsUsed } from './sorties/ledger.mjs';
 import { sortieRules, sortieSummary } from './sorties/engine.mjs';
 import { paintedSpriteStatus } from './painted-sprites.mjs';
 import { paintedCombatStatus } from './painted-combat.mjs';
@@ -431,6 +434,12 @@ function renderCampaignUI() {
   }
   renderCampaignStatus();
 }
+/** What is really aboard, seat by seat. The save already refuses a hold that the reports do not explain. */
+function renderManifest() {
+  const { cargo } = campaign.ship, used = seatsUsed(cargo), kinds = { evidence: 'caisse', person: 'personne', stretcher: 'brancard' };
+  $('ship-manifest').hidden = !campaign.completed.MI16;
+  $('ship-manifest').innerHTML = `<p class="eyebrow">LA VEILLEUSE / CARNET DE PLACES</p><p>${used} places prises sur ${SHIP_SEATS}. ${cargo.length ? 'Une place prise ne se libère pas en relisant une mission.' : 'La cale est vide.'}</p>${cargo.length ? `<ul>${cargo.map(entry => `<li>${escapeHTML(entry.name)} <span>${kinds[entry.kind]} · ${entry.slots}</span></li>`).join('')}</ul>` : ''}`;
+}
 function renderWorkshop() {
   const w = selectedWalker();
   // A chassis newer than the loaded dossier has no workshop record until its first deployment.
@@ -504,7 +513,9 @@ function renderWorkshop() {
   }
   const sorties = SORTIE_IDS.filter(id => campaign.completed[id]);
   $('workshop-sorties').hidden = !sorties.length;
-  $('workshop-sorties').textContent = sorties.map(id => sortieRules(id).ui.hangar(campaign.completed[id])).join(' ');
+  // The last report only: the log of facts keeps the earlier ones.
+  if (sorties.length) $('workshop-sorties').textContent = sortieRules(sorties.at(-1)).ui.hangar(campaign.completed[sorties.at(-1)]);
+  renderManifest();
   if (campaign.completed.MI11) {
     const r = campaign.completed.MI11;
     $('workshop-voice').textContent = `Vallée des résonances : ${r.nestsIntact} sites de ponte intacts, ${r.nestsLost} perdus. ${r.te01Acquired ? 'TE01 est conservé au dossier.' : 'TE01 n’a pas été constitué.'} ${r.lethAlive ? 'Leth reste sur Thyr.' : 'Leth est perdu.'} ${r.witnessAvailable ? 'La poursuite de l’interprétation demeure possible.' : 'Aucune coopération future n’est acquise.'} Les pièces d’atelier ne restaurent ni les nids ni les sources perdues.`;
@@ -762,7 +773,9 @@ function renderArchive() {
   if (archive === 'doctrine') {
     $('archive-content').innerHTML = `<div class="doctrine-layout"><div><blockquote>« Une frontière n’est pacifiée que lorsque nos convois peuvent la traverser. »</blockquote><p>Vous êtes la lieutenante <strong>Sera Vey</strong>, pilote de marcheur au service de l’Empire d’Orthe. On vous a appris à voir une carte, un objectif et un ordre. Depuis le cockpit, les fenêtres des maisons paraissent minuscules.</p><p>Sur Vesper, votre première affectation consiste à escorter des filtres jusqu’au poste des mineurs. <strong>Tess Ardan</strong> veille sur vos appuis. <strong>Sami Pell</strong> conduit le camion. Le Major Holt attend un couloir dégagé et une livraison signée. Depuis le siège du pilote, il vous faudra aussi regarder ce qui se trouve entre les bornes de l’ordre.</p></div><div><p class="eyebrow">EXTRAIT DU MANUEL DE PILOTAGE</p><p>Préservez vos appuis. Ancrez le châssis avant un tir prolongé. Un canon surchauffé ne vaut plus rien ; une articulation détruite vous condamne à rester là.</p><p>Identifiez ce qui se trouve sous vos pieds. Les repères civils sont cyan. Une silhouette petite n’est pas une cible.</p><div class="dossier-stamp">DOSSIER PERSONNEL : SERA VEY<br>AFFECTATION : VIIe CORPS EXPÉDITIONNAIRE<br>ACCÈS : FRONTIÈRE EXTÉRIEURE</div></div></div>`;
   } else if (archive === 'worlds') {
-    $('archive-content').innerHTML = `<div class="lore-grid">${worlds.map(([id, name, biome, text]) => `<article class="lore-card"><p class="eyebrow">PL${id} / ${biome.toUpperCase()}</p><h3>${name}</h3><p>${text}</p></article>`).join('')}</div><p class="muted" style="margin-top:20px">Quatre théâtres sont accessibles dans ce prototype : Vesper, Nacre, Thyr et Kharon. Les autres mondes appartiennent à la campagne en conception.</p>`;
+    $('archive-content').innerHTML = `<div class="lore-grid">${worlds.map(([id, name, biome, text]) => `<article class="lore-card"><p class="eyebrow">PL${id} / ${biome.toUpperCase()}</p><h3>${name}</h3><p>${text}</p></article>`).join('')}</div><p class="muted" style="margin-top:20px">Les huit mondes de la Ligne. Aucun vaisseau ne quitte le bassin.</p>`;
+  } else if (archive === 'facts') {
+    $('archive-content').innerHTML = `<p class="muted">Ce que le bord a lu, copié, entendu ou perdu, dans l’ordre des rapports classés. Une source détruite reste une perte.</p>${renderFacts(campaign)}`;
   } else if (archive === 'factions') {
     $('archive-content').innerHTML = `<div class="lore-grid">${[...factions].sort((a, b) => a[0].localeCompare(b[0])).map(([id, name, text]) => `<article class="lore-card"><p class="eyebrow">${id}</p><h3>${name}</h3><p>${text}</p></article>`).join('')}</div><p class="muted" style="margin-top:20px">Ces notices situent les forces de la campagne. Leurs doctrines, unités et relations complètes restent à déployer dans les missions suivantes.</p>`;
   } else {
@@ -819,8 +832,9 @@ for (const key of ['difficulty', 'assist', 'shake', 'motion', 'contrast', 'volum
 
 function showBriefing() {
   const m = pendingMode === 'campaign' ? CAMPAIGN_MISSIONS.find(m => m.id === pendingCampaignId) : pendingMode === 'contract' ? CONTRACTS.find(m => m.id === pendingCampaignId) : selectedMission(), w = PLAYABLE_WALKERS.find(item => item.id === m.walkerId) || selectedWalker();
+  const transit = pendingMode === 'campaign' ? missionTransit(m.id, CAMPAIGN_MISSIONS) : 0;
   streamPlanet(m.planetId, { contract: Boolean(m.contract) }); // Reading the briefing covers most of the loading time.
-  $('briefing-planet').textContent = `${pendingMode === 'contract' ? 'CONTRAT' : pendingMode === 'campaign' ? 'MISSION' : 'SIMULATION'} ${m.number} / ${m.planet.toUpperCase()} / ${m.biome}`;
+  $('briefing-planet').textContent = `${pendingMode === 'contract' ? 'CONTRAT' : pendingMode === 'campaign' ? 'MISSION' : 'SIMULATION'} ${m.number} / ${m.planet.toUpperCase()} / ${m.biome}${pendingMode === 'campaign' ? ` / ${missionDate(m.id)}${transit ? ` · ${transit} jours de Ligne` : ''}` : ''}`;
   $('briefing-title').textContent = m.name; $('briefing-quote').textContent = m.briefing;
   $('briefing-description').textContent = m.description; $('briefing-tip').textContent = pendingMode === 'contract' && pendingReplay ? `${controlsText(m.hint)} Contrat déjà rempli : votre premier résultat reste au dossier.` : pendingMode === 'campaign' && pendingReplay ? `${controlsText(m.hint)} Relecture : votre dossier, vos ressources et vos choix conservés restent ceux de la première réussite.` : pendingMode === 'campaign' && campaign.checkpoint ? `${controlsText(m.hint)} Ce départ recommence la mission. Fermez ce briefing et choisissez « Reprendre » pour utiliser la dernière liaison.` : controlsText(m.hint);
   if (pendingMode === 'campaign' && m.id === 'MI02') {
@@ -922,7 +936,9 @@ function enterMission(nextGame) {
 $('launch').addEventListener('click', startMission);
 function pauseMission() {
   if (!inGame || !game || game.status !== 'playing' || game.decision.active || paused) return;
-  paused = true; audio.setPaused(true); clearInput(); captureCampaign(); $('pause-dialog').showModal();
+  paused = true; audio.setPaused(true); clearInput(); captureCampaign();
+  const facts = factsOf(campaign); $('pause-facts').open = false; $('pause-facts-count').textContent = `${facts.length} ${facts.length > 1 ? 'entrées' : 'entrée'}`; $('pause-facts-list').innerHTML = renderFacts(campaign);
+  $('pause-dialog').showModal();
 }
 function resumeMission() {
   if (!game || game.status !== 'playing' || !hasPageFocus()) return;

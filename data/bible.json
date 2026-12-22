@@ -3,7 +3,7 @@
     "title": "ORDRE DE CENDRE",
     "tagline": "Chaque pas laisse une trace.",
     "codename": "ImperiumMarch",
-    "version": "0.26.0",
+    "version": "0.27.0",
     "date": "2026-12-22",
     "language": "fr-FR",
     "owner": "Darknigthmare",
@@ -17,7 +17,7 @@
     "balanceDisclaimer": "Dimensions, charges et valeurs de gameplay décrites ici sont des hypothèses à calibrer.",
     "qualityDisclaimer": "AAA est une ambition de qualité, pas une description du niveau de finition du prototype.",
     "sheetCount": 20,
-    "recordCount": 1221,
+    "recordCount": 1224,
     "release": {
       "playableCampaignMissions": [
         "MI01",
@@ -1761,7 +1761,7 @@
           "counterplay": "Aucun. La consultation ne modifie pas le dossier ; un fait non acquis n’apparaît pas, et une rumeur reste marquée comme rumeur.",
           "acceptance": "Chaque entrée du journal renvoie à un fait simulé ou à un document réellement lu. Une source perdue laisse une entrée de perte, jamais une reconstitution.",
           "priority": "P0",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "SY141",
@@ -11615,6 +11615,33 @@
           "implemented": "Treize châssis ajoutés : appuis simulés, chauffe, arme, planche peinte et déblocage par un rapport ou une épreuve.",
           "limits": "Aptitudes de tunnel et de secours absentes ; équilibrage non éprouvé par une personne.",
           "path": "src/chassis.mjs ; src/chassis-layout.mjs ; assets/painted/chassis",
+          "status": "Prototype"
+        },
+        {
+          "id": "PX147",
+          "link": "SY140",
+          "name": "Journal des faits",
+          "implemented": "Lecture des 32 rapports et des contrats : lieu, date EC, état, source ; consultable aux Archives et en pause, sans rien sauvegarder.",
+          "limits": "Les faits d’une sortie en cours attendent son rapport ; aucun dialogue ne cite encore le journal.",
+          "path": "src/facts.mjs ; tests/facts.test.mjs",
+          "status": "Prototype"
+        },
+        {
+          "id": "PX148",
+          "link": "SY141 ; NA140",
+          "name": "Calendrier EC et anneau de la Ligne",
+          "implemented": "Une date fixe par mission, transits recalculés, dates impossibles refusées ; affichage dans l’ordre de mission.",
+          "limits": "Aucune règle de saison ne lit la date.",
+          "path": "src/calendar.mjs",
+          "status": "Prototype"
+        },
+        {
+          "id": "PX149",
+          "link": "SY142 ; NA161",
+          "name": "Carnet de places",
+          "implemented": "Le Hangar affiche la cale recalculée depuis MI16 : nom, nature et places de chaque entrée, sur seize.",
+          "limits": "Berceaux, réserve d’eau et cale de pièces non simulés.",
+          "path": "src/main.mjs ; src/sorties/ledger.mjs",
           "status": "Prototype"
         }
       ]

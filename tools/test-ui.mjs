@@ -26,7 +26,7 @@ const views = [...new Set([...html.matchAll(/\bdata-view=["']([^"']+)["']/g)].ma
 assert.deepEqual(views.sort(), ['archives', 'arena', 'campaign', 'contracts', 'hangar', 'operations', 'settings']);
 for (const view of views) assert.ok(idSet.has(`view-${view}`), `Missing view ${view}`);
 const archives = [...new Set([...html.matchAll(/\bdata-archive=["']([^"']+)["']/g)].map(m => m[1]))];
-assert.deepEqual(archives.sort(), ['doctrine', 'factions', 'records', 'worlds']);
+assert.deepEqual(archives.sort(), ['doctrine', 'factions', 'facts', 'records', 'worlds']);
 
 for (const id of ['deploy', 'launch', 'pause-button', 'unpause', 'resume', 'restart', 'to-menu', 'result-menu', 'replay', 'next-operation', 'confirm-rig', 'campaign-deploy', 'campaign-resume', 'campaign-repair', 'campaign-repair-pipe', 'campaign-export', 'campaign-import', 'campaign-new', 'campaign-confirm-new', 'campaign-confirm-import']) {
   assert.ok(idSet.has(id), `Missing lifecycle button ${id}`);

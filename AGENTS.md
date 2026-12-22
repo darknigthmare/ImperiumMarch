@@ -366,6 +366,13 @@ Le jeu s’appelle **ORDRE DE CENDRE**. Signature : **Chaque pas laisse une trac
 - CT21 : la simulation reste horizontale, l'image tourne d'un quart. `toScreen` et `fromScreen` sont inverses exacts ; toute lecture de pointeur, de lumière ou d'étiquette passe par eux.
 - Un pilote d'essai garde ses notes dans une `WeakMap` : un champ ajouté à la partie fait refuser le reçu.
 
+## Journal des faits, dates et carnet de places — 0.27
+
+- `docs/JOURNAL_V027.md` décrit la tranche. `src/facts.mjs` est une lecture des rapports classés : une ligne par fait possible, une condition qui ne lit que le rapport. Rien n'est sauvegardé ; `campaign.journal` reste vide et le dossier v16 ne change pas.
+- Une entrée ne dit que ce que le joueur a lu ou entendu dans la mission. Ne pas y ajouter un détail absent du jeu. Une source détruite donne une perte, jamais son contenu ; une rumeur garde son type.
+- Une nouvelle mission ajoute ses lignes dans `TABLE` ; `tests/helpers/facts-check.mjs` refuse un champ de rapport inconnu et une mission sans trace.
+- `src/calendar.mjs` porte le calendrier EC, l'anneau de la Ligne et la date de chaque mission. Une date impossible est refusée. Aucune règle de mission ne lit encore la date.
+
 ## Outils de développement IA
 
 Ce dépôt peut utiliser [Spec Kit](https://github.com/github/spec-kit),

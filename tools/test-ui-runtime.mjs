@@ -2302,7 +2302,7 @@ for (const missionId of SORTIE_IDS) {
     const working = s => Object.values(s.sortie.jobs).some(job => job.working && job.progress > .2 && job.progress < .5);
     const h = harness(new Map([[CAMPAIGN_SAVE_KEY, serializeCampaign(sortiePoint(missionId, 'defy', working))]]));
     await h.click('campaign-resume'); await h.key('Space'); h.frames(4); assert.match(h.ids.get('sortie-stage').textContent, /\d+ %/);
-    await h.click('pause-button'); const before = h.snapshot().game; h.frames(60); assert.deepEqual(h.snapshot().game, before);
+    await h.click('pause-button'); assert.match(h.ids.get('pause-facts-list').innerHTML, /PT01/); const before = h.snapshot().game; h.frames(60); assert.deepEqual(h.snapshot().game, before);
     const fresh = harness(h.values); await fresh.click('campaign-resume'); assert.deepEqual(fresh.snapshot().game, before); assert.equal(fresh.snapshot().campaignWarning, '');
   });
   for (const choice of ['obey', 'defy']) await check(`${missionId} ${choice} extracts, files one report and shows it in the hangar and archives`, async () => {
@@ -2316,7 +2316,8 @@ for (const missionId of SORTIE_IDS) {
     await h.click('result-menu'); assert.equal(h.ids.get('campaign-progress').textContent, `${number} / ${CAMPAIGN_MISSIONS.length} RAPPORTS CLASSÉS`);
     await h.data('view', 'archives'); await h.data('archive', 'records'); assert.ok(h.ids.get('archive-content').innerHTML.includes(`aria-label="${mission.name}"`));
     assert.doesNotMatch(h.ids.get('archive-content').innerHTML, /undefined|NaN|\[object/);
-    await h.data('view', 'hangar'); assert.equal(h.ids.get('workshop-sorties').hidden, false); assert.doesNotMatch(h.ids.get('workshop-sorties').textContent, /undefined|NaN/);
+    await h.data('archive', 'facts'); assert.ok(h.ids.get('archive-content').innerHTML.includes(`· ${missionId}</span>`)); assert.doesNotMatch(h.ids.get('archive-content').innerHTML, /undefined|NaN|\[object/);
+    await h.data('view', 'hangar'); assert.equal(h.ids.get('ship-manifest').hidden, Number(number) < 16); assert.equal(h.ids.get('workshop-sorties').hidden, false); assert.doesNotMatch(h.ids.get('workshop-sorties').textContent, /undefined|NaN/);
     const official = JSON.stringify(h.snapshot().campaign), fresh = harness(h.values); await fresh.data('chapter', missionId); await fresh.click('campaign-deploy'); await fresh.click('launch');
     assert.equal(fresh.snapshot().campaignReplay, true); fresh.frames(60); await fresh.click('pause-button'); assert.equal(JSON.stringify(fresh.snapshot().campaign), official);
   });

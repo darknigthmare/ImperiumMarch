@@ -205,3 +205,11 @@
 .contract-card.locked h3,.contract-card.locked p{color:#8b988f}
 .contract-card>button{margin:14px 20px 20px;min-height:42px}
 @media(max-width:760px){.menu-header nav{gap:14px;overflow-x:auto;scrollbar-width:none}.menu-header .nav-item{flex:0 0 auto}}
+
+.fact-log section{margin:26px 0}.fact-log h3{font:400 20px var(--display);margin:0 0 10px;color:var(--paper)}.fact-log h3 span{font:10px var(--mono);letter-spacing:.08em;color:#a9b5a8;margin-left:10px}
+.fact-log ul{list-style:none;margin:0;padding:0}.fact-log li{display:grid;grid-template-columns:104px minmax(0,1fr);gap:16px;padding:12px 0;border-top:1px solid #c9b48d2b}
+.fact-log li>b{font:10px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#c9b48d;padding-top:4px}.fact-log strong{font-weight:600}.fact-log p{margin:4px 0;color:#d6d0bf;line-height:1.5;max-width:68ch}.fact-log small{color:#a9b5a8;font-size:12px}
+.fact-log .fact-lost>b,.fact-log .fact-refused>b{color:#e09a7f}.fact-log .fact-rumour>b{color:#b7b2d6}.fact-log .fact-rumour p{font-style:italic}
+.pause-facts-list{max-height:min(44vh,420px);overflow-y:auto;text-align:left}.pause-facts-list .fact-log h3{font-size:16px}
+.ship-manifest{border-top:1px solid #c9b48d2b;margin-top:18px;padding-top:14px}.ship-manifest ul{list-style:none;margin:10px 0 0;padding:0;columns:2;column-gap:28px}.ship-manifest li{display:flex;justify-content:space-between;gap:12px;break-inside:avoid;padding:5px 0;color:#d6d0bf}.ship-manifest li span{font:11px var(--mono);color:#a9b5a8;white-space:nowrap}
+@media(max-width:640px){.fact-log li{grid-template-columns:1fr;gap:4px}.ship-manifest ul{columns:1}}

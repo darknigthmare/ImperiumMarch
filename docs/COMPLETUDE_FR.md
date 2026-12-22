@@ -32,7 +32,7 @@ La 0.16.1 satisfait la **conception narrative** de ce périmètre, pas sa produc
 | Interface, pause, manette de mission, remap clavier | **Prototype** ; menus manette et matériel réel non reçus | `npm run check:ui-runtime` |
 | 95 atlas peints / 700 cellules, 4 panoramas | **Prototype** avec repli vectoriel | manifestes et réceptions Canvas |
 | Bible : 1 157 fiches, 20 onglets de conception, 133 critères initiaux | **Conçu** et partiellement **Vérifié** selon les fiches | `data/bible.json` |
-| Critères QA de la tranche (`QA232–QA257`) | **À produire** : aucun exécuté | chronologie EC 61, journal `SY140`, cargaison `SY142`, résolution `SY143`, quatre fins |
+| Critères QA de la tranche (`QA232–QA257`) | **À produire** ; une partie est couverte par des tests automatiques depuis la 0.27 ([détail](JOURNAL_V027.md)) | chronologie EC 61, journal `SY140`, cargaison `SY142`, résolution `SY143`, quatre fins |
 | Export XLSX | **En retard** : non reconstruit depuis 0.15.11 | `docs/ORDRE_DE_CENDRE_Bible.xlsx` |
 | Chronique, canon, campagne, épreuves | **Conçu**, non implémenté | `CHRONIQUE_DES_MONDES.md`, `CANON_EMPIRE.md` |
 
@@ -52,9 +52,9 @@ La 0.16.1 satisfait la **conception narrative** de ce périmètre, pas sa produc
 | Véhicules | 18 | quelques-uns | conduite, amphibie, convois |
 | Faune / flore | 24 / 24 | décoratif | interactions écologiques, dangers, filtration |
 | Fins | 4 familles (`FI01`–`FI04`) | 4 (prototype) | réception humaine |
-| Codex | `SY140` | 0 | interface, déblocage par faits, texte localisé |
+| Codex | `SY140` | 1 (prototype) | réception humaine, dialogues qui citent le journal, texte localisé |
 | Calendrier et dates | `SY141` | 0 | affichage, saisons, effets de terrain |
-| Cargaison de bord | `SY142` | 0 | capacité, réconciliation, choix de MI16/MI17 |
+| Cargaison de bord | `SY142` | partiel : seize places, choix de MI16, carnet au Hangar | berceaux, réserve d’eau, cale de pièces |
 | Factions | 12 | 4 actives dans la campagne | les huit autres à mettre en scène |
 | Personnages | 34 | 8 avec présence réelle | 26 fiches à incarner |
 | Documents et voix | 170 entrées de narration | quelques textes de mission | dialogues, radio, documents lisibles en jeu |

@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { SORTIE_IDS } from '../src/simulation.mjs';
 import { shipLedger, seatsUsed, SHIP_SEATS } from '../src/sorties/ledger.mjs';
 import { serializeCampaign, beginCampaignMission } from '../src/campaign.mjs';
+import { checkFacts } from './helpers/facts-check.mjs';
 import { campaignBefore, playInCampaign } from './helpers/sortie-campaign.mjs';
 
 const clone = value => structuredClone(value);
@@ -19,6 +20,6 @@ for (const choice of ['obey', 'defy']) test(`the shared sorties chain from the h
       const bad = clone(result.campaign); edit(bad.completed[missionId]); bad.lastDebrief = clone(bad.completed[missionId]); assert.throws(() => serializeCampaign(bad), /Sauvegarde invalide/, missionId);
     }
     const replay = beginCampaignMission(result.campaign, { missionId, walkerId: 'WK01', seed: 3 }); assert.equal(replay.replay, true);
-    campaign = result.campaign;
+    checkFacts(result.campaign); campaign = result.campaign;
   }
 });

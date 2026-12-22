@@ -9,6 +9,7 @@ import { createCampaign, parseCampaign, serializeCampaign, beginContract, finish
 import { sortieRules } from '../src/sorties/engine.mjs';
 import { paintedNameKnown } from '../src/painted-cells.mjs';
 import { renderContracts } from '../src/contract-ui.mjs';
+import { checkFacts } from './helpers/facts-check.mjs';
 import { CONTRACT_PILOTS } from './helpers/contract-pilots.mjs';
 
 const attested = JSON.parse(readFileSync(new URL('../docs/validation/v024-historic-v15.json', import.meta.url), 'utf8'));
@@ -44,7 +45,7 @@ for (const id of CONTRACT_IDS) test(`${id} is finished by public commands with e
     const started = beginContract(dossier, { missionId: id, walkerId: 'WK09', difficulty: 'story', seed: 9 }); assert.equal(started.ok, true, started.message);
     CONTRACT_PILOTS[id](started.game, { choice });
     const filed = finishContract(started.campaign, started.game); assert.equal(filed.applied, true, filed.message);
-    const saved = parseCampaign(serializeCampaign(filed.campaign)); assert.equal(saved.contracts[id].choice, choice);
+    const saved = parseCampaign(serializeCampaign(filed.campaign)); assert.equal(saved.contracts[id].choice, choice); checkFacts(saved);
     assert.deepEqual(saved.completed, dossier.completed); assert.equal(saved.resources.parts, dossier.resources.parts + filed.receipt.partsGranted);
     const again = finishContract(saved, started.game); assert.equal(again.applied, false); assert.deepEqual(again.campaign, saved);
     const html = renderContracts(saved); assert.match(html, /REMPLI/); assert.doesNotMatch(html, /undefined|NaN|\[object/);
