@@ -14,7 +14,8 @@ import { ALL_MISSIONS } from '../src/content.mjs';
 import { SORTIE_PILOTS } from '../tests/helpers/sortie-pilots.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const output = resolve(process.argv[2] || resolve(root, 'docs/validation/sorties-v021'));
+const output = resolve(process.argv[2] || resolve(root, 'docs/validation/sorties-v022'));
+const only = new RegExp(process.argv[3] || '.'), ids = SORTIE_IDS.filter(id => only.test(id)); // A slice records its own missions; earlier folders stay as received.
 const require = createRequire(import.meta.url); let api;
 try { api = require('@napi-rs/canvas'); }
 catch (cause) { if (!process.env.CODEX_PRIMARY_RUNTIME_NODE_MODULES) throw new Error('Sortie rendering requires @napi-rs/canvas', { cause }); api = require(resolve(process.env.CODEX_PRIMARY_RUNTIME_NODE_MODULES, '@napi-rs/canvas')); }
@@ -37,9 +38,9 @@ function run(missionId, walkerId, choice, every, view) {
   return frames;
 }
 const receipt = { type: 'Canvas rendering of the shared sorties along public-command runs', browserExecuted: false, humanPlaytestPerformed: false, missions: {}, views: [] };
-for (const id of SORTIE_IDS) receipt.missions[id] = { withoutImages: run(id, 'WK02', 'obey', 6) };
+for (const id of ids) receipt.missions[id] = { withoutImages: run(id, 'WK02', 'obey', 6) };
 await streamCore({ loadImage });
-for (const id of SORTIE_IDS) {
+for (const id of ids) {
   await streamPlanet(before(id) && ALL_MISSIONS.find(item => item.id === id).planetId, { exclusive: true, loadImage });
   receipt.missions[id].withImages = run(id, 'WK09', 'defy', 3, (s, n) => {
     if (n % 16 !== 8) return;

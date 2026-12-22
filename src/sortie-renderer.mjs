@@ -209,6 +209,11 @@ function groupActor(p, k) {
 function drawLook(renderer, s, rules, p, y, t) {
   const look = rules.looks?.[p.id]; if (!look) return false;
   const c = renderer.ctx, name = typeof look === 'function' ? look(s) : look, lying = p.slots === 2, stride = p.state === 'walking' && !renderer.combatReducedMotion ? Math.sin(p.x * .28) : 0;
+  if (/^en\d/.test(name)) { // A production loop, repeated for each member of the group.
+    const n = groupOf(s, p), moving = p.state === 'walking' && !renderer.combatReducedMotion; let drawn = false;
+    for (let k = n - 1; k >= 0; k--) { const x = p.x - (k - (n - 1) / 2) * 27, foot = groundUnder(s, x); renderer.drawShadow(x, foot, 14, 3); drawn = drawPaintedMotion(c, name, x, foot, 44, { time: t + k * .37, still: !moving, facing: p.goalX !== null && p.goalX < p.x ? -1 : 1 }) || drawn; }
+    return drawn;
+  }
   const facing = p.goalX !== null && p.goalX < p.x ? -1 : 1, rise = lying ? 0 : Math.abs(stride) * 2.2, options = { facing, tilt: lying ? 0 : stride * .035 };
   renderer.drawShadow(p.x, y, lying ? 34 : 14, 3);
   return drawPaintedSortie(c, name, p.x, y - rise, lying ? 36 : 46, options) || drawPaintedLaboratory(c, name, p.x, y - rise, 46, { facing });

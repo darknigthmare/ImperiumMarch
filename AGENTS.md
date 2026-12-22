@@ -328,6 +328,13 @@ Le jeu s’appelle **ORDRE DE CENDRE**. Signature : **Chaque pas laisse une trac
 - `stoodDown` suspend le feu d'une unité sans la déclarer morte. `surface().rise` relève le sol physique : ne l'activer que loin du marcheur.
 - Les pieds écrasent les personnes en marche. Un pilote d'essai doit suivre un convoi à plus de 330 unités.
 
+## Ilex, MI21 à MI24 — 0.22
+
+- Contrats : `docs/CAMPAIGN_MISSION_21.md` à `24`. `onStep(s, foot, api)` est appelé à chaque vrai contact de pied ; MI21 en tire l'agitation du sol, jamais d'une vitesse d'affichage.
+- MI22 : PO01 vient de l'ordre pris au poste ; TE04 exige deux copies, la restitution écrite avant et Tava vivante. MI23 : la rencontre n'avance que délégations assises, périmètre dégagé et marcheur à portée ; la caméra coupée arrête la cellule sans la tuer. MI24 : portée, qualité et survie des témoins sont trois résultats distincts.
+- Une boucle peinte (`en…`) peut habiller une personne par `looks` ; la réduction des mouvements la fige.
+- Les cycles longs débordent le point visé : un pilote d'essai peut demander `settle` pour laisser le pas finir.
+
 ## Outils de développement IA
 
 Ce dépôt peut utiliser [Spec Kit](https://github.com/github/spec-kit),

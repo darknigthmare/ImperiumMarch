@@ -25,7 +25,7 @@ La 0.16.1 satisfait la **conception narrative** de ce périmètre, pas sa produc
 
 | Élément | État | Preuve |
 | --- | --- | --- |
-| Campagne MI01–MI20 | **Prototype** jouable, dossier v15, reprises et migrations | `src/campaign.mjs`, fixtures v1–v14, `npm test` |
+| Campagne MI01–MI24 | **Prototype** jouable, dossier v15, reprises et migrations | `src/campaign.mjs`, fixtures v1–v14, `npm test` |
 | Sept châssis assignables (dont WK14) | **Prototype** ; six avec rendu peint, WK14 vectoriel | `PLAYABLE_WALKERS`, `tests/sentinelle.test.mjs` |
 | Trois opérations indépendantes OP01–OP03 | **Prototype** | onglet Prototype |
 | Combat : tir, roquettes, ancrage, chaleur, radiateur, kits, réserves | **Prototype** | `src/simulation.mjs`, tests |

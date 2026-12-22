@@ -3,11 +3,11 @@
     "title": "ORDRE DE CENDRE",
     "tagline": "Chaque pas laisse une trace.",
     "codename": "ImperiumMarch",
-    "version": "0.21.0",
+    "version": "0.22.0",
     "date": "2026-12-22",
     "language": "fr-FR",
     "owner": "Darknigthmare",
-    "scope": "MI01–MI20 jouables au stade prototype ; MI21–MI32, les seize contrats de campagne et les huit épreuves de châssis restent conçus. La 0.16 a établi le canon de la Continuité ; le complément de chronique 0.16.1 ajoute 63 fiches d’histoire et de lore : quatre principes de monde et de fin, quatre systèmes de journal, de calendrier, de cargaison et de résolution, trois factions, douze personnes dont l’équipage, quarante entrées de chronique, de langue, de rite, de lieu et d’archive, et le détail des quatre fins. La campagne se situe en EC 61 ; 1 177 fiches, 20 onglets de conception, 133 critères initiaux conservés, 26 critères QA de tranche à produire (QA232–QA257) et 20 critères QA MI16 à produire (QA258–QA277). Aucun statut promu, aucune fiche ni aucun ID retiré, aucune mission rendue jouable.",
+    "scope": "MI01–MI24 jouables au stade prototype ; MI25–MI32, les seize contrats de campagne et les huit épreuves de châssis restent conçus. La 0.16 a établi le canon de la Continuité ; le complément de chronique 0.16.1 ajoute 63 fiches d’histoire et de lore : quatre principes de monde et de fin, quatre systèmes de journal, de calendrier, de cargaison et de résolution, trois factions, douze personnes dont l’équipage, quarante entrées de chronique, de langue, de rite, de lieu et d’archive, et le détail des quatre fins. La campagne se situe en EC 61 ; 1 177 fiches, 20 onglets de conception, 133 critères initiaux conservés, 26 critères QA de tranche à produire (QA232–QA257) et 20 critères QA MI16 à produire (QA258–QA277). Aucun statut promu, aucune fiche ni aucun ID retiré, aucune mission rendue jouable.",
     "statusDefinitions": {
       "Conçu": "Spécifié dans la bible, sans revendication d’implémentation complète.",
       "Prototype": "Livrable partiel disponible. L’onglet Prototype et les reçus de production précisent son intégration, sa portée et les critères encore ouverts.",
@@ -17,7 +17,7 @@
     "balanceDisclaimer": "Dimensions, charges et valeurs de gameplay décrites ici sont des hypothèses à calibrer.",
     "qualityDisclaimer": "AAA est une ambition de qualité, pas une description du niveau de finition du prototype.",
     "sheetCount": 20,
-    "recordCount": 1188,
+    "recordCount": 1193,
     "release": {
       "playableCampaignMissions": [
         "MI01",
@@ -39,7 +39,11 @@
         "MI17",
         "MI18",
         "MI19",
-        "MI20"
+        "MI20",
+        "MI21",
+        "MI22",
+        "MI23",
+        "MI24"
       ],
       "standaloneOperations": [
         "OP01",
@@ -47,7 +51,7 @@
         "OP03"
       ],
       "campaignMissionDesigns": 32,
-      "remainingCampaignMissionDesigns": 12,
+      "remainingCampaignMissionDesigns": 8,
       "saveFormatVersion": 15,
       "playableWalkerIds": [
         "WK01",
@@ -2978,7 +2982,7 @@
     },
     {
       "name": "Campagne",
-      "description": "32 missions principales : MI01–MI20 jouables au stade prototype ; 12 autres conçues. OP01–OP03 restent autonomes.",
+      "description": "32 missions principales : MI01–MI24 jouables au stade prototype ; 8 autres conçues. OP01–OP03 restent autonomes.",
       "columns": [
         {
           "key": "id",
@@ -3256,7 +3260,7 @@
           "play": "Traverser des sols résonants à cadence basse, arrêter un automate intrus et respecter les voies signalées. Les porteurs reconnaissent la silhouette du châssis avant de reconnaître la pilote.",
           "truth": "Votre machine ressemble à celle qui a scellé un jardin. Le titre de présence est une dette ; les Khelt comptent autrement, et le disent.",
           "consequence": "Accès négocié. Endommager les archives ferme une voie diplomatique sans bloquer la campagne ; la confiance de Leth et celle d’Hadr restent séparées.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "MI22",
@@ -3267,7 +3271,7 @@
           "play": "Protéger des supports fragiles, isoler les brouilleurs et récupérer l’ordre de purge. Les porteurs dont le corps garde la mémoire sont classés catégorie C ; les sortir coûte des places et du temps.",
           "truth": "Les cibles nommées sont des écoles, des langues, des filiations et des porteurs. L’effacement n’est pas un dommage collatéral : c’est le programme.",
           "consequence": "PO01 et TE04. Une archive copiée survit ; un porteur tué ne se reconstitue pas. La restitution reste une dette vérifiable, pas une générosité.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "MI23",
@@ -3278,7 +3282,7 @@
           "play": "Tenir un périmètre pendant une rencontre, empêcher un attentat de radicaux et escorter les délégations sans confisquer leurs armes. Un prisonnier impérial veut parler ; une faction veut le pendre devant les caméras.",
           "truth": "Hadr exige autonomie et restitution. La Ligue n’est pas innocente : elle a transmis des coordonnées et veut une vengeance. Les deux vérités tiennent ensemble.",
           "consequence": "Pacte, engagement de restitution et capacité à tenir un cessez-le-feu. Sera doit appliquer à ses alliés les règles qu’elle imposait à l’Empire.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "MI24",
@@ -3289,7 +3293,7 @@
           "play": "Défendre plusieurs relais et choisir entre protéger les témoins sur place et renforcer le canal de diffusion. Le dossier contient le registre des charges et les noms cousus ; le diffuser expose des familles entières.",
           "truth": "Les trois familles de preuves se recoupent. Publier les sources brutes livre des personnes au reclassement ; publier seulement les conclusions laisse le Directoire nier.",
           "consequence": "Portée et qualité distinctes de la survie des témoins. L’insurrection devient publique ; le Directoire aussi.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "MI25",
@@ -9983,6 +9987,14 @@
           "expected": "Le coût d’une caisse, d’une batterie, d’un bracelet et d’un tir sur Renn est compris avant d’être payé.",
           "priority": "P1",
           "status": "À produire"
+        },
+        {
+          "id": "QA281",
+          "area": "Essai humain Ilex",
+          "scenario": "Faire jouer MI21 à MI24 à la suite par une personne qui n’a pas lu les fiches.",
+          "expected": "Le rythme du sol, le partage des six places, la condition de la rencontre et la fermeture du réseau sont compris sans aide.",
+          "priority": "P1",
+          "status": "À produire"
         }
       ]
     },
@@ -11262,8 +11274,44 @@
           "link": "PL05 ; PL06 ; PL07 ; PL08",
           "name": "Mondes de fin de campagne",
           "implemented": "Sol, horizon, petits décors, météo, relief, faune d’ambiance et pièces de décor de Sereis, d’Ilex, de Méridien et d’Orthe.",
-          "limits": "Seule Sereis est employée par des missions. Matières recadrées depuis les peintures du projet, sans nouvelle peinture.",
+          "limits": "Sereis et Ilex sont employées par des missions. Matières recadrées depuis les peintures du projet, sans nouvelle peinture.",
           "path": "src/far-worlds.mjs ; tools/build-far-worlds.py",
+          "status": "Prototype"
+        },
+        {
+          "id": "PX130",
+          "link": "MI21 ; PN31",
+          "name": "MI21 — Entrer sans laisser d’empreinte",
+          "implemented": "Vingt et unième mission : sol qui répond aux vrais appuis, trois balises, trois archives vivantes, automate intrus, plaque de série déposée ou couverte.",
+          "limits": "L’intérieur de la cité n’est pas parcouru. Voix et réception humaine ouvertes.",
+          "path": "src/sorties/mi21.mjs",
+          "status": "Prototype"
+        },
+        {
+          "id": "PX131",
+          "link": "MI22 ; PO01 ; TE04",
+          "name": "MI22 — Ce qu’on efface en premier",
+          "implemented": "Vingt-deuxième mission : quatre jardins, quatre porteurs, six places, restitution écrite, brouilleurs, ordre de purge PO01, témoignage TE04 et tir orbital.",
+          "limits": "Le retour des copies n’est pas joué. Voix et réception humaine ouvertes.",
+          "path": "src/sorties/mi22.mjs",
+          "status": "Prototype"
+        },
+        {
+          "id": "PX132",
+          "link": "MI23 ; EN24",
+          "name": "MI23 — L’accord n’est pas le silence",
+          "implemented": "Vingt-troisième mission : deux délégations armées, charge sous les vivres, prisonnier et caméra, cellule radicale, colonne impériale, deux clauses.",
+          "limits": "Suites du pacte conçues. Voix et réception humaine ouvertes.",
+          "path": "src/sorties/mi23.mjs",
+          "status": "Prototype"
+        },
+        {
+          "id": "PX133",
+          "link": "MI24 ; EN34 ; EN35 ; EN37",
+          "name": "MI24 — Le monde répond",
+          "implemented": "Vingt-quatrième mission : trois relais, débit cumulé, fermeture du réseau, dix témoins, sources brutes ou conclusions, commissaire des Poids.",
+          "limits": "Réponses des mondes par radio seulement. Voix et réception humaine ouvertes.",
+          "path": "src/sorties/mi24.mjs",
           "status": "Prototype"
         }
       ]

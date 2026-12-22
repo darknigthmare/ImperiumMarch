@@ -90,6 +90,14 @@ export const LEVEL_PLANS = Object.freeze({
     far: [['icecliff', 480], ['dish', 1120], ['crystals', 1780], ['drill', 2660], ['icecliff', 3340], ['crystals', 4060], ['refuge', 4760], ['icecliff', 5480]], set: [] },
   MI20: { beats: [[0, 'approach'], [900, 'rest'], [1500, 'reveal'], [3520, 'arena'], [4900, 'exit']],
     far: [['icecliff', 460], ['drill', 1080], ['dish', 1760], ['icecliff', 2400], ['crystals', 3100], ['icecliff', 3820], ['drill', 4460], ['icecliff', 5200]], set: [['icecliff', 780]] },
+  MI21: { beats: [[0, 'approach'], [700, 'rest'], [1240, 'reveal'], [2160, 'reveal'], [3120, 'reveal'], [3900, 'arena'], [4560, 'reveal'], [5240, 'exit']],
+    far: [['terraces', 520], ['greenhouse', 1180], ['lattice', 1900], ['bridge', 2700], ['resonator', 3380], ['terraces', 4100], ['greenhouse', 4760], ['lattice', 5420]], set: [] },
+  MI22: { beats: [[0, 'approach'], [660, 'rest'], [1160, 'reveal'], [1960, 'reveal'], [2760, 'reveal'], [3560, 'arena'], [4440, 'reveal'], [4980, 'exit']],
+    far: [['greenhouse', 480], ['resonator', 1120], ['terraces', 1720], ['lattice', 2380], ['greenhouse', 3060], ['bridge', 3760], ['terraces', 4440], ['resonator', 5120]], set: [] },
+  MI23: { beats: [[0, 'approach'], [700, 'reveal'], [1200, 'arena'], [2200, 'reveal'], [3700, 'reveal'], [4480, 'arena'], [4980, 'exit']],
+    far: [['lattice', 460], ['terraces', 1120], ['greenhouse', 1800], ['resonator', 2440], ['terraces', 3160], ['bridge', 3880], ['greenhouse', 4560], ['lattice', 5180]], set: [] },
+  MI24: { beats: [[0, 'approach'], [800, 'rest'], [1500, 'reveal'], [2100, 'reveal'], [2900, 'arena'], [4300, 'reveal'], [4860, 'arena'], [5500, 'exit']],
+    far: [['terraces', 460], ['resonator', 1080], ['lattice', 1680], ['greenhouse', 2420], ['resonator', 3080], ['bridge', 3780], ['resonator', 4480], ['terraces', 5180], ['greenhouse', 5760]], set: [] },
 });
 
 const IGNORED = new Set(['player', 'walker', 'mission', 'enemies', 'convoy', 'decision', 'events', 'projectiles', 'particles', 'objectives']);

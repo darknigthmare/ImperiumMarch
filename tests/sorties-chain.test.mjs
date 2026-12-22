@@ -15,7 +15,7 @@ for (const choice of ['obey', 'defy']) test(`the shared sorties chain from the h
     assert.equal(JSON.stringify(rest), earlier, `${missionId} rewrote an earlier report`);
     const ledger = shipLedger(result.campaign.completed, SORTIE_IDS);
     assert.deepEqual(result.campaign.ship.cargo, ledger.cargo); assert.ok(seatsUsed(ledger.cargo) <= SHIP_SEATS);
-    for (const edit of [r => { r.peopleLost++; }, r => { r.partsGranted++; }, r => { r.reportTransmitted = false; }, r => { const job = Object.values(r.roster.jobs)[0]; job.completedAt = job.startedAt; }, r => { r.surplus = 1; }]) {
+    for (const edit of [r => { r.peopleLost++; }, r => { r.partsGranted++; }, r => { r.reportTransmitted = false; }, r => { const job = Object.values(r.roster.jobs).find(item => item.completedAt > item.startedAt); job.completedAt = job.startedAt; }, r => { r.surplus = 1; }]) {
       const bad = clone(result.campaign); edit(bad.completed[missionId]); bad.lastDebrief = clone(bad.completed[missionId]); assert.throws(() => serializeCampaign(bad), /Sauvegarde invalide/, missionId);
     }
     const replay = beginCampaignMission(result.campaign, { missionId, walkerId: 'WK01', seed: 3 }); assert.equal(replay.replay, true);

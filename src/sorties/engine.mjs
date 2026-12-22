@@ -162,6 +162,7 @@ export function hitSortiePart(s, part, damage, runtime) {
 }
 export function sortieFootfall(s, foot, runtime) {
   if (!foot.contact) return;
+  rulesOf(s).onStep?.(s, foot, acts(s, runtime));
   for (const part of sortieSolids(s)) {
     if (part.destroyed || !inLane(part) || part.lastStep === s.stats.steps) continue;
     if (Math.abs(foot.x - part.x) > part.w / 2 + 22 || Math.abs(foot.y - (part.y + part.h / 2)) > 24) continue;

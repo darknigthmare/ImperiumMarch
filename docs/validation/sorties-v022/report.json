@@ -1,0 +1,139 @@
+{
+  "type": "Canvas rendering of the shared sorties along public-command runs",
+  "browserExecuted": false,
+  "humanPlaytestPerformed": false,
+  "missions": {
+    "MI21": {
+      "withoutImages": 18,
+      "withImages": 39
+    },
+    "MI22": {
+      "withoutImages": 21,
+      "withImages": 51
+    },
+    "MI23": {
+      "withoutImages": 45,
+      "withImages": 107
+    },
+    "MI24": {
+      "withoutImages": 49,
+      "withImages": 106
+    }
+  },
+  "views": [
+    {
+      "file": "MI21-021s.jpg",
+      "elapsed": 21.08,
+      "x": 1685,
+      "sha256": "b4c4abd781079980ab9881e3fe8c417faa1d8388caa8a1daa3009183db1493c6"
+    },
+    {
+      "file": "MI21-069s.jpg",
+      "elapsed": 69.35,
+      "x": 2914,
+      "sha256": "db008ae955ac507dd19161521dfd4ffda972a0744a3f5c32455eb13bc20423b0"
+    },
+    {
+      "file": "MI22-021s.jpg",
+      "elapsed": 21.08,
+      "x": 1780,
+      "sha256": "b59679befedfcd1cf998e6be65d9a2647c023736aa9bfc71a7ef85989891c51d"
+    },
+    {
+      "file": "MI22-069s.jpg",
+      "elapsed": 69.35,
+      "x": 1463,
+      "sha256": "5d2ee31ed6d4d81227a10558562966e772d4eea9d68c7794b7cc66931e80c307"
+    },
+    {
+      "file": "MI22-118s.jpg",
+      "elapsed": 117.62,
+      "x": 3682,
+      "sha256": "bba24efed019f71c940d0fe1c0072c784457084bb4e979fe2661899ea59744c8"
+    },
+    {
+      "file": "MI23-021s.jpg",
+      "elapsed": 21.08,
+      "x": 1976,
+      "sha256": "f61f0161e768b0dd83cae537504769a371ceb1f80234ecc17bbdf84302c6e042"
+    },
+    {
+      "file": "MI23-069s.jpg",
+      "elapsed": 69.35,
+      "x": 4121,
+      "sha256": "11521dfabf8805face00e9644405f66b6228a97fad2da1ae94427f3599a7225a"
+    },
+    {
+      "file": "MI23-118s.jpg",
+      "elapsed": 117.62,
+      "x": 3267,
+      "sha256": "e261d03bc9bfdf84d5374440cc1e76b750786e58c6a64055b61f414f43e6afca"
+    },
+    {
+      "file": "MI23-166s.jpg",
+      "elapsed": 165.67,
+      "x": 1715,
+      "sha256": "d417f3cabc4ca9546a54baed834a4eee8712d631e7da3205648a01b329b3908f"
+    },
+    {
+      "file": "MI23-214s.jpg",
+      "elapsed": 213.67,
+      "x": 2921,
+      "sha256": "dd5df19349a030f4b4e9824c982337e894d2e79cd38654afd8469bfbe9ed7123"
+    },
+    {
+      "file": "MI23-262s.jpg",
+      "elapsed": 261.7,
+      "x": 2921,
+      "sha256": "04726ba68db64bf83c1768507aaffc819de5b84056e1a547592e841709bc7c50"
+    },
+    {
+      "file": "MI23-310s.jpg",
+      "elapsed": 309.97,
+      "x": 4263,
+      "sha256": "e6e94cd4c4d087b82b5816c13bdd0c429838fa0c0f968db016cae15fb1f8a682"
+    },
+    {
+      "file": "MI24-021s.jpg",
+      "elapsed": 21.08,
+      "x": 1976,
+      "sha256": "318406c080c593f27b6cffbda1fc8941c27c2668b4b08a4635a2f41743cc8b7b"
+    },
+    {
+      "file": "MI24-069s.jpg",
+      "elapsed": 69.35,
+      "x": 3642,
+      "sha256": "bb49ac827bb12b816eb16b8f2f52c2e376501d052b0682cdda6a145d4d14cf57"
+    },
+    {
+      "file": "MI24-118s.jpg",
+      "elapsed": 117.62,
+      "x": 1657,
+      "sha256": "c1d235f6d3d4a0a7bc0f26d9e71b302cf6922332d47ce5efb602e1a62be05533"
+    },
+    {
+      "file": "MI24-166s.jpg",
+      "elapsed": 165.67,
+      "x": 4490,
+      "sha256": "7a67ef0d511bc043ef3a315ce1070dffa7a68ac555663f4ec56996e07fa6f950"
+    },
+    {
+      "file": "MI24-214s.jpg",
+      "elapsed": 213.67,
+      "x": 3392,
+      "sha256": "c71f7d723c111360e0eb02c9fab7726e536c7a23c04ad80f6c4d04531129d25c"
+    },
+    {
+      "file": "MI24-262s.jpg",
+      "elapsed": 261.7,
+      "x": 3392,
+      "sha256": "fc777d768be9d1b3932f70751f9dc353a09263aa2e202c93ed080ed7322bfe55"
+    },
+    {
+      "file": "MI24-310s.jpg",
+      "elapsed": 309.97,
+      "x": 5142,
+      "sha256": "bb0734f604ec7bf4f3ae9cd1785cfca5b4ce31a4555e1ea2395811e4f493d59c"
+    }
+  ]
+}
