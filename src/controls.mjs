@@ -9,18 +9,24 @@ export const CONTROL_ACTIONS = [
   { id: 'reload', label: 'Recharger', codes: ['KeyR'] },
   { id: 'repair', label: 'Réparer le radiateur', codes: ['KeyT'] },
   { id: 'interact', label: 'Scanner / interagir', codes: ['KeyE'] },
+  { id: 'high', label: 'Monter sur les jambes', codes: ['ArrowUp', 'KeyW'] },
+  { id: 'low', label: 'Se baisser', codes: ['ArrowDown', 'KeyS'] },
+  { id: 'power', label: 'Priorité d’énergie', codes: ['KeyC'] },
   { id: 'pause', label: 'Pause', codes: ['Escape'] },
   { id: 'fullscreen', label: 'Plein écran', codes: ['KeyF'] },
 ];
+/** Actions added after a player may have saved a layout: they take what that layout leaves free. */
+const LATER = { high: ['ArrowUp', 'KeyW', 'PageUp', 'Digit1'], low: ['ArrowDown', 'KeyS', 'PageDown', 'Digit2'], power: ['KeyC', 'KeyX', 'KeyB', 'Digit3'] };
 const codePattern = /^(Key[A-Z]|Digit[0-9]|Numpad[0-9]|Numpad(Add|Subtract|Multiply|Divide|Decimal|Enter)|Arrow(Left|Right|Up|Down)|Space|Enter|Escape|Shift(Left|Right)|Backspace|Home|End|Page(Up|Down)|Insert|Delete|Bracket(Left|Right)|Semicolon|Quote|Backquote|Comma|Period|Slash|Backslash|Minus|Equal)$/;
 export function defaultBindings() { return Object.fromEntries(CONTROL_ACTIONS.map(a => [a.id, [...a.codes]])); }
 export function normalizeBindings(value) {
   const fallback = defaultBindings();
   if (!value || typeof value !== 'object' || Array.isArray(value)) return fallback;
   if (Object.keys(value).some(id => !Object.hasOwn(fallback, id))) return fallback;
-  const result = {}, used = new Set();
+  const taken = new Set(Object.values(value).flat()), result = {}, used = new Set();
   for (const action of CONTROL_ACTIONS) {
-    const codes = value[action.id] ?? fallback[action.id];
+    const free = LATER[action.id]?.filter(code => !taken.has(code));
+    const codes = value[action.id] ?? (free ? (action.codes.some(code => free.includes(code)) ? action.codes.filter(code => free.includes(code)) : free.slice(0, 1)) : fallback[action.id]);
     if (!Array.isArray(codes) || codes.length < 1 || codes.length > 3) return fallback;
     result[action.id] = [];
     for (const code of codes) {
@@ -58,7 +64,7 @@ export function remapBinding(bindings, actionId, code) {
 export function keyboardActions(keys, bindings) {
   return Object.fromEntries(CONTROL_ACTIONS.map(a => [a.id, bindings[a.id].some(code => keys.has(code))]));
 }
-const neutral = () => ({ move: 0, fire: false, secondary: false, brace: false, vent: false, reload: false, repair: false, interact: false, stepA: false, stepB: false, aimActive: false, aimX: 0, aimY: 0, pausePressed: false });
+const neutral = () => ({ move: 0, fire: false, secondary: false, brace: false, vent: false, reload: false, repair: false, interact: false, high: false, low: false, power: false, stepA: false, stepB: false, aimActive: false, aimX: 0, aimY: 0, pausePressed: false });
 const clamp = (n, lo, hi) => Math.max(lo, Math.min(hi, n));
 function axis(value, deadzone) {
   const n = Number.isFinite(value) ? clamp(value, -1, 1) : 0;
@@ -85,7 +91,7 @@ export class GamepadInput {
     return { status: 'ready', input: {
       move: x || (pressed(15) ? 1 : 0) - (pressed(14) ? 1 : 0),
       fire: pressed(7), secondary: pressed(5), brace: pressed(6), vent: pressed(4),
-      interact: pressed(0), reload: pressed(2), repair: pressed(3), stepA: pressed(12), stepB: pressed(13),
+      interact: pressed(0), reload: pressed(2), repair: pressed(3), stepA: pressed(12), stepB: pressed(13), low: pressed(10), high: pressed(11), power: pressed(8),
       aimActive, aimX: aimActive ? ax / aimLength : 0, aimY: aimActive ? ay / aimLength : 0, pausePressed,
     } };
   }

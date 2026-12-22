@@ -404,6 +404,15 @@ Le jeu s’appelle **ORDRE DE CENDRE**. Signature : **Chaque pas laisse une trac
 - Tout champ d'une espèce doit être un nombre fini : un `y` invalide échappe aux tests de distance et reçoit tous les souffles.
 - Thyr garde sa faune propre dans MI09 (FU07–FU09, FL07–FL09).
 
+## Machine et sol — 0.32
+
+- `docs/MACHINE_V032.md` décrit la tranche. `src/machine-simulation.mjs` porte la posture et l'énergie, `src/soil-simulation.mjs` les surfaces, planchers et plaques, `src/soil-renderer.mjs` leur dessin (il n'écrit rien).
+- `state.trim` n'existe qu'après un premier réglage. Ne pas le créer au départ : les reprises et fixtures anciennes doivent rester identiques.
+- La hauteur se lit par `rideHeight(s)`, jamais par `s.walker.height`, sauf dans MI09 et CT21 qui gardent leur règle.
+- Ce que la fiche annonce (`postureFor`, `crossing`) est ce que le terrain fait ; les tests le vérifient pour les vingt châssis. Changer un seuil exige de relancer `tests/machine.test.mjs`.
+- L'usure d'un plancher vient d'une pose de pied réelle, jamais du temps passé dessus.
+- Une nouvelle commande va dans `LATER` de `src/controls.mjs`, pour ne pas effacer les touches déjà choisies.
+
 ## Outils de développement IA
 
 Ce dépôt peut utiliser [Spec Kit](https://github.com/github/spec-kit),

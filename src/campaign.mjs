@@ -3,6 +3,7 @@
  * This module has no DOM, clock, network or implicit access to localStorage.
  * Every campaign transition returns a new value; gameplay remains in simulation.mjs.
  */
+import { validateTrim } from './machine-simulation.mjs';
 import { readKit, kitRefusal } from './equipment.mjs';
 import { WALKERS, PLAYABLE_WALKERS, DIFFICULTIES, ENEMY_TYPES } from './content.mjs';
 import { sortieContextFor, sortieReceipt, sortieReceiptKeys, validateSortieMission, validateSortieProgress, validateSortieReceipt } from './sorties/validation.mjs';
@@ -114,7 +115,7 @@ function validateGame(value, finished = false) {
   number(value.seed, 0, 0xffffffff, 'graine', true);
   number(value.rng, 0, 0xffffffff, 'générateur aléatoire', true);
   const template = clone(createGame({ missionId: value.missionId, walkerId: walker.id, difficulty: value.difficultyId, seed: value.seed, assist: value.assist,
-    campaignContext: value.campaign?.context, kit: value.loadout }));
+    campaignContext: value.campaign?.context, kit: value.loadout, trim: value.trim !== undefined }));
   requireValue(template.missionId === value.missionId, 'mission indisponible dans cette version');
   matchesShape(value, template, 'mission');
   requireValue(value.planetId === template.planetId, 'planète incohérente');
@@ -134,6 +135,7 @@ function validateGame(value, finished = false) {
   number(player.reserveAmmo, 0, player.maxReserveAmmo, 'réserve de munitions', true);
   number(player.rockets, 0, template.walker.rockets, 'roquettes', true);
   if (template.loadout) validateLoadout(value, template);
+  if (value.trim) validateTrim(value.trim, value.elapsed, number, requireValue);
   const radiator = player.radiator;
   requireValue(isObject(radiator) && radiator.maxHealth === 100 && radiator.maxRepairKits === 2, 'capacité du radiateur');
   number(radiator.health, 0, 100, 'intégrité du radiateur');

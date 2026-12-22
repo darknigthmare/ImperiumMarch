@@ -222,7 +222,7 @@
 .kit-parts{display:grid;grid-template-columns:repeat(auto-fill,minmax(248px,1fr));gap:8px}.kit-part{display:flex;flex-direction:column;gap:6px;text-align:left;background:#142022b3;border:1px solid var(--line);padding:14px 16px;color:#d6d0bf;line-height:1.4}
 .kit-part-head{display:flex;justify-content:space-between;gap:10px;color:var(--paper)}.kit-part-head strong{font-weight:600}.kit-part-head i{font-style:normal;color:#c9b48d;white-space:nowrap}
 .kit-cost{color:#dda78c}.kit-part small{font:11px var(--mono);color:#a9b5a8;margin-top:auto}.kit-part .kit-state{color:#c9b48d;margin-top:0}.kit-part.active{border-color:var(--copper);background:#2b322b}.kit-part:disabled{opacity:.62;cursor:not-allowed}
-.kit-part:not(:disabled):hover,.kit-tabs button:hover{background:#35403c80}#kit-status{display:block;margin:5px 0 0;font:11px var(--mono);color:#c9d4c2}
+.kit-part:not(:disabled):hover,.kit-tabs button:hover{background:#35403c80}#kit-status,#trim-status{display:block;margin:5px 0 0;font:11px var(--mono);color:#c9d4c2}
 @media(max-width:760px){.kit-panel{padding:20px 16px}.kit-tabs{grid-template-columns:1fr 1fr}.kit-parts{grid-template-columns:1fr}}
 /* 0.29: training grounds under the three operations. */
 .exercise-label{margin-top:26px}.exercise-cards{grid-template-columns:repeat(4,1fr)}.exercise-sheet{margin-top:14px;padding:20px 24px;background:#142022d9;border:1px solid var(--line)}

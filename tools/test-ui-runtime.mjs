@@ -213,6 +213,12 @@ await check('an observation ground names its species and reports what was writte
   await h.click('deploy'); await h.click('launch'); h.frames(240); assert.ok(h.snapshot().game.engagement.nature.creatures.length > 15); assert.equal(h.snapshot().game.enemies.length, 0);
 });
 
+await check('a machine ground announces what this chassis can pass, and the posture keys answer', async () => {
+  const h = harness(); await h.data('view', 'hangar'); assert.match(h.ids.get('rig-strength').textContent, /Hauteur réglable de \d+ à \d+/); await h.data('view', 'operations'); await h.data('mission', 'EX22');
+  assert.match(h.ids.get('exercise-cards').innerHTML, /3 PASSAGES/); assert.match(h.ids.get('exercise-sheet').innerHTML, /Passe en posture basse/); await h.click('deploy'); await h.click('launch'); h.frames(10);
+  assert.equal(h.snapshot().game.trim, undefined); assert.equal(h.ids.get('trim-status').hidden, true); await h.key('ArrowDown'); h.frames(120); assert.equal(h.snapshot().game.trim.level, -1); assert.match(h.ids.get('trim-status').textContent, /POSTURE BASSE/); await h.key('KeyC'); h.frames(30); assert.match(h.ids.get('trim-status').textContent, /JAMBES/);
+});
+
 await check('decision, debrief, pipe repair and replay leave one official dossier', async () => {
   const values = new Map([[CAMPAIGN_SAVE_KEY, serializeCampaign(nearDecisionDossier())]]), h = harness(values);
   await h.click('campaign-resume'); h.frames(2); assert.equal(h.ids.get('decision-dialog').open, true);

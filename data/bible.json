@@ -3,7 +3,7 @@
     "title": "ORDRE DE CENDRE",
     "tagline": "Chaque pas laisse une trace.",
     "codename": "ImperiumMarch",
-    "version": "0.31.0",
+    "version": "0.32.0",
     "date": "2026-12-22",
     "language": "fr-FR",
     "owner": "Darknigthmare",
@@ -537,7 +537,7 @@
           "counterplay": "Relever le corps expose les articulations et réduit la marge de stabilité.",
           "acceptance": "Les collisions et l’origine des tirs suivent la posture sans téléportation.",
           "priority": "P0",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "SY05",
@@ -555,7 +555,7 @@
           "counterplay": "Sonder un pont ou choisir un détour préserve la machine et les abris dessous.",
           "acceptance": "La surface visuelle correspond à ses propriétés de collision et d’adhérence.",
           "priority": "P1",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "SY07",
@@ -600,7 +600,7 @@
           "counterplay": "Les obus perforants ne remplacent pas une munition anti-drones ou une charge de déblaiement.",
           "acceptance": "Le retour visuel distingue impact inefficace, blindage arraché et pénétration.",
           "priority": "P1",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "SY12",
@@ -618,7 +618,7 @@
           "counterplay": "Une impulsion de brouillage réduit temporairement la puissance disponible pour marcher.",
           "acceptance": "Les priorités changent la consommation; une panne possède une récupération possible.",
           "priority": "P1",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "SY14",
@@ -807,7 +807,7 @@
           "counterplay": "Scanner, fissure et avertissement local annoncent le risque avant la rupture.",
           "acceptance": "Un passage de référence compare au moins deux masses; chaque incident est attribuable à un contact réel.",
           "priority": "P1",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "SY35",
@@ -816,7 +816,7 @@
           "counterplay": "Une machine incompatible reçoit un détour annoncé avant le déploiement.",
           "acceptance": "Un châssis bas franchit le passage prévu; un haut ne traverse pas le même obstacle par sa seule animation.",
           "priority": "P1",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "SY36",
@@ -888,7 +888,7 @@
           "counterplay": "La hauteur basse ne promet pas un tunnel si aucun passage bas n’est simulé.",
           "acceptance": "Comparer chaque description d’équipement avec les tests et limites de l’onglet Prototype.",
           "priority": "P0",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "SY44",
@@ -10229,6 +10229,22 @@
           "expected": "La plupart cessent de tirer sur les animaux après le premier terrain, sans consigne.",
           "priority": "P2",
           "status": "À produire"
+        },
+        {
+          "id": "QA295",
+          "area": "Machine",
+          "scenario": "Observer dix joueurs sur les terrains 22 à 24 sans leur dire les touches.",
+          "expected": "La plupart trouvent la posture basse avant le treuil et comprennent pourquoi un obus ricoche.",
+          "priority": "P1",
+          "status": "À produire"
+        },
+        {
+          "id": "QA296",
+          "area": "Commandes",
+          "scenario": "Essayer posture et énergie sur une vraie manette et un vrai téléphone.",
+          "expected": "Aucun déclenchement involontaire en visant ; les boutons restent atteignables au pouce.",
+          "priority": "P1",
+          "status": "À produire"
         }
       ]
     },
@@ -11798,6 +11814,69 @@
           "implemented": "Immobile et sans tirer, le marcheur relève l’espèce la plus proche. Certains relevés servent : les rats font évacuer le canal, les lucioles mènent à un abri.",
           "limits": "Les relevés restent dans le bilan ; ils n’entrent pas au dossier de campagne.",
           "path": "src/biotope-simulation.mjs ; src/exercise-ui.mjs",
+          "status": "Prototype"
+        },
+        {
+          "id": "PX162",
+          "link": "SY04",
+          "name": "Hauteur réglable",
+          "implemented": "Trois postures, 1,1 s de transition ; coque, collisions et canon suivent. Basse : stable et discrète. Haute : vue longue, jambes exposées.",
+          "limits": "MI09 et CT21 gardent leur propre règle de hauteur.",
+          "path": "src/machine-simulation.mjs",
+          "status": "Prototype"
+        },
+        {
+          "id": "PX163",
+          "link": "SY13",
+          "name": "Priorité d’énergie",
+          "implemented": "Équilibre, jambes, armes, capteurs. Une réserve vidée ouvre le disjoncteur 2,5 s, puis repart à 40 %.",
+          "limits": "Le brouillage qui vide la réserve n’existe que dans le terrain 24.",
+          "path": "src/machine-simulation.mjs",
+          "status": "Prototype"
+        },
+        {
+          "id": "PX164",
+          "link": "SY06",
+          "name": "Matière du sol",
+          "implemented": "Pente, boue, glace, gravats et tôle changent l’appui et la fatigue des jambes.",
+          "limits": "Déclarées dans les terrains 23 et 24 seulement ; la glace n’y est pas encore placée.",
+          "path": "src/soil-simulation.mjs",
+          "status": "Prototype"
+        },
+        {
+          "id": "PX165",
+          "link": "SY34",
+          "name": "Planchers et charge",
+          "implemented": "Charge par appui, fatigue par pose de pied, deux avertissements, sonde et étais. Les vingt châssis passent en suivant l’annonce.",
+          "limits": "Terrain 23 seulement.",
+          "path": "src/soil-simulation.mjs",
+          "status": "Prototype"
+        },
+        {
+          "id": "PX166",
+          "link": "SY35",
+          "name": "Passages à hauteur libre",
+          "implemented": "Linteau et muret refusent la coque trop haute ou trop basse ; le treuil ou la destruction servent de détour.",
+          "limits": "Terrain 22 seulement.",
+          "path": "src/machine-simulation.mjs",
+          "status": "Prototype"
+        },
+        {
+          "id": "PX167",
+          "link": "SY11",
+          "name": "Angle et plaque",
+          "implemented": "Munition, incidence et épaisseur donnent ricochet, plaque entamée, plaque arrachée ou percée.",
+          "limits": "Trois tourelles du terrain 24 ; les autres unités gardent leur protection simple.",
+          "path": "src/soil-simulation.mjs",
+          "status": "Prototype"
+        },
+        {
+          "id": "PX168",
+          "link": "SY43",
+          "name": "Annonce avant départ",
+          "implemented": "Le hangar donne la plage de hauteur et la charge par appui ; la fiche du terrain dit ce qui passe pour le châssis choisi.",
+          "limits": "Les textes de rôle des châssis restent vérifiés par leurs épreuves, pas ligne à ligne.",
+          "path": "src/exercise-ui.mjs",
           "status": "Prototype"
         }
       ]

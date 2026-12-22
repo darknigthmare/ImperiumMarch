@@ -5,6 +5,7 @@
 import { ADVERSARIES } from './adversaries.mjs';
 import { VEHICLES } from './vehicles.mjs';
 import { vehicleRules, makeParts } from './vehicle-simulation.mjs';
+import { createSoil, updateSoil, soilFootfall, soilGoal, soilReport } from './soil-simulation.mjs';
 import { createNature, updateNature, natureFootfall, natureGoal, natureReport, loudNoise, livingTargets, livingScreens, hitCreature } from './biotope-simulation.mjs';
 
 const sign = (value, fallback = 1) => value > 0 ? 1 : value < 0 ? -1 : fallback;
@@ -19,12 +20,14 @@ export function createEngagement(s, api) {
     sites: rule.sites.map(site => ({ ...site, y: api.ground(s, site.x) - site.h / 2, maxHp: site.hp, destroyed: false, done: null })),
     people: (rule.people || []).flatMap((group, g) => Array.from({ length: group.n }, (_, i) => {
       const x = group.x + (group.gap || 24) * (group.role === 'aboard' ? (i - (group.n - 1) / 2) : i);
-      return { id: `personne-${g + 1}-${i + 1}`, role: group.role, x, y: api.ground(s, x) - 17, w: 18, h: 34, hp: 50, alive: true, safe: false, fleeing: false,
-        state: group.role === 'aboard' ? 'aboard' : 'waiting', goalX: group.to ? group.to + i * 24 : x, when: group.when || 0 };
+      return { id: `personne-${g + 1}-${i + 1}`, role: group.role, ...(group.deck && { deck: group.deck }), x, y: api.ground(s, x) - 17, w: 18, h: 34, hp: 50, alive: true, safe: false, fleeing: false,
+        state: group.role === 'aboard' ? 'aboard' : group.deck ? 'below' : 'waiting', goalX: group.to ? group.to + i * 24 : x, when: group.when || 0 };
     })),
     rigs: [], devices: [], zones: [], clouds: [], casualties: [], alerts: {}, job: null, count: 0, noiseAt: -99, noiseX: 0, evacuated: 0, executed: 0,
     effects: { marked: -1, angle: -1, dazzled: -1, locked: -1, localUntil: -1, link: 0, track: 0, jam: false, tether: null, boarder: null, haul: null },
   };
+  s.engagement.gates = (rule.gates || []).map(gate => ({ ...gate, open: false }));
+  s.engagement.soil = rule.soil ? createSoil(rule.soil) : null;
   s.engagement.nature = rule.nature ? createNature(s, rule.nature, api) : null;
   s.engagement.rigs = (rule.rigs || []).map((rig, i) => VEHICLE.createRig(s, rig, i, api));
 }
@@ -34,6 +37,7 @@ export function dressUnit(s, unit, rule, api) {
   unit.y = api.ground(s, unit.x) - unit.h / 2 - unit.perch;
   if (unit.kind === 'air' && UNITS[unit.type]) unit.y = api.ground(s, unit.x) - (AIR_HEIGHT[unit.type] || 150);
   if (VEHICLES[unit.type]) Object.assign(unit, { parts: makeParts(unit.parts), stage: 0, armor: unit.plating });
+  if (rule.skin) unit.skin = { ...rule.skin, max: rule.skin.hp };
   if (unit.type === 'EN30') unit.armor = .4;
   return unit;
 }
@@ -68,7 +72,7 @@ function boom(s, x, y, r, damage, api) {
   for (const a of livingTargets(s, true)) if (share(a.x, a.y, a.w)) hitCreature(s, a, damage * share(a.x, a.y, a.w), api, false);
   for (const person of g.people) if (exposed(person) && share(person.x, person.y, 18)) api.hitPerson(s, person, damage * share(person.x, person.y, 18));
 }
-const exposed = person => person.alive && !person.safe && !['aboard', 'loaded', 'lifted', 'gone'].includes(person.state);
+const exposed = person => person.alive && !person.safe && !['aboard', 'loaded', 'lifted', 'gone', 'below'].includes(person.state);
 export const engagementPeople = s => s.engagement.people.filter(exposed);
 function free(s, test) { for (const person of s.engagement.people) if (person.alive && !person.safe && test(person)) { person.state = 'walking'; person.goalX = person.x < s.player.x ? person.x - 620 : person.x + 620; } }
 
@@ -125,7 +129,7 @@ function openSorter(s, api) { free(s, person => person.role === 'sort' && person
 export const outOfFire = (s, e) => Boolean(s.engagement) && (e.mode === 'surrendered' || e.mode === 'calm' && e.type !== 'EN34' || e.mode === 'confiscated');
 /** A bearer's plate, on the side he faces. */
 export const shieldsOf = s => s.engagement ? s.enemies.filter(e => e.type === 'EN09' && !e.dead && !OVER.has(e.mode)).map(e => ({ x: e.x + e.facing * 21, y: e.y - 2, w: 12, h: 58, bearer: e })) : [];
-export const solidSites = s => s.engagement.sites.filter(site => !site.destroyed && !site.hidden && !['roof', 'bridge', 'track', 'pad', 'den'].includes(site.kind));
+export const solidSites = s => s.engagement.sites.filter(site => !site.destroyed && !site.hidden && !['roof', 'bridge', 'track', 'pad', 'den', 'gauge', 'prop', 'winch'].includes(site.kind));
 export function strideFactor(s) { return s.engagement?.effects.tether ? .45 : s.engagement?.effects.haul ? .6 : 1; }
 export const gunLocked = s => Boolean(s.engagement) && s.engagement.effects.locked > s.elapsed;
 export const aimSpread = s => s.engagement && s.engagement.effects.dazzled > s.elapsed ? .16 : 0;
@@ -140,7 +144,7 @@ export function enemyShotLanded(s, shot, onWalker, api) {
 }
 
 export function engagementFootfall(s, foot, api) {
-  const g = s.engagement;
+  const g = s.engagement; soilFootfall(s, foot, api);
   for (const item of [...g.devices]) if (near(item.x, foot.x, item.kind === 'charge' ? 34 : 22) && item.kind !== 'grenade') { g.devices = g.devices.filter(other => other !== item); if (item.kind === 'charge') boom(s, item.x, item.y, item.r, item.damage, api); else { g.devices.push(item); hitDevice(s, item, 99, api); } }
   for (const e of s.enemies) if (e.type === 'EN16' && !e.dead && near(e.x, foot.x, 42)) { e.dead = true; s.stats.kills++; boom(s, e.x, e.y, 84, e.damage, api); }
   for (const e of s.enemies) if (e.type === 'VE09' && !e.dead && near(e.x, foot.x, 24)) api.hitEnemy(s, e, 99, true);
@@ -437,6 +441,7 @@ export function updateEngagement(s, dt, api) {
   for (const zone of [...g.zones]) if (s.elapsed >= zone.at) { boom(s, zone.x + (zone.shots > 1 ? (zone.shots - 2) * 60 : 0), api.ground(s, zone.x) - 12, zone.r, zone.damage, api); if (--zone.shots > 0) zone.at = s.elapsed + .22; else g.zones = g.zones.filter(item => item !== zone); }
   for (const item of [...g.devices]) if (item.fuse && s.elapsed >= item.fuse) { g.devices = g.devices.filter(other => other !== item); boom(s, item.x, item.y, item.r, item.damage, api); }
   g.clouds = g.clouds.filter(cloud => cloud.until > s.elapsed);
+  updateSoil(s, api);
   updateNature(s, dt, api); VEHICLE.updateRigs(s, dt, api); VEHICLE.updateHaul(s, dt, api);
   fx.jam = s.enemies.some(e => e.type === 'EN14' && !e.dead && Math.abs(e.x - p.x) < e.range);
   if (!(fx.linked > s.elapsed - .1)) fx.link = Math.max(0, fx.link - dt / 5);
@@ -456,8 +461,9 @@ export function updateEngagement(s, dt, api) {
     if (!at || at.destroyed || at.dead || !near(at.x, p.x, job.reach) || Math.abs(p.speed) > LIMITS.still) { g.job = null; api.emit(s, 'radio', 'Interrompu.'); }
     else { job.progress = Math.min(1, job.progress + dt / job.time); if (job.progress >= 1) { g.job = null; complete(s, at, job.kind, api); } }
   }
+  for (const gate of g.gates) { const site = siteOf(s, gate.site); gate.open = Boolean(site?.done || site?.destroyed); }
 }
-const COMPLETED = { parley: 'Guetteur : « Vous n’avez pas tiré. Alors je n’ai rien vu. »', marker: 'La borne répond, plus bas. Vous pouvez passer.', pump: 'Milicien : « Elle tourne. Alors passez. »', circuit: 'Circuit isolé. Il peut lever la main, il ne tient plus rien.', bracelets: 'Les bracelets sont muets.', lever: 'Aiguillage bloqué.', valve: 'Vanne fermée. L’eau va s’éclaircir.', conduit: 'Conduite fermée. Il redescend.', cooler: 'Le bac se remplit. Elles descendent vers le froid.', leak: 'Courant coupé. L’eau s’éteint.', generator: 'Générateur arrêté. Quelqu’un viendra demander pourquoi.' };
+const COMPLETED = { winch: 'Le portique est levé. Passez comme vous voulez.', prop: 'Étais serrés. Ça porte le double.', gauge: 'Plancher sondé.', parley: 'Guetteur : « Vous n’avez pas tiré. Alors je n’ai rien vu. »', marker: 'La borne répond, plus bas. Vous pouvez passer.', pump: 'Milicien : « Elle tourne. Alors passez. »', circuit: 'Circuit isolé. Il peut lever la main, il ne tient plus rien.', bracelets: 'Les bracelets sont muets.', lever: 'Aiguillage bloqué.', valve: 'Vanne fermée. L’eau va s’éclaircir.', conduit: 'Conduite fermée. Il redescend.', cooler: 'Le bac se remplit. Elles descendent vers le froid.', leak: 'Courant coupé. L’eau s’éteint.', generator: 'Générateur arrêté. Quelqu’un viendra demander pourquoi.' };
 function complete(s, at, kind, api) {
   if (kind === 'unit') { at.mode = 'confiscated'; free(s, person => person.role === 'read'); for (const person of s.engagement.people) if (person.state === 'revoked' && person.alive) { person.state = 'walking'; person.goalX = person.x - 620; } api.emit(s, 'objective', 'Registre saisi. Les numéros n’appellent plus personne.'); return; }
   at.done = s.elapsed; api.emit(s, 'objective', COMPLETED[at.kind]);
@@ -487,6 +493,7 @@ export function interactEngagement(s, api) {
 export function engagementObjectives(s) {
   const goals = s.mission.engagement.goals.map(goal => {
     if (goal.life || goal.notes) return natureGoal(s, goal);
+    if (goal.gate || goal.deck) return soilGoal(s, goal);
     const site = goal.site && siteOf(s, goal.site), units = s.enemies.filter(e => goal.units.includes(e.type)), lost = site?.destroyed;
     const rig = goal.rig && s.engagement.rigs.find(item => item.type === goal.rig); if (rig) { const wrecked = rig.destroyed || rig.over, done = wrecked || rig.safe; return { id: goal.id, label: wrecked ? `${goal.label} : perdu` : goal.label, current: done ? 1 : 0, target: 1, complete: done, lost: Boolean(wrecked) }; }
     if (goal.role) { const crew = s.engagement.people.filter(person => person.role === goal.role), out = crew.length > 0 && crew.every(person => !person.alive || person.safe), dead = crew.filter(person => !person.alive).length; return { id: goal.id, label: dead ? `${goal.label} : ${dead} mort${dead > 1 ? 's' : ''}` : goal.label, current: out ? 1 : 0, target: 1, complete: out, lost: dead > 0 }; }
@@ -502,12 +509,13 @@ const ENDINGS = { surrendered: 'rendu', left: 'parti', calm: 'apaisé', immobili
 export function engagementReport(s) {
   const g = s.engagement, units = s.enemies.filter(e => unitPresent(s, e) || hidden(e) || e.dead || e.mode === 'left').map(e => ({ type: e.type, name: unitName(e), end: e.dead ? 'neutralisé' : ENDINGS[e.mode] || 'laissé derrière' }));
   return { units, down: units.filter(u => u.end === 'neutralisé').length, spared: units.filter(u => ['rendu', 'parti', 'apaisé', 'immobilisé', 'désarmé'].includes(u.end)).length, people: g.people.length,
-    lost: g.people.filter(person => !person.alive || person.state === 'gone').length, sites: g.sites.filter(site => site.destroyed && !['wall', 'feed', 'lever', 'debris', 'rock', 'leak', 'generator', 'valve', 'cooler', 'conduit'].includes(site.kind)).map(site => site.label || site.id), nature: natureReport(s), evacuated: g.evacuated, executed: g.executed, docs: g.sites.find(site => site.docs !== undefined)?.docs ?? null,
+    lost: g.people.filter(person => !person.alive || person.state === 'gone').length, sites: g.sites.filter(site => site.destroyed && !['wall', 'feed', 'lever', 'debris', 'rock', 'leak', 'generator', 'valve', 'cooler', 'conduit', 'winch', 'prop', 'gauge', 'emitter'].includes(site.kind)).map(site => site.label || site.id), nature: natureReport(s), soil: soilReport(s), evacuated: g.evacuated, executed: g.executed, docs: g.sites.find(site => site.docs !== undefined)?.docs ?? null,
     rigs: g.rigs.map(rig => ({ type: rig.type, name: rig.name, end: rig.destroyed ? 'perdu' : rig.safe ? 'arrivé' : 'laissé derrière', load: rig.load && rig.safe ? rig.load : 0, of: rig.load, unit: rig.unit })), sowing: s.enemies.some(e => e.type === 'VE13') ? g.alerts.harvest === undefined : null };
 }
 export function engagementOutcome(s) {
   const r = engagementReport(s), bits = r.nature && !r.units.length ? [] : [`${r.down} adversaire${r.down > 1 ? 's' : ''} neutralisé${r.down > 1 ? 's' : ''}, ${r.spared} qui ${r.spared > 1 ? 'ont' : 'a'} cessé sans mourir.`];
   if (r.nature) { bits.unshift(`${r.nature.seen} espèce${r.nature.seen > 1 ? 's' : ''} relevée${r.nature.seen > 1 ? 's' : ''} sur ${r.nature.species}.`); if (r.nature.harmed) bits.push(`${r.nature.harmed} ${r.nature.harmed > 1 ? 'bêtes perdues' : 'bête perdue'}.`); }
+  if (r.soil) for (const deck of r.soil.decks) bits.push(`${deck.name.replace(/^./, c => c.toUpperCase())} ${deck.broken ? 's’est effondré.' : `tient encore, usé à ${deck.fatigue} %.`}`);
   if (r.people) bits.push(r.lost ? `${r.lost} personne${r.lost > 1 ? 's' : ''} perdue${r.lost > 1 ? 's' : ''} sur ${r.people}.` : `Les ${r.people} personnes sont vivantes.`);
   for (const rig of r.rigs) bits.push(`${rig.name} : ${rig.end}.`); if (r.sowing === false) bits.push('Le Sillon ne sèmera pas cette saison.');
   if (r.sites.length) bits.push(`Perdu : ${r.sites.join(', ').toLowerCase()}.`); if (r.executed) bits.push(`${r.executed} homme${r.executed > 1 ? 's' : ''} touché${r.executed > 1 ? 's' : ''} après reddition.`); if (r.docs !== null) bits.push(`${r.docs} dossier${r.docs > 1 ? 's' : ''} sur 6 à lire.`);

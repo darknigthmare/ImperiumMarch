@@ -18,6 +18,7 @@ function rubble(c, x, y, w) { for (let i = 0; i < 9; i++) { const k = Math.sin(i
 
 // Intact cell, width drawn (0: use the height), height drawn, worked cell.
 const LOOKS = {
+  winch: ['nacre-sites/hydraulics/control-normal', 0, 74], prop: ['foundry-sites/cranes/idle', 90, 0], gauge: ['route/terminals/marker-local', 0, 62], emitter: ['relay/relay-mast/live', 0, 170],
   feed: ['mi18-batteries-1', 0, 54], bridge: ['pl07-6', 170, 0], roof: ['foundry-sites/cranes/idle', 320, 0], circuit: ['relay/consoles/post-working', 0, 58, 'relay/consoles/post-idle'], barge: ['nacre/veille-aval/waiting', 230, 0],
   parley: ['vesper/machinery/radio-available', 0, 56, 'vesper/machinery/radio-contacted'], stock: ['transport/cargo/sealed', 112, 0], home: ['vesper/housing/active', 150, 0], granary: ['pl07-5', 0, 140],
   marker: ['route/terminals/marker-local', 0, 66], pump: ['mi26-1', 0, 66, 'mi26-2'], leak: ['nacre-sites/hydraulics/control-normal', 0, 66], cooler: ['foundry-sites/thermal/deck-hot', 150, 0, 'foundry-sites/thermal/deck-cooled'], conduit: ['foundry-sites/valves/warning', 0, 86, 'foundry-sites/valves/closed'], valve: ['chemical/valves/normal', 0, 76, 'chemical/valves/operated'], generator: ['relay/consoles/post-working', 0, 58, 'relay/consoles/post-idle'], den: ['pl05-5', 190, 0], bracelets: ['route/terminals/terminal-working', 0, 58, 'route/terminals/terminal-idle'], archive: ['mi30-1', 0, 78, 'mi30-3'], lever: ['mi28-1', 0, 54, 'mi28-3'],
@@ -71,7 +72,7 @@ export function drawEngagementSites(view, s, t) {
 
 export function drawEngagementPeople(view, s, t) {
   const c = view.ctx;
-  for (const person of s.engagement.people) { if (!view.visible(person.x, 90) || ['aboard', 'loaded', 'lifted', 'gone'].includes(person.state) || person.safe && Math.abs(person.x - person.goalX) > 4) continue;
+  for (const person of s.engagement.people) { if (!view.visible(person.x, 90) || ['aboard', 'loaded', 'lifted', 'gone', 'below'].includes(person.state) || person.safe && Math.abs(person.x - person.goalX) > 4) continue;
     if (!drawPaintedNacreCivilian(c, person, { role: 'resident', time: t, reducedMotion: view.combatReducedMotion, allowLost: true, groundY: groundUnder(s, person.x), shadow: (...args) => view.drawShadow(...args) }) && person.alive) view.drawHuman(person, t, true, ''); }
 }
 /** Frame of a part within reach, with what is left of it. A broken part smokes and says nothing more. */

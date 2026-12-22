@@ -2,6 +2,8 @@ import { PLAYABLE_WALKERS, MISSIONS, ALL_MISSIONS, ENEMY_TYPES, DIFFICULTIES } f
 import { ENEMY_WEAPON_RIGS, enemyWeaponPose } from './enemy-weapon-pose.mjs';
 import { cerbereWeaponPose } from './cerbere-weapon-pose.mjs';
 import { readKit, kitIsEmpty, fitWalker, newLoadout } from './equipment.mjs';
+import { rideHeight, gateAhead, setPosture, cyclePower, tripped, updateMachine, strideOf, rechargeOf, cadenceOf, spreadOf, steadiness, legExposure, newTrim } from './machine-simulation.mjs';
+import { soilTraction, strikeSkin, markHit } from './soil-simulation.mjs';
 import { sightFactor, smoked, unitHeld, platesOf, hitPlate, addCloud, hookEnemy, overheat, absorbHeat, throughTiles, updateArms, heardUnits } from './arms-simulation.mjs';
 import { ADVERSARIES } from './adversaries.mjs';
 import { VEHICLES } from './vehicles.mjs';
@@ -174,6 +176,7 @@ export function createGame(options = {}) {
     } : null,
   };
   if (!kitIsEmpty(kit)) state.loadout = newLoadout(kit, walker); // Absent on a bare chassis: older checkpoints read unchanged.
+  if (options.trim) state.trim = newTrim(); // Absent until the pilot changes posture or power.
   if (mission.id === 'MI02') {
     const previous = options.campaignContext || {};
     const context = {
@@ -516,16 +519,20 @@ export function createGame(options = {}) {
 
 function step(s, group) {
   const p = s.player;
-  if (s.status !== 'playing' || s.decision.active || p.braced || p.stepCooldown > 0 || p.energy < 7) return false;
+  if (s.status !== 'playing' || s.decision.active || p.braced || p.stepCooldown > 0 || p.energy < 7 || tripped(s)) return false;
   if (p.feet.some(f => f.phase === 'swing') || p.lastGroup === group) return false;
   const direction = p.move || p.facing;
   if ((p.x < 155 && direction < 0) || (p.x > s.mission.length - 155 && direction > 0)) return false;
   const feet = p.feet.filter(f => f.group === group);
   const integrity = feet.reduce((sum, f) => sum + f.health / 100, 0) / feet.length;
-  const stride = s.walker.stride * strideFactor(s) * (0.65 + integrity * 0.35) * (s.channel ? gripped(s, channelSurfaceAt(s, p.x).traction) : 1);
+  const stride = s.walker.stride * strideOf(s) * strideFactor(s) * (0.65 + integrity * 0.35) * (s.channel ? gripped(s, channelSurfaceAt(s, p.x).traction) : 1);
   if (s.livingRoute && direction > 0 && p.x + stride / 2 >= s.mission.livingRoute.canopyFrom && p.x < s.mission.livingRoute.canopyTo && s.walker.height + p.height / 2 > s.livingRoute.approach.clearance) {
     if (!s.notified.thyrHeight) { s.notified.thyrHeight = true; emit(s, 'radio', 'Tess : « Notre coque ne passe pas sous cette branche. Reviens au repère et prépare le contournement avec E, ancré. »'); }
     return false;
+  }
+  if (s.engagement) {
+    const gate = gateAhead(s, direction, stride);
+    if (gate) { if (!(s.notified[gate.id] > s.elapsed - 6)) { s.notified[gate.id] = s.elapsed; emit(s, 'radio', gate.kind === 'lintel' ? 'Tess : « Trop haut. Baisse-toi, ou lève le portique au treuil. »' : 'Tess : « Le muret touche le ventre. Monte sur les jambes, ou casse-le. »'); } return false; }
   }
   for (const f of feet) {
     f.fromX = f.x; f.fromY = f.y;
@@ -947,6 +954,9 @@ export function commandGame(s, action, payload) {
     return true;
   }
   if (s.decision.active) return false;
+  if (s.missionId === 'CT21' && ['high', 'low'].includes(action)) return false; // On the wall the rule holds the body itself.
+  if (action === 'high' || action === 'low') return setPosture(s, action === 'high' ? 1 : -1, armsRuntime);
+  if (action === 'power') return cyclePower(s, armsRuntime, payload);
   if (action === 'stepA' || action === 'stepB') cancelRepair(s, 'commande d’appui');
   if (action === 'stepA') return step(s, 0);
   if (action === 'stepB') return step(s, 1);
@@ -1103,7 +1113,7 @@ function damagePlayer(s, damage, hitX, hitY, bypassArmor = false) {
     const nearest = p.feet.reduce((a, b) => Math.abs(a.x - hitX) < Math.abs(b.x - hitX) ? a : b);
     // The historical combat floor must never heal an appui worn below it by water.
     const combatFloor = Math.min(15, nearest.health);
-    nearest.health = Math.max(combatFloor, nearest.health - applied * 0.48);
+    nearest.health = Math.max(combatFloor, nearest.health - applied * 0.48 * legExposure(s));
   }
   particles(s, hitX, hitY, 'spark', 8);
   s.cameraShake = Math.max(s.cameraShake, Math.min(0.7, applied / 50));
@@ -1172,7 +1182,8 @@ function updateWalker(s, dt, input) {
   p.fireCooldown = Math.max(0, p.fireCooldown - dt);
   p.rocketCooldown = Math.max(0, p.rocketCooldown - dt);
   p.flash = Math.max(0, p.flash - dt);
-  p.energy = clamp(p.energy + dt * (p.braced ? 25 : 16) * (s.walker.recharge || 1), 0, 100);
+  p.energy = clamp(p.energy + dt * (p.braced ? 25 : 16) * (s.walker.recharge || 1) * rechargeOf(s), 0, 100);
+  updateMachine(s, dt, armsRuntime);
   p.heat = clamp(p.heat - dt * s.walker.cooling * radiatorCoolingFactor(s) * (p.venting ? 3.3 : 0.7), 0, 100);
   updateRepair(s, dt, input);
   if (p.overheated && p.heat < 48) { p.overheated = false; emit(s, 'radio', 'Température nominale. Armement disponible.'); }
@@ -1198,16 +1209,16 @@ function updateWalker(s, dt, input) {
   const anchor = p.feet.reduce((sum, f) => sum + f.x - f.homeOffset, 0) / p.feet.length;
   const lastX = p.x;
   p.anchorX = anchor;
-  const surfaceSpeed = gripped(s, s.sortie ? sortieSurfaceAt(s, p.x).traction : s.channel ? channelSurfaceAt(s, p.x).traction : s.livingRoute ? livingRouteSurfaceAt(s, p.x).traction : s.chemical ? chemicalSurfaceAt(s, p.x).traction : s.voice ? voiceSurfaceAt(s, p.x).traction : s.relay ? relaySurfaceAt(s, p.x).traction : s.foundry ? foundrySurfaceAt(s, p.x).traction : s.workshop ? workshopSurfaceAt(s, p.x).traction : 1);
+  const surfaceSpeed = gripped(s, s.sortie ? sortieSurfaceAt(s, p.x).traction : s.channel ? channelSurfaceAt(s, p.x).traction : s.livingRoute ? livingRouteSurfaceAt(s, p.x).traction : s.chemical ? chemicalSurfaceAt(s, p.x).traction : s.voice ? voiceSurfaceAt(s, p.x).traction : s.relay ? relaySurfaceAt(s, p.x).traction : s.foundry ? foundrySurfaceAt(s, p.x).traction : s.workshop ? workshopSurfaceAt(s, p.x).traction : s.engagement?.soil ? soilTraction(s, p.x, groundUnder) : 1);
   p.x += clamp((anchor - p.x) * 6 * dt, -s.walker.speed * surfaceSpeed * dt, s.walker.speed * surfaceSpeed * dt);
   p.x = clamp(p.x, 110, s.mission.length - 110);
   p.speed = (p.x - lastX) / Math.max(dt, 0.0001);
   p.groundY = walkerGroundAt(s, p.x);
   const stepping = p.feet.some(f => !f.contact);
   const bob = stepping ? Math.sin(p.feet.find(f => !f.contact).progress * Math.PI) * 3 : 0;
-  p.y = lerp(p.y, p.groundY - s.walker.height + bob, Math.min(1, dt * 12));
+  p.y = lerp(p.y, p.groundY - rideHeight(s) + bob, Math.min(1, dt * 12));
   const legHealth = p.feet.reduce((sum, f) => sum + f.health, 0) / p.feet.length;
-  const targetStability = (p.braced ? 100 : stepping ? (s.walker.legs === 2 ? 64 : 82) : 96) * (0.65 + legHealth / 100 * 0.35);
+  const targetStability = Math.min(100, (p.braced ? 100 : stepping ? (s.walker.legs === 2 ? 64 : 82) : 96) + steadiness(s)) * (0.65 + legHealth / 100 * 0.35);
   p.stability = clamp(lerp(p.stability, targetStability, dt * 2.3), 0, 100);
   if (input.fire) fire(s, false);
   if (s.loadout) updateArms(s, dt, Boolean(input.secondary), armsRuntime);
@@ -1217,8 +1228,8 @@ function updateWalker(s, dt, input) {
 
 function fire(s, rocket) {
   const p = s.player;
-  if (gunLocked(s) || p.venting || p.overheated || p.reloadTime > 0 || (rocket ? p.rocketCooldown > 0 || p.rockets <= 0 : p.fireCooldown > 0 || p.ammo <= 0)) return;
-  const spread = (random(s) - 0.5) * (100 - p.stability) * (rocket ? 0.0003 : 0.0018);
+  if (gunLocked(s) || tripped(s) || p.venting || p.overheated || p.reloadTime > 0 || (rocket ? p.rocketCooldown > 0 || p.rockets <= 0 : p.fireCooldown > 0 || p.ammo <= 0)) return;
+  const spread = (random(s) - 0.5) * (100 - p.stability) * (rocket ? 0.0003 : 0.0018) * spreadOf(s);
   const angle = p.aimAngle + spread + (aimSpread(s) ? (random(s) - 0.5) * aimSpread(s) : 0);
   const muzzle = s.walker.legs === 4 ? 112 : s.walker.legs === 6 ? 101 : 92;
   const x = p.x + 9 + Math.cos(angle) * muzzle;
@@ -1231,7 +1242,7 @@ function fire(s, rocket) {
   p.heat = Math.min(100, p.heat + (rocket ? 13 : s.walker.shotHeat));
   p.stability = Math.max(0, p.stability - (rocket ? 6 : 2.2) * (p.braced ? 0.3 : 1));
   if (rocket) { p.rockets--; p.rocketCooldown = 1.25; }
-  else { p.ammo--; p.fireCooldown = s.walker.fireRate; }
+  else { p.ammo--; p.fireCooldown = s.walker.fireRate * cadenceOf(s); }
   s.stats.shots++;
   if (s.livingRoute) livingRouteNoise(s, p.x, 1, 3);
   if (s.engagement) shotNoise(s, p.x);
@@ -1592,6 +1603,7 @@ function updateProjectiles(s, dt) {
       shot.life = 0;
       const part = hit.kind === 'enemy' && hit.entity.parts && partOnLine(hit.entity, shot, segmentBox);
       if (part) { hit.entity.flash = .06; particles(s, shot.x, shot.y, 'spark', 5); breakPart(s, hit.entity, part, shot.damage, engagementRuntime); s.stats.hits++; }
+      else if (hit.kind === 'enemy' && hit.entity.skin) { const { share, word } = strikeSkin(hit.entity, shot); markHit(s, shot.x, shot.y, word); if (share) hitEnemy(s, hit.entity, shot.damage * share, true); else particles(s, shot.x, shot.y, 'spark', 9); s.stats.hits++; }
       else if (hit.kind === 'enemy') { hitEnemy(s, hit.entity, shot.damage * (hit.entity.kind === 'air' && shot.air || 1), shot.type === 'rocket'); s.stats.hits++; }
       if (hit.kind === 'enemy' && shot.kind === 'harpoon') hookEnemy(s, hit.entity, armsRuntime);
       if (hit.kind === 'plate') hitPlate(s, shot.damage, armsRuntime);
@@ -3817,7 +3829,7 @@ export function updateGame(s, delta, input = {}) {
   if (s.departure) syncDepartureHydraulicReadouts(s);
   s.player.move = Math.sign(finite(input.move));
   s.player.braced = Boolean(input.brace);
-  for (const action of ['stepA', 'stepB', 'interact', 'reload', 'repair']) {
+  for (const action of ['stepA', 'stepB', 'interact', 'reload', 'repair', 'high', 'low', 'power']) {
     if (input[action] && !s.inputHeld[action]) commandGame(s, action);
     s.inputHeld[action] = Boolean(input[action]);
   }

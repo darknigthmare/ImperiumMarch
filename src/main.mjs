@@ -52,7 +52,7 @@ import { GraphicsGovernor, GRAPHICS_SETTINGS } from './atmosphere-model.mjs';
 import { streamCore, streamPlanet, streamEverything, streamingStatus } from './streaming.mjs';
 import { CONTROL_ACTIONS, normalizeBindings, bindingLabel, remapBinding, keyboardActions, GamepadInput, defaultBindings, formatControlText } from './controls.mjs';
 import { EXERCISES } from './exercises.mjs';
-import { renderExerciseCards, renderAdversarySheet, exerciseStats, exerciseSummary } from './exercise-ui.mjs';
+import { renderExerciseCards, renderAdversarySheet, exerciseStats, exerciseSummary, trimStatus, machineLine } from './exercise-ui.mjs';
 import { renderContracts } from './contract-ui.mjs';
 import { chassisOpen, beginContract, finishContract, createCampaign, readCampaign, writeCampaign, beginCampaignMission, checkpointCampaign, restoreCampaignGame, finishCampaignMission, serviceCampaignWalker, repairCampaignPipe, campaignRepairCost, serializeCampaign, parseCampaign, nextCampaignMissionId } from './campaign.mjs';
 import { renderArenaView, illustrationLot } from './arena-ui.mjs';
@@ -640,7 +640,7 @@ document.querySelector('.brand').addEventListener('click', event => { event.prev
 function renderMissionCards() {
   $('mission-cards').innerHTML = MISSIONS.map(m => `<button class="mission-card ${m.id === settings.missionId ? 'active' : ''}" data-mission="${m.id}" aria-pressed="${m.id === settings.missionId}"><span class="mission-number">${m.number}</span><span class="mission-meta"><span>${m.planet.toUpperCase()} / ${m.biome}</span>${records[m.id]?.completed ? '<span class="mission-check">✓</span>' : ''}</span><h3>${m.name}</h3><span class="mission-footer"><span>${m.difficulty}</span><span>${m.duration} ${m.id === settings.missionId ? '↗' : ''}</span></span></button>`).join('');
   $('exercise-cards').innerHTML = renderExerciseCards(EXERCISES, settings.missionId, id => records[id]?.completed);
-  const exercise = EXERCISES.find(m => m.id === settings.missionId); $('exercise-sheet').hidden = !exercise; if (exercise) $('exercise-sheet').innerHTML = renderAdversarySheet(exercise);
+  const exercise = EXERCISES.find(m => m.id === settings.missionId); $('exercise-sheet').hidden = !exercise; if (exercise) $('exercise-sheet').innerHTML = renderAdversarySheet(exercise, selectedWalker());
   all('[data-mission]').forEach(el => el.addEventListener('click', () => { settings.missionId = el.dataset.mission; saveSettings(); renderMissionCards(); audio.event('radio'); }));
   const w = selectedWalker(); $('assigned-walker').textContent = `${w.designation} ${w.name.toUpperCase()}`;
 }
@@ -666,7 +666,7 @@ function renderHangarUI() {
   $('rig-name').textContent = w.name.toUpperCase();
   $('rig-description').textContent = w.description;
   $('rig-weapon').textContent = w.weapon; $('rig-secondary').textContent = w.secondary;
-  $('rig-strength').textContent = `${w.strength}. Point de vigilance : ${w.weakness.toLowerCase()}. Départ avec ${w.ammo} tirs chargés, ${w.ammo * 8} en réserve et ${w.rockets} ${selectedKit().arm ? 'coups d’appoint' : 'roquettes'}. Les dépôts ne servent qu’une fois.`;
+  $('rig-strength').textContent = `${w.strength}. Point de vigilance : ${w.weakness.toLowerCase()}. Départ avec ${w.ammo} tirs chargés, ${w.ammo * 8} en réserve et ${w.rockets} ${selectedKit().arm ? 'coups d’appoint' : 'roquettes'}. Les dépôts ne servent qu’une fois. ${machineLine(w)}`;
   $('rig-stats').innerHTML = [['BLINDAGE', Math.round(w.armor * 250)], ['MOBILITÉ', Math.round(w.speed)], ['DISSIPATION', Math.round(w.cooling * 4)]].map(([label, value]) => `<div class="rig-stat"><span>${label}</span><div class="meter"><i style="width:${clamp(value, 0, 100)}%"></i></div><b>${value}</b></div>`).join('');
   const waiting = rig => { const from = CONTRACTS.find(c => c.id === rig.unlock) || CAMPAIGN_MISSIONS.find(m => m.id === rig.unlock); return `${from.contract ? 'ÉPREUVE' : 'APRÈS'} ${rig.unlock} · ${from.name}`; };
   $('walker-cards').innerHTML = PLAYABLE_WALKERS.map(rig => { const aboard = chassisOpen(campaign, rig.id); return `<button class="walker-card ${w.id === rig.id ? 'active' : ''}" ${aboard ? `data-walker="${rig.id}"` : 'disabled'} aria-pressed="${w.id === rig.id}"><span class="legs-icon">${rig.legs === 2 ? 'II' : rig.legs === 4 ? 'IV' : 'VI'}</span><span><strong>${rig.designation} ${rig.name}</strong><small>${escapeHTML(aboard ? rig.profile.toUpperCase() : waiting(rig))}</small></span></button>`; }).join('');
@@ -826,7 +826,7 @@ function renderBindings() {
   }));
   $('manual-help').textContent = `En marche manuelle, maintenez une direction puis alternez ${keyLabel('stepA')} et ${keyLabel('stepB')}. Les quadrupèdes déplacent leurs diagonales ; les hexapodes leurs tripodes.`;
   $('assist-description').textContent = `Maintenir une direction alterne les appuis. Désactivée : utilisez ${keyLabel('stepA')} et ${keyLabel('stepB')} pour chaque groupe.`;
-  $('keyboard-hints').innerHTML = [['left','MARCHE ←'],['right','MARCHE →'],['brace','ANCRAGE'],['vent','PURGE'],['repair','RADIATEUR'],['interact','INTERACTION']].map(([id,label]) => `<span><kbd>${escapeHTML(keyLabel(id))}</kbd> ${label}</span>`).join('') + '<span id="assist-hint"></span>';
+  $('keyboard-hints').innerHTML = [['left','MARCHE ←'],['right','MARCHE →'],['brace','ANCRAGE'],['vent','PURGE'],['repair','RADIATEUR'],['high','HAUT'],['low','BAS'],['power','ÉNERGIE'],['interact','INTERACTION']].map(([id,label]) => `<span><kbd>${escapeHTML(keyLabel(id))}</kbd> ${label}</span>`).join('') + '<span id="assist-hint"></span>';
   $('briefing-controls').innerHTML = `<kbd>${escapeHTML(keyLabel('left'))} / ${escapeHTML(keyLabel('right'))}</kbd> Marcher <kbd>Souris</kbd> Viser / tirer <kbd>${escapeHTML(keyLabel('interact'))}</kbd> Interagir`;
   $('pause-controls').textContent = `${keyLabel('brace')} : ancrage · ${keyLabel('vent')} : purge · ${keyLabel('reload')} : recharger · ${keyLabel('interact')} : interagir`;
   $('game-canvas').setAttribute('aria-label', `Champ de bataille. ${keyLabel('left')} et ${keyLabel('right')} pour marcher, souris pour viser, clic pour tirer. ${keyLabel('repair')} pour réparer le radiateur à l’arrêt. ${keyLabel('pause')} pour la pause.`);
@@ -1216,6 +1216,7 @@ function updateHUD() {
   $('ammo-reserve').classList.toggle('ammo-warning', p.reserveAmmo <= p.maxAmmo);
   $('rocket-value').textContent = p.reloadTime > 0 ? `RECHARGEMENT ${p.reloadTime.toFixed(1)} s` : secondaryLabel(game);
   $('kit-status').hidden = !game.loadout; if (game.loadout) $('kit-status').textContent = kitStatus(game, listenGround(game).length);
+  $('trim-status').hidden = !game.trim; if (game.trim) $('trim-status').textContent = trimStatus(game);
   $('assist-hint').textContent = game.assist ? 'ASSISTANCE AUX APPUIS ACTIVE' : `${keyLabel('stepA')} / ${keyLabel('stepB')} — APPUIS MANUELS`;
   $('leg-status').innerHTML = p.feet.map(f => `<span class="leg ${f.phase === 'swing' ? 'swing' : ''} ${f.health < 40 ? 'damaged' : ''}" data-label="${f.group ? 'B' : 'A'}${f.index + 1}" title="Appui ${f.index + 1} : ${Math.round(f.health)} %"></span>`).join('');
   const remainingObjectives = game.objectives.filter(o => !o.complete);
@@ -1332,9 +1333,9 @@ function input() {
     const target = targets.find(e => Math.abs(e.x - game.player.x) < 1000);
     aimX = target?.x ?? game.player.x + 600; aimY = target?.y ?? game.player.y + 60;
   }
-  if (renderer.tilt) { const free = code => !Object.values(settings.bindings).some(codes => codes.includes(code)); keyboard.right ||= ['ArrowUp', 'KeyW'].some(code => keys.has(code) && free(code)); keyboard.left ||= ['ArrowDown', 'KeyS'].some(code => keys.has(code) && free(code)); } // On a wall, up is ahead.
+  if (renderer.tilt) { keyboard.right ||= keyboard.high; keyboard.left ||= keyboard.low; keyboard.high = keyboard.low = false; const free = code => !Object.values(settings.bindings).some(codes => codes.includes(code)); keyboard.right ||= ['ArrowUp', 'KeyW'].some(code => keys.has(code) && free(code)); keyboard.left ||= ['ArrowDown', 'KeyS'].some(code => keys.has(code) && free(code)); } // On a wall, up is ahead.
   return { move: clamp((keyboard.right || touch.right ? 1 : 0) - (keyboard.left || touch.left ? 1 : 0) + pad.move, -1, 1), fire: pointer.fire || touch.fire || pad.fire, secondary: pointer.secondary || touch.secondary || pad.secondary,
-    aimX, aimY, brace: keyboard.brace || touch.brace || pad.brace, vent: keyboard.vent || touch.vent || pad.vent, reload: keyboard.reload || pad.reload, repair: keyboard.repair || pad.repair, stepA: keyboard.stepA || pad.stepA, stepB: keyboard.stepB || pad.stepB, interact: keyboard.interact || pad.interact };
+    aimX, aimY, brace: keyboard.brace || touch.brace || pad.brace, vent: keyboard.vent || touch.vent || pad.vent, reload: keyboard.reload || pad.reload, repair: keyboard.repair || pad.repair, stepA: keyboard.stepA || pad.stepA, stepB: keyboard.stepB || pad.stepB, interact: keyboard.interact || pad.interact, high: keyboard.high || pad.high && !renderer.tilt, low: keyboard.low || pad.low && !renderer.tilt, power: keyboard.power || pad.power };
 }
 function events() {
   const fresh = game.events.filter(e => e.id > lastEventId); let sounds = 0;

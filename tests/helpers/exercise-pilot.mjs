@@ -2,19 +2,24 @@
 import { updateGame, commandGame } from '../../src/simulation.mjs';
 import { unitPresent, unitOver } from '../../src/engagement-simulation.mjs';
 import { partOpen, partBox } from '../../src/vehicle-simulation.mjs';
+import { crossing } from '../../src/soil-simulation.mjs';
+import { postureFor } from '../../src/machine-simulation.mjs';
+import { groundUnder } from '../../src/simulation.mjs';
 const notes = new WeakMap();
 /** The part worth shooting now, or nothing while none is within reach. */
 function aimPart(e, p) { const skip = e.type === 'VE13' ? ['transmission'] : []; return e.parts.filter(part => partOpen(e, part) && !skip.includes(part.id) && (!part.rear || (e.x - p.x) * e.facing > 0)).map(part => partBox(e, part))[0]; }
 const DEFAULTS = { talk: true, spare: ['EN06', 'EN25', 'EN26', 'EN27', 'EN28', 'EN29', 'EN37', 'EN38', 'EN39', 'EN40', 'EN31', 'EN20', 'EN12'] };
+/** A winch or a set of props is only used by the machine that needs it. */
+function needed(s, site) { const gate = s.engagement.gates.find(item => item.site === site.id), deck = s.engagement.soil?.decks.find(item => item.prop === site.id); return gate ? postureFor(s.walker, gate) === null : deck ? ['prop', 'both'].includes(crossing(s.walker, deck)) : true; }
 export function pilotExercise(s, options = {}) {
   const o = { ...DEFAULTS, ...options }, dt = 1 / 60;
   while (s.status === 'playing' && s.elapsed < (o.limit || 420)) {
     const p = s.player, g = s.engagement, note = notes.get(s) || notes.set(s, { until: 0, tried: 0 }).get(s), input = { move: p.x > s.extraction.x + 60 ? -1 : 1, aimX: p.x + 600, aimY: p.y };
     const alive = s.enemies.filter(e => unitPresent(s, e) && !unitOver(s, e));
     if (/^E · Mode/.test(s.interaction)) commandGame(s, 'interact');
-    const site = o.talk && g.sites.find(item => item.work && !item.done && !item.destroyed && Math.abs(item.x - p.x) < 60 && !(item.kind === 'parley' && s.stats.shots));
+    const site = o.talk && g.sites.find(item => item.work && !item.done && !item.destroyed && Math.abs(item.x - p.x) < 60 && needed(s, item) && !(item.kind === 'parley' && s.stats.shots));
     const clerk = o.talk && alive.find(e => e.type === 'EN37' && Math.abs(e.x - p.x) < 165);
-    if ((site || clerk) && s.elapsed > note.until) { input.move = 0; input.brace = true; if (!g.job && Math.abs(p.speed) < 3 && p.feet.every(f => f.contact)) commandGame(s, 'interact'); note.tried += dt; if (note.tried > 8) { note.until = s.elapsed + 6; note.tried = 0; } }
+    if ((site || clerk) && s.elapsed > note.until) { input.move = 0; input.brace = true; if (!g.job && Math.abs(p.speed) < 3 && p.feet.every(f => f.contact)) commandGame(s, 'interact'); if (note.site !== (site || clerk).id) { note.site = (site || clerk).id; note.tried = 0; } note.tried += dt; if (note.tried > Math.max(8, (site?.work || 0) + 5)) { note.until = s.elapsed + 6; note.tried = 0; } }
     const bomber = alive.find(e => e.type === 'EN20' && e.phase === 'attack'); if (bomber && bomber.clock > (note.hold ? .3 : 5)) { note.hold = true; input.move = 0; } else note.hold = false;
     if (alive.some(e => e.type === 'EN28' && e.mark) || alive.some(e => e.mode === 'false' && Math.abs(e.x - p.x) < 420)) input.move = 0;
     const target = g.devices.filter(d => ['charge', 'satchel', 'cable', 'speaker', 'barrier'].includes(d.kind) && Math.abs(d.x - p.x) < 640 && d.x > p.x).sort((a, b) => a.x - b.x)[0]
@@ -37,6 +42,14 @@ export function pilotExercise(s, options = {}) {
       const wait = here.some(a => ['FU02', 'FU05', 'FU14'].includes(a.type) && !['done'].includes(a.mode) && a.x > p.x - 150) || here.some(a => !n.notes[a.type]) && !(ice && n.stillFor > 2.2);
       if (ice && n.stillFor > 2.2) note.go = s.elapsed + .8; const steam = n.hazards.some(item => item.kind === 'steam' && Math.abs(item.x - p.x) < 260 && Math.abs(item.x - p.x) > 90 && item.x > p.x && item.state !== 'idle');
       if ((wait || steam || g.people.some(person => person.alive && !person.safe && person.state === 'walking' && person.x > p.x - 60 && person.x < p.x + 340)) && !(note.go > s.elapsed)) input.move = 0; if (n.creatures.some(a => a.mode === 'rise' && Math.abs(a.x - p.x) < 150)) input.move = 1;
+    }
+    if (g.gates.length || g.soil) { // Reads the same announcement as the hangar, sets the posture, opens or shores what it must.
+      const gate = g.gates.find(item => !item.open && item.x + item.w / 2 + p.width / 2 + 20 > p.x), deck = g.soil?.decks.find(item => !item.broken && item.zone[1] + p.width / 2 > p.x), how = deck && crossing(s.walker, deck);
+      const goal = gate ? postureFor(s.walker, gate) ?? (gate.kind === 'lintel' ? -1 : 1) : ['low', 'both'].includes(how) ? -1 : 0, at = s.trim?.goal || 0; if (goal !== at) commandGame(s, goal > at ? 'high' : 'low');
+      if (gate && gate.x - p.x < 330 && s.trim && s.trim.level !== s.trim.goal) input.move = 0;
+      const mast = g.sites.find(item => item.kind === 'emitter' && !item.destroyed && Math.abs(item.x - p.x) < 640); if (mast && !target) { input.aimX = mast.x; input.aimY = groundUnder(s, mast.x) - 60; input.fire = !p.overheated && p.heat < 82; if (Math.abs(mast.x - p.x) < 420) input.move = 0; }
+      const wall = gate?.kind === 'hurdle' && postureFor(s.walker, gate) === null && Math.abs(gate.x - p.x) < 640; if (wall && !target) { input.aimX = gate.x; input.aimY = groundUnder(s, gate.x) - 26; input.fire = !p.overheated && p.heat < 82; }
+      const plate = target?.skin && target.skin.hp > 0; if (plate) { const flat = g.soil.marks.some(mark => mark.word === 'RICOCHET'); input.secondary = p.rockets > 0; if (flat || note.close) { note.close = true; input.move = Math.abs(target.x - p.x) > 90 ? 1 : 0; } } else note.close = false;
     }
     if (alive.some(e => ['grip', 'climb', 'plant'].includes(e.mode)) && !note.hold) input.move = 1;
     if (target?.type === 'EN09') input.move = 1;

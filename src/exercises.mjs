@@ -170,5 +170,30 @@ export const EXERCISES = Object.freeze([
     nature: { hazards: [{ kind: 'water', zone: [2960, 3560], tank: true }, { kind: 'purge', when: 2560, site: 'vanne', time: 40 }],
       life: [{ type: 'FL22', x: 640, n: 2, gap: 400 }, { type: 'FU23', x: 1100, to: 560, link: 'groupe' }, { type: 'FL23', x: 1660 }, { type: 'FU22', x: 2380, n: 5, gap: 34, up: 196 }, { type: 'FL24', x: 3040, n: 4, gap: 140 }, { type: 'FU24', x: 3120, n: 5, gap: 80, zone: [3000, 3520] }] },
     goals: [{ id: 'heat', life: 'FU23', site: 'groupe', label: 'Trouver ce qui chauffe le mur' }, { id: 'purge', life: 'FU24', site: 'vanne', label: 'Fermer la purge de la citerne' }, { id: 'notes', notes: true, label: 'Relever les espèces' }] }),
+  ground('22', 'À genoux', 'PL04', 'Kharon', 'GALERIE DES CONDUITES', 'La machine', '#d08a5c', ['#2a2227', '#6d4238', '#c07a4d'], {
+    difficulty: 'CHOISIR SA HAUTEUR', description: 'Une galerie faite pour des gens debout. Votre marcheur n’en est pas un.',
+    briefing: '« Mets-la à genoux. Elle en a, des genoux, sers-t’en. » — Tess Ardan',
+    hint: 'Haut et bas se règlent en marchant. Trop grande même accroupie ? Le treuil lève la poutre. Trop basse pour le muret ? Il se casse.' }, {
+    units: [{ type: 'rifle', x: 1560, cover: 'mur-1' }, { type: 'turret', x: 2560, perch: 120 }, { type: 'rifle', x: 3420, cover: 'mur-2' }, { type: 'drone', x: 3700 }],
+    sites: [{ id: 'treuil-1', kind: 'winch', x: 960, w: 60, h: 60, hp: 0, work: 9, prompt: 'Lever la conduite au treuil', label: 'TREUIL' }, { id: 'mur-1', kind: 'wall', x: 1500, w: 60, h: 46, hp: 170 }, { id: 'muret', kind: 'debris', x: 2210, w: 90, h: 58, hp: 260 }, { id: 'treuil-2', kind: 'winch', x: 2860, w: 60, h: 60, hp: 0, work: 9, prompt: 'Lever la poutre au treuil', label: 'TREUIL' }, { id: 'mur-2', kind: 'wall', x: 3360, w: 60, h: 46, hp: 170 }],
+    gates: [{ id: 'conduite', kind: 'lintel', name: 'la conduite', x: 1190, w: 150, clear: 170, site: 'treuil-1' }, { id: 'muret', kind: 'hurdle', name: 'le muret', x: 2210, w: 80, clear: 62, site: 'muret' }, { id: 'poutre', kind: 'lintel', name: 'la poutre', x: 3080, w: 170, clear: 205, site: 'treuil-2' }],
+    goals: [{ id: 'pipe', gate: 'conduite', label: 'Passer sous la conduite' }, { id: 'hurdle', gate: 'muret', label: 'Franchir le muret' }, { id: 'beam', gate: 'poutre', label: 'Passer sous la poutre' }] }),
+  ground('23', 'Ce que porte le quai', 'PL02', 'Nacre', 'VIEUX QUAIS', 'Le sol', '#8fb9ad', ['#233238', '#5f7f82', '#b3c3bb'], {
+    difficulty: 'PESER AVANT DE POSER', description: 'De la boue, un quai fatigué, puis un plancher. Sous le plancher, six personnes dorment.',
+    briefing: '« Une machine légère passe. Une lourde demande. » — Mara',
+    hint: 'La sonde donne la charge admise par appui. Accroupi, le pied tape moins fort. L’étai prend cinq secondes et double presque la charge.' }, {
+    units: [{ type: 'drone', x: 2160 }, { type: 'rifle', x: 3560 }],
+    sites: [{ id: 'sonde-1', kind: 'gauge', x: 1010, w: 30, h: 50, hp: 0, work: 1.5, prompt: 'Sonder le quai', label: 'SONDE' }, { id: 'etai-1', kind: 'prop', x: 1160, w: 70, h: 50, hp: 0, work: 5, prompt: 'Étayer le quai', label: 'ÉTAIS' }, { id: 'sonde-2', kind: 'gauge', x: 2280, w: 30, h: 50, hp: 0, work: 1.5, prompt: 'Sonder le plancher', label: 'SONDE' }, { id: 'etai-2', kind: 'prop', x: 2430, w: 70, h: 50, hp: 0, work: 5, prompt: 'Étayer le plancher', label: 'ÉTAIS' }],
+    people: [{ x: 2670, n: 6, gap: 46, role: 'sleep', deck: 'plancher' }],
+    soil: { slope: true, patches: [{ kind: 'mud', zone: [520, 900] }, { kind: 'rubble', zone: [3180, 3480] }], decks: [{ id: 'quai', name: 'le quai', zone: [1300, 1740], limit: 26, probe: 'sonde-1', prop: 'etai-1' }, { id: 'plancher', name: 'le plancher', zone: [2570, 2990], limit: 22, probe: 'sonde-2', prop: 'etai-2' }] },
+    goals: [{ id: 'quay', deck: 'quai', label: 'Traverser le quai' }, { id: 'floor', deck: 'plancher', label: 'Traverser le plancher habité' }] }),
+  ground('24', 'L’angle', 'PL08', 'Orthe', 'GLACIS DES CASERNES', 'Garnison d’Orthe', '#c9b59a', ['#2d2f38', '#6c6470', '#b7a794'], {
+    difficulty: 'CHERCHER LE DROIT FIL', description: 'Trois plaques inclinées et un émetteur qui vide les jambes. Tirer plus ne sert à rien. Tirer autrement, si.',
+    briefing: '« Un obus, c’est comme une question. Si tu la poses de travers, elle glisse. » — Tess Ardan',
+    hint: 'RICOCHET : approchez ou montez pour tirer de plus haut. La charge creuse perce de travers. Priorité aux jambes avant l’impulsion.' }, {
+    units: [{ type: 'turret', x: 1360, skin: { hp: 90, grade: 26, tilt: 56 } }, { type: 'turret', x: 2240, skin: { hp: 130, grade: 48, tilt: 25 } }, { type: 'turret', x: 3480, skin: { hp: 80, grade: 26, tilt: 68 } }],
+    sites: [{ id: 'mur-1', kind: 'wall', x: 1780, w: 80, h: 70, hp: 260 }, { id: 'emetteur', kind: 'emitter', x: 2920, w: 52, h: 110, hp: 220, label: 'ÉMETTEUR' }],
+    soil: { slope: true, patches: [{ kind: 'steel', zone: [3080, 3340] }], pulses: [{ site: 'emetteur', range: 640, drain: 70, period: 6.5, first: 6 }] },
+    goals: [{ id: 'plates', units: ['turret'], label: 'Faire taire les trois plaques' }] }),
 ]);
 export const EXERCISE_IDS = EXERCISES.map(item => item.id);

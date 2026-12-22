@@ -1,5 +1,6 @@
 /** Support weapons and active modules. Same clock, same projectiles and same collisions as the rest of the game. */
 import { armOf } from './equipment.mjs';
+import { noticedAt } from './machine-simulation.mjs';
 
 const GRAVITY = 620, MUZZLE = legs => legs === 4 ? 112 : legs === 6 ? 101 : 92;
 const HOLD = 4, STUN = 5, JAM = 6, JAM_RANGE = 620, ARC_RANGE = 360, SMOKE_LIFE = 10, SMOKE_RADIUS = 190, PLATE_LIFE = 14, PLATE_HP = 420, CABLE = 720;
@@ -9,7 +10,7 @@ const clamp = (value, low, high) => Math.max(low, Math.min(high, value));
 /** How far off the hull is noticed, compared with an ordinary walker. */
 export function sightFactor(s) {
   const w = s.walker, p = s.player, burnt = w.coating && p.hull < p.maxHull / 2;
-  return (w.quiet && p.heat < 35 && !burnt ? w.quiet : 1) * (w.visible || 1) * (s.loadout && s.loadout.jamUntil > s.elapsed ? 1.25 : 1);
+  return noticedAt(s) * (w.quiet && p.heat < 35 && !burnt ? w.quiet : 1) * (w.visible || 1) * (s.loadout && s.loadout.jamUntil > s.elapsed ? 1.25 : 1);
 }
 /** Smoke stands between two points when the segment crosses a cloud. */
 export function smoked(s, ax, ay, bx, by) {

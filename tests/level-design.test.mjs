@@ -103,6 +103,8 @@ test('every walker can walk every mission to its exit; only the marked low branc
   // A trial is only walked in the machine it lends, and the armoured door of CT23 is broken by momentum, not by walking.
   for (const mission of ALL_MISSIONS.filter(m => m.id !== 'CT23')) for (const walker of PLAYABLE_WALKERS.filter(w => !mission.walkerId || w.id === mission.walkerId)) {
     const game = createGame({ missionId: mission.id, walkerId: walker.id, seed: 3 }); game.enemies = [];
+    // The declared passages of EX22 are stops by design: tests/machine.test.mjs crosses each of them by its own rule.
+    for (const gate of game.engagement?.gates || []) game.engagement.sites.find(site => site.id === gate.site).done = true;
     let last = game.player.x, still = 0;
     while (still < 480 && game.player.x < mission.extractionX && game.status === 'playing') {
       updateGame(game, 1 / 60, { move: 1, aimX: game.player.x + 400, aimY: game.player.y });
