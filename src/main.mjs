@@ -1,7 +1,9 @@
+import { readKit, kitRefusal, fitWalker } from './equipment.mjs';
+import { EQUIPMENT_TABS, renderEquipment, withPart, secondaryLabel, kitStatus } from './equipment-ui.mjs';
 import { magazineGauge } from './combat-traces.mjs';
 import { CONTRACTS } from './contracts.mjs';
 import { WALKERS, PLAYABLE_WALKERS, MISSIONS, CAMPAIGN_MISSIONS, DIFFICULTIES, VOICE_TRANSLATION_PAIRS } from './content.mjs';
-import { createGame, updateGame, commandGame } from './simulation.mjs';
+import { createGame, updateGame, commandGame, listenGround } from './simulation.mjs';
 import { Renderer } from './renderer.mjs';
 import { livingRouteSummary } from './thyr-renderer.mjs';
 import { chemicalSummary, chemicalTankRole } from './chemical-renderer.mjs';
@@ -68,6 +70,7 @@ if (GRAPHICS_SETTINGS.includes(saved.graphics)) settings.graphics = saved.graphi
 if (Number.isFinite(saved.volume)) settings.volume = clamp(saved.volume, 0, 100);
 if (PLAYABLE_WALKERS.some(w => w.id === saved.walkerId)) settings.walkerId = saved.walkerId;
 if (MISSIONS.some(m => m.id === saved.missionId)) settings.missionId = saved.missionId;
+settings.kits = Object.fromEntries(PLAYABLE_WALKERS.filter(w => saved.kits?.[w.id]).map(w => [w.id, readKit(saved.kits[w.id])]));
 const records = load('imperium.records.v1', {});
 let storageAvailable = true;
 function persist(key, value) { try { localStorage.setItem(key, JSON.stringify(value)); } catch { storageAvailable = false; $('local-status').textContent = 'PRÉFÉRENCES POUR CETTE SESSION'; } }
@@ -95,6 +98,12 @@ const keyLabel = id => bindingLabel(settings.bindings[id]);
 const controlsText = text => formatControlText(text, settings.bindings);
 const pointer = { x: 1100, y: 570, clientX: 0, clientY: 0, visible: false, fire: false, secondary: false, touched: false };
 const selectedWalker = () => PLAYABLE_WALKERS.find(w => w.id === settings.walkerId && chassisOpen(campaign, w.id)) || PLAYABLE_WALKERS[0];
+const partOpen = id => Object.hasOwn(campaign.completed, id);
+/** The kit kept for the chosen chassis, less anything a restarted campaign no longer has aboard. */
+function selectedKit() {
+  const kit = readKit(settings.kits[selectedWalker().id]);
+  return kitRefusal(selectedWalker(), kit, partOpen) ? readKit(null) : kit;
+}
 const selectedMission = () => MISSIONS.find(m => m.id === settings.missionId);
 /** A defeat of these missions is kept in the dossier. */
 const PERSISTENT_SORTIES = ['MI06', 'MI07', 'MI08', 'MI09', 'MI10', 'MI11', 'MI12', 'MI13', 'MI14', ...SORTIE_IDS];
@@ -630,15 +639,29 @@ function renderMissionCards() {
   all('[data-mission]').forEach(el => el.addEventListener('click', () => { settings.missionId = el.dataset.mission; saveSettings(); renderMissionCards(); audio.event('radio'); }));
   const w = selectedWalker(); $('assigned-walker').textContent = `${w.designation} ${w.name.toUpperCase()}`;
 }
+let kitTab = 'arm';
+function renderKit() {
+  $('kit-panel').innerHTML = renderEquipment({ walker: selectedWalker(), kit: selectedKit(), tab: kitTab, open: partOpen, missionName: id => CAMPAIGN_MISSIONS.find(m => m.id === id).name });
+}
+$('kit-panel').addEventListener('click', event => {
+  const tab = event.target.closest('[data-kit-tab]'), part = event.target.closest('[data-kit-part]');
+  if (tab && Object.hasOwn(EQUIPMENT_TABS, tab.dataset.kitTab)) kitTab = tab.dataset.kitTab;
+  else if (part && !part.disabled) { settings.kits[selectedWalker().id] = withPart(selectedKit(), kitTab, part.dataset.kitPart); saveSettings(); audio.event('reload'); }
+  else return;
+  const focus = tab ? `[data-kit-tab="${kitTab}"]` : `[data-kit-part="${part.dataset.kitPart}"]`;
+  renderHangarUI();
+  document.querySelector(focus)?.focus({ preventScroll: true });
+});
 function renderHangarUI() {
-  const w = selectedWalker();
+  const w = fitWalker(selectedWalker(), selectedKit(), null);
+  renderKit();
   loadPaintedChassis(w.id);
   $('rig-class').textContent = `${w.legs} APPUIS / ${w.weight} TONNES`;
   $('rig-role').textContent = `${w.designation} / ${w.role}`;
   $('rig-name').textContent = w.name.toUpperCase();
   $('rig-description').textContent = w.description;
   $('rig-weapon').textContent = w.weapon; $('rig-secondary').textContent = w.secondary;
-  $('rig-strength').textContent = `${w.strength}. Point de vigilance : ${w.weakness.toLowerCase()}. Départ avec ${w.ammo} tirs chargés, ${w.ammo * 8} en réserve et ${w.rockets} roquettes. Les dépôts ne servent qu’une fois.`;
+  $('rig-strength').textContent = `${w.strength}. Point de vigilance : ${w.weakness.toLowerCase()}. Départ avec ${w.ammo} tirs chargés, ${w.ammo * 8} en réserve et ${w.rockets} ${selectedKit().arm ? 'coups d’appoint' : 'roquettes'}. Les dépôts ne servent qu’une fois.`;
   $('rig-stats').innerHTML = [['BLINDAGE', Math.round(w.armor * 250)], ['MOBILITÉ', Math.round(w.speed)], ['DISSIPATION', Math.round(w.cooling * 4)]].map(([label, value]) => `<div class="rig-stat"><span>${label}</span><div class="meter"><i style="width:${clamp(value, 0, 100)}%"></i></div><b>${value}</b></div>`).join('');
   const waiting = rig => { const from = CONTRACTS.find(c => c.id === rig.unlock) || CAMPAIGN_MISSIONS.find(m => m.id === rig.unlock); return `${from.contract ? 'ÉPREUVE' : 'APRÈS'} ${rig.unlock} · ${from.name}`; };
   $('walker-cards').innerHTML = PLAYABLE_WALKERS.map(rig => { const aboard = chassisOpen(campaign, rig.id); return `<button class="walker-card ${w.id === rig.id ? 'active' : ''}" ${aboard ? `data-walker="${rig.id}"` : 'disabled'} aria-pressed="${w.id === rig.id}"><span class="legs-icon">${rig.legs === 2 ? 'II' : rig.legs === 4 ? 'IV' : 'VI'}</span><span><strong>${rig.designation} ${rig.name}</strong><small>${escapeHTML(aboard ? rig.profile.toUpperCase() : waiting(rig))}</small></span></button>`; }).join('');
@@ -895,20 +918,20 @@ function startMission() {
   captureCampaign();
   if (pendingMode === 'campaign') {
     if (campaignBlocked) return;
-    const started = beginCampaignMission(campaign, { missionId: pendingCampaignId, walkerId: selectedWalker().id, difficulty: settings.difficulty, assist: settings.assist, restart: true, replay: pendingReplay });
+    const started = beginCampaignMission(campaign, { missionId: pendingCampaignId, walkerId: selectedWalker().id, kit: selectedKit(), difficulty: settings.difficulty, assist: settings.assist, restart: true, replay: pendingReplay });
     if (!started.ok) { toast(started.message); return; }
     campaign = started.campaign; campaignReplay = started.replay; activeMode = 'campaign';
     if (!campaignReplay) saveCampaign();
     enterMission(started.game);
   } else if (pendingMode === 'contract') {
     if (campaignBlocked) return;
-    const started = beginContract(campaign, { missionId: pendingCampaignId, walkerId: selectedWalker().id, difficulty: settings.difficulty, assist: settings.assist });
+    const started = beginContract(campaign, { missionId: pendingCampaignId, walkerId: selectedWalker().id, kit: selectedKit(), difficulty: settings.difficulty, assist: settings.assist });
     if (!started.ok) { toast(started.message); return; }
     activeMode = 'contract'; campaignReplay = started.replay;
     enterMission(started.game);
   } else {
     activeMode = 'operations'; campaignReplay = false;
-    enterMission(createGame({ walkerId: selectedWalker().id, missionId: settings.missionId, difficulty: settings.difficulty, assist: settings.assist }));
+    enterMission(createGame({ walkerId: selectedWalker().id, kit: selectedKit(), missionId: settings.missionId, difficulty: settings.difficulty, assist: settings.assist }));
   }
 }
 function enterMission(nextGame) {
@@ -926,7 +949,7 @@ function enterMission(nextGame) {
   $('hud-planet').textContent = `${game.mission.planet.toUpperCase()} / ${activeMode === 'operations' ? 'SIMULATION' : activeMode === 'contract' ? 'CONTRAT' : campaignReplay ? 'RELECTURE' : 'MISSION'} ${game.mission.number}`;
   $('hud-title').textContent = game.mission.name; $('hud-walker').textContent = `${game.walker.designation} ${game.walker.name.toUpperCase()} / ${game.walker.legs} APPUIS`;
   $('hud-weapon').textContent = game.walker.weapon.toUpperCase();
-  $('intro-location').textContent = game.mission.intro; $('intro-title').textContent = game.mission.name;
+  $('intro-location').textContent = [game.mission.intro, activeMode === 'campaign' ? missionDate(game.missionId).toUpperCase() : ''].filter(Boolean).join(' · '); $('intro-title').textContent = game.mission.name;
   $('restart').textContent = activeMode === 'campaign' ? 'Recommencer la mission' : activeMode === 'contract' ? 'Recommencer le contrat' : 'Recommencer l’opération';
   aimMode = 'pointer'; padAim.x = 1; padAim.y = 0;
   audio.setScene({ planetId: game.mission.planetId, missionId: game.missionId, mood: activeMode === 'contract' || PERSISTENT_SORTIES.includes(game.missionId) ? 'crew' : game.missionId === 'op03' ? 'fracture' : 'imperial' });
@@ -1185,7 +1208,8 @@ function updateHUD() {
   $('ammo-meter').classList.toggle('low', !magazine.reloading && magazine.share <= .25);
   $('ammo-reserve').textContent = p.reserveAmmo === 0 ? 'RÉSERVE ÉPUISÉE · REJOIGNEZ UN DÉPÔT' : `RÉSERVE ${p.reserveAmmo} / ${p.maxReserveAmmo}`;
   $('ammo-reserve').classList.toggle('ammo-warning', p.reserveAmmo <= p.maxAmmo);
-  $('rocket-value').textContent = p.reloadTime > 0 ? `RECHARGEMENT ${p.reloadTime.toFixed(1)} s` : `ROQUETTES  ${p.rockets.toString().padStart(2, '0')} / ${p.maxRockets}`;
+  $('rocket-value').textContent = p.reloadTime > 0 ? `RECHARGEMENT ${p.reloadTime.toFixed(1)} s` : secondaryLabel(game);
+  $('kit-status').hidden = !game.loadout; if (game.loadout) $('kit-status').textContent = kitStatus(game, listenGround(game).length);
   $('assist-hint').textContent = game.assist ? 'ASSISTANCE AUX APPUIS ACTIVE' : `${keyLabel('stepA')} / ${keyLabel('stepB')} — APPUIS MANUELS`;
   $('leg-status').innerHTML = p.feet.map(f => `<span class="leg ${f.phase === 'swing' ? 'swing' : ''} ${f.health < 40 ? 'damaged' : ''}" data-label="${f.group ? 'B' : 'A'}${f.index + 1}" title="Appui ${f.index + 1} : ${Math.round(f.health)} %"></span>`).join('');
   const remainingObjectives = game.objectives.filter(o => !o.complete);
@@ -1367,7 +1391,7 @@ function frame(now) {
       $('mission-intro').classList.toggle('visible', game.elapsed > .4 && game.elapsed < 4.6);
       if (game.decision.active) showDecision();
       if (game.status !== 'playing') showResult();
-    } else if (view === 'hangar') hangarRenderer.renderHangar(selectedWalker(), settings.motion ? 0 : now / 1000);
+    } else if (view === 'hangar') hangarRenderer.renderHangar(selectedWalker(), settings.motion ? 0 : now / 1000, selectedKit());
   } catch (error) {
     console.error('Rendering stopped safely:', error); paused = true; audio.setPaused(true);
     if (inGame && !document.querySelector('dialog[open]')) { $('pause-dialog').showModal(); toast('La liaison a rencontré une erreur. Vous pouvez revenir au pont.'); }

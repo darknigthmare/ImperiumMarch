@@ -145,7 +145,7 @@ export function acts(s, runtime) {
     strike: (damage, x) => runtime.damagePlayer(s, damage, x, s.player.y - 200),
     wreck(id) { const p = scene.parts[id]; if (!p.destroyed) { p.hp = 0; p.destroyed = true; p.destroyedAt = now(); rules.onLost?.(s, p, api); } },
     move(id, goalX) { const p = scene.parts[id]; if (!p.destroyed && p.departedAt === null) { p.goalX = goalX; p.departedAt = now(); } },
-    heat(amount) { s.player.heat = clamp(s.player.heat + amount, 0, 100); if (s.player.heat >= 100) s.player.overheated = true; },
+    heat(amount) { s.player.heat = clamp(s.player.heat + (amount > 0 ? amount * (s.walker.sealed || 1) : amount), 0, 100); if (s.player.heat >= 100) s.player.overheated = true; },
     limp(damage) { for (const foot of s.player.feet) foot.health = Math.max(5, foot.health - damage); s.cameraShake = 1; },
     gauge(id, value) { scene.gauges[id] = clamp(value, rules.gauges[id].min, rules.gauges[id].max); },
     hurt(id, damage) { hitSortiePart(s, scene.people[id] || scene.parts[id], damage, runtime); },

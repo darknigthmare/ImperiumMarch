@@ -507,7 +507,7 @@ export const CAMPAIGN_MISSIONS = [
       body: 'Le vaisseau de commandement attend la formule et la livraison.',
       obey: 'Écrire « continuité rétablie » et livrer gens et caisses',
       defy: 'Couper la balise et partir avec ce qui est à bord' },
-    intro: 'KHARON // QUAI 4, HANGAR DE RELÈVE · 3 CENDRE EC 61',
+    intro: 'KHARON // QUAI 4, HANGAR DE RELÈVE',
   },
   {
     id: 'MI17', number: '17', campaign: true, act: 'III — La fracture',
@@ -525,7 +525,7 @@ export const CAMPAIGN_MISSIONS = [
       body: 'Six personnes attendent derrière un traîneau vide.',
       obey: 'Garder le ravitaillement et continuer',
       defy: 'Laisser des caisses et donner les places' },
-    intro: 'SEREIS // BANQUISE NORD · 9 CENDRE EC 61',
+    intro: 'SEREIS // BANQUISE NORD',
   },
   {
     id: 'MI18', number: '18', campaign: true, act: 'III — La fracture',
@@ -543,7 +543,7 @@ export const CAMPAIGN_MISSIONS = [
       body: 'Émettre les dates donne aussi la position de l’observatoire.',
       obey: 'Garder les dates sous scellé',
       defy: 'Émettre les dates en clair' },
-    intro: 'SEREIS // OBSERVATOIRE D’OVE SARN · 11 CENDRE EC 61',
+    intro: 'SEREIS // OBSERVATOIRE D’OVE SARN',
   },
   {
     id: 'MI19', number: '19', campaign: true, act: 'III — La fracture',
@@ -561,7 +561,7 @@ export const CAMPAIGN_MISSIONS = [
       body: 'La Ligue demande de fermer maintenant.',
       obey: 'Fermer à l’heure de la Ligue',
       defy: 'Tenir le portillon ouvert' },
-    intro: 'SEREIS // CAMPEMENT DU MESSAGE · 14 CENDRE EC 61',
+    intro: 'SEREIS // CAMPEMENT DU MESSAGE',
   },
   {
     id: 'MI20', number: '20', campaign: true, act: 'III — La fracture',
@@ -579,7 +579,7 @@ export const CAMPAIGN_MISSIONS = [
       body: 'Quatre personnes ont confirmé ce qu’on leur demandait.',
       obey: 'Sceller la chambre',
       defy: 'Ouvrir la chambre' },
-    intro: 'SEREIS // STATION FISSURÉE · 17 CENDRE EC 61',
+    intro: 'SEREIS // STATION FISSURÉE',
   },
   {
     id: 'MI21', number: '21', campaign: true, act: 'III — La fracture',
@@ -597,7 +597,7 @@ export const CAMPAIGN_MISSIONS = [
       body: 'La cité a reconnu votre châssis.',
       obey: 'Taire l’origine de la machine',
       defy: 'Déclarer l’origine de la machine' },
-    intro: 'ILEX // VOIE DES ÉCOLES · 21 CENDRE EC 61',
+    intro: 'ILEX // VOIE DES ÉCOLES',
   },
   {
     id: 'MI22', number: '22', campaign: true, act: 'III — La fracture',
@@ -615,7 +615,7 @@ export const CAMPAIGN_MISSIONS = [
       body: 'Tava demande une restitution écrite.',
       obey: 'Copier sans attendre l’accord',
       defy: 'Écrire la restitution avant de copier' },
-    intro: 'ILEX // JARDINS DE MÉMOIRE · 23 CENDRE EC 61',
+    intro: 'ILEX // JARDINS DE MÉMOIRE',
   },
   {
     id: 'MI23', number: '23', campaign: true, act: 'III — La fracture',
@@ -633,7 +633,7 @@ export const CAMPAIGN_MISSIONS = [
       body: 'La cellule veut pendre le prisonnier en direct.',
       obey: 'Laisser le prisonnier à la cellule',
       defy: 'Le placer sous garde commune' },
-    intro: 'ILEX // TABLE DES DÉLÉGATIONS · 26 CENDRE EC 61',
+    intro: 'ILEX // TABLE DES DÉLÉGATIONS',
   },
   {
     id: 'MI24', number: '24', campaign: true, act: 'III — La fracture',
@@ -651,7 +651,7 @@ export const CAMPAIGN_MISSIONS = [
       body: 'Le dossier contient des noms.',
       obey: 'Diffuser les conclusions, sans les noms',
       defy: 'Diffuser les sources brutes' },
-    intro: 'ILEX // RELAIS DE LA CITÉ · 29 CENDRE EC 61',
+    intro: 'ILEX // RELAIS DE LA CITÉ',
   },
   {
     id: 'MI25', number: '25', campaign: true, act: 'IV — Une autre marche',
@@ -669,7 +669,7 @@ export const CAMPAIGN_MISSIONS = [
       body: 'Il n’y a pas assez pour trois.',
       obey: 'Laisser Jo choisir en silence',
       defy: 'Afficher les chiffres' },
-    intro: 'MÉRIDIEN // PLAINE DU SILLON · 4 FONTE EC 61',
+    intro: 'MÉRIDIEN // PLAINE DU SILLON',
   },
   {
     id: 'MI26', number: '26', campaign: true, act: 'IV — Une autre marche',
@@ -687,7 +687,7 @@ export const CAMPAIGN_MISSIONS = [
       body: 'La dette et le droit sont sur la même fiche.',
       obey: 'Brûler les contrats',
       defy: 'Copier les contrats' },
-    intro: 'MÉRIDIEN // CENTRE DES CRÉDITS · 7 FONTE EC 61',
+    intro: 'MÉRIDIEN // CENTRE DES CRÉDITS',
   },
   {
     id: 'MI27', number: '27', campaign: true, act: 'IV — Une autre marche',
@@ -705,7 +705,7 @@ export const CAMPAIGN_MISSIONS = [
       body: 'La garnison a vidé un immeuble mardi dernier.',
       obey: 'Taire la circulaire 9-B',
       defy: 'Faire lire la circulaire 9-B' },
-    intro: 'MÉRIDIEN // SILLON-VILLE · 10 FONTE EC 61',
+    intro: 'MÉRIDIEN // SILLON-VILLE',
   },
   {
     id: 'MI28', number: '28', campaign: true, act: 'IV — Une autre marche',
@@ -723,7 +723,7 @@ export const CAMPAIGN_MISSIONS = [
       body: 'Trois wagons ne suffisent pas.',
       obey: 'Le front d’abord',
       defy: 'Les secteurs d’abord' },
-    intro: 'MÉRIDIEN // LIGNE DU SILLON · 13 FONTE EC 61',
+    intro: 'MÉRIDIEN // LIGNE DU SILLON',
   },
   {
     id: 'MI29', number: '29', campaign: true, act: 'IV — Une autre marche',
@@ -741,7 +741,7 @@ export const CAMPAIGN_MISSIONS = [
       body: 'Les jambes ont été réglées sur des personnes.',
       obey: 'Détruire la salle',
       defy: 'Montrer la salle aux ouvriers' },
-    intro: 'ORTHE // MONTAGE 4 · 16 FONTE EC 61',
+    intro: 'ORTHE // MONTAGE 4',
   },
   {
     id: 'MI30', number: '30', campaign: true, act: 'IV — Une autre marche',
@@ -759,7 +759,7 @@ export const CAMPAIGN_MISSIONS = [
       body: 'Un nom par fiche. La vôtre y est.',
       obey: 'Détruire le mur',
       defy: 'Copier le mur' },
-    intro: 'ORTHE // BUREAU DES POIDS · 18 FONTE EC 61',
+    intro: 'ORTHE // BUREAU DES POIDS',
   },
   {
     id: 'MI31', number: '31', campaign: true, act: 'IV — Une autre marche',
@@ -777,7 +777,7 @@ export const CAMPAIGN_MISSIONS = [
       body: 'Trois districts attendent qu’on désigne quelqu’un.',
       obey: 'Affronter Holt',
       defy: 'Tenir le corridor sous ses yeux' },
-    intro: 'ORTHE // TROIS DISTRICTS · 20 FONTE EC 61',
+    intro: 'ORTHE // TROIS DISTRICTS',
   },
   {
     id: 'MI32', number: '32', campaign: true, act: 'IV — Une autre marche',
@@ -795,7 +795,7 @@ export const CAMPAIGN_MISSIONS = [
       body: 'Les ordres contre la lumière.',
       obey: 'Rendre les ordres signés',
       defy: 'Refuser l’offre' },
-    intro: 'ORTHE // STATION DE CONTINUITÉ · 21 FONTE EC 61',
+    intro: 'ORTHE // STATION DE CONTINUITÉ',
   },
 ];
 

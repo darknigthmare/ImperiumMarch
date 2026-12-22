@@ -2317,9 +2317,11 @@ for (const missionId of SORTIE_IDS) {
     await h.data('view', 'archives'); await h.data('archive', 'records'); assert.ok(h.ids.get('archive-content').innerHTML.includes(`aria-label="${mission.name}"`));
     assert.doesNotMatch(h.ids.get('archive-content').innerHTML, /undefined|NaN|\[object/);
     await h.data('archive', 'facts'); assert.ok(h.ids.get('archive-content').innerHTML.includes(`· ${missionId}</span>`)); assert.doesNotMatch(h.ids.get('archive-content').innerHTML, /undefined|NaN|\[object/);
-    await h.data('view', 'hangar'); assert.equal(h.ids.get('ship-manifest').hidden, Number(number) < 16); assert.equal(h.ids.get('workshop-sorties').hidden, false); assert.doesNotMatch(h.ids.get('workshop-sorties').textContent, /undefined|NaN/);
+    await h.data('view', 'hangar'); assert.doesNotMatch(h.ids.get('kit-panel').innerHTML, /undefined|NaN|\[object/); await h.data('kit-part', 'AR02'); await h.data('kit-tab', 'feet'); await h.data('kit-part', 'MD01');
+    assert.match(h.ids.get('rig-secondary').textContent, /Jumelées/); assert.match(h.ids.get('kit-panel').innerHTML, /<b>2 \/ /);
+    assert.equal(h.ids.get('ship-manifest').hidden, Number(number) < 16); assert.equal(h.ids.get('workshop-sorties').hidden, false); assert.doesNotMatch(h.ids.get('workshop-sorties').textContent, /undefined|NaN/);
     const official = JSON.stringify(h.snapshot().campaign), fresh = harness(h.values); await fresh.data('chapter', missionId); await fresh.click('campaign-deploy'); await fresh.click('launch');
-    assert.equal(fresh.snapshot().campaignReplay, true); fresh.frames(60); await fresh.click('pause-button'); assert.equal(JSON.stringify(fresh.snapshot().campaign), official);
+    assert.equal(fresh.snapshot().campaignReplay, true); fresh.frames(60); assert.equal(fresh.ids.get('kit-status').hidden, false); assert.match(fresh.ids.get('rocket-value').textContent, /CARTOUCHES/); await fresh.click('pause-button'); assert.equal(JSON.stringify(fresh.snapshot().campaign), official);
   });
 }
 

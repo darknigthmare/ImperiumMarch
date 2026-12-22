@@ -2,9 +2,9 @@
   "format": "Ordre de Cendre standalone ZIP32, one UTF-8 file",
   "entry": "Ordre_de_Cendre.html",
   "source": {
-    "version": "0.27.0",
-    "commit": "e02c7d3bbdf8416ec4e0ca3e338cc4be7bc3de1c",
-    "tree": "8bfca09a28640c066d1c95558ed4979c0b0d442f",
+    "version": "0.28.0",
+    "commit": "0559bb49a56accee3ab4bfb0daac9e219064825c",
+    "tree": "a40ef0bef82a5ebc06219c9038c7791519607b5b",
     "workingTree": "modified"
   },
   "runtime": {
@@ -18,16 +18,16 @@
   },
   "html": {
     "file": "dist/Ordre_de_Cendre.html",
-    "bytes": 371767447,
-    "sha256": "41dceda0497c3d6b04367b1b551ef5ea9d3017e80c416d92f05189fbf3f7fd0d",
-    "crc32": "d74c7ce0"
+    "bytes": 371810285,
+    "sha256": "ce16fc95ed884649ed4a9f03ec8b0874e89469848b692c57ee9101f98b6b41ce",
+    "crc32": "498fa34d"
   },
   "zip": {
     "file": "dist/Ordre_de_Cendre.zip",
-    "bytes": 274563442,
-    "sha256": "99f03dc440b35dbae69fd0c4558d2ec54b7778a759dafa639b99ae815cc558e9",
+    "bytes": 274575307,
+    "sha256": "02ed8f5e797bae250f67550e4b4201db5bf8588891d289dec3019d2484472744",
     "entries": 1,
-    "compressedBytes": 274563304,
+    "compressedBytes": 274575169,
     "method": "deflate",
     "level": 9,
     "timestamp": "1980-01-01T00:00:00Z"

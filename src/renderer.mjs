@@ -1,3 +1,4 @@
+import { drawMountedArm, drawArmsWorld, drawArmsSmoke, drawArmShot, drawArmsHud } from './arms-renderer.mjs';
 import { sortieForcePresent } from './sorties/engine.mjs';
 import { groundUnder, terrainAt, radiatorBounds, channelSurfaceAt, departureGateBounds, departureWindow } from './simulation.mjs';
 import { drawProductionPart, productionLegPose } from './production-assets.mjs';
@@ -199,7 +200,7 @@ export class Renderer {
     this.prepare(W, H);
     this.combatReducedMotion = Boolean(options.reducedMotion);
     let c = this.ctx;
-    const targetCamera = clamp(s.player.x - W * 0.33, 0, s.mission.length - W + 100);
+    const targetCamera = clamp(s.player.x - W * 0.33 + (s.walker.mast || 0) * s.player.facing, 0, s.mission.length - W + 100);
     if (this.lastGame !== s) { this.cameraX = targetCamera; this.lastGame = s; }
     else this.cameraX = mix(this.cameraX, targetCamera, options.reducedMotion ? 1 : 0.12);
     const t = options.reducedMotion ? 0 : s.elapsed;
@@ -252,6 +253,7 @@ export class Renderer {
     for (const e of visibleEnemies) if (e.kind !== 'air' && e.id !== 'workshop-security-1') this.drawEnemy(e, s, t);
     this.drawShadow(s.player.x, s.player.groundY, s.walker.width * 0.75, 15);
     drawWalker(c, s.player, s.walker, t, { reducedMotion: this.combatReducedMotion, traces: Boolean(options.graphics) });
+    if (s.loadout) drawMountedArm(c, s.player, s.loadout.arm);
     if (options.graphics) drawAirTraces(this.ctx, s, { reducedMotion: this.combatReducedMotion });
     this.drawRadiator(s, t);
     if (s.dike) { this.drawDikeControls(s, t); this.drawDikePeople(s, t); }
@@ -264,8 +266,10 @@ export class Renderer {
     if (s.workshop) drawWorkshopActors(this, s, t);
     if (s.sortie) drawSortieActors(this, s, t);
     for (const e of visibleEnemies) if (e.kind === 'air') this.drawEnemy(e, s, t);
+    if (s.loadout) drawArmsWorld(this, s, t);
     this.drawShots(s);
     this.drawParticles(s);
+    if (s.loadout) drawArmsSmoke(this, s, t);
     if (s.sortie) drawTrialFront(this, s, t);
     if (!tilt && s.missionId !== 'CT19') this.drawForeground(s, t); // No fern grows under an arch.
     if (air) {
@@ -292,6 +296,7 @@ export class Renderer {
     this.cameraX = view;
     this.drawAtmosphere(s, t);
     this.drawMarkers(s);
+    if (s.loadout && !tilt) drawArmsHud(this, s, W);
     if (s.channel && options.tideInstrument !== false) this.drawChannelTide(s);
     if (s.departure && options.departureInstrument !== false) this.drawDepartureInstrument(s);
     if (s.foundry && options.foundryInstrument !== false) drawFoundryInstrument(this, s);
@@ -2125,6 +2130,7 @@ export class Renderer {
     for (const p of s.projectiles) {
       if (!this.visible(p.x, 100)) continue;
       const friendly = p.team === 'player';
+      if (p.kind && drawArmShot(c, p)) continue;
       if (p.type === 'rocket') {
         for (let i = 0; i < p.trail.length; i++) {
           const point = p.trail[i], age = 1 - i / p.trail.length;
@@ -2328,7 +2334,7 @@ export class Renderer {
     label(c, s.interaction, x, y + 2, 13, '#ead3a6', 'center');
   }
 
-  renderHangar(walker, time = 0) {
+  renderHangar(walker, time = 0, kit = null) {
     this.prepare(960, 480); this.cameraX = 0;
     const c = this.ctx, t = time;
     c.clearRect(0, 0, 960, 480);
@@ -2370,6 +2376,7 @@ export class Renderer {
       aimAngle: -0.045 + Math.sin(t * 0.3) * 0.02, heat: 0, flash: 0,
       feet: offsets.map((o, i) => ({ x: o, y: 0, homeOffset: o, side: i < walker.legs / 2 ? 'back' : 'front', health: 100, phase: 'stance', contact: true })) };
     drawWalker(c, p, walker, t, { hangar: true });
+    if (kit) drawMountedArm(c, p, kit.arm);
     c.restore();
     // Small scale cues: service platforms, tool cases and a single crew silhouette.
     if (!drawPaintedHangarPart(c, 'chest')) {

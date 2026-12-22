@@ -373,6 +373,14 @@ Le jeu s’appelle **ORDRE DE CENDRE**. Signature : **Chaque pas laisse une trac
 - Une nouvelle mission ajoute ses lignes dans `TABLE` ; `tests/helpers/facts-check.mjs` refuse un champ de rapport inconnu et une mission sans trace.
 - `src/calendar.mjs` porte le calendrier EC, l'anneau de la Ligne et la date de chaque mission. Une date impossible est refusée. Aucune règle de mission ne lit encore la date.
 
+## Atelier d'équipement — 0.28
+
+- `docs/EQUIPEMENT_V028.md` décrit la tranche. `src/equipment.mjs` est le catalogue, `src/arms-simulation.mjs` les règles, `src/arms-renderer.mjs` le dessin (il n'écrit rien).
+- `state.loadout` n'existe que si une pièce est montée. Ne pas l'ajouter à un châssis nu : les reprises anciennes et leurs fixtures seraient refusées.
+- `state.walker` est le châssis équipé (`fitWalker`). Une règle nouvelle lit `s.walker`, jamais le catalogue. Changer un nombre d'une pièce publiée invalide les reprises qui la portent.
+- Une pièce n'entre au catalogue que si la simulation exerce son effet et son coût. Une épreuve n'accepte aucun équipement.
+- Aucune date dans `intro` : elle vient du calendrier.
+
 ## Outils de développement IA
 
 Ce dépôt peut utiliser [Spec Kit](https://github.com/github/spec-kit),

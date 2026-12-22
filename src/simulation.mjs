@@ -1,6 +1,8 @@
 import { PLAYABLE_WALKERS, MISSIONS, ALL_MISSIONS, ENEMY_TYPES, DIFFICULTIES } from './content.mjs';
 import { ENEMY_WEAPON_RIGS, enemyWeaponPose } from './enemy-weapon-pose.mjs';
 import { cerbereWeaponPose } from './cerbere-weapon-pose.mjs';
+import { readKit, kitIsEmpty, fitWalker, newLoadout } from './equipment.mjs';
+import { sightFactor, smoked, unitHeld, platesOf, hitPlate, addCloud, hookEnemy, overheat, absorbHeat, throughTiles, updateArms, heardUnits } from './arms-simulation.mjs';
 import { createChemicalMission, chemicalSurface, chemicalSolids, refreshChemicalFacts, chemicalInteraction,
   interactChemicalMission, chooseChemicalMission, chemicalFootfall, hitChemicalPart, updateChemicalMission,
   chemicalObjectives } from './chemical-simulation.mjs';
@@ -27,6 +29,9 @@ const workshopRuntime = { terrainAt, emit, finish };
 const sortieRuntime = { terrainAt, emit, finish, damagePlayer };
 const chemicalRuntime = { terrainAt, emit };
 const voiceRuntime = { terrainAt, emit };
+const armsRuntime = { random, emit, particles, ground: groundUnder, present: enemyPresent, rocket: s => fire(s, true), shoot: launch };
+/** Ground units the microphone places outside the picture. */
+export const listenGround = s => heardUnits(s, enemyPresent);
 
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const dist = (ax, ay, bx, by) => Math.hypot(ax - bx, ay - by);
@@ -104,7 +109,8 @@ function spawnEnemies(s) {
 
 export function createGame(options = {}) {
   const mission = ALL_MISSIONS.find(m => m.id === options.missionId) || MISSIONS[0];
-  const walker = PLAYABLE_WALKERS.find(w => w.id === (mission.walkerId || options.walkerId)) || PLAYABLE_WALKERS[0]; // A trial is run with its own chassis.
+  const kit = readKit(mission.walkerId ? null : options.kit); // A trial is run with its own chassis, as it stands.
+  const walker = fitWalker(PLAYABLE_WALKERS.find(w => w.id === (mission.walkerId || options.walkerId)) || PLAYABLE_WALKERS[0], kit, mission.planetId);
   const difficultyId = Object.hasOwn(DIFFICULTIES, options.difficulty) ? options.difficulty : 'normal';
   // A chassis may declare its own stance; the six painted profiles keep their
   // historical offsets so saved foot chains and fixtures remain byte-identical.
@@ -161,6 +167,7 @@ export function createGame(options = {}) {
       deliveryTime: null, convoyIntegrity: 1, tutorial: { stepped: false, braced: false },
     } : null,
   };
+  if (!kitIsEmpty(kit)) state.loadout = newLoadout(kit, walker); // Absent on a bare chassis: older checkpoints read unchanged.
   if (mission.id === 'MI02') {
     const previous = options.campaignContext || {};
     const context = {
@@ -507,7 +514,7 @@ function step(s, group) {
   if ((p.x < 155 && direction < 0) || (p.x > s.mission.length - 155 && direction > 0)) return false;
   const feet = p.feet.filter(f => f.group === group);
   const integrity = feet.reduce((sum, f) => sum + f.health / 100, 0) / feet.length;
-  const stride = s.walker.stride * (0.65 + integrity * 0.35) * (s.channel ? channelSurfaceAt(s, p.x).traction : 1);
+  const stride = s.walker.stride * (0.65 + integrity * 0.35) * (s.channel ? gripped(s, channelSurfaceAt(s, p.x).traction) : 1);
   if (s.livingRoute && direction > 0 && p.x + stride / 2 >= s.mission.livingRoute.canopyFrom && p.x < s.mission.livingRoute.canopyTo && s.walker.height + p.height / 2 > s.livingRoute.approach.clearance) {
     if (!s.notified.thyrHeight) { s.notified.thyrHeight = true; emit(s, 'radio', 'Tess : « Notre coque ne passe pas sous cette branche. Reviens au repère et prépare le contournement avec E, ancré. »'); }
     return false;
@@ -1077,7 +1084,7 @@ function damagePlayer(s, damage, hitX, hitY, bypassArmor = false) {
   const p = s.player;
   cancelRepair(s, 'nouvel impact');
   const applied = damage * s.difficulty.damage * (bypassArmor ? 1 : 1 - p.armor) * (p.braced ? 0.7 : 1);
-  p.hull = Math.max(0, p.hull - applied);
+  p.hull = Math.max(0, p.hull - throughTiles(s, applied));
   p.flash = 0.16; s.stats.damageTaken += applied;
   p.stability = clamp(p.stability - applied * 0.18, 0, 100);
   if (hitY > p.y + p.height / 2) {
@@ -1131,8 +1138,15 @@ function stomp(s, f) {
   s.cameraShake = Math.max(s.cameraShake, 0.08);
 }
 
+/** What the soles keep of a slippery surface. */
+function gripped(s, traction) {
+  if (s.walker.iceGrip && s.planetId === 'PL05') return Math.max(traction, .97);
+  return s.walker.grip ? traction + (1 - traction) * s.walker.grip : traction;
+}
+
 function updateWalker(s, dt, input) {
   const p = s.player;
+  if (s.loadout && p.overheated) absorbHeat(s, armsRuntime);
   p.move = Math.sign(finite(input.move));
   p.braced = Boolean(input.brace);
   if (s.campaign && p.braced) s.campaign.tutorial.braced = true;
@@ -1145,7 +1159,7 @@ function updateWalker(s, dt, input) {
   p.fireCooldown = Math.max(0, p.fireCooldown - dt);
   p.rocketCooldown = Math.max(0, p.rocketCooldown - dt);
   p.flash = Math.max(0, p.flash - dt);
-  p.energy = clamp(p.energy + dt * (p.braced ? 25 : 16), 0, 100);
+  p.energy = clamp(p.energy + dt * (p.braced ? 25 : 16) * (s.walker.recharge || 1), 0, 100);
   p.heat = clamp(p.heat - dt * s.walker.cooling * radiatorCoolingFactor(s) * (p.venting ? 3.3 : 0.7), 0, 100);
   updateRepair(s, dt, input);
   if (p.overheated && p.heat < 48) { p.overheated = false; emit(s, 'radio', 'Température nominale. Armement disponible.'); }
@@ -1171,7 +1185,7 @@ function updateWalker(s, dt, input) {
   const anchor = p.feet.reduce((sum, f) => sum + f.x - f.homeOffset, 0) / p.feet.length;
   const lastX = p.x;
   p.anchorX = anchor;
-  const surfaceSpeed = s.sortie ? sortieSurfaceAt(s, p.x).traction : s.channel ? channelSurfaceAt(s, p.x).traction : s.livingRoute ? livingRouteSurfaceAt(s, p.x).traction : s.chemical ? chemicalSurfaceAt(s, p.x).traction : s.voice ? voiceSurfaceAt(s, p.x).traction : s.relay ? relaySurfaceAt(s, p.x).traction : s.foundry ? foundrySurfaceAt(s, p.x).traction : s.workshop ? workshopSurfaceAt(s, p.x).traction : 1;
+  const surfaceSpeed = gripped(s, s.sortie ? sortieSurfaceAt(s, p.x).traction : s.channel ? channelSurfaceAt(s, p.x).traction : s.livingRoute ? livingRouteSurfaceAt(s, p.x).traction : s.chemical ? chemicalSurfaceAt(s, p.x).traction : s.voice ? voiceSurfaceAt(s, p.x).traction : s.relay ? relaySurfaceAt(s, p.x).traction : s.foundry ? foundrySurfaceAt(s, p.x).traction : s.workshop ? workshopSurfaceAt(s, p.x).traction : 1);
   p.x += clamp((anchor - p.x) * 6 * dt, -s.walker.speed * surfaceSpeed * dt, s.walker.speed * surfaceSpeed * dt);
   p.x = clamp(p.x, 110, s.mission.length - 110);
   p.speed = (p.x - lastX) / Math.max(dt, 0.0001);
@@ -1183,7 +1197,8 @@ function updateWalker(s, dt, input) {
   const targetStability = (p.braced ? 100 : stepping ? (s.walker.legs === 2 ? 64 : 82) : 96) * (0.65 + legHealth / 100 * 0.35);
   p.stability = clamp(lerp(p.stability, targetStability, dt * 2.3), 0, 100);
   if (input.fire) fire(s, false);
-  if (input.secondary) fire(s, true);
+  if (s.loadout) updateArms(s, dt, Boolean(input.secondary), armsRuntime);
+  else if (input.secondary) fire(s, true);
   if (p.ammo === 0 && p.reloadTime === 0) startReload(s);
 }
 
@@ -1208,7 +1223,13 @@ function fire(s, rocket) {
   if (s.livingRoute) livingRouteNoise(s, p.x, 1, 3);
   particles(s, x, y, 'spark', 3);
   emit(s, rocket ? 'rocket' : 'shot', '', x, y);
-  if (p.heat >= 100) { p.overheated = true; emit(s, 'overheat', 'Surchauffe. Ventilez le réacteur.'); }
+  if (p.heat >= 100) overheat(s, armsRuntime);
+}
+
+/** A support weapon's projectile. Everything it can touch goes through the same collisions as the main gun. */
+function launch(s, shot) {
+  s.projectiles.push({ id: `shot-${++s.entityId}`, prevX: shot.x, prevY: shot.y, team: 'player', radius: 2, trail: [], ...shot });
+  if (s.livingRoute) livingRouteNoise(s, s.player.x, 1, 3);
 }
 
 function enemyFire(s, e) {
@@ -1307,6 +1328,7 @@ function updateEnemies(s, dt) {
     if (ENEMY_WEAPON_RIGS[e.type]) e.y = e.type === 'drone'
       ? groundUnder(s, e.x) - 190 + Math.sin(s.elapsed * 1.5 + e.dronePhase) * 23
       : groundUnder(s, e.x) - e.h / 2;
+    if (unitHeld(s, e)) { e.phase = 'recover'; e.telegraph = 0; e.timer = Math.max(e.timer, .4); continue; }
     if (e.phase === 'attack') {
       e.telegraph = Math.min(1, e.telegraph + dt / e.windup);
       if (e.telegraph >= 1) {
@@ -1314,7 +1336,7 @@ function updateEnemies(s, dt) {
       }
     } else {
       e.timer -= dt;
-      const desiredDistance = e.type === 'fauna' ? 55 : e.type === 'buggy' ? 480 : e.range * 0.72 * (target === p && s.walker.quiet && p.heat < 35 ? s.walker.quiet : 1);
+      const desiredDistance = e.type === 'fauna' ? 55 : e.type === 'buggy' ? 480 : e.range * 0.72 * (target === p ? sightFactor(s) : 1);
       if (td > desiredDistance && e.speed > 0) {
         const direction = Math.sign(target.x - e.x);
         let nextX = e.x + direction * e.speed * dt;
@@ -1330,8 +1352,8 @@ function updateEnemies(s, dt) {
         e.x = nextX;
       }
       // A cold, padded chassis is picked up later. The first long burst ends that.
-      const seenFrom = target === p && s.walker.quiet && p.heat < 35 ? e.range * s.walker.quiet : e.range;
-      if (e.timer <= 0 && td < seenFrom) {
+      const seenFrom = target === p ? e.range * sightFactor(s) : e.range;
+      if (e.timer <= 0 && td < seenFrom && !smoked(s, e.x, e.y, target.x, target.y)) {
         e.phase = 'attack'; e.telegraph = 0;
         e.targetX = target.x + (target === p ? p.speed * 0.18 : 0);
         // Rocket troopers deliberately attack vulnerable legs, drones the upper hull.
@@ -1362,7 +1384,7 @@ function segmentBox(x0, y0, x1, y1, cx, cy, w, h, radius = 0) {
 }
 
 function explosion(s, shot, direct = null) {
-  const radius = 90;
+  const radius = shot.blast || 90;
   particles(s, shot.x, shot.y, 'blast', 16);
   particles(s, shot.x, shot.y, 'smoke', 6);
   emit(s, 'explosion', '', shot.x, shot.y);
@@ -1466,7 +1488,10 @@ function updateProjectiles(s, dt) {
   for (const shot of s.projectiles) {
     if (shot.life <= 0) continue;
     shot.prevX = shot.x; shot.prevY = shot.y;
+    if (shot.gravity) shot.vy += shot.gravity * dt;
     shot.x += shot.vx * dt; shot.y += shot.vy * dt; shot.life -= dt;
+    if (shot.kind === 'torpedo') shot.y = groundUnder(s, shot.x) - 16;
+    if (shot.kind === 'beam' && smoked(s, shot.prevX, shot.prevY, shot.x, shot.y)) { shot.life = 0; continue; }
     shot.trail.push({ x: shot.prevX, y: shot.prevY });
     if (shot.trail.length > (shot.type === 'rocket' ? 8 : 3)) shot.trail.shift();
     const candidates = [];
@@ -1475,7 +1500,7 @@ function updateProjectiles(s, dt) {
       if (t !== null) candidates.push({ entity, kind, t });
     };
     if (shot.team === 'player') {
-      for (const e of s.enemies) if (!e.dead && enemyPresent(s, e)) test(e, 'enemy');
+      for (const e of s.enemies) if (!e.dead && enemyPresent(s, e) && !shot.struck?.includes(e.id)) test(e, 'enemy');
       for (const r of s.relays) if (!r.destroyed) test(r, 'relay');
       for (const c of s.civilians) if (c.alive && !c.safe) test(c, 'civilian');
     } else {
@@ -1521,12 +1546,21 @@ function updateProjectiles(s, dt) {
     if (s.channel) for (const part of [...s.channel.winches.filter(w => !w.released), ...s.channel.barges, s.channel.boat, s.channel.fuel]) {
       if (!part.destroyed && !part.arrived && !part.collected) test(part, 'channel');
     }
+    for (const plate of platesOf(s)) test(plate, 'plate');
     candidates.sort((a, b) => a.t - b.t);
+    // A piercing round goes through the units on its line and stops on the first thing that is not one.
+    while (shot.pierce && candidates[0]?.kind === 'enemy') {
+      const { entity } = candidates.shift(); (shot.struck ||= []).push(entity.id);
+      hitEnemy(s, entity, shot.damage, true); s.stats.hits++;
+    }
     const hit = candidates[0];
     if (hit) {
       shot.x = lerp(shot.prevX, shot.x, hit.t); shot.y = lerp(shot.prevY, shot.y, hit.t);
       shot.life = 0;
-      if (hit.kind === 'enemy') { hitEnemy(s, hit.entity, shot.damage, shot.type === 'rocket'); s.stats.hits++; }
+      if (hit.kind === 'enemy') { hitEnemy(s, hit.entity, shot.damage * (hit.entity.kind === 'air' && shot.air || 1), shot.type === 'rocket'); s.stats.hits++; }
+      if (hit.kind === 'enemy' && shot.kind === 'harpoon') hookEnemy(s, hit.entity, armsRuntime);
+      if (hit.kind === 'plate') hitPlate(s, shot.damage, armsRuntime);
+      if (shot.kind === 'smoke') addCloud(s, shot.x, shot.y, armsRuntime);
       if (hit.kind === 'relay') { hitRelay(s, hit.entity, shot.damage); s.stats.hits++; }
       if (hit.kind === 'civilian') hitCivilian(s, hit.entity, shot.damage);
       if (hit.kind === 'player') damagePlayer(s, shot.damage, shot.x, shot.y);
@@ -1548,8 +1582,10 @@ function updateProjectiles(s, dt) {
       if (hit.kind === 'network') hitNetworkStation(s, hit.entity, shot.damage * (shot.team === 'enemy' ? s.difficulty.damage : 1));
       if (shot.type === 'rocket') explosion(s, shot, hit.entity);
     } else if (shot.y > groundUnder(s, shot.x) || shot.x < 0 || shot.x > s.mission.length) {
+      if (shot.bounces > 0) { shot.bounces--; shot.y = groundUnder(s, shot.x) - 3; shot.vy = -Math.abs(shot.vy) * .5; shot.vx *= .62; continue; }
       shot.life = 0;
-      if (shot.type === 'rocket') explosion(s, shot);
+      if (shot.kind === 'smoke') addCloud(s, shot.x, shot.y, armsRuntime);
+      else if (shot.type === 'rocket') explosion(s, shot);
       else particles(s, shot.x, shot.y, 'dust', 3);
     }
   }
@@ -1785,7 +1821,7 @@ function updateIndustrialMission(s, dt) {
     });
     turbine.temperature = turbine.cooled ? 25 : 90 - turbine.progress * 65;
     if (!turbine.cooled && Math.abs(p.x - turbine.x) < 230) {
-      p.heat = Math.min(100, p.heat + dt * 10);
+      p.heat = Math.min(100, p.heat + dt * 10 * (s.walker.sealed || 1));
       if (p.heat >= 100 && !p.overheated) {
         p.overheated = true;
         emit(s, 'radio', 'Sécurité thermique active. Éloignez-vous de la turbine ou évacuez la chaleur.');
@@ -3482,14 +3518,14 @@ function updateWorld(s, dt) {
     }
   }
   for (const item of s.pickups) {
-    if (!item.collected && Math.abs(p.x - item.x) < 80 && (p.hull < p.maxHull - 10 || p.rockets < p.maxRockets - 1 || p.reserveAmmo < p.maxReserveAmmo)) {
+    if (!item.collected && Math.abs(p.x - item.x) < 80 && (p.hull < p.maxHull - 10 || p.rockets < p.maxRockets - (s.loadout?.arm ? 0 : 1) || p.reserveAmmo < p.maxReserveAmmo)) {
       item.collected = true;
       p.hull = Math.min(p.maxHull, p.hull + 155 * s.difficulty.repair);
-      p.rockets = Math.min(p.maxRockets, p.rockets + 2);
+      p.rockets = Math.min(p.maxRockets, p.rockets + (s.loadout?.arm ? Math.ceil(p.maxRockets / 4) : 2));
       p.reserveAmmo = Math.min(p.maxReserveAmmo, p.reserveAmmo + p.maxAmmo * 3);
       p.feet.forEach(f => { f.health = Math.min(100, f.health + 30); });
       if (s.convoy && Math.abs(s.convoy.x - p.x) < 640) s.convoy.hp = Math.min(s.convoy.maxHp, s.convoy.hp + 110);
-      emit(s, 'objective', 'Dépôt de campagne consommé : réparations, jusqu’à trois magasins en réserve et deux roquettes.');
+      emit(s, 'objective', 'Dépôt de campagne consommé : réparations, jusqu’à trois magasins en réserve et ' + (s.loadout?.arm ? 'un quart de l’arme d’appoint.' : 'deux roquettes.'));
     }
   }
   s.interaction = '';

@@ -3,6 +3,7 @@
  * This module has no DOM, clock, network or implicit access to localStorage.
  * Every campaign transition returns a new value; gameplay remains in simulation.mjs.
  */
+import { readKit, kitRefusal } from './equipment.mjs';
 import { WALKERS, PLAYABLE_WALKERS, DIFFICULTIES, ENEMY_TYPES } from './content.mjs';
 import { sortieContextFor, sortieReceipt, sortieReceiptKeys, validateSortieMission, validateSortieProgress, validateSortieReceipt } from './sorties/validation.mjs';
 import { sortieRules } from './sorties/engine.mjs';
@@ -91,6 +92,20 @@ function missionDefinitionKey(mission) {
   return JSON.stringify(Object.fromEntries(Object.entries(mission).filter(([key]) => !MISSION_PROSE_KEYS.includes(key))));
 }
 
+/** Running state of the mounted parts. Which parts they are, and the chassis they give, is compared with a fresh start. */
+function validateLoadout(value, template) {
+  const l = value.loadout, t = template.loadout, now = value.elapsed;
+  requireValue(l.arm === t.arm && JSON.stringify(l.modules) === JSON.stringify(t.modules), 'équipement incompatible');
+  number(l.charge, 0, 1, 'charge d’arme'); number(l.tiles, 0, t.tiles, 'tuiles de blindage');
+  number(l.pulseAt, 0, now + 60, 'condensateur'); number(l.jamUntil, 0, now + 6, 'émission'); number(l.stillSince, 0, now, 'écoute');
+  if (l.refusedAt !== null) number(l.refusedAt, 0, now, 'refus d’arme');
+  requireValue(l.clouds.length <= 3 && l.holds.length <= 12, 'effets d’arme excessifs');
+  for (const cloud of l.clouds) { requireValue(isObject(cloud), 'fumée'); for (const key of ['x', 'y', 'r', 'from']) number(cloud[key], -20000, 20000, 'fumée'); number(cloud.until, 0, now + 10, 'fumée'); }
+  for (const hold of l.holds) { requireValue(isObject(hold) && ['arc', 'cable'].includes(hold.kind) && value.enemies.some(enemy => enemy.id === hold.id), 'prise inconnue'); number(hold.until, 0, now + 5, 'prise'); }
+  if (l.plate !== null) { requireValue(isObject(l.plate) && l.arm === 'AR16', 'plaque'); for (const key of ['x', 'y', 'w', 'h', 'hp', 'maxHp']) number(l.plate[key], 0, 20000, 'plaque'); number(l.plate.until, 0, now + 14, 'plaque'); }
+  if (l.flash !== null) { requireValue(isObject(l.flash), 'arc'); for (const key of ['x', 'y', 'until']) number(l.flash[key], -20000, 86400, 'arc'); }
+}
+
 function validateGame(value, finished = false) {
   requireValue(isObject(value), 'état de mission absent');
   requireValue(value.version === 1 && [...MISSION_IDS, ...CONTRACT_IDS].includes(value.missionId), 'version ou mission inconnue');
@@ -99,7 +114,7 @@ function validateGame(value, finished = false) {
   number(value.seed, 0, 0xffffffff, 'graine', true);
   number(value.rng, 0, 0xffffffff, 'générateur aléatoire', true);
   const template = clone(createGame({ missionId: value.missionId, walkerId: walker.id, difficulty: value.difficultyId, seed: value.seed, assist: value.assist,
-    campaignContext: value.campaign?.context }));
+    campaignContext: value.campaign?.context, kit: value.loadout }));
   requireValue(template.missionId === value.missionId, 'mission indisponible dans cette version');
   matchesShape(value, template, 'mission');
   requireValue(value.planetId === template.planetId, 'planète incohérente');
@@ -115,9 +130,10 @@ function validateGame(value, finished = false) {
   if (!finished) requireValue(player.hull > 0, 'checkpoint après destruction');
   for (const key of ['width', 'height', 'maxHull', 'maxAmmo', 'maxReserveAmmo', 'maxRockets', 'armor']) requireValue(player[key] === template.player[key], `capacité ${key}`);
   for (const key of ['heat', 'energy', 'stability']) number(player[key], 0, 100, key);
-  number(player.ammo, 0, walker.ammo, 'munitions', true);
+  number(player.ammo, 0, template.walker.ammo, 'munitions', true);
   number(player.reserveAmmo, 0, player.maxReserveAmmo, 'réserve de munitions', true);
-  number(player.rockets, 0, walker.rockets, 'roquettes', true);
+  number(player.rockets, 0, template.walker.rockets, 'roquettes', true);
+  if (template.loadout) validateLoadout(value, template);
   const radiator = player.radiator;
   requireValue(isObject(radiator) && radiator.maxHealth === 100 && radiator.maxRepairKits === 2, 'capacité du radiateur');
   number(radiator.health, 0, 100, 'intégrité du radiateur');
@@ -152,6 +168,7 @@ function validateGame(value, finished = false) {
   requireValue(value.projectiles.length <= 500 && value.particles.length <= 400 && value.events.length <= 90, 'effets ou projectiles excessifs');
   for (const shot of value.projectiles) {
     requireValue(isObject(shot) && ['player', 'enemy'].includes(shot.team) && ['bullet', 'rocket'].includes(shot.type), 'projectile incompatible');
+    for (const key of ['gravity', 'blast', 'air', 'bounces']) if (own(shot, key)) number(shot[key], 0, 2000, `projectile ${key}`);
     for (const key of ['x', 'y', 'prevX', 'prevY', 'vx', 'vy', 'damage', 'radius', 'life']) number(shot[key], -20000, 20000, `projectile ${key}`);
     requireValue(Array.isArray(shot.trail) && shot.trail.length <= 8, 'trace de projectile');
     for (const point of shot.trail) {
@@ -1482,11 +1499,13 @@ export function beginCampaignMission(campaign, options = {}) {
   if (SORTIE_IDS.includes(missionId) && !campaign.completed[before]) return { ok: false, campaign, game: null, replay: false, message: sortieRules(missionId).locked || `Terminez le dossier ${before} avant cette affectation.` };
   const walkerId = PLAYABLE_WALKERS.some(walker => walker.id === options.walkerId) ? options.walkerId : PLAYABLE_WALKERS[0].id;
   if (!chassisOpen(campaign, walkerId)) return { ok: false, campaign, game: null, replay: false, message: 'Ce châssis n’est pas encore à bord.' };
+  const refusal = kitProblem(campaign, walkerId, options.kit);
+  if (refusal) return { ok: false, campaign, game: null, replay: false, message: refusal };
   const replay = Boolean(options.replay || own(campaign.completed, missionId));
   if (!replay && campaign.stage === 'mission' && !options.restart) return { ok: false, campaign, game: null, replay: false, message: 'Une sortie est déjà en cours. Reprenez-la ou recommencez-la explicitement.' };
   const campaignContext = campaignContextFor(campaign, missionId);
   if (replay && missionId === 'MI06') campaignContext.fuelAvailable = campaign.completed.MI06 ? campaign.resources.fuel + campaign.completed.MI06.fuelSpent : campaign.checkpoint?.missionId === 'MI06' ? campaign.checkpoint.campaign.context.fuelAvailable : campaign.resources.fuel;
-  const game = createGame({ missionId, walkerId, difficulty: options.difficulty, assist: options.assist, seed: options.seed, campaignContext });
+  const game = createGame({ missionId, walkerId, difficulty: options.difficulty, assist: options.assist, seed: options.seed, campaignContext, kit: options.kit });
   requireValue(game.missionId === missionId, 'mission de campagne indisponible');
   if (replay) return { ok: true, campaign, game, replay: true, message: 'Rejeu d’entraînement : le dossier de campagne reste inchangé.' };
   const next = clone(campaign);
@@ -1521,6 +1540,8 @@ export function chassisOpen(campaign, id) {
   const walker = PLAYABLE_WALKERS.find(item => item.id === id);
   return Boolean(walker) && (!walker.unlock || own(campaign.completed, walker.unlock) || own(campaign.contracts, walker.unlock));
 }
+/** Parts come aboard with a filed report, and a chassis carries only so much. Empty when the kit can leave. */
+export const kitProblem = (campaign, walkerId, kit) => kitRefusal(PLAYABLE_WALKERS.find(item => item.id === walkerId), readKit(kit), id => own(campaign.completed, id));
 /** A contract opens with one campaign report. It is short, has no checkpoint, and never touches a running mission. */
 export const contractOpen = (campaign, id) => CONTRACT_IDS.includes(id) && own(campaign.completed, sortieRules(id).after);
 export function beginContract(campaign, options = {}) {
@@ -1531,8 +1552,10 @@ export function beginContract(campaign, options = {}) {
   const loan = CONTRACTS.find(item => item.id === id).walkerId; // A trial lends its machine, intact, and takes it back.
   const walkerId = loan || (PLAYABLE_WALKERS.some(walker => walker.id === options.walkerId) ? options.walkerId : PLAYABLE_WALKERS[0].id);
   if (!loan && !chassisOpen(campaign, walkerId)) return refuse('Ce châssis n’est pas encore à bord.');
+  const refusal = loan ? '' : kitProblem(campaign, walkerId, options.kit);
+  if (refusal) return refuse(refusal);
   const replay = own(campaign.contracts, id);
-  const game = createGame({ missionId: id, walkerId, difficulty: options.difficulty, assist: options.assist, seed: options.seed, campaignContext: sortieContextFor(campaign, id) });
+  const game = createGame({ missionId: id, walkerId, kit: options.kit, difficulty: options.difficulty, assist: options.assist, seed: options.seed, campaignContext: sortieContextFor(campaign, id) });
   const condition = campaign.fleet[walkerId];
   if (!replay && !loan && condition) { // The walker leaves the workshop as the last report left it.
     game.player.hull = condition.hull; game.player.radiator.health = condition.radiator;

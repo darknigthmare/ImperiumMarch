@@ -3,7 +3,7 @@
     "title": "ORDRE DE CENDRE",
     "tagline": "Chaque pas laisse une trace.",
     "codename": "ImperiumMarch",
-    "version": "0.27.0",
+    "version": "0.28.0",
     "date": "2026-12-22",
     "language": "fr-FR",
     "owner": "Darknigthmare",
@@ -870,7 +870,7 @@
           "counterplay": "Une nacelle remplace un emport offensif; un radiateur et des semelles ont un coût physique.",
           "acceptance": "Au moins deux configurations viables sur chaque mission qui propose un choix de matériel.",
           "priority": "P1",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "SY42",
@@ -2147,7 +2147,7 @@
           "effect": "Courtes rafales mobiles; dégagent les assaillants près des pattes.",
           "tradeoff": "Faible pénétration; longs tirs dispersent et masquent les cibles par poussière.",
           "counter": "Couverture lourde et bouclier frontal.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "AR03",
@@ -2156,7 +2156,7 @@
           "effect": "Ouvre plaques de blindage et barricades avec un tir télégraphié.",
           "tradeoff": "Recharge lente et recul demandant plusieurs appuis stables.",
           "counter": "Changement de position après la mise en joue.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "AR04",
@@ -2165,7 +2165,7 @@
           "effect": "Perfore une articulation ou un relais à longue portée.",
           "tradeoff": "Charge audible, forte demande électrique et peu de dégâts de zone.",
           "counter": "Fumée conductrice, leurres et angle mort proche.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "AR05",
@@ -2174,7 +2174,7 @@
           "effect": "Cône de projectiles contre drones et munitions lentes en approche.",
           "tradeoff": "Portée courte; ne traverse pas un blindage de char.",
           "counter": "Salves espacées depuis plusieurs directions.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "AR06",
@@ -2183,7 +2183,7 @@
           "effect": "Immobilise temporairement drone ou moteur léger sans détruire sa cargaison.",
           "tradeoff": "Refroidissement long; risque pour installations civiles conductrices.",
           "counter": "Blindage Faraday et mise à terre.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "AR07",
@@ -2192,7 +2192,7 @@
           "effect": "Coupe l’observation optique pendant un transfert ou une réparation.",
           "tradeoff": "Masque aussi les capteurs alliés; vent et pluie changent sa durée.",
           "counter": "Thermique et contournement.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "AR08",
@@ -2201,7 +2201,7 @@
           "effect": "Frappe embarcation ou patin au niveau de l’eau.",
           "tradeoff": "Aucun verrouillage sur cible hors surface; danger de souffle contre digue.",
           "counter": "Écrans de bulles, rupture de ligne et leurre flottant.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "AR09",
@@ -2210,7 +2210,7 @@
           "effect": "Force une batterie à quitter sa position; choix entre fumée et charge explosive.",
           "tradeoff": "Temps de vol, dispersion et zone de sécurité à respecter.",
           "counter": "Mobilité, abri supérieur et déplacement après tir.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "AR10",
@@ -2219,7 +2219,7 @@
           "effect": "Découpe obstacle métallique et piège; peut sectionner un harpon accroché.",
           "tradeoff": "Usage très proche et consommation d’outil; ne fonctionne pas à travers un mur.",
           "counter": "Attirer le pilote dans une zone battue.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "AR11",
@@ -2228,7 +2228,7 @@
           "effect": "Détruit un ouvrage militaire identifié à l’échelle d’un secteur.",
           "tradeoff": "Plusieurs secondes d’installation, logistique dédiée et impact collatéral important.",
           "counter": "Contre-batterie et évacuation du point visé.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "AR12",
@@ -2237,7 +2237,7 @@
           "effect": "Tir courbe court derrière une barricade; charges de souffle ou neutralisantes.",
           "tradeoff": "Rebond et rayon de souffle demandent une lecture du terrain.",
           "counter": "Disperser l’escouade et fermer les lignes de rebond.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "AR13",
@@ -2246,7 +2246,7 @@
           "effect": "Rompt le guidage et la coordination d’un groupe de drones.",
           "tradeoff": "Réduit les capteurs du marcheur et révèle un émetteur puissant.",
           "counter": "Navigation autonome et attaque optique.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "AR14",
@@ -2255,7 +2255,7 @@
           "effect": "Tire une épave, retient un ponton ou déséquilibre un véhicule léger.",
           "tradeoff": "Tension partagée avec le marcheur; câble vulnérable et distance limitée.",
           "counter": "Couper le câble ou forcer un angle défavorable.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "AR15",
@@ -2264,7 +2264,7 @@
           "effect": "Chauffe une pièce exposée avec une ligne de visée précise.",
           "tradeoff": "Brouillard, poussière et maintien du point réduisent l’efficacité.",
           "counter": "Écran diffusant et mouvement irrégulier.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "AR16",
@@ -2273,7 +2273,7 @@
           "effect": "Déploie une plaque pour protéger technicien ou passage d’évacuation.",
           "tradeoff": "Pas de champ magique; poids, angle et intégrité limitent la protection.",
           "counter": "Tir plongeant et contournement des bords.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "AR17",
@@ -2343,7 +2343,7 @@
           "benefit": "Améliorent prise sur roche et pente meuble.",
           "cost": "Abîment revêtements civils et augmentent vibrations sur métal.",
           "source": "Arsenal d’Orthe",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "MD02",
@@ -2352,7 +2352,7 @@
           "benefit": "Répartissent la masse sur vase et glace fragile.",
           "cost": "Déploiement lent et virages plus larges.",
           "source": "Ateliers de Nacre",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "MD03",
@@ -2361,7 +2361,7 @@
           "benefit": "Retardent adhésion de glace aux articulations.",
           "cost": "Consomment énergie; aucune immunité à une crevasse.",
           "source": "Secouristes de Sereis",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "MD04",
@@ -2370,7 +2370,7 @@
           "benefit": "Remplaçable par plaques; limite une première pénétration.",
           "cost": "Masse accrue et plaques perdues à reconstituer au hangar.",
           "source": "Arsenal d’Orthe",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "MD05",
@@ -2379,7 +2379,7 @@
           "benefit": "Réduit acquisition thermique après arrêt.",
           "cost": "Fragile au feu et inefficace quand les radiateurs sont ouverts.",
           "source": "Techniciens de la Ligue",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "MD06",
@@ -2388,7 +2388,7 @@
           "benefit": "Refroidit plus vite en atmosphère froide et dense.",
           "cost": "Encrassement par cendres; silhouette thermique accrue.",
           "source": "Consortium Orison",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "MD07",
@@ -2397,7 +2397,7 @@
           "benefit": "Conserve performances en milieu toxique ou chargé de spores.",
           "cost": "Masse et stock de fluide limitent l’autonomie.",
           "source": "Flotte de secours",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "MD08",
@@ -2406,7 +2406,7 @@
           "benefit": "Réserve une impulsion pour redresser ou désancrer la machine.",
           "cost": "Recharge lente; ne recharge pas les munitions.",
           "source": "Atelier de Tess Ardan",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "MD09",
@@ -2415,7 +2415,7 @@
           "benefit": "Repère creuseurs, moteurs cachés et résonances de pont.",
           "cost": "Demande l’arrêt; brouillage par tirs et pas alliés.",
           "source": "Accords Khelt",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "MD10",
@@ -2433,7 +2433,7 @@
           "benefit": "Observe au-dessus d’une couverture sans relever toute la coque.",
           "cost": "Fragile et déploiement visible.",
           "source": "Arsenal d’Orthe",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "MD12",
@@ -11642,6 +11642,33 @@
           "implemented": "Le Hangar affiche la cale recalculée depuis MI16 : nom, nature et places de chaque entrée, sur seize.",
           "limits": "Berceaux, réserve d’eau et cale de pièces non simulés.",
           "path": "src/main.mjs ; src/sorties/ledger.mjs",
+          "status": "Prototype"
+        },
+        {
+          "id": "PX150",
+          "link": "AR02–AR16 ; SY41",
+          "name": "Armes d’appoint",
+          "implemented": "Quinze armes remplacent les roquettes. Chacune a son stock, sa chaleur, sa condition de tir et son effet sur les projectiles, les pièces ou les unités.",
+          "limits": "Équilibrage non joué par une personne. AR17 (mines) et AR18 (toits) attendent leurs systèmes.",
+          "path": "src/equipment.mjs ; src/arms-simulation.mjs",
+          "status": "Prototype"
+        },
+        {
+          "id": "PX151",
+          "link": "MD01–MD09 ; MD11 ; SY41",
+          "name": "Modules de châssis",
+          "implemented": "Dix modules sur quatre emplacements : gain et contrepartie lus par la simulation, dans une limite de masse par châssis.",
+          "limits": "MD10 et MD12 à MD16 restent conçus. MD02 ne porte pas sur la glace fragile ; MD08 absorbe une surchauffe sans redresser la machine.",
+          "path": "src/equipment.mjs ; src/simulation.mjs",
+          "status": "Prototype"
+        },
+        {
+          "id": "PX152",
+          "link": "SY41 ; SY43",
+          "name": "Panneau d’équipement",
+          "implemented": "Le Hangar montre l’effet, le coût, la masse et le rapport attendu de chaque pièce ; le tableau de bord suit son état. Le montage se conserve avec les préférences, la sortie en cours garde le sien.",
+          "limits": "Le montage n’est pas exporté avec le dossier.",
+          "path": "src/equipment-ui.mjs ; src/main.mjs",
           "status": "Prototype"
         }
       ]
