@@ -66,6 +66,8 @@ jobs:
         run: npm run check:particle-impacts
       - name: Decode and validate primary muzzle and purge effects
         run: npm run check:walker-fx
+      - name: Render the shared sorties from public commands
+        run: npm run check:sorties
       - name: Decode and validate Vesper industrial silhouettes
         run: npm run check:vesper-industry
       - run: npm run check

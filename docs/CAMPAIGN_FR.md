@@ -2,7 +2,7 @@
 
 **Version de conception et de production 0.16.0 · complément de chronique 0.16.1 · 20 novembre 2026**
 
-Ce document décrit la campagne cible : **32 missions principales, 16 contrats de campagne, 8 épreuves de châssis, 4 actes et 4 familles de fins**. **MI01–MI14 sont jouables au stade prototype**, avec progression, **dossier v14** et reprise. Les **18 missions MI15–MI32**, les seize contrats et les huit épreuves restent conçus.
+Ce document décrit la campagne cible : **32 missions principales, 16 contrats de campagne, 8 épreuves de châssis, 4 actes et 4 familles de fins**. **MI01–MI15 sont jouables au stade prototype**, avec progression, **dossier v14** et reprise. Les **18 missions MI15–MI32**, les seize contrats et les huit épreuves restent conçus.
 
 La source de la Bible contient **1 157 fiches** depuis le complément de chronique 0.16.1 ; elle conserve **20 onglets de conception**, soit **21 onglets avec la synthèse**, **20 tables** et **126 formules**. Le canon de l’appareil impérial est détaillé dans [CANON_EMPIRE.md](CANON_EMPIRE.md) et les épreuves dans [EPREUVES_CHASSIS.md](EPREUVES_CHASSIS.md). L’export XLSX de cette tranche n’a pas été reconstruit : la réception de l’export reste distincte de cette description de périmètre.
 

@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { SORTIE_IDS } from '../src/simulation.mjs';
 import { WALKERS, CAMPAIGN_MISSIONS } from '../src/content.mjs';
 import { createGame, commandGame, updateGame } from '../src/simulation.mjs';
 import { pilotMI02 } from './helpers/mi02-driver.mjs';
@@ -9,7 +10,7 @@ function advance(s, seconds, input = {}) {
 }
 
 test('MI02 declares a separate moving train and carries the actual Vesper dossier without PALINODE knowledge', () => {
-  assert.deepEqual(CAMPAIGN_MISSIONS.map(mission => mission.id), ['MI01', 'MI02', 'MI03', 'MI04', 'MI05', 'MI06', 'MI07', 'MI08', 'MI09', 'MI10', 'MI11', 'MI12', 'MI13', 'MI14']);
+  assert.deepEqual(CAMPAIGN_MISSIONS.map(mission => mission.id), ['MI01', 'MI02', 'MI03', 'MI04', 'MI05', 'MI06', 'MI07', 'MI08', 'MI09', 'MI10', 'MI11', 'MI12', 'MI13', 'MI14', ...SORTIE_IDS]);
   const context = { pipeIntact: false, pipeRepaired: true, servicesInterrupted: false, noticeFiled: true };
   const s = createGame({ missionId: 'MI02', campaignContext: context });
   assert.equal(s.convoy, null);

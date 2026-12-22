@@ -4,7 +4,9 @@
  * Every campaign transition returns a new value; gameplay remains in simulation.mjs.
  */
 import { WALKERS, PLAYABLE_WALKERS, DIFFICULTIES, ENEMY_TYPES } from './content.mjs';
-import { createGame, channelTideAt, terrainAt, dikeSupportReady, ambulanceStopClear } from './simulation.mjs';
+import { sortieContextFor, sortieReceipt, sortieReceiptKeys, validateSortieMission, validateSortieProgress, validateSortieReceipt } from './sorties/validation.mjs';
+import { sortieRules } from './sorties/engine.mjs';
+import { SORTIE_IDS, createGame, channelTideAt, terrainAt, dikeSupportReady, ambulanceStopClear } from './simulation.mjs';
 
 import { createDepartureDossier, departureContextFor, departureDossierFromGame, validateDepartureMission, validateDepartureFacts, validateDepartureReceipt } from './departure-validation.mjs';
 import { createLivingRouteDossier, livingRouteContextFor, livingRouteDossierFromGame, validateLivingRouteMission, validateLivingRouteFacts, validateLivingRouteReceipt, validateLivingRouteSortie } from './thyr-validation.mjs';
@@ -16,13 +18,15 @@ import { createWorkshopDossier, workshopContextFor, workshopDossierFromGame, val
 
 export const CAMPAIGN_SAVE_KEY = 'imperium.campaign.v1';
 export const CAMPAIGN_BACKUP_KEY = 'imperium.campaign.v1.backup';
-export const CAMPAIGN_SAVE_VERSION = 14;
+export const CAMPAIGN_SAVE_VERSION = 15;
 const FORMAT = 'ordre-de-cendre.campaign';
 const MAX_BYTES = 2_000_000;
 const INITIAL_PARTS = 6;
 const DELIVERY_PARTS = 4;
+const NEW_CREW = ['ilan', 'hela', 'kader', 'milo', 'jun'];
+const V15_KEYS = ['ship', 'depots', 'journal', 'lastFailure'];
 const PIPE_PARTS = 2;
-const MISSION_IDS = ['MI01', 'MI02', 'MI03', 'MI04', 'MI05', 'MI06', 'MI07', 'MI08', 'MI09', 'MI10', 'MI11', 'MI12', 'MI13', 'MI14'];
+const MISSION_IDS = ['MI01', 'MI02', 'MI03', 'MI04', 'MI05', 'MI06', 'MI07', 'MI08', 'MI09', 'MI10', 'MI11', 'MI12', 'MI13', 'MI14', ...SORTIE_IDS];
 const LEGACY_WALKER_IDS = ['WK01', 'WK05', 'WK09'];
 const clone = value => JSON.parse(JSON.stringify(value));
 const clamp = (value, low, high) => Math.max(low, Math.min(high, value));
@@ -185,6 +189,7 @@ function validateGame(value, finished = false) {
     number(objective.target, 1, 100000, 'cible d’objectif');
   }
   const mission = value.campaign;
+  if (value.sortie) { validateSortieMission(value, template); return value; }
   if (value.missionId === 'MI14') {
     validateWorkshopMission(value, template);
     return value;
@@ -420,8 +425,9 @@ export function createCampaign() {
     format: FORMAT, version: CAMPAIGN_SAVE_VERSION, revision: 0,
     stage: 'hangar', activeMissionId: null, completed: {},
     resources: { parts: INITIAL_PARTS, fuel: 0 },
-    crew: { tess: { trust: 50 }, sami: { trust: 25 } },
-    authority: { reportFiled: false, suspicion: 0 },
+    crew: { tess: { trust: 50, alive: true, state: 'indemne' }, sami: { trust: 25, alive: true, state: 'indemne' }, ...createLaterCrew() },
+    authority: { reportFiled: false, suspicion: 0, defected: false },
+    ship: createShip(), depots: { sealed: false }, journal: [], lastFailure: null,
     world: { vesper: { pipeIntact: true, pipeRepaired: false, servicesInterrupted: false, filtersDelivered: false,
       filtersDeliveredCount: 0, calesBassesExcluded: false, noticeFiled: false,
       rail: createRailDossier(), communications: createCommunicationsDossier(), industrial: createIndustrialDossier() },
@@ -432,6 +438,10 @@ export function createCampaign() {
     checkpoint: null, preDecisionCheckpoint: null, lastDebrief: null, maintenanceLog: [],
   };
 }
+
+const createLaterCrew = () => Object.fromEntries(NEW_CREW.map(id => [id, { trust: 50, alive: true, state: 'indemne' }]));
+/** Only what is physically aboard. Free places are always computed, never stored. */
+const createShip = () => ({ places: 20, reserved: 4, cargo: [] });
 
 function createRailDossier() {
   return { trainRecovered: false, hostagesRescued: 0, hostagesLost: 0, evidencePreserved: false, recordFiled: false, brisantsEncountered: false };
@@ -775,6 +785,7 @@ function validateAmbulanceMission(value, template) {
 
 function campaignContextFor(campaign, missionId) {
   const world = campaign.world.vesper;
+  if (SORTIE_IDS.includes(missionId)) return sortieContextFor(campaign, missionId);
   if (missionId === 'MI14') return workshopContextFor(campaign);
   if (missionId === 'MI13') return foundryContextFor(campaign);
   if (missionId === 'MI12') return relayContextFor(campaign);
@@ -830,6 +841,7 @@ function applyDikeFuel(next, previous, game) {
 }
 
 function validateAmbulanceSortie(previous, game) {
+  if (game.sortie) { validateSortieProgress(previous.checkpoint, game); return; }
   if (game.missionId === 'MI14') {
     validateWorkshopSortie(previous.checkpoint, game);
     return;
@@ -871,7 +883,8 @@ export function nextCampaignMissionId(campaign) {
 function validateReceipt(receipt) {
   requireValue(isObject(receipt) && MISSION_IDS.includes(receipt.missionId) && PLAYABLE_WALKERS.some(item => item.id === receipt.walkerId), 'rapport incompatible');
   const commonKeys = ['missionId', 'missionName', 'walkerId', 'walkerName', 'hull', 'integrity', 'elapsed', 'collateral', 'kills', 'choice', 'partsGranted', 'tessLine', 'samiLine', 'decisionLabel'];
-  const specificKeys = receipt.missionId === 'MI01' ? ['convoyIntegrity', 'route', 'pipeIntact', 'noticeFiled', 'filtersDeliveredCount', 'pipeRepairCost']
+  const shared = SORTIE_IDS.includes(receipt.missionId);
+  const specificKeys = shared ? sortieReceiptKeys(receipt.missionId, receipt.walkerId, createGame, receipt.sortieContext) : receipt.missionId === 'MI01' ? ['convoyIntegrity', 'route', 'pipeIntact', 'noticeFiled', 'filtersDeliveredCount', 'pipeRepairCost']
     : receipt.missionId === 'MI02' ? ['trainIntegrity', 'trainStopped', 'harpoonsReleased', 'hostagesTotal', 'hostagesRescued', 'hostagesLost', 'evidencePreserved', 'recordFiled']
       : receipt.missionId === 'MI03' ? ['signalsIdentified', 'militaryRelayDisabled', 'verifiedBuildings', 'networkPreserved', 'civilRelaysOnline', 'dispensaryIntact', 'witnessAvailable', 'residentsLost', 'holtAlerted', 'reportFiled']
         : receipt.missionId === 'MI04' ? Object.keys(createIndustrialDossier()) : receipt.missionId === 'MI05' ? Object.keys(createChannelDossier()) : receipt.missionId === 'MI06' ? Object.keys(createDikeDossier()) : receipt.missionId === 'MI07' ? Object.keys(createAmbulanceDossier()) : receipt.missionId === 'MI08' ? Object.keys(createDepartureDossier()) : receipt.missionId === 'MI09' ? Object.keys(createLivingRouteDossier()) : receipt.missionId === 'MI10' ? Object.keys(createChemicalDossier()) : receipt.missionId === 'MI11' ? Object.keys(createVoiceDossier()) : receipt.missionId === 'MI12' ? Object.keys(createRelayDossier()) : receipt.missionId === 'MI13' ? Object.keys(createFoundryDossier()) : Object.keys(createWorkshopDossier());
@@ -886,6 +899,7 @@ function validateReceipt(receipt) {
   number(receipt.elapsed, 0, 86400, 'durée du rapport');
   number(receipt.collateral, 0, 1000, 'pertes civiles', true);
   number(receipt.kills, 0, 1000, 'adversaires neutralisés', true);
+  if (shared) { validateSortieReceipt(receipt, createGame); return; }
   requireValue(receipt.partsGranted === DELIVERY_PARTS, 'dotation du rapport');
   if (receipt.missionId === 'MI14') {
     validateWorkshopFacts(receipt, true);
@@ -969,6 +983,24 @@ function validateReceipt(receipt) {
   requireValue(receipt.noticeFiled === (receipt.choice === 'defy'), 'bordereau contradictoire');
 }
 
+const CREW_STATES = ['indemne', 'éraflé', 'blessé', 'critique', 'mort'];
+function validateShip(campaign) {
+  const { ship, authority, depots } = campaign, withdrawal = campaign.completed.MI16;
+  requireValue(ship.places === 20 && ship.reserved === 4 && ship.cargo.length <= 16, 'cale de La Veilleuse');
+  for (const entry of ship.cargo) {
+    requireValue(isObject(entry) && ['id', 'kind', 'ref', 'slots', 'since'].every(key => own(entry, key)) && Object.keys(entry).every(key => ['id', 'kind', 'ref', 'name', 'slots', 'since'].includes(key)), 'entrée de cale');
+    requireValue(['evidence', 'person', 'stretcher', 'parts'].includes(entry.kind) && own(campaign.completed, entry.since), 'provenance de cale');
+    number(entry.slots, 1, 2, 'places de cale', true);
+  }
+  requireValue(new Set(ship.cargo.map(entry => entry.id)).size === ship.cargo.length && ship.cargo.reduce((n, entry) => n + entry.slots, 0) <= ship.places - ship.reserved, 'cale surchargée');
+  boolean(authority.defected, 'défection'); boolean(depots.sealed, 'dépôts');
+  requireValue(authority.defected === (withdrawal?.defected === true) && depots.sealed === authority.defected, 'défection sans retrait de Kharon');
+  requireValue(withdrawal || ship.cargo.length === 0, 'cale remplie avant le retrait');
+  requireValue(campaign.journal.length === 0, 'journal des faits non ouvert');
+  const failure = campaign.lastFailure;
+  requireValue(failure === null || isObject(failure) && SORTIE_IDS.includes(failure.missionId) && typeof failure.reason === 'string' && Number.isFinite(failure.elapsed) && Object.keys(failure).length === 3, 'dernier échec');
+}
+
 function validateCampaign(campaign) {
   requireValue(isObject(campaign) && campaign.format === FORMAT, 'format inconnu');
   requireValue(campaign.version === CAMPAIGN_SAVE_VERSION, 'version non prise en charge, conservez votre fichier');
@@ -990,8 +1022,11 @@ function validateCampaign(campaign) {
   requireValue([0, 2].includes(campaign.resources.fuel), 'lots de carburant');
   requireValue([0, 2].includes(campaign.world.nacre.fuelSpent), 'consommation cumulée de Nacre');
   requireValue(campaign.world.nacre.fuelSpent === 0 || campaign.activeMissionId === 'MI06' || own(campaign.completed, 'MI06'), 'dépense avant le chantier de digue');
-  number(campaign.crew.tess.trust, 0, 100, 'relation Tess', true);
-  number(campaign.crew.sami.trust, 0, 100, 'relation Sami', true);
+  for (const [id, member] of Object.entries(campaign.crew)) {
+    number(member.trust, 0, 100, `relation ${id}`, true); boolean(member.alive, `vie ${id}`);
+    requireValue(CREW_STATES.includes(member.state) && member.alive === (member.state !== 'mort'), `état ${id}`);
+  }
+  validateShip(campaign);
   boolean(campaign.authority.reportFiled, 'rapport administratif');
   number(campaign.authority.suspicion, 0, 100, 'attention du commandement', true);
   const world = campaign.world.vesper;
@@ -1023,10 +1058,10 @@ function validateCampaign(campaign) {
     number(log.cost, 1, 6, 'coût intervention', true);
   }
   if (campaign.checkpoint !== null) {
-    validateGame(campaign.checkpoint, ['MI06', 'MI07', 'MI08', 'MI09', 'MI10', 'MI11', 'MI12', 'MI13', 'MI14'].includes(campaign.checkpoint.missionId) && campaign.checkpoint.status === 'lost');
+    validateGame(campaign.checkpoint, ['MI06', 'MI07', 'MI08', 'MI09', 'MI10', 'MI11', 'MI12', 'MI13', 'MI14', ...SORTIE_IDS].includes(campaign.checkpoint.missionId) && campaign.checkpoint.status === 'lost');
     if (campaign.checkpoint.missionId === 'MI06') validateDikeContext(campaign, campaign.checkpoint);
     requireValue(campaign.checkpoint.missionId === campaign.activeMissionId, 'checkpoint d’une autre mission');
-    if (['MI02', 'MI03', 'MI04', 'MI05', 'MI07', 'MI08', 'MI09', 'MI10', 'MI11', 'MI12', 'MI13', 'MI14'].includes(campaign.checkpoint.missionId)) {
+    if (['MI02', 'MI03', 'MI04', 'MI05', 'MI07', 'MI08', 'MI09', 'MI10', 'MI11', 'MI12', 'MI13', 'MI14', ...SORTIE_IDS].includes(campaign.checkpoint.missionId)) {
       requireValue(JSON.stringify(campaign.checkpoint.campaign.context) === JSON.stringify(campaignContextFor(campaign, campaign.checkpoint.missionId)), 'héritage des missions précédentes contradictoire');
     }
   }
@@ -1034,8 +1069,8 @@ function validateCampaign(campaign) {
     validateGame(campaign.preDecisionCheckpoint);
     if (campaign.preDecisionCheckpoint.missionId === 'MI06') validateDikeContext(campaign, campaign.preDecisionCheckpoint, true);
     requireValue(campaign.preDecisionCheckpoint.decision.active && !campaign.preDecisionCheckpoint.decision.resolved, 'checkpoint avant décision incompatible');
-    if ((campaign.stage === 'mission' && ['MI02', 'MI03', 'MI04', 'MI05'].includes(campaign.preDecisionCheckpoint.missionId) || ['MI07','MI08','MI09','MI10','MI11','MI12','MI13','MI14'].includes(campaign.preDecisionCheckpoint.missionId))) requireValue(JSON.stringify(campaign.preDecisionCheckpoint.campaign.context) === JSON.stringify(campaignContextFor(campaign, campaign.preDecisionCheckpoint.missionId)), 'héritage du point de décision contradictoire');
-    if (['MI09', 'MI10', 'MI11', 'MI12', 'MI13', 'MI14'].includes(campaign.preDecisionCheckpoint.missionId)) {
+    if ((campaign.stage === 'mission' && ['MI02', 'MI03', 'MI04', 'MI05'].includes(campaign.preDecisionCheckpoint.missionId) || ['MI07','MI08','MI09','MI10','MI11','MI12','MI13','MI14', ...SORTIE_IDS].includes(campaign.preDecisionCheckpoint.missionId))) requireValue(JSON.stringify(campaign.preDecisionCheckpoint.campaign.context) === JSON.stringify(campaignContextFor(campaign, campaign.preDecisionCheckpoint.missionId)), 'héritage du point de décision contradictoire');
+    if (['MI09', 'MI10', 'MI11', 'MI12', 'MI13', 'MI14', ...SORTIE_IDS].includes(campaign.preDecisionCheckpoint.missionId)) {
       const missionId = campaign.preDecisionCheckpoint.missionId;
       const current = campaign.checkpoint?.missionId === missionId ? campaign.checkpoint : null;
       const reference = current || campaign.completed[missionId];
@@ -1047,6 +1082,7 @@ function validateCampaign(campaign) {
   for (const [id, receipt] of Object.entries(campaign.completed)) {
     validateReceipt(receipt);
     requireValue(receipt.missionId === id, 'identifiant du dossier contradictoire');
+    if (SORTIE_IDS.includes(id)) requireValue(JSON.stringify(receipt.sortieContext) === JSON.stringify(sortieContextFor(campaign, id)), `héritage ${id}`);
   }
   const latestId = [...MISSION_IDS].reverse().find(id => own(campaign.completed, id));
   if (latestId) {
@@ -1159,7 +1195,7 @@ export function parseCampaign(text) {
 
 /** Add only documented fields to historical saves; completed receipts stay intact. */
 function migrateCampaign(value) {
-  if (!isObject(value) || value.format !== FORMAT || ![1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13].includes(value.version)) return value;
+  if (!isObject(value) || value.format !== FORMAT || ![1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14].includes(value.version)) return value;
   walkJSON(value);
   requireValue(isObject(value.world) && isObject(value.world.vesper), 'Vesper absent du dossier historique');
   if (value.version === 1) {
@@ -1334,6 +1370,24 @@ function migrateCampaign(value) {
     value.world.kharon.workshop = createWorkshopDossier();
     value.version = 14;
   }
+  if (value.version === 14) {
+    const historicalIds = MISSION_IDS.slice(0, 14);
+    requireValue(isObject(value.completed) && Object.keys(value.completed).every(id => historicalIds.includes(id)), 'dossier v14 contient une mission inconnue');
+    requireValue(value.activeMissionId === null || historicalIds.includes(value.activeMissionId), 'mission active v14 inconnue');
+    requireValue(isObject(value.world.kharon?.workshop) && isObject(value.crew) && isObject(value.authority), 'atelier, équipage ou autorité absents du dossier v14');
+    requireValue(V15_KEYS.every(key => !own(value, key)) && !own(value.authority, 'defected') && NEW_CREW.every(id => !own(value.crew, id)), 'champ futur dans un dossier v14');
+    for (const id of ['tess', 'sami']) requireValue(isObject(value.crew[id]) && !own(value.crew[id], 'alive') && !own(value.crew[id], 'state'), `équipage v14 ${id}`);
+    for (const checkpoint of [value.checkpoint, value.preDecisionCheckpoint]) if (checkpoint !== null) {
+      requireValue(isObject(checkpoint) && historicalIds.includes(checkpoint.missionId) && !own(checkpoint, 'sortie'), 'checkpoint v14 inconnu');
+    }
+    // Neutral additions only: no cargo, wound, evidence or break with the
+    // Empire is deduced from earlier reports.
+    for (const id of ['tess', 'sami']) Object.assign(value.crew[id], { alive: true, state: 'indemne' });
+    Object.assign(value.crew, createLaterCrew());
+    value.authority.defected = false;
+    Object.assign(value, { ship: createShip(), depots: { sealed: false }, journal: [], lastFailure: null });
+    value.version = 15;
+  }
   return value;
 }
 
@@ -1350,7 +1404,7 @@ function unsupportedDossier(text) {
   try {
     const value = JSON.parse(text);
     return isObject(value) && ((typeof value.format === 'string' && value.format !== FORMAT) ||
-      (value.format === FORMAT && ![1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, CAMPAIGN_SAVE_VERSION].includes(value.version)));
+      (value.format === FORMAT && ![1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, CAMPAIGN_SAVE_VERSION].includes(value.version)));
   } catch { return false; }
 }
 
@@ -1409,6 +1463,8 @@ export function beginCampaignMission(campaign, options = {}) {
   if (missionId === 'MI12' && !campaign.completed.MI11) return { ok: false, campaign, game: null, replay: false, message: 'Terminez le dossier de la voix de Thyr avant de rejoindre le troisième relais.' };
   if (missionId === 'MI13' && !campaign.completed.MI12) return { ok: false, campaign, game: null, replay: false, message: 'Terminez le bilan des trois relais avant de prendre la route de Kharon.' };
   if (missionId === 'MI14' && !campaign.completed.MI13) return { ok: false, campaign, game: null, replay: false, message: 'Terminez le rapport du porteur avant de rejoindre le piquet de l’atelier.' };
+  const before = MISSION_IDS[MISSION_IDS.indexOf(missionId) - 1];
+  if (SORTIE_IDS.includes(missionId) && !campaign.completed[before]) return { ok: false, campaign, game: null, replay: false, message: sortieRules(missionId).locked || `Terminez le dossier ${before} avant cette affectation.` };
   const walkerId = PLAYABLE_WALKERS.some(walker => walker.id === options.walkerId) ? options.walkerId : PLAYABLE_WALKERS[0].id;
   const replay = Boolean(options.replay || own(campaign.completed, missionId));
   if (!replay && campaign.stage === 'mission' && !options.restart) return { ok: false, campaign, game: null, replay: false, message: 'Une sortie est déjà en cours. Reprenez-la ou recommencez-la explicitement.' };
@@ -1428,7 +1484,7 @@ export function beginCampaignMission(campaign, options = {}) {
   next.stage = 'mission'; next.activeMissionId = missionId; next.revision++;
   next.checkpoint = clone(game); next.preDecisionCheckpoint = null;
   validateCampaign(next);
-  const message = missionId === 'MI01' ? 'Le couloir quarante-deux est ouvert au déploiement.'
+  const message = SORTIE_IDS.includes(missionId) ? sortieRules(missionId).unlocked : missionId === 'MI01' ? 'Le couloir quarante-deux est ouvert au déploiement.'
     : missionId === 'MI02' ? 'Le dossier du viaduc est ouvert. Retrouvez le train et ceux qu’il transporte.'
       : missionId === 'MI03' ? 'Les émetteurs de Vesper sont accessibles. Identifiez chaque signal avant de rendre votre compte rendu.'
         : missionId === 'MI04' ? 'La station industrielle est accessible. Refroidissez les turbines et relevez ce qui reste du journal de maintenance.'
@@ -1446,7 +1502,7 @@ export function beginCampaignMission(campaign, options = {}) {
 
 export function checkpointCampaign(campaign, game, options = {}) {
   validateCampaign(campaign);
-  const terminalSortie = ['MI06', 'MI07', 'MI08', 'MI09', 'MI10', 'MI11', 'MI12', 'MI13', 'MI14'].includes(game?.missionId) && game.status === 'lost';
+  const terminalSortie = ['MI06', 'MI07', 'MI08', 'MI09', 'MI10', 'MI11', 'MI12', 'MI13', 'MI14', ...SORTIE_IDS].includes(game?.missionId) && game.status === 'lost';
   if (options.replay || own(campaign.completed, game?.missionId) || (game?.status !== 'playing' && !terminalSortie)) return campaign;
   requireValue(campaign.stage === 'mission' && campaign.activeMissionId === game.missionId, 'aucune campagne active pour cette mission');
   const snapshot = clone(game);
@@ -1455,6 +1511,7 @@ export function checkpointCampaign(campaign, game, options = {}) {
   const next = clone(campaign);
   applyDikeFuel(next, campaign, snapshot);
   next.checkpoint = snapshot; next.revision++;
+  if (snapshot.sortie && terminalSortie) next.lastFailure = { missionId: snapshot.missionId, reason: sortieRules(snapshot.missionId).failure?.(snapshot) || 'walker-lost', elapsed: snapshot.elapsed };
   if ((options.beforeDecision || snapshot.decision.active) && snapshot.decision.active && !next.preDecisionCheckpoint) next.preDecisionCheckpoint = clone(snapshot);
   validateCampaign(next);
   return next;
@@ -1464,15 +1521,16 @@ export function restoreCampaignGame(campaign, options = {}) {
   validateCampaign(campaign);
   if (campaign.stage !== 'mission' || own(campaign.completed, campaign.activeMissionId)) return null;
   const snapshot = options.beforeDecision ? campaign.preDecisionCheckpoint : campaign.checkpoint;
-  if (options.beforeDecision && ['MI09', 'MI10', 'MI11', 'MI12', 'MI13', 'MI14'].includes(campaign.activeMissionId) && (campaign.checkpoint.status === 'lost' || !snapshot || JSON.stringify(snapshot) !== JSON.stringify(campaign.checkpoint))) return null;
+  if (options.beforeDecision && ['MI09', 'MI10', 'MI11', 'MI12', 'MI13', 'MI14', ...SORTIE_IDS].includes(campaign.activeMissionId) && (campaign.checkpoint.status === 'lost' || !snapshot || JSON.stringify(snapshot) !== JSON.stringify(campaign.checkpoint))) return null;
   if (options.beforeDecision && campaign.activeMissionId === 'MI07' && campaign.checkpoint.status === 'lost') return null;
   if (options.beforeDecision && campaign.activeMissionId === 'MI08' && (campaign.checkpoint.status === 'lost' || snapshot && snapshot.elapsed < campaign.checkpoint.elapsed)) return null;
   if (options.beforeDecision && campaign.activeMissionId === 'MI06' && (campaign.checkpoint.status === 'lost' || (snapshot && (snapshot.elapsed < campaign.checkpoint.elapsed || snapshot.campaign.fuelSpent < campaign.checkpoint.campaign.fuelSpent)))) return null;
-  return snapshot ? clone(validateGame(snapshot, ['MI06', 'MI07', 'MI08', 'MI09', 'MI10', 'MI11', 'MI12', 'MI13', 'MI14'].includes(snapshot.missionId) && snapshot.status === 'lost')) : null;
+  return snapshot ? clone(validateGame(snapshot, ['MI06', 'MI07', 'MI08', 'MI09', 'MI10', 'MI11', 'MI12', 'MI13', 'MI14', ...SORTIE_IDS].includes(snapshot.missionId) && snapshot.status === 'lost')) : null;
 }
 
 function crewLines(game) {
   const mission = game.campaign;
+  if (game.sortie) { const lines = sortieRules(game.missionId).crew(mission, game); return { tessLine: lines.tess, samiLine: lines.sami }; }
   if (game.missionId === 'MI14') return {
     tessLine: `${mission.coolerDestroyed ? mission.coolerRepaired ? 'Le refroidisseur a été perdu après sa réparation.' : 'Le refroidisseur est perdu. Le compte rendu ne le remet pas en état.' : mission.coolerRepaired ? 'Le refroidisseur a été réparé sur place.' : 'Le refroidisseur n’a pas été réparé.'} ${mission.workersAlive} ouvriers restent vivants, ${mission.workersSheltered} ont rejoint l’abri et ${mission.workersLost} sont morts. ${mission.mechanicsAvailable ? `${mission.mechanicsAvailable} mécaniciens ont accepté d’aider après notre intervention.` : 'Aucune aide de mécanicien n’est acquise.'}`,
     samiLine: `${mission.localSabotageRecorded ? 'Le relevé du lot conserve le constat local de sabotage.' : 'Aucun relevé exploitable du lot n’est conservé.'} ${mission.pt03CrossReferenced ? 'La provenance PT03 obtenue sur le porteur permet un rapprochement matériel.' : 'Le dossier n’ajoute aucun rapprochement PT03 absent.'} ${mission.nacreAccountRecorded ? 'Le récit des déplacés concerne leur arrivée antérieure dans cet atelier ; il ne modifie pas le recensement d’Aval.' : 'Aucun récit des déplacés n’a été recueilli.'} ${mission.strikePreserved ? 'L’arrêt de l’atelier est maintenu.' : mission.strikeBroken ? 'L’arrêt a été levé par la commande de production.' : 'L’atelier reste endommagé ; aucun retour à la normale n’est déclaré.'} La délégation politique et la défection restent à établir.`,
@@ -1586,7 +1644,7 @@ export function finishCampaignMission(campaign, game, options = {}) {
   validateCampaign(campaign);
   if (options.replay || own(campaign.completed, game?.missionId)) return { ok: true, campaign, receipt: campaign.completed[game?.missionId] || campaign.lastDebrief, applied: false, message: 'Rejeu terminé. Le rapport de campagne et les lots restent inchangés.' };
   if (game?.status !== 'won') {
-    const terminal = ['MI06', 'MI07', 'MI08', 'MI09', 'MI10', 'MI11', 'MI12', 'MI13', 'MI14'].includes(game?.missionId) && game.status === 'lost';
+    const terminal = ['MI06', 'MI07', 'MI08', 'MI09', 'MI10', 'MI11', 'MI12', 'MI13', 'MI14', ...SORTIE_IDS].includes(game?.missionId) && game.status === 'lost';
     const failed = terminal ? checkpointCampaign(campaign, game) : campaign;
     return { ok: true, campaign: failed, receipt: null, applied: false, message: terminal ? 'Sortie perdue. Le bilan est conservé ; recommencez explicitement la mission avec le stock restant.' : 'Aucune sortie validée. Le dernier checkpoint reste disponible.' };
   }
@@ -1601,7 +1659,8 @@ export function finishCampaignMission(campaign, game, options = {}) {
     elapsed: game.elapsed, collateral: game.stats.collateral, kills: game.stats.kills, choice: game.decision.choice,
     partsGranted: DELIVERY_PARTS, ...crewLines(game),
   };
-  const receipt = game.missionId === 'MI14' ? {
+  const receipt = game.sortie ? { ...commonReceipt, ...sortieReceipt(game), partsGranted: sortieRules(game.missionId).consequences(mission).parts, decisionLabel: sortieRules(game.missionId).decisionLabel(mission) }
+    : game.missionId === 'MI14' ? {
     ...commonReceipt, ...workshopDossierFromGame(game),
     decisionLabel: mission.execution === 'restart' ? 'Commande de reprise exécutée, sort des ouvriers et du lot consigné'
       : mission.execution === 'hold' ? 'Arrêt de l’atelier maintenu sur place, sort des ouvriers et du lot consigné'
@@ -1658,9 +1717,14 @@ export function finishCampaignMission(campaign, game, options = {}) {
   };
   next.completed[game.missionId] = receipt; next.lastDebrief = clone(receipt);
   next.stage = 'complete'; next.activeMissionId = null; next.checkpoint = null; next.revision++;
-  next.resources.parts += DELIVERY_PARTS;
+  next.resources.parts += receipt.partsGranted;
   next.fleet[game.walkerId] = { hull: game.player.hull, feet: game.player.feet.map(foot => foot.health), radiator: game.player.radiator.health };
-  if (game.missionId === 'MI14') {
+  if (game.sortie) {
+    const rules = sortieRules(game.missionId), effect = rules.consequences(mission);
+    next.authority.suspicion = clamp(next.authority.suspicion + effect.suspicion, 0, 100);
+    for (const [id, change] of Object.entries(effect.trust)) next.crew[id].trust = clamp(next.crew[id].trust + change, 0, 100);
+    rules.apply?.(next, receipt);
+  } else if (game.missionId === 'MI14') {
     next.world.kharon.workshop = workshopDossierFromGame(game);
     next.authority.suspicion = clamp(next.authority.suspicion + (mission.strikePreserved ? 3 : 0), 0, 100);
     next.crew.tess.trust = clamp(next.crew.tess.trust + (mission.coolerRepaired ? 2 : 0) + (mission.strikePreserved ? 3 : mission.strikeBroken ? -3 : 0) - mission.workersLost, 0, 100);
@@ -1737,6 +1801,7 @@ export function finishCampaignMission(campaign, game, options = {}) {
     next.crew.sami.trust = clamp(next.crew.sami.trust + 2 + (mission.noticeFiled ? 2 : 0) - game.stats.collateral * 2, 0, 100);
   }
   validateCampaign(next);
+  if (game.sortie) return { ok: true, campaign: next, receipt, applied: true, message: `${game.mission.name} : bilan inscrit au dossier.${receipt.partsGranted ? ` ${receipt.partsGranted} lots d’atelier affectés au retour.` : ' Aucun lot affecté.'}` };
   const action = game.missionId === 'MI01' ? 'Livraison inscrite au dossier.'
     : game.missionId === 'MI02' ? 'Récupération du train inscrite au dossier.' : game.missionId === 'MI03' ? 'Constat des émetteurs inscrit au dossier.'
       : game.missionId === 'MI04' ? 'Constat de maintenance inscrit au dossier. L’arc de Vesper est achevé.' : game.missionId === 'MI05' ? 'Le passage de Nacre et le sort des équipages sont inscrits au dossier.' : game.missionId === 'MI06' ? 'Le bilan des Trois-Vannes est inscrit au dossier : personnes, logements, chantier et carburant.' : game.missionId === 'MI14' ? 'Le bilan de l’atelier est classé : piquet, pertes, lot, refroidisseur, commande de production et coopération.' : game.missionId === 'MI13' ? 'Le bilan de Kharon est classé : porteur, caisses, chaleur, transfert et provenance industrielle.' : game.missionId === 'MI12' ? 'Le troisième relais est classé : copie, effacements, isolements, Prétoire et réaction du commandement.' : game.missionId === 'MI11' ? 'Le dossier de la vallée est classé : relevés, ponte, sources, accord de Leth et sort de l’émetteur.' : game.missionId === 'MI10' ? 'Le bilan du champ est classé : cuves, prélèvement, provenance matérielle et circuit d’eau.' : game.missionId === 'MI09' ? 'Le premier relevé de Thyr est classé : migration, habitats, cultures et trajet logistique.' : game.missionId === 'MI08' ? 'Le registre d’Aval est classé : personnes, départs, arrivées, replis locaux et état des deux portes.' : 'Le bilan sanitaire des Salines est inscrit au dossier : patients, équipe, véhicule, balise et destination.';

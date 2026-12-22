@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { stripV15 } from './helpers/strip-v15.mjs';
 import { readFileSync } from 'node:fs';
 import {
   createCampaign, parseCampaign, serializeCampaign, beginCampaignMission, checkpointCampaign,
@@ -52,8 +53,8 @@ function editReceipt(save, edit) {
 }
 
 test('v12-shaped reconstruction migrates by adding only empty Kharon and preserves the twelve actual receipts', () => {
-  const v12 = afterMI12(); delete v12.world.kharon; v12.version = 12;
-  const text = JSON.stringify(v12), migrated = parseCampaign(text), historical = clone(migrated);
+  const v12 = stripV15(afterMI12()); delete v12.world.kharon; v12.version = 12;
+  const text = JSON.stringify(v12), migrated = parseCampaign(text), historical = stripV15(migrated);
   historical.version = 12; delete historical.world.kharon;
   assert.deepEqual(historical, v12); assert.equal(JSON.stringify(v12), text);
   assert.deepEqual(migrated.world.kharon.foundry, createFoundryDossier());

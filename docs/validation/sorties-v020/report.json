@@ -1,0 +1,44 @@
+{
+  "type": "Canvas rendering of the shared sorties along public-command runs",
+  "browserExecuted": false,
+  "humanPlaytestPerformed": false,
+  "missions": {
+    "MI15": {
+      "withoutImages": 39,
+      "withImages": 85
+    }
+  },
+  "views": [
+    {
+      "file": "MI15-021s.jpg",
+      "elapsed": 21.08,
+      "x": 1491,
+      "sha256": "8638a65400c7191b8e82be7544a27927ef2e3547070f7844b89740bd626564cf"
+    },
+    {
+      "file": "MI15-069s.jpg",
+      "elapsed": 69.35,
+      "x": 2784,
+      "sha256": "7541ef60fa7f39065ac48df49fa0bb6609ec94756816bda954b2ada656c750b7"
+    },
+    {
+      "file": "MI15-118s.jpg",
+      "elapsed": 117.62,
+      "x": 3066,
+      "sha256": "ff1c83b23bc8402f32a62117a69ec874bdb44f621068db3dc8e948b66be68ed4"
+    },
+    {
+      "file": "MI15-166s.jpg",
+      "elapsed": 165.67,
+      "x": 4491,
+      "sha256": "6189d3b7e13187e4cc45128b88ceaffdfa8bcdae45ad1f8804f7c7108fc75490"
+    },
+    {
+      "file": "MI15-214s.jpg",
+      "elapsed": 213.67,
+      "x": 4570,
+      "sha256": "ea3f02ae69ca7438cf0121327062a0c1fd284c20dfc0a216ecdd70e0b7eba035"
+    }
+  ],
+  "sheets": 12
+}

@@ -9,6 +9,8 @@ import { relaySummary } from './relay-renderer.mjs';
 import { RELAY_COMMAND_EXCERPT } from './relay-simulation.mjs';
 import { foundrySummary } from './foundry-renderer.mjs';
 import { workshopSummary } from './workshop-renderer.mjs';
+import { SORTIE_IDS } from './sorties/index.mjs';
+import { sortieRules, sortieSummary } from './sorties/engine.mjs';
 import { paintedSpriteStatus } from './painted-sprites.mjs';
 import { paintedCombatStatus } from './painted-combat.mjs';
 import { paintedHangarStatus } from './painted-hangar.mjs';
@@ -88,7 +90,10 @@ const controlsText = text => formatControlText(text, settings.bindings);
 const pointer = { x: 1100, y: 570, clientX: 0, clientY: 0, visible: false, fire: false, secondary: false, touched: false };
 const selectedWalker = () => PLAYABLE_WALKERS.find(w => w.id === settings.walkerId);
 const selectedMission = () => MISSIONS.find(m => m.id === settings.missionId);
+/** A defeat of these missions is kept in the dossier. */
+const PERSISTENT_SORTIES = ['MI06', 'MI07', 'MI08', 'MI09', 'MI10', 'MI11', 'MI12', 'MI13', 'MI14', ...SORTIE_IDS];
 const campaignOrders = {
+  ...Object.fromEntries(SORTIE_IDS.map(id => [id, sortieRules(id).ui.order])),
   MI14: {
     status: 'L’atelier de Kharon a cessé ses expéditions. Holt exige la reprise.',
     description: 'Huit ouvriers occupent le passage. Ils refusent d’expédier un lot saboté, le refroidisseur est en panne et l’automate de sécurité reçoit un ordre de dégagement. Tess demande à voir les pièces.',
@@ -199,7 +204,7 @@ function saveCampaign({ replaceInvalid = false } = {}) {
   return result.ok;
 }
 function captureCampaign(beforeDecision = false) {
-  if (activeMode !== 'campaign' || campaignReplay || !game || (game.status !== 'playing' && !(['MI06', 'MI07', 'MI08', 'MI09', 'MI10', 'MI11', 'MI12', 'MI13', 'MI14'].includes(game.missionId) && game.status === 'lost'))) return;
+  if (activeMode !== 'campaign' || campaignReplay || !game || (game.status !== 'playing' && !(PERSISTENT_SORTIES.includes(game.missionId) && game.status === 'lost'))) return;
   try {
     campaign = checkpointCampaign(campaign, game, { beforeDecision });
     lastCampaignSaveAt = game.elapsed;
@@ -216,6 +221,7 @@ function renderCampaignStatus() {
   $('campaign-save-status').classList.toggle('save-warning', Boolean(campaignWarning || campaignBlocked));
 }
 function campaignReceiptFacts(receipt) {
+  if (sortieRules(receipt.missionId)) return sortieRules(receipt.missionId).ui.facts(receipt);
   if (receipt.missionId === 'MI14') return [
     ['CONDUITE', receipt.plan === 'hold' ? 'Maintenir l’arrêt' : 'Ordonner la reprise'],
     ['OUVRIERS', `${receipt.workersAlive} vivants · ${receipt.workersSheltered} à la galerie · ${receipt.workersLost} perdus`],
@@ -402,6 +408,8 @@ function renderCampaignUI() {
     const r = campaign.completed.MI14;
     $('campaign-transition-text').textContent = `Le bilan de l’atelier est classé : ${r.workersAlive} ouvriers vivants, ${r.workersLost} perdus. ${r.productionOnline ? 'La chaîne a repris.' : r.strikePreserved ? 'L’arrêt est maintenu.' : 'La chaîne reste inactive.'} ${r.mechanicsAvailable ? `${r.mechanicsAvailable} mécaniciens restent disponibles sur place après leur accord.` : 'Aucune aide future de mécanicien n’est acquise.'} ${r.lotRecordCopied ? 'Le constat local de sabotage est conservé.' : 'Aucun relevé exploitable du lot n’a été copié.'} La suite, « Sous le même numéro », reste à produire.`;
   }
+  const lastSortie = SORTIE_IDS.filter(id => campaign.completed[id]).at(-1);
+  if (lastSortie) $('campaign-transition-text').textContent = sortieRules(lastSortie).ui.transition(campaign.completed[lastSortie]);
   $('campaign-mission-list').innerHTML = CAMPAIGN_MISSIONS.map((m, index) => {
     const done = Boolean(campaign.completed[m.id]), active = campaign.activeMissionId === m.id;
     const available = done || m.id === nextId;
@@ -489,6 +497,9 @@ function renderWorkshop() {
     const r = campaign.completed.MI14;
     $('workshop-kharon').textContent = `Atelier de Kharon : ${r.workersAlive} ouvriers vivants, ${r.workersLost} perdus. ${r.coolerDestroyed ? 'Le refroidisseur est perdu.' : r.coolerRepaired ? 'Le froid a été réparé.' : 'Le froid reste en panne.'} ${r.mechanicsAvailable} mécaniciens disponibles sur place. ${r.mechanicsCooperating ? 'Leur accord reste inscrit ; il ne les déplace pas à bord.' : 'Aucun accord de coopération n’est acquis.'} La première dotation est déjà comprise dans le stock.`;
   }
+  const sorties = SORTIE_IDS.filter(id => campaign.completed[id]);
+  $('workshop-sorties').hidden = !sorties.length;
+  $('workshop-sorties').textContent = sorties.map(id => sortieRules(id).ui.hangar(campaign.completed[id])).join(' ');
   if (campaign.completed.MI11) {
     const r = campaign.completed.MI11;
     $('workshop-voice').textContent = `Vallée des résonances : ${r.nestsIntact} sites de ponte intacts, ${r.nestsLost} perdus. ${r.te01Acquired ? 'TE01 est conservé au dossier.' : 'TE01 n’a pas été constitué.'} ${r.lethAlive ? 'Leth reste sur Thyr.' : 'Leth est perdu.'} ${r.witnessAvailable ? 'La poursuite de l’interprétation demeure possible.' : 'Aucune coopération future n’est acquise.'} Les pièces d’atelier ne restaurent ni les nids ni les sources perdues.`;
@@ -653,6 +664,13 @@ function relayArchive() {
   const wording = r.ordersCopied ? `<blockquote class="source-wording">${escapeHTML(RELAY_COMMAND_EXCERPT)}</blockquote>` : '<p>La source n’a pas été copiée intégralement. Aucun texte des commandes n’est reconstitué.</p>';
   return `<section class="nacre-dossiers relay-dossiers" aria-label="Dossier du troisième relais"><p class="eyebrow">THYR / ORDRES INDUSTRIELS</p><details class="dossier-detail"><summary>Le troisième relais <span>${r.ordersCopied ? 'Copie conservée' : 'Copie absente'}</span></summary>${wording}<div class="dossier-table-wrap"><table><caption>Interventions réellement accomplies</caption><tbody>${rows}</tbody></table></div><p>Ces commandes concernent le traitement local de Thyr. Leur possession ne constitue ni une preuve politique globale, ni une autorisation de diffusion publique, ni une défection.</p></details></section>`;
 }
+function sortieArchive() {
+  const table = (caption, head, rows) => `<div class="dossier-table-wrap"><table><caption>${escapeHTML(caption)}</caption><thead><tr>${head.map(item => `<th scope="col">${escapeHTML(item)}</th>`).join('')}</tr></thead><tbody>${rows.map(([name, ...cells]) => `<tr><th scope="row">${escapeHTML(name)}</th>${cells.map(cell => `<td>${escapeHTML(cell)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+  return SORTIE_IDS.filter(id => campaign.completed[id]).reverse().map(id => {
+    const r = campaign.completed[id], a = sortieRules(id).ui.archive(r), mission = CAMPAIGN_MISSIONS.find(item => item.id === id);
+    return `<section class="nacre-dossiers workshop-dossiers" aria-label="${escapeHTML(mission.name)}"><p class="eyebrow">${escapeHTML(`${mission.planet} / ${mission.name}`.toLocaleUpperCase('fr-FR'))}</p><details class="dossier-detail"><summary>${escapeHTML(a.title)} <span>${escapeHTML(a.state)}</span></summary>${a.paragraphs.map(text => `<p>${escapeHTML(text)}</p>`).join('')}${a.tables.map(item => table(...item)).join('')}</details></section>`;
+  }).join('');
+}
 function workshopArchive() {
   const r = campaign.completed.MI14;
   if (!r) return '';
@@ -739,7 +757,7 @@ function renderArchive() {
       return `<article class="record-card"><div><p class="eyebrow">CAMPAGNE / ${r.missionId} / PREMIÈRE RÉUSSITE</p><h3>${escapeHTML(r.missionName)}</h3><p>${escapeHTML(r.walkerName)} · ${timeLabel(r.elapsed)}</p></div><div><p>${facts}<br>${escapeHTML(r.decisionLabel)}</p></div></article>`;
     }).join('');
     const simulations = finished.length ? finished.map(m => { const r = records[m.id]; return `<article class="record-card"><div><p class="eyebrow">SIMULATION / ${m.planet.toUpperCase()} / OPÉRATION ${m.number}</p><h3>${m.name}</h3><p>${escapeHTML(r.walker || 'Marcheur')} · ${timeLabel(Number(r.time) || 0)}</p></div><div><p>Preuves récupérées : ${Number(r.evidence) || 0}<br>Pertes civiles : ${Number(r.collateral) || 0}<br>Décision : ${r.choice === 'defy' ? 'Ordre contesté' : 'Ordre exécuté'}</p></div></article>`; }).join('') : '<p class="muted">Aucun rapport de simulation. Les exercices sont indépendants du dossier de campagne.</p>';
-    $('archive-content').innerHTML = workshopArchive() + foundryArchive() + relayArchive() + voiceArchive() + chemicalArchive() + thyrArchive() + nacreArchive() + official + (!official && !finished.length ? '<p class="eyebrow">AUCUN RAPPORT CLASSÉ</p><h3>Votre première marche vous attend.</h3>' : '') + simulations;
+    $('archive-content').innerHTML = sortieArchive() + workshopArchive() + foundryArchive() + relayArchive() + voiceArchive() + chemicalArchive() + thyrArchive() + nacreArchive() + official + (!official && !finished.length ? '<p class="eyebrow">AUCUN RAPPORT CLASSÉ</p><h3>Votre première marche vous attend.</h3>' : '') + simulations;
   }
 }
 
@@ -835,6 +853,7 @@ function showBriefing() {
   if (pendingMode === 'campaign' && m.id === 'MI12') $('briefing-description').textContent += ' Relevez les appareils, puis ouvrez la fenêtre de copie au troisième relais. Les pertes des sources restent définitives ; une copie achevée reste à bord. La réponse à Holt doit être suivie de trois interventions sur le terrain.';
   if (pendingMode === 'campaign' && m.id === 'MI13') $('briefing-description').textContent += ` ${campaign.completed.MI12?.ordersCopied ? 'Les commandes de Thyr sont disponibles pour un recoupement.' : 'Le dossier ne contient pas les commandes de Thyr.'} Les vannes demandent quatre secondes sous ancrage. Surveillez les appuis sur les tabliers chauds. Après l’embuscade, relevez les deux caisses et le bordereau, puis achevez l’analyse avant de choisir la destination.`;
   if (pendingMode === 'campaign' && m.id === 'MI14') $('briefing-description').textContent += ` ${campaign.completed.MI13?.pt03Acquired ? 'PT03 est conservée et pourra être rapprochée du lot local.' : 'Aucune provenance PT03 n’est disponible ; le relevé de l’atelier reste à examiner séparément.'} Demandez le passage puis attendez les ouvriers. Le diagnostic, l’isolation et la réparation du froid sont trois interventions sous ancrage. Les mécaniciens restent sur place, même après leur accord.`;
+  if (pendingMode === 'campaign' && sortieRules(m.id)) $('briefing-description').textContent += ` ${sortieRules(m.id).ui.briefing(campaign, w)}`;
   $('briefing-walker').textContent = `${w.designation} ${w.name}`;
   $('briefing-assist').textContent = settings.assist ? 'Marche assistée' : 'Appuis manuels';
   $('briefing-difficulty').textContent = DIFFICULTIES[settings.difficulty].label;
@@ -873,7 +892,7 @@ function enterMission(nextGame) {
   $('intro-location').textContent = game.mission.intro; $('intro-title').textContent = game.mission.name;
   $('restart').textContent = activeMode === 'campaign' ? 'Recommencer la mission' : 'Recommencer l’opération';
   aimMode = 'pointer'; padAim.x = 1; padAim.y = 0;
-  audio.setScene({ planetId: game.mission.planetId, missionId: game.missionId, mood: ['MI06', 'MI07', 'MI08', 'MI09', 'MI10', 'MI11', 'MI12', 'MI13', 'MI14'].includes(game.missionId) ? 'crew' : game.missionId === 'op03' ? 'fracture' : 'imperial' });
+  audio.setScene({ planetId: game.mission.planetId, missionId: game.missionId, mood: PERSISTENT_SORTIES.includes(game.missionId) ? 'crew' : game.missionId === 'op03' ? 'fracture' : 'imperial' });
   audio.setPaused(false); audio.update(game);
   $('game-canvas').focus({ preventScroll: true }); audio.unlock(); updateHUD();
 }
@@ -931,7 +950,7 @@ function showResult() {
   const chemicalMission = game.missionId === 'MI10';
   const voiceMission = game.missionId === 'MI11';
   const relayMission = game.missionId === 'MI12', foundryMission = game.missionId === 'MI13', workshopMission = game.missionId === 'MI14';
-  const missionStat = workshopMission ? ['OUVRIERS VIVANTS', `${game.campaign.workersAlive} / 8`] : foundryMission ? ['PIÈCE TECHNIQUE PT03', game.campaign.pt03Acquired ? 'CONSERVÉE' : 'ABSENTE'] : relayMission ? ['COMMANDES INDUSTRIELLES', game.campaign.ordersCopied ? 'COPIE CONSERVÉE' : 'ABSENTES'] : voiceMission ? ['TÉMOIGNAGE TE01', game.campaign.te01Acquired ? 'CONSERVÉ' : 'ABSENT'] : chemicalMission ? ['PIÈCE TECHNIQUE PT02', game.campaign.pt02Acquired ? 'CONSERVÉE' : 'ABSENTE'] : livingRouteMission ? ['LONGUES-DORSES AU VERGER', `${game.campaign.migratorsArrived} / 4`] : departureMission ? ['ARRIVÉES AU REFUGE', `${game.campaign.peopleArrived} / ${game.campaign.peopleTotal}`] : ambulanceMission ? ['PATIENTS ARRIVÉS', `${game.campaign.patientsArrived} / ${game.campaign.patientsTotal}`] : dikeMission ? ['HABITANTS À L’ABRI', `${game.campaign.residentsSafe} / ${game.campaign.residentsTotal}`] : channelMission ? ['PASSAGERS AU QUAI', `${game.campaign.refugeesPassed} / ${game.campaign.refugeesTotal}`]
+  const missionStat = game.sortie ? sortieRules(game.missionId).ui.stat(game.campaign) : workshopMission ? ['OUVRIERS VIVANTS', `${game.campaign.workersAlive} / 8`] : foundryMission ? ['PIÈCE TECHNIQUE PT03', game.campaign.pt03Acquired ? 'CONSERVÉE' : 'ABSENTE'] : relayMission ? ['COMMANDES INDUSTRIELLES', game.campaign.ordersCopied ? 'COPIE CONSERVÉE' : 'ABSENTES'] : voiceMission ? ['TÉMOIGNAGE TE01', game.campaign.te01Acquired ? 'CONSERVÉ' : 'ABSENT'] : chemicalMission ? ['PIÈCE TECHNIQUE PT02', game.campaign.pt02Acquired ? 'CONSERVÉE' : 'ABSENTE'] : livingRouteMission ? ['LONGUES-DORSES AU VERGER', `${game.campaign.migratorsArrived} / 4`] : departureMission ? ['ARRIVÉES AU REFUGE', `${game.campaign.peopleArrived} / ${game.campaign.peopleTotal}`] : ambulanceMission ? ['PATIENTS ARRIVÉS', `${game.campaign.patientsArrived} / ${game.campaign.patientsTotal}`] : dikeMission ? ['HABITANTS À L’ABRI', `${game.campaign.residentsSafe} / ${game.campaign.residentsTotal}`] : channelMission ? ['PASSAGERS AU QUAI', `${game.campaign.refugeesPassed} / ${game.campaign.refugeesTotal}`]
     : industrialMission ? ['JOURNAL PT01', game.campaign.technicalEvidence ? 'COPIE CONSERVÉE' : 'NON RÉCUPÉRÉ']
     : networkMission ? ['RÉSEAUX CIVILS ACTIFS', `${game.campaign.civilRelaysOnline} / 2`]
     : railMission ? ['OUVRIERS LIBÉRÉS', `${game.campaign.hostagesRescued} / ${game.campaign.hostagesTotal}`]
@@ -939,7 +958,10 @@ function showResult() {
     : ['PREUVES RÉCUPÉRÉES', game.stats.evidence];
   const stats = [['DURÉE', timeLabel(game.elapsed)], ['CIBLES NEUTRALISÉES', game.stats.kills], missionStat, ['PERTES CIVILES', game.stats.collateral]];
   let decisionText;
-  if (workshopMission) {
+  if (game.sortie) {
+    stats.push(...sortieRules(game.missionId).ui.stats(game.campaign));
+    decisionText = `${sortieRules(game.missionId).ui.decision(game)} ${game.campaign.reportTransmitted ? 'Compte rendu transmis.' : 'Compte rendu non transmis.'}`;
+  } else if (workshopMission) {
     const f = game.campaign;
     stats.push(['À LA GALERIE', f.workersSheltered], ['REFROIDISSEUR', f.coolerDestroyed ? 'PERDU' : f.coolerRepaired ? 'RÉPARÉ' : 'EN PANNE'], ['MÉCANICIENS DISPONIBLES', `${f.mechanicsAvailable} / 2`]);
     decisionText = `${f.plan === 'hold' ? 'Maintien de l’arrêt choisi.' : f.plan === 'restart' ? 'Reprise choisie.' : 'Aucune conduite choisie.'} ${f.productionOnline ? 'La chaîne a effectivement repris.' : f.strikePreserved ? 'L’arrêt est maintenu sur place.' : 'La chaîne reste inactive.'} ${f.lotRecordCopied ? 'Constat local de sabotage conservé.' : 'Aucun relevé exploitable du lot.'} ${f.reportTransmitted ? 'Rapport transmis.' : 'Rapport non transmis.'}`;
@@ -1001,7 +1023,7 @@ function showResult() {
     if (campaignReplay) $('result-outcome').textContent += ' Relecture terminée. Votre dossier de campagne conserve la première réussite.';
     else if (!result.ok) $('result-outcome').textContent += ` Le rapport n’a pas été classé : ${result.message}`;
     const receipt = result.receipt;
-    if (receipt && !campaignReplay) $('result-stats').innerHTML += `<div class="result-stat wide"><small>TESS / RETOUR À L’ATELIER</small><strong>${escapeHTML(receipt.tessLine)}</strong></div><div class="result-stat wide"><small>SAMI / CONVOI</small><strong>${escapeHTML(receipt.samiLine)}</strong></div>`;
+    if (receipt && !campaignReplay) $('result-stats').innerHTML += `<div class="result-stat wide"><small>TESS / RETOUR À L’ATELIER</small><strong>${escapeHTML(receipt.tessLine)}</strong></div><div class="result-stat wide"><small>SAMI / CONVOI</small><strong>${escapeHTML(receipt.samiLine)}</strong></div>${receipt.ilanLine ? `<div class="result-stat wide"><small>ILAN / JOURNAL DE BORD</small><strong>${escapeHTML(receipt.ilanLine)}</strong></div>` : ''}`;
   } else if (won) {
     records[game.missionId] = { completed: true, walker: game.walker.name, time: game.elapsed, evidence: game.stats.evidence, collateral: game.stats.collateral, choice: game.decision.choice, kills: game.stats.kills };
     persist('imperium.records.v1', records);
@@ -1018,6 +1040,13 @@ function updateHUD() {
     const v = workshopSummary(game);
     for (const id of ['stage', 'people', 'cooler', 'lot', 'security', 'operation']) $(`atelier-${id}`).textContent = v[id];
     $('atelier-instrument').classList.toggle('mission-warning', game.campaign.workersLost > 0 || game.campaign.coolerDestroyed || game.workshop.alert.ready && !game.campaign.securityNeutralized);
+  }
+  $('sortie-instrument').hidden = !game.sortie;
+  if (game.sortie) {
+    const v = sortieSummary(game);
+    $('sortie-stage').textContent = v.stage;
+    for (let i = 0; i < 5; i++) $(`sortie-line-${i}`).textContent = v.lines[i] || '';
+    $('sortie-instrument').classList.toggle('mission-warning', v.urgent || game.campaign.peopleLost > 0);
   }
   $('relay-instrument').hidden = !game.relay;
   if (game.relay) {
@@ -1121,7 +1150,7 @@ function updateHUD() {
   $('assist-hint').textContent = game.assist ? 'ASSISTANCE AUX APPUIS ACTIVE' : `${keyLabel('stepA')} / ${keyLabel('stepB')} — APPUIS MANUELS`;
   $('leg-status').innerHTML = p.feet.map(f => `<span class="leg ${f.phase === 'swing' ? 'swing' : ''} ${f.health < 40 ? 'damaged' : ''}" data-label="${f.group ? 'B' : 'A'}${f.index + 1}" title="Appui ${f.index + 1} : ${Math.round(f.health)} %"></span>`).join('');
   const remainingObjectives = game.objectives.filter(o => !o.complete);
-  const hudObjectives = game.chemical || game.voice || game.relay || game.foundry || game.workshop ? remainingObjectives.length ? remainingObjectives.slice(0, 3) : game.objectives.slice(-3) : game.objectives;
+  const hudObjectives = game.chemical || game.voice || game.relay || game.foundry || game.workshop || game.sortie ? remainingObjectives.length ? remainingObjectives.slice(0, 3) : game.objectives.slice(-3) : game.objectives;
   const objectiveHTML = hudObjectives.map(o => `<li class="${o.complete ? 'complete' : ''}"><span class="objective-symbol">${o.complete ? '✓' : '◇'}</span><span>${escapeHTML(o.label)}</span>${o.target > 1 ? `<span class="objective-progress">${o.id === "escort" ? Math.min(100, Math.round(o.current / o.target * 100)) + " %" : o.current + "/" + o.target}</span>` : ''}</li>`).join('');
   if (lastObjectives !== objectiveHTML) { $('hud-objectives').innerHTML = objectiveHTML; lastObjectives = objectiveHTML; }
   $('convoy-status').hidden = !game.convoy;
@@ -1288,10 +1317,10 @@ function frame(now) {
       if (!paused && game.status === 'playing' && !game.decision.active) updateGame(game, dt, input());
       if (!paused && activeMode === 'campaign' && !campaignReplay) {
         const fuelChanged = game.missionId === 'MI06' && game.campaign.fuelSpent !== campaign.checkpoint?.campaign.fuelSpent;
-        const failedSortie = ['MI06', 'MI07', 'MI08', 'MI09', 'MI10', 'MI11', 'MI12', 'MI13', 'MI14'].includes(game.missionId) && game.status === 'lost' && campaign.checkpoint?.status !== 'lost';
+        const failedSortie = PERSISTENT_SORTIES.includes(game.missionId) && game.status === 'lost' && campaign.checkpoint?.status !== 'lost';
         if (fuelChanged || failedSortie || (game.status === 'playing' && game.elapsed - lastCampaignSaveAt >= 8)) captureCampaign();
       }
-      renderer.render(game, { shake: settings.shake && !settings.motion, reducedMotion: settings.motion, highContrast: settings.contrast, tideInstrument: false, departureInstrument: false, foundryInstrument: false, workshopInstrument: false, interactionPrompt: false, pointer, graphics: graphicsTier(now) });
+      renderer.render(game, { shake: settings.shake && !settings.motion, reducedMotion: settings.motion, highContrast: settings.contrast, tideInstrument: false, departureInstrument: false, foundryInstrument: false, workshopInstrument: false, sortieInstrument: false, interactionPrompt: false, pointer, graphics: graphicsTier(now) });
       if (!paused) { audio.update(game); events(); }
       syncThermalHUD();
       hudTick += dt; if (hudTick > .1) { updateHUD(); hudTick = 0; }

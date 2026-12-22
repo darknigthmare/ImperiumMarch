@@ -2,7 +2,7 @@
  * What a fight leaves behind: footprints, bullet and blast marks on bare ground, spent casings, ricochets, gun recoil.
  * Presentation only. It reads events and shots already simulated, keeps its history outside the save and never writes to it.
  */
-import { terrainAt } from './simulation.mjs';
+import { groundUnder, terrainAt } from './simulation.mjs';
 
 const MARKS = 180, CASINGS = 40, CASING_LIFE = 6, RICOCHET_LIFE = .16, GRAVITY = 900;
 const RIM = { PL01: '#e0b48c', PL02: '#c3d2cc', PL03: '#b9c794', PL04: '#a8a09a' };
@@ -31,7 +31,7 @@ export function observeTraces(s) {
     memory.set(s, m);
   }
   const mark = (kind, x, y, size, reach) => {
-    if (Math.abs(y - terrainAt(x, s.planetId)) > reach) return; // Bridges, roots and wagons carry no ground mark.
+    if (Math.abs(y - groundUnder(s, x)) > reach) return; // Bridges, roots and wagons carry no ground mark.
     push(m.marks, { kind, x, size, seed: ++m.serial }, MARKS);
   };
   for (const e of s.events) {
@@ -48,7 +48,7 @@ export function observeTraces(s) {
   const live = new Map(s.projectiles.map(shot => [shot.id, shot]));
   for (const [id, shot] of m.shots) {
     if (live.has(id) || shot.type !== 'bullet') continue;
-    if (shot.y > terrainAt(shot.x, s.planetId)) mark('bullet', shot.x, terrainAt(shot.x, s.planetId), 9, 1);
+    if (shot.y > groundUnder(s, shot.x)) mark('bullet', shot.x, groundUnder(s, shot.x), 9, 1);
     else if (s.enemies.some(e => ['vehicle', 'air', 'turret', 'walker'].includes(e.kind) && e.active
       && Math.abs(shot.x - e.x) < e.w / 2 + 24 && Math.abs(shot.y - e.y) < e.h / 2 + 24))
       push(m.ricochets, { x: shot.x, y: shot.y, at: s.elapsed, angle: Math.atan2(-Math.abs(shot.vy) - 260, -shot.vx * .5) + (noise(m.last + shot.x) - .5) }, 12);
@@ -60,23 +60,23 @@ export function observeTraces(s) {
 }
 
 /** Position of a casing at simulated time: ballistic, then at rest on the ground it meets. */
-export function casingAt(k, elapsed, planetId) {
-  const t = Math.max(0, elapsed - k.at), x = k.x + k.vx * t, y = k.y + k.vy * t + GRAVITY * t * t / 2, floor = terrainAt(x, planetId) - 2;
+export function casingAt(k, elapsed, planetId, ground = x => terrainAt(x, planetId)) {
+  const t = Math.max(0, elapsed - k.at), x = k.x + k.vx * t, y = k.y + k.vy * t + GRAVITY * t * t / 2, floor = ground(x) - 2;
   if (y < floor) return { x, y, angle: t * (9 + noise(k.id) * 9), rest: false };
   let low = -k.vy / GRAVITY, high = 4; // Independent of the current time, so the casing never creeps once at rest.
   for (let i = 0; i < 18; i++) {
     const mid = (low + high) / 2;
-    if (k.y + k.vy * mid + GRAVITY * mid * mid / 2 < terrainAt(k.x + k.vx * mid, planetId) - 2) low = mid; else high = mid;
+    if (k.y + k.vy * mid + GRAVITY * mid * mid / 2 < ground(k.x + k.vx * mid) - 2) low = mid; else high = mid;
   }
   const restX = k.x + k.vx * high;
-  return { x: restX, y: terrainAt(restX, planetId) - 2, angle: noise(k.id + 3) * .5 - .25, rest: true };
+  return { x: restX, y: ground(restX) - 2, angle: noise(k.id + 3) * .5 - .25, rest: true };
 }
 
 export function drawGroundTraces(c, s, cameraX, width) {
   const m = observeTraces(s), count = m.marks.length;
   m.marks.forEach((k, i) => {
     if (k.x < cameraX - 90 || k.x > cameraX + width + 90) return;
-    const y = terrainAt(k.x, s.planetId), slope = Math.atan2(terrainAt(k.x + 14, s.planetId) - terrainAt(k.x - 14, s.planetId), 28);
+    const y = groundUnder(s, k.x), slope = Math.atan2(groundUnder(s, k.x + 14) - groundUnder(s, k.x - 14), 28);
     c.save(); c.translate(k.x, y); c.rotate(slope); c.globalAlpha = Math.min(1, (count - i < MARKS - 30 ? 1 : (i + 1) / 30)) * (k.kind === 'blast' ? .55 : .62);
     c.fillStyle = '#0d0b0a';
     if (k.kind === 'foot') {
@@ -99,7 +99,7 @@ export function drawAirTraces(c, s, options = {}) {
   const m = memory.get(s);
   if (!m || options.reducedMotion) return;
   for (const k of m.casings) {
-    const at = casingAt(k, s.elapsed, s.planetId);
+    const at = casingAt(k, s.elapsed, s.planetId, x => groundUnder(s, x));
     c.save(); c.translate(at.x, at.y); c.rotate(at.angle); c.globalAlpha = Math.min(1, (CASING_LIFE - (s.elapsed - k.at)) / 1.5);
     c.fillStyle = '#6d4c24'; c.fillRect(-6, -2.5, 12, 5); c.fillStyle = '#d9ae62'; c.fillRect(-6, -2.5, 10, 2.4);
     c.restore();

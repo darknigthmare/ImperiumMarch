@@ -1,4 +1,5 @@
-import { terrainAt, radiatorBounds, channelSurfaceAt, departureGateBounds, departureWindow } from './simulation.mjs';
+import { sortieForcePresent } from './sorties/engine.mjs';
+import { groundUnder, terrainAt, radiatorBounds, channelSurfaceAt, departureGateBounds, departureWindow } from './simulation.mjs';
 import { drawProductionPart, productionLegPose } from './production-assets.mjs';
 import { drawPaintedWalkerPart, isPaintedWalkerPartReady } from './painted-walkers.mjs';
 import { drawLivingRouteSite, drawLivingRouteActors, drawLivingRouteLabels } from './thyr-renderer.mjs';
@@ -6,6 +7,7 @@ import { drawChemicalSite, drawChemicalLabels } from './chemical-renderer.mjs';
 import { drawVoiceSite, drawVoiceActor, drawVoiceLabels } from './voice-renderer.mjs';
 import { drawRelaySite, drawRelayActor, drawRelayLabels } from './relay-renderer.mjs';
 import { drawFoundrySite, drawFoundryCarrier, drawFoundryInstrument } from './foundry-renderer.mjs';
+import { drawSortieBackdrop, drawSortieSite, drawSortieActors, drawSortieLabels, drawSortieInstrument, drawSortieMarkers } from './sortie-renderer.mjs';
 import { drawWorkshopSite, drawWorkshopActors, drawWorkshopLabels, drawWorkshopInstrument } from './workshop-renderer.mjs';
 import { WALKERS } from './content.mjs';
 import { drawPaintedHangarPart } from './painted-hangar.mjs';
@@ -195,6 +197,7 @@ export class Renderer {
     if (air?.lit) { this.screen = c; c = this.ctx = air.sceneLayer(); }
     enterWorld();
     if (options.graphics) drawLevelSet(this.ctx, s, this.cameraX);
+    if (s.sortie) drawSortieBackdrop(this, s, t);
     this.drawTerrain(s, t);
     if (options.graphics) drawGroundTraces(this.ctx, s, this.cameraX, W);
     if (s.campaign) this.drawCampaignLandmarks(s, t);
@@ -208,11 +211,12 @@ export class Renderer {
     if (s.relay) drawRelaySite(this, s, t);
     if (s.foundry) drawFoundrySite(this, s, t);
     if (s.workshop) drawWorkshopSite(this, s, t);
+    if (s.sortie) drawSortieSite(this, s, t);
     for (const r of s.relays) if (this.visible(r.x, 150)) this.drawRelay(r, s);
-    if (!s.train && !s.industrial && !s.dike && !s.ambulance && !s.departure && !s.livingRoute && !s.chemical && !s.voice && !s.relay && !s.foundry && !s.workshop) this.drawEvidence(s, t);
+    if (!s.train && !s.industrial && !s.dike && !s.ambulance && !s.departure && !s.livingRoute && !s.chemical && !s.voice && !s.relay && !s.foundry && !s.workshop && !s.sortie) this.drawEvidence(s, t);
     this.drawExtraction(s, t);
     for (const item of s.pickups) if (!item.collected && this.visible(item.x, 100)) this.drawSupply(item, t);
-    const visibleEnemies = s.enemies.filter(e => !e.dead && this.visible(e.x, 200) && (e.id !== 'holt-observer' || s.network?.scrutinyTriggered) && (e.id !== 'private-hauler' || !s.industrial?.retreatEscaped) && (!e.id.startsWith('seizure-drone-') || s.ambulance?.raidTriggered) && (!e.id.startsWith('aval-control-drone-') || s.departure?.alert.triggered) && (!e.id.startsWith('thyr-sniper-') || s.livingRoute?.alert.triggered) && (!e.id.startsWith('chemical-private-') || s.chemical?.alert.ready) && (!e.id.startsWith('voice-private-') || s.voice?.alert.ready) && (!e.id.startsWith('foundry-private-') || s.foundry?.alert.ready) && (e.id !== 'workshop-security-1' || s.workshop?.alert.ready));
+    const visibleEnemies = s.enemies.filter(e => !e.dead && this.visible(e.x, 200) && (e.id !== 'holt-observer' || s.network?.scrutinyTriggered) && (e.id !== 'private-hauler' || !s.industrial?.retreatEscaped) && (!e.id.startsWith('seizure-drone-') || s.ambulance?.raidTriggered) && (!e.id.startsWith('aval-control-drone-') || s.departure?.alert.triggered) && (!e.id.startsWith('thyr-sniper-') || s.livingRoute?.alert.triggered) && (!e.id.startsWith('chemical-private-') || s.chemical?.alert.ready) && (!e.id.startsWith('voice-private-') || s.voice?.alert.ready) && (!e.id.startsWith('foundry-private-') || s.foundry?.alert.ready) && (e.id !== 'workshop-security-1' || s.workshop?.alert.ready) && (!s.sortie || sortieForcePresent(s, e)));
     for (const e of visibleEnemies) this.drawTelegraph(e, s, t);
     for (const civilian of s.civilians) if (civilian.alive && !civilian.safe && this.visible(civilian.x, 100)) this.drawHuman(civilian, t, true);
     if (s.convoy && this.visible(s.convoy.x, 200)) this.drawConvoy(s.convoy, t);
@@ -230,6 +234,7 @@ export class Renderer {
     if (s.relay) drawRelayActor(this, s, t);
     if (s.foundry) drawFoundryCarrier(this, s, t);
     if (s.workshop) drawWorkshopActors(this, s, t);
+    if (s.sortie) drawSortieActors(this, s, t);
     for (const e of visibleEnemies) if (e.kind === 'air') this.drawEnemy(e, s, t);
     this.drawShots(s);
     this.drawParticles(s);
@@ -252,6 +257,7 @@ export class Renderer {
     if (s.voice) drawVoiceLabels(this, s);
     if (s.relay) drawRelayLabels(this, s);
     if (s.workshop) drawWorkshopLabels(this, s);
+    if (s.sortie) drawSortieLabels(this, s);
     c.restore();
     this.drawAtmosphere(s, t);
     this.drawMarkers(s);
@@ -259,6 +265,7 @@ export class Renderer {
     if (s.departure && options.departureInstrument !== false) this.drawDepartureInstrument(s);
     if (s.foundry && options.foundryInstrument !== false) drawFoundryInstrument(this, s);
     if (s.workshop && options.workshopInstrument !== false) drawWorkshopInstrument(this, s);
+    if (s.sortie && options.sortieInstrument !== false) drawSortieInstrument(this, s);
     if (options.pointer?.visible) this.drawReticle(options.pointer, s);
     if (s.interaction && options.interactionPrompt !== false) this.drawInteraction(s);
   }
@@ -1317,28 +1324,28 @@ export class Renderer {
     if (s.train) { this.drawRailViaduct(s, t); return; }
     const c = this.ctx, start = Math.floor((this.cameraX - 100) / 20) * 20, end = this.cameraX + W + 100;
     const pts = [[start, H + 30]];
-    for (let x = start; x <= end; x += 20) pts.push([x, terrainAt(x, s.planetId)]);
+    for (let x = start; x <= end; x += 20) pts.push([x, groundUnder(s, x)]);
     pts.push([end, H + 30]);
     const colors = s.planetId === 'PL04' ? ['#756258', '#302d32'] : s.planetId === 'PL03' ? ['#607159', '#233b35'] : s.planetId === 'PL02' ? ['#7f8c82', '#263c40'] : ['#a99576', '#3a4846'];
     const soil = c.createLinearGradient(0, 650, 0, 900); soil.addColorStop(0, colors[0]); soil.addColorStop(0.35, colors[1]); soil.addColorStop(1, '#10252d');
     poly(c, pts, soil);
-    const groundOptions = { from: start, to: end, groundAt: x => terrainAt(x, s.planetId) };
+    const groundOptions = { from: start, to: end, groundAt: x => groundUnder(s, x) };
     const paintedGround = s.planetId === 'PL01' ? drawPaintedVesperTerrain(c, groundOptions)
       : s.planetId === 'PL02' ? drawPaintedNacreTerrain(c, groundOptions)
         : s.planetId === 'PL03' ? drawPaintedThyrTerrain(c, groundOptions)
           : s.planetId === 'PL04' ? drawPaintedKharonTerrain(c, groundOptions) : false;
-    c.beginPath(); for (let x = start; x <= end; x += 14) { const y = terrainAt(x, s.planetId); if (x === start) c.moveTo(x, y); else c.lineTo(x, y); }
+    c.beginPath(); for (let x = start; x <= end; x += 14) { const y = groundUnder(s, x); if (x === start) c.moveTo(x, y); else c.lineTo(x, y); }
     c.strokeStyle = s.planetId === 'PL03' ? '#a8ac78' : '#d9bf8e'; c.lineWidth = 2; c.stroke();
     // Geologic layers are anchored in the world, so texture never swims with the camera.
     for (let k = Math.floor(start / 83); k < end / 83; k++) {
-      const x = k * 83 + hash(k * 2) * 25, ground = terrainAt(x, s.planetId);
+      const x = k * 83 + hash(k * 2) * 25, ground = groundUnder(s, x);
       if (!paintedGround) {
         line(c, x, ground + 35 + hash(k * 13) * 20, x + 40 + hash(k) * 45, ground + 42 + hash(k * 13) * 20, '#132a2e44', 2);
         const ry = ground + 15 + hash(k * 3) * 130;
         poly(c, [[x + 8, ry], [x + 23, ry - 3], [x + 32, ry + 4], [x + 17, ry + 8]], '#afad8a17');
       }
       if (k % 3 === 0) {
-        const atGround = { x: x + 16, y: terrainAt(x + 16, s.planetId) };
+        const atGround = { x: x + 16, y: groundUnder(s, x + 16) };
         const paintedProp = s.planetId === 'PL01'
           ? drawPaintedVesperSceneryPart(c, { part: vesperGroundProp(k / 3), ...atGround })
           : s.planetId === 'PL02'
@@ -1352,14 +1359,14 @@ export class Renderer {
     }
     if (s.planetId === 'PL02') {
       for (let k = Math.floor(start / 145); k < end / 145; k++) {
-        const x = k * 145, y = terrainAt(x, s.planetId);
+        const x = k * 145, y = groundUnder(s, x);
         line(c, x, y + 4, x, y + 83, '#152d36', 3); line(c, x + 2, y + 5, x + 2, y + 80, '#a5af9c33', 1);
-        line(c, x, y + 72, x + 143, terrainAt(x + 143, s.planetId) + 72, '#18323b', 2);
+        line(c, x, y + 72, x + 143, groundUnder(s, x + 143) + 72, '#18323b', 2);
         for (let i = 0; i < 6; i++) line(c, x + 20 + i * 20, y + 18, x + 12 + i * 20, y + 27, '#bdb98d55', 3);
       }
     } else if (s.planetId === 'PL03') {
       for (let k = Math.floor(start / 95); k < end / 95; k++) {
-        const x = k * 95, y = terrainAt(x, s.planetId);
+        const x = k * 95, y = groundUnder(s, x);
         for (let j = 0; j < 4; j++) {
           const xx = x + j * 12; line(c, xx, y - 1, xx + Math.sin(k + j) * 10, y - 13 - hash(j + k) * 19, '#7b9461', 2);
         }
@@ -1562,7 +1569,7 @@ export class Renderer {
   }
 
   drawCampaignLandmarks(s, t) {
-    if (s.channel || s.dike || s.ambulance || s.departure || s.livingRoute || s.chemical || s.voice || s.relay || s.foundry || s.workshop) return;
+    if (s.channel || s.dike || s.ambulance || s.departure || s.livingRoute || s.chemical || s.voice || s.relay || s.foundry || s.workshop || s.sortie) return;
     if (s.train) { this.drawRailHarpoons(s, t); return; }
     if (s.network) { this.drawNetworkStations(s, t); return; }
     if (s.industrial) { this.drawIndustrialStation(s, t); return; }
@@ -2168,7 +2175,7 @@ export class Renderer {
       circle(c, toX(s.mission.passage.stationX), by, 4, s.campaign.passageSecured ? '#91bea8' : '#d4ae73');
       line(c, toX(s.mission.passage.pipeFrom), by + 5, toX(s.mission.passage.pipeTo), by + 5, s.campaign.pipeIntact ? '#afb68a' : '#d88e6b', 3);
     }
-    if (!s.livingRoute && !s.chemical && !s.voice && !s.relay && !s.foundry && !s.workshop) { const ex = toX(s.evidence.x); poly(c, [[ex, by - 5], [ex + 4, by], [ex, by + 5], [ex - 4, by]], s.evidence.collected ? '#91bea8' : '#e6c284'); }
+    if (!s.livingRoute && !s.chemical && !s.voice && !s.relay && !s.foundry && !s.workshop && !s.sortie) { const ex = toX(s.evidence.x); poly(c, [[ex, by - 5], [ex + 4, by], [ex, by + 5], [ex - 4, by]], s.evidence.collected ? '#91bea8' : '#e6c284'); }
     if (s.convoy) { c.fillStyle = '#91d2c4'; c.fillRect(toX(s.convoy.x) - 3, by - 3, 6, 6); }
     if (s.train) {
       for (const h of s.train.harpoons) circle(c, toX(h.x), by, 4, h.released ? '#91bea8' : '#d4ae73');
@@ -2257,6 +2264,7 @@ export class Renderer {
         if (unit) circle(c, toX(unit.x), by + 7, 3, unit.dead ? '#82948a' : '#d88e73');
       }
     }
+    if (s.sortie) drawSortieMarkers(c, s, toX, by);
     const px = toX(s.player.x); poly(c, [[px, by - 8], [px + 5, by - 15], [px - 5, by - 15]], '#e2c893');
     const exitX = toX(s.extraction.x); line(c, exitX, by - 7, exitX, by + 7, s.extraction.active ? '#c6dfb1' : '#657b73', 2);
     label(c, 'ROUTE OPÉRATIONNELLE', bx, by + 24, 9, '#899b92');

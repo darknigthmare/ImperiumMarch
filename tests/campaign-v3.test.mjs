@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { stripV15 } from './helpers/strip-v15.mjs';
 import { readFileSync } from 'node:fs';
 import { WALKERS } from '../src/content.mjs';
 import { commandGame, updateGame } from '../src/simulation.mjs';
@@ -28,7 +29,7 @@ function memoryStorage(primary, backup) {
 }
 
 function stripV3Additions(value) {
-  const historicalShape = clone(value);
+  const historicalShape = stripV15(value);
   historicalShape.version = 2;
   delete historicalShape.world.vesper.communications;
   delete historicalShape.world.vesper.industrial;

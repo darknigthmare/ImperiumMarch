@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { stripV15 } from './helpers/strip-v15.mjs';
 import { readFileSync } from 'node:fs';
 import { commandGame, updateGame } from '../src/simulation.mjs';
 import { pilotMI06 } from './helpers/mi06-driver.mjs';
@@ -26,7 +27,7 @@ test('authentic v6 migration adds only unvisited ambulance and departure dossier
   for (const old of [historical.live, historical.completed, historical.manualCompleted]) {
     const migrated = parseCampaign(JSON.stringify(old));
     assert.equal(migrated.version, CAMPAIGN_SAVE_VERSION);
-    const prior = clone(migrated); prior.version = 6; delete prior.world.kharon; delete prior.world.thyr; delete prior.world.nacre.ambulance; delete prior.world.nacre.departure;
+    const prior = stripV15(migrated); prior.version = 6; delete prior.world.kharon; delete prior.world.thyr; delete prior.world.nacre.ambulance; delete prior.world.nacre.departure;
     assert.deepEqual(prior, old);
     assert.equal(migrated.world.nacre.ambulance.patientsTotal, 0);
     assert.equal(migrated.world.nacre.ambulance.beaconRecovered, false);

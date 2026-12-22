@@ -158,6 +158,10 @@ export const KIT = Object.freeze({
     bricks: [140, 74, b => { for (let row = 0; row < 4; row++) for (let i = 0; i < 4 - row; i++) b.box(-60 + i * 28 + row * 3, -17 * (row + 1), 27, 16, 'wall', { grain: .28, dark: noise(row * 5 + i) * .2 }); b.c.save(); b.c.translate(52, -7); b.c.rotate(.4); b.box(-13, -8, 27, 16, 'wall', { grain: .28 }); b.c.restore(); b.footing(20, 64, 22); }],
     boulders: [200, 110, boulders],
     spires: [130, 150, b => { for (const [x, h] of [[-48, 82], [-20, 138], [10, 104], [36, 56]]) b.solid([[x, 0], [x + 2, -h + 9], [x + 11, -h], [x + 25, -h + 8], [x + 28, 0]], 'rock', { grain: .36, dark: noise(x) * .2 }); b.footing(-54, 60, 30); }],
+    // Rear wall of an underground hall: one bay, repeated by the sortie renderer.
+    hallbay: [320, 530, b => { b.solid([[-160, -436], [-160, -508], [-96, -522], [-20, -506], [58, -526], [118, -510], [160, -508], [160, -436]], 'rock', { grain: .5, dark: .2, light: false }); b.box(-160, -430, 320, 430, 'metal', { grain: .9, dark: .55, light: false }); for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) b.box(-130 + i * 66, -338 + j * 78, 62, 74, 'metal', { grain: 1.6, dark: .3 + (i * 7 + j * 5) % 4 * .035 });
+      b.box(-160, -26, 320, 26, 'metal', { grain: .4, dark: .25 }); for (const [y, w] of [[-386, 16], [-362, 11]]) b.beam(-160, y, 160, y, w, 'metal', { dark: .2 });
+      for (const x of [-160, 132]) b.box(x, -430, 28, 430, 'metal', { grain: .4, dark: .12 }); b.box(-160, -440, 320, 20, 'metal', { grain: .4 }); b.box(-44, -330, 88, 9, 'metal', { dark: .4 }); }],
     deflector: [170, 84, b => { b.solid([[-78, 0], [-70, -72], [70, -72], [78, 0]], 'metal', { grain: .36 }); for (const x of [-56, 0, 48]) b.beam(x, -70, x + 14, 0, 7, 'metal', { dark: .2 }); b.footing(-70, 74, 24); }],
   },
 });

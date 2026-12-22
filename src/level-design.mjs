@@ -4,7 +4,7 @@
  * no population, no saved field: the simulation never knows that a piece exists.
  */
 import { ALL_MISSIONS } from './content.mjs';
-import { createGame, terrainAt } from './simulation.mjs';
+import { createGame, groundUnder } from './simulation.mjs';
 import { KIT, KIT_PLANETS, bakedPiece, clearLevelKit, levelKitReady } from './level-kit.mjs';
 
 const W = 1600, FAR = .5, FRONT = 1.3;
@@ -74,6 +74,10 @@ export const LEVEL_PLANS = Object.freeze({
   MI14: { beats: [[0, 'approach'], [860, 'reveal'], [1600, 'rest'], [2450, 'arena'], [3400, 'reveal'], [4200, 'reveal'], [5050, 'rest'], [5750, 'exit']],
     far: [['columns', 460], ['kiln', 1240], ['furnace', 2140], ['columns', 3150], ['furnace', 3940], ['hoppers', 4760], ['columns', 5980]],
     set: [['kiln', 1090], ['columns', 2700]] },
+  // Three underground halls: the outside is seen only on the entry, the two stairs and the exit.
+  MI15: { beats: [[0, 'approach'], [1250, 'reveal'], [2250, 'arena'], [2430, 'rest'], [2750, 'reveal'], [3450, 'arena'], [3700, 'rest'], [4000, 'reveal'], [4780, 'arena'], [5000, 'rest'], [5900, 'exit']],
+    far: [['columns', 420], ['furnace', 1080], ['columns', 1800], ['kiln', 2550], ['columns', 3200], ['furnace', 3850], ['columns', 4500], ['hoppers', 5060], ['furnace', 5760], ['columns', 6300]],
+    set: [['columns', 860]] },
 });
 
 const IGNORED = new Set(['player', 'walker', 'mission', 'enemies', 'convoy', 'decision', 'events', 'projectiles', 'particles', 'objectives']);
@@ -176,7 +180,7 @@ export function drawLevelSet(c, s, cameraX) {
     const half = KIT[s.planetId][item.part][0] * item.scale / 2;
     if (item.x + half < cameraX - 60 || item.x - half > cameraX + W + 60) return;
     // The lowest ground under the piece: its base is buried on the high side and never floats.
-    let y = 0; for (let k = -2; k <= 2; k++) y = Math.max(y, terrainAt(item.x + half * k / 2, s.planetId));
+    let y = 0; for (let k = -2; k <= 2; k++) y = Math.max(y, groundUnder(s, item.x + half * k / 2));
     c.save(); c.translate(cameraX, 0); place(c, s.planetId, item, item.x - cameraX, y + 3, { haze }); c.restore();
   };
   for (const item of layout.set) draw(item, .36); // Air keeps infantry and consoles readable in front.
@@ -184,7 +188,7 @@ export function drawLevelSet(c, s, cameraX) {
     draw(item, .2);
     for (const bit of item.trail) if (bit.x > cameraX - 60 && bit.x < cameraX + W + 60) {
       const frame = KIT_PLANETS[s.planetId].layout.props.frames[bit.part];
-      KIT_PLANETS[s.planetId].prop(c, { part: bit.part, x: bit.x, y: terrainAt(bit.x, s.planetId) + 4, scale: bit.width / frame.size[0] });
+      KIT_PLANETS[s.planetId].prop(c, { part: bit.part, x: bit.x, y: groundUnder(s, bit.x) + 4, scale: bit.width / frame.size[0] });
     }
   }
 }

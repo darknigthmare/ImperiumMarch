@@ -2,7 +2,8 @@
 import { atmosphereAt, GRAPHICS_TIERS } from './atmosphere-model.mjs';
 import { GpuAtmosphere } from './gpu-atmosphere.mjs';
 import { paintedWorldImage, worldPanoramaProjection } from './painted-worlds.mjs';
-import { terrainAt } from './simulation.mjs';
+import { groundUnder, terrainAt } from './simulation.mjs';
+import { clipHalls } from './sortie-renderer.mjs';
 
 const W = 1600, H = 900, FIELD_W = 512, FIELD_H = 288, TAU = Math.PI * 2;
 const hash = n => { const x = Math.sin(n * 127.13 + 311.7) * 43758.5453; return x - Math.floor(x); };
@@ -107,7 +108,7 @@ export class SceneAtmosphere {
     const { ctx: c, cameraX, canvas } = this.renderer, s = this.game, scale = canvas.width / W, step = 32, depth = 46;
     c.save(); c.globalAlpha = .2 * this.state.wet;
     for (let world = Math.floor(cameraX / step) * step; world < cameraX + W; world += step) {
-      const x = world - cameraX, y = terrainAt(world + step / 2, s.planetId) + 3, ripple = this.reducedMotion ? 0 : Math.sin(s.elapsed * 2.1 + world * .13) * 1.5;
+      const x = world - cameraX, y = groundUnder(s, world + step / 2) + 3, ripple = this.reducedMotion ? 0 : Math.sin(s.elapsed * 2.1 + world * .13) * 1.5;
       const left = Math.max(0, x), width = Math.min(W, x + step) - left;
       if (width <= 0) continue;
       c.save(); c.translate(ripple, y * 2); c.scale(1, -1);
@@ -122,6 +123,7 @@ export class SceneAtmosphere {
     const { rain, ash, wind, time: t, planetId } = this.state, c = this.renderer.ctx, camera = this.renderer.cameraX;
     if (this.reducedMotion) return;
     c.save(); c.lineCap = 'round';
+    if (this.game.sortie) clipHalls(c, this.game, camera);
     if (rain > .02) {
       for (const depth of plane ? [.72, 1.15] : [.3, .48]) {
         const count = Math.round((plane ? 105 : 190) * rain * this.tier.drops), speed = 780 + 720 * depth, slant = wind * 1.9 / speed, length = 20 + 34 * depth, span = W + 400;

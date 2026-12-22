@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { stripV15 } from './helpers/strip-v15.mjs';
 import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import {
@@ -48,7 +49,7 @@ function editReceipt(save, edit) {
 }
 
 test('v11 adds only an empty voice dossier to both exact published prepared v10 exports', () => {
-  assert.equal(CAMPAIGN_SAVE_VERSION, 14);
+  assert.equal(CAMPAIGN_SAVE_VERSION, 15);
   assert.equal(fixtureBytes.length, 414403);
   assert.equal(hash(fixtureBytes), 'a917920f3e0469d00f31e00f1a242fc183e5d0ebc4f3b4db59066fa63668aa73');
   assert.equal(history.provenance.sourceRevision, 'c7f3273a60824ff4e968ea36ab956c6a41710df0');
@@ -56,7 +57,7 @@ test('v11 adds only an empty voice dossier to both exact published prepared v10 
   assert.equal(history.provenance.verifiedHistoricBlobs, 1268);
   assert.equal(history.provenance.nativeReception, false);
   for (const variant of ['live', 'completed']) {
-    const original = history[variant], migrated = after(variant), historical = clone(migrated);
+    const original = history[variant], migrated = after(variant), historical = stripV15(migrated);
     historical.version = 10; delete historical.world.kharon; delete historical.world.thyr.relay; delete historical.world.thyr.voice;
     assert.deepEqual(historical, original, variant);
     assert.deepEqual(migrated.world.thyr.voice, createVoiceDossier());

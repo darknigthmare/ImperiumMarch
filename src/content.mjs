@@ -469,6 +469,25 @@ export const CAMPAIGN_MISSIONS = [
       defy: 'Verrouiller l’arrêt et demander l’aide des mécaniciens' },
     intro: 'KHARON // ATELIER DES MAINS NOIRES · 09:15',
   },
+  {
+    id: 'MI15', number: '15', campaign: true, act: 'II — Le coût du silence',
+    name: 'Sous le même numéro', planetId: 'PL04', planet: 'Kharon',
+    biome: 'LABORATOIRE DU QUATRIÈME BUREAU', length: 6500, difficulty: 'PURGE ET PLACES COMPTÉES', duration: '7–12 min',
+    faction: 'Sécurité privée d’Orison', accent: '#c9a4d8', sky: ['#1d232d', '#5b4b55', '#bb9c92'],
+    description: 'Trois niveaux descendent sous le quatrième bureau. La sécurité privée les vide un par un, salles fermées. L’ingénieure Aline Serrat est au troisième. Sept personnes portées en catégorie C attendent derrière les portes des bancs. La coque n’a pas la place de tout prendre.',
+    briefing: '« Quatrième bureau. L’ingénieure Serrat sera saisie pour interrogatoire avec ses schémas. Le reste de l’installation est à la charge de l’exploitant. Vous rendez compte du nombre de places occupées au retour. » — Major Holt',
+    hint: 'Franchir l’entrée lance la purge des trois niveaux. À chaque niveau : fermez l’arrivée de gaz sous ancrage, ouvrez la salle, puis faites monter les gens ou envoyez les valides à la trappe de service. Une civière prend deux places. Les schémas en prennent une, Aline aussi. Un marcheur à deux jambes offre quatre places, à quatre jambes six, à six jambes huit.',
+    type: 'sortie', evidenceX: 4240, decisionX: 5300, extractionX: 6100,
+    evidenceLabel: 'LECTEUR DE SCHÉMAS', civilianPositions: [],
+    supplyPositions: [640, 2470, 3770, 5080], enemyPlan: [],
+    sortie: { interactionRadius: 130, walkSpeed: 58,
+      floor: [[850, 0], [1250, 110], [2400, 110], [2700, 72], [3700, 72], [4000, 36], [4900, 36], [5200, 0]] },
+    decision: { title: 'Le nom sur la liste',
+      body: 'La délégation attend au poste de sortie avec sa liste.',
+      obey: 'Remettre Aline Serrat et ses schémas à la délégation',
+      defy: 'Inscrire sa cellule vide et garder Aline à bord' },
+    intro: 'KHARON // QUATRIÈME BUREAU, NIVEAU 1 · 02:40',
+  },
 ];
 
 export const ALL_MISSIONS = [...MISSIONS, ...CAMPAIGN_MISSIONS];

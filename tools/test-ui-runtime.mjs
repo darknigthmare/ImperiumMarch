@@ -25,8 +25,11 @@ import { pilotMI11, moveMI11, fireAtMI11 } from '../tests/helpers/mi11-driver.mj
 import { pilotMI12 } from '../tests/helpers/mi12-driver.mjs';
 import { pilotMI13 } from '../tests/helpers/mi13-driver.mjs';
 import { pilotMI14 } from '../tests/helpers/mi14-driver.mjs';
+import { stripV15 } from '../tests/helpers/strip-v15.mjs';
+import { SORTIE_PILOTS } from '../tests/helpers/sortie-pilots.mjs';
+import { SORTIE_IDS } from '../src/simulation.mjs';
 import { RELAY_COMMAND_EXCERPT } from '../src/relay-simulation.mjs';
-import { WALKERS, PLAYABLE_WALKERS, VOICE_TRANSLATION_PAIRS } from '../src/content.mjs';
+import { CAMPAIGN_MISSIONS, WALKERS, PLAYABLE_WALKERS, VOICE_TRANSLATION_PAIRS } from '../src/content.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const source = readFileSync(resolve(root, 'dist/Ordre_de_Cendre.html'), 'utf8');
@@ -336,7 +339,7 @@ for (const choice of ['obey', 'defy']) await check(`MI03 ${choice} decision, ext
   assert.equal(fresh.ids.get('workshop-network').hidden, false);
   await fresh.data('view', 'campaign');
   assert.match(fresh.ids.get('campaign-debrief').innerHTML, /MI03 \/ RAPPORT/);
-  assert.equal(fresh.ids.get('campaign-progress').textContent, '3 / 14 RAPPORTS CLASSÉS');
+  assert.equal(fresh.ids.get('campaign-progress').textContent, `3 / ${CAMPAIGN_MISSIONS.length} RAPPORTS CLASSÉS`);
   await fresh.data('view', 'archives'); await fresh.data('archive', 'records');
   for (const id of ['MI01', 'MI02', 'MI03']) assert.match(fresh.ids.get('archive-content').innerHTML, new RegExp(`CAMPAGNE / ${id}`));
   await fresh.data('view', 'campaign'); await fresh.data('chapter', 'MI03'); await fresh.click('campaign-deploy'); await fresh.click('launch'); fresh.frames(2);
@@ -411,7 +414,7 @@ for (const choice of ['obey', 'defy']) await check(`MI04 ${choice} records the t
   assert.equal(fresh.ids.get('workshop-industrial').hidden, false);
   assert.match(fresh.ids.get('workshop-condition').textContent, /radiateur/);
   await fresh.data('view', 'campaign');
-  assert.equal(fresh.ids.get('campaign-progress').textContent, '4 / 14 RAPPORTS CLASSÉS');
+  assert.equal(fresh.ids.get('campaign-progress').textContent, `4 / ${CAMPAIGN_MISSIONS.length} RAPPORTS CLASSÉS`);
   assert.equal(fresh.ids.get('campaign-transition').hidden, false);
   assert.match(fresh.ids.get('campaign-transition-text').textContent, /Nacre/);
   await fresh.data('view', 'archives'); await fresh.data('archive', 'records');
@@ -532,7 +535,7 @@ await check('importing a genuine v4 Vesper dossier unlocks Nacre in the delivere
   assert.match(h.ids.get('campaign-import-summary').textContent, /MI04/);
   await h.click('campaign-confirm-import');
   assert.equal(h.ids.get('campaign-order-title').textContent, 'Le prix du passage');
-  assert.equal(h.ids.get('campaign-progress').textContent, '4 / 14 RAPPORTS CLASSÉS');
+  assert.equal(h.ids.get('campaign-progress').textContent, `4 / ${CAMPAIGN_MISSIONS.length} RAPPORTS CLASSÉS`);
   assert.deepEqual(h.snapshot().campaign.completed, v4Dossier.completed.completed);
   await h.click('campaign-deploy');
   assert.match(h.ids.get('briefing-description').textContent, /journal de Vesper/);
@@ -593,7 +596,7 @@ for (const choice of ['obey', 'defy']) await check(`MI05 ${choice} debrief, arch
   assert.match(fresh.ids.get('archive-content').innerHTML, /CAMPAGNE \/ MI05/);
   assert.match(fresh.ids.get('archive-content').innerHTML, /Vann Ostre/);
   await fresh.data('view', 'campaign');
-  assert.equal(fresh.ids.get('campaign-progress').textContent, '5 / 14 RAPPORTS CLASSÉS');
+  assert.equal(fresh.ids.get('campaign-progress').textContent, `5 / ${CAMPAIGN_MISSIONS.length} RAPPORTS CLASSÉS`);
   await fresh.data('chapter', 'MI05');
   await fresh.click('campaign-deploy'); await fresh.click('launch'); fresh.frames(2);
   assert.equal(fresh.snapshot().campaignReplay, true);
@@ -628,7 +631,7 @@ await check('a genuine v5 import unlocks MI06 with its actual stock and ten dist
   h.ids.get('campaign-file').files = [{ size: raw.length, text: async () => raw }];
   await h.ids.get('campaign-file').dispatch('change'); await h.click('campaign-confirm-import');
   assert.equal(h.ids.get('campaign-order-title').textContent, 'Les maisons sous la ligne');
-  assert.equal(h.ids.get('campaign-progress').textContent, '5 / 14 RAPPORTS CLASSÉS');
+  assert.equal(h.ids.get('campaign-progress').textContent, `5 / ${CAMPAIGN_MISSIONS.length} RAPPORTS CLASSÉS`);
   assert.deepEqual(h.snapshot().campaign.completed, v5Dossier.completed.completed);
   await h.click('campaign-deploy');
   assert.match(h.ids.get('briefing-description').textContent, /dix habitants/);
@@ -744,7 +747,7 @@ for (const choice of ['obey', 'defy']) await check(`MI06 ${choice} requires the 
   await h.data('view', 'archives'); await h.data('archive', 'records');
   assert.match(h.ids.get('archive-content').innerHTML, /CAMPAGNE \/ MI06/);
   await h.data('view', 'campaign');
-  assert.equal(h.ids.get('campaign-progress').textContent, '6 / 14 RAPPORTS CLASSÉS');
+  assert.equal(h.ids.get('campaign-progress').textContent, `6 / ${CAMPAIGN_MISSIONS.length} RAPPORTS CLASSÉS`);
   await h.data('chapter', 'MI06'); await h.click('campaign-deploy'); await h.click('launch'); h.frames(2);
   assert.equal(h.snapshot().campaignReplay, true);
   assert.equal(h.snapshot().game.campaign.context.fuelAvailable, 2);
@@ -817,7 +820,7 @@ for (const [variant, route, routeText] of [['completed', 'main', 'PRINCIPALE'], 
   const h = harness(); await importAmbulanceDossier(h, v6Dossier[variant]);
   const prior = h.snapshot().campaign;
   assert.equal(h.ids.get('campaign-order-title').textContent, 'Une ambulance sans escorte');
-  assert.equal(h.ids.get('campaign-progress').textContent, '6 / 14 RAPPORTS CLASSÉS');
+  assert.equal(h.ids.get('campaign-progress').textContent, `6 / ${CAMPAIGN_MISSIONS.length} RAPPORTS CLASSÉS`);
   await h.click('campaign-deploy');
   const briefing = h.ids.get('briefing-description').textContent;
   assert.match(briefing, /quatre patients et deux membres/);
@@ -952,7 +955,7 @@ for (const choice of ['obey', 'defy']) await check(`MI07 ${choice} selects a des
   await h.data('view', 'archives'); await h.data('archive', 'records');
   assert.match(h.ids.get('archive-content').innerHTML, /CAMPAGNE \/ MI07/);
   await h.data('view', 'campaign');
-  assert.equal(h.ids.get('campaign-progress').textContent, '7 / 14 RAPPORTS CLASSÉS');
+  assert.equal(h.ids.get('campaign-progress').textContent, `7 / ${CAMPAIGN_MISSIONS.length} RAPPORTS CLASSÉS`);
   assert.match(h.ids.get('campaign-debrief').innerHTML, /À recouper/);
   await h.data('chapter', 'MI07'); await h.click('campaign-deploy'); await h.click('launch'); h.frames(2);
   assert.equal(h.snapshot().campaignReplay, true);
@@ -1062,7 +1065,7 @@ function departurePoint(kind, choice = 'delay') {
 await check('MI08 imports a genuine v7 dossier with seven unchanged reports and exposes its inherited briefing',async()=>{
   const h=harness();await importAmbulanceDossier(h,v7Dossier.completed);
   const s=h.snapshot();assert.equal(s.campaign.version,CAMPAIGN_SAVE_VERSION);assert.deepEqual(s.campaign.completed,v7Dossier.completed.completed);
-  assert.equal(h.ids.get('campaign-progress').textContent,'7 / 14 RAPPORTS CLASSÉS');
+  assert.equal(h.ids.get('campaign-progress').textContent,`7 / ${CAMPAIGN_MISSIONS.length} RAPPORTS CLASSÉS`);
   await h.click('campaign-deploy');assert.match(h.ids.get('briefing-title').textContent,/marée compte/);
   assert.match(h.ids.get('briefing-description').textContent,/12 passagers.*10 habitants.*4 patients/);
   await h.click('launch');assert.equal(h.snapshot().game.missionId,'MI08');
@@ -1183,7 +1186,7 @@ await check('MI10 migrates the authentic v9 dossier, retains nine reports and op
   assert.deepEqual(h.snapshot().campaign.completed, v9Dossier.completed.completed);
   assert.deepEqual(h.snapshot().campaign.resources, v9Dossier.completed.resources);
   assert.equal(h.ids.get('campaign-order-title').textContent, 'Le champ que personne n’a semé');
-  assert.match(h.ids.get('campaign-progress').textContent, /9 \/ 14/);
+  assert.match(h.ids.get('campaign-progress').textContent, /9 \/ \d+/);
   await h.click('campaign-deploy'); assert.match(h.ids.get('briefing-description').textContent, /vingt secondes/);
   await h.click('launch'); h.frames(2);
   assert.equal(h.snapshot().game.missionId, 'MI10'); assert.equal(h.ids.get('chemical-instrument').hidden, false);
@@ -1552,12 +1555,12 @@ await check('MI11 migrates the historic v10 simulation dossier, keeps ten report
   const migrated = h.snapshot().campaign;
   assert.equal(migrated.version, CAMPAIGN_SAVE_VERSION); assert.equal(migrated.version, CAMPAIGN_SAVE_VERSION);
   assert.equal(Object.keys(migrated.completed).length, 10);
-  for (const field of ['completed', 'resources', 'stage', 'fleet', 'crew', 'authority', 'maintenanceLog']) assert.deepEqual(migrated[field], v10Dossier.completed[field]);
+  for (const field of ['completed', 'resources', 'stage', 'fleet', 'crew', 'authority', 'maintenanceLog']) assert.deepEqual(stripV15(migrated)[field], v10Dossier.completed[field]);
   assert.deepEqual(migrated.world.nacre, v10Dossier.completed.world.nacre);
   assert.deepEqual(migrated.world.thyr.route, v10Dossier.completed.world.thyr.route);
   assert.deepEqual(migrated.world.thyr.chemical, v10Dossier.completed.world.thyr.chemical);
   assert.equal(h.ids.get('campaign-order-title').textContent, 'Une voix au ras du sol');
-  assert.equal(h.ids.get('campaign-progress').textContent, '10 / 14 RAPPORTS CLASSÉS');
+  assert.equal(h.ids.get('campaign-progress').textContent, `10 / ${CAMPAIGN_MISSIONS.length} RAPPORTS CLASSÉS`);
   await h.click('campaign-deploy');
   assert.match(h.ids.get('briefing-description').textContent, /PT02 est conservé/);
   assert.match(h.ids.get('briefing-description').textContent, /appuis ancrés, sans déplacement ni tir/);
@@ -1697,7 +1700,7 @@ for (const choice of ['obey', 'defy']) await check(`MI11 ${choice} selects no au
   assert.equal(receipt.nestsIntact, 3); assert.equal(receipt.witnessAvailable, true);
   assert.equal(receipt.publicConsent, false); assert.equal(receipt.recruited, false);
   const official = JSON.stringify(finished.campaign), stored = h.values.get(CAMPAIGN_SAVE_KEY);
-  await h.click('result-menu'); assert.equal(h.ids.get('campaign-progress').textContent, '11 / 14 RAPPORTS CLASSÉS');
+  await h.click('result-menu'); assert.equal(h.ids.get('campaign-progress').textContent, `11 / ${CAMPAIGN_MISSIONS.length} RAPPORTS CLASSÉS`);
   await h.data('view', 'archives'); await h.data('archive', 'records');
   const html = h.ids.get('archive-content').innerHTML;
   assertVoiceArchiveSources(html, receipt);
@@ -1706,7 +1709,7 @@ for (const choice of ['obey', 'defy']) await check(`MI11 ${choice} selects no au
   assert.match(html, /Dossier du champ de Thyr/); assert.match(html, /Registre des personnes d’Aval/);
   await h.data('view', 'hangar'); assert.equal(h.ids.get('workshop-voice').hidden, false);
   assert.match(h.ids.get('workshop-voice').textContent, /TE01 est conservé.*Leth reste sur Thyr/);
-  const fresh = harness(h.values); assert.equal(fresh.ids.get('campaign-progress').textContent, '11 / 14 RAPPORTS CLASSÉS');
+  const fresh = harness(h.values); assert.equal(fresh.ids.get('campaign-progress').textContent, `11 / ${CAMPAIGN_MISSIONS.length} RAPPORTS CLASSÉS`);
   await fresh.data('chapter', 'MI11'); await fresh.click('campaign-deploy'); await fresh.click('launch');
   assert.equal(fresh.snapshot().campaignReplay, true); assert.equal(fresh.snapshot().game.missionId, 'MI11');
   await fresh.key('KeyD'); fresh.frames(120); await fresh.key('KeyD', false); await fresh.click('pause-button');
@@ -1963,8 +1966,8 @@ await check('MI12 imports native v11 without rewriting eleven reports and expose
   const h = harness(); await importAmbulanceDossier(h, nativeV11.completed);
   const migrated = h.snapshot().campaign;
   assert.equal(migrated.version, CAMPAIGN_SAVE_VERSION); assert.deepEqual(migrated.completed, nativeV11.completed.completed);
-  for (const key of ['resources', 'fleet', 'crew', 'authority', 'maintenanceLog', 'stage']) assert.deepEqual(migrated[key], nativeV11.completed[key]);
-  assert.equal(h.ids.get('campaign-progress').textContent, '11 / 14 RAPPORTS CLASSÉS');
+  for (const key of ['resources', 'fleet', 'crew', 'authority', 'maintenanceLog', 'stage']) assert.deepEqual(stripV15(migrated)[key], nativeV11.completed[key]);
+  assert.equal(h.ids.get('campaign-progress').textContent, `11 / ${CAMPAIGN_MISSIONS.length} RAPPORTS CLASSÉS`);
   assert.equal(h.ids.get('campaign-order-title').textContent, 'Le troisième relais');
   await h.click('campaign-deploy'); assert.match(h.ids.get('briefing-description').textContent, /copie|relais/);
   await h.click('launch'); h.frames(2);
@@ -2073,9 +2076,9 @@ await check('MI12 touch auto-aim excludes the dormant Praetor and follows only i
   assert.equal(h.snapshot().campaignWarning, '');
 });
 
-await check('MI13 opens only after MI12, displays actual cargo and thermal circuits, and keeps the fourteen-mission counter', async () => {
+await check('MI13 opens only after MI12, displays actual cargo and thermal circuits, and keeps the mission counter', async () => {
   const h = harness(new Map([[CAMPAIGN_SAVE_KEY, serializeCampaign(rebuiltPrior('MI13'))]]));
-  assert.equal(h.ids.get('campaign-progress').textContent, '12 / 14 RAPPORTS CLASSÉS');
+  assert.equal(h.ids.get('campaign-progress').textContent, `12 / ${CAMPAIGN_MISSIONS.length} RAPPORTS CLASSÉS`);
   assert.equal(h.ids.get('campaign-order-title').textContent, 'Pièces de rechange');
   await h.click('campaign-deploy'); assert.match(h.ids.get('briefing-description').textContent, /Kharon|vannes/); await h.click('launch'); h.frames(8);
   assert.equal(h.snapshot().game.missionId, 'MI13'); assert.equal(h.ids.get('foundry-instrument').hidden, false);
@@ -2111,7 +2114,7 @@ for (const choice of ['obey', 'defy']) await check(`MI13 ${choice} chooses no in
   const finished = await extractRebuiltThroughUI(h, 'MI13'), receipt = finished.campaign.completed.MI13;
   assert.equal(receipt.choice, choice); assert.equal(receipt.cargoTransferred, 2); assert.equal(receipt.pt03Acquired, true);
   assert.match(h.ids.get('result-stats').innerHTML, /PIÈCE TECHNIQUE PT03/); assert.match(h.ids.get('result-stats').innerHTML, /CIRCUITS ISOLÉS/);
-  await h.click('result-menu'); assert.equal(h.ids.get('campaign-progress').textContent, '13 / 14 RAPPORTS CLASSÉS');
+  await h.click('result-menu'); assert.equal(h.ids.get('campaign-progress').textContent, `13 / ${CAMPAIGN_MISSIONS.length} RAPPORTS CLASSÉS`);
   await h.data('view', 'archives'); await h.data('archive', 'records');
   const html = h.ids.get('archive-content').innerHTML;
   assert.match(html, /PT03 rapproche les deux marquages, le bordereau et l’analyse/);
@@ -2202,8 +2205,8 @@ function workshopPoint(stage, choice = 'defy', variant = {}) {
 }
 await check('MI14 migrates v13, unlocks after the thirteenth report and opens its own instrument', async () => {
   const h = harness(); await importAmbulanceDossier(h, JSON.parse(workshopPriorText));
-  assert.equal(h.snapshot().campaign.version, 14); assert.equal(h.snapshot().campaignWarning, '');
-  assert.equal(h.ids.get('campaign-progress').textContent, '13 / 14 RAPPORTS CLASSÉS');
+  assert.equal(h.snapshot().campaign.version, CAMPAIGN_SAVE_VERSION); assert.equal(h.snapshot().campaignWarning, '');
+  assert.equal(h.ids.get('campaign-progress').textContent, `13 / ${CAMPAIGN_MISSIONS.length} RAPPORTS CLASSÉS`);
   assert.equal(h.ids.get('campaign-order-title').textContent, 'Les mains noires');
   await h.click('campaign-deploy'); assert.match(h.ids.get('briefing-description').textContent, /Demandez le passage/);
   await h.click('launch'); h.frames(2);
@@ -2240,7 +2243,7 @@ for (const choice of ['obey', 'defy']) await check(`MI14 ${choice} chooses no in
   assert.equal(receipt.choice, choice); assert.equal(receipt.workersAlive, 8);
   assert.equal(receipt.mechanicsAvailable, choice === 'defy' ? 2 : 0);
   assert.match(h.ids.get('result-stats').innerHTML, /OUVRIERS VIVANTS/);
-  await h.click('result-menu'); assert.equal(h.ids.get('campaign-progress').textContent, '14 / 14 RAPPORTS CLASSÉS');
+  await h.click('result-menu'); assert.equal(h.ids.get('campaign-progress').textContent, `14 / ${CAMPAIGN_MISSIONS.length} RAPPORTS CLASSÉS`);
   await h.data('view', 'archives'); await h.data('archive', 'records');
   const archive = h.ids.get('archive-content').innerHTML;
   for (const person of receipt.roster.workers) assert.ok(archive.includes(person.name));
@@ -2261,6 +2264,60 @@ await check('MI14 original loss after copying and later worker death stay visibl
   assert.match(h.ids.get('archive-content').innerHTML, /Doria Sen<\/th><td>Mécanicien · atelier local<\/td><td>Perdu/);
   assert.equal(h.snapshot().campaignWarning, '');
 });
+
+// Shared sorties: prepared by public commands from the immutable v14 dossier, then played through the real handlers.
+const sortieChain = new Map();
+function sortieDossier(missionId) { // The dossier in which this mission is the next one.
+  if (missionId === 'MI15') return parseCampaign(readFileSync(resolve(root, 'tests/fixtures/campaign-v14-mi14.json'), 'utf8'));
+  const previous = SORTIE_IDS[SORTIE_IDS.indexOf(missionId) - 1];
+  if (!sortieChain.has(previous)) {
+    const started = beginCampaignMission(sortieDossier(previous), { missionId: previous, walkerId: 'WK09', difficulty: 'story', seed: 20 });
+    SORTIE_PILOTS[previous](started.game, { choice: 'defy' });
+    const result = finishCampaignMission(started.campaign, started.game); assert.equal(result.applied, true, previous);
+    sortieChain.set(previous, result.campaign);
+  }
+  return structuredClone(sortieChain.get(previous));
+}
+function sortiePoint(missionId, choice, stopAt) {
+  const started = beginCampaignMission(sortieDossier(missionId), { missionId, walkerId: 'WK09', difficulty: 'story', seed: 20 });
+  SORTIE_PILOTS[missionId](started.game, { choice, stopAt });
+  assert.equal(started.game.status, 'playing', `${missionId} prepared point`);
+  return checkpointCampaign(started.campaign, started.game);
+}
+for (const missionId of SORTIE_IDS) {
+  const mission = CAMPAIGN_MISSIONS.find(item => item.id === missionId), number = Number(missionId.slice(2));
+  await check(`${missionId} opens after the previous report with its briefing and dashboard`, async () => {
+    const h = harness(); await importAmbulanceDossier(h, sortieDossier(missionId));
+    assert.equal(h.snapshot().campaignWarning, ''); assert.equal(h.ids.get('campaign-progress').textContent, `${number - 1} / ${CAMPAIGN_MISSIONS.length} RAPPORTS CLASSÉS`);
+    assert.equal(h.ids.get('campaign-order-title').textContent, mission.name);
+    await h.click('campaign-deploy'); assert.ok(h.ids.get('briefing-description').textContent.length > 120);
+    await h.click('launch'); h.frames(2);
+    assert.equal(h.snapshot().game.missionId, missionId); assert.equal(h.ids.get('sortie-instrument').hidden, false); assert.equal(h.ids.get('atelier-instrument').hidden, true);
+    assert.ok(h.ids.get('sortie-stage').textContent.length > 3); assert.ok(h.ids.get('sortie-line-0').textContent.length > 3);
+  });
+  await check(`${missionId} pause and reload keep a running work exactly`, async () => {
+    const working = s => Object.values(s.sortie.jobs).some(job => job.working && job.progress > .2 && job.progress < .5);
+    const h = harness(new Map([[CAMPAIGN_SAVE_KEY, serializeCampaign(sortiePoint(missionId, 'defy', working))]]));
+    await h.click('campaign-resume'); await h.key('Space'); h.frames(4); assert.match(h.ids.get('sortie-stage').textContent, /\d+ %/);
+    await h.click('pause-button'); const before = h.snapshot().game; h.frames(60); assert.deepEqual(h.snapshot().game, before);
+    const fresh = harness(h.values); await fresh.click('campaign-resume'); assert.deepEqual(fresh.snapshot().game, before); assert.equal(fresh.snapshot().campaignWarning, '');
+  });
+  for (const choice of ['obey', 'defy']) await check(`${missionId} ${choice} extracts, files one report and shows it in the hangar and archives`, async () => {
+    const h = harness(new Map([[CAMPAIGN_SAVE_KEY, serializeCampaign(sortiePoint(missionId, choice, s => s.campaign.reportTransmitted && s.extraction.active && Math.abs(s.player.x - s.extraction.x) >= s.extraction.radius))]]));
+    await h.click('campaign-resume'); const before = h.snapshot(); await h.key('KeyD');
+    voiceUIUntil(h, s => s.status === 'won', 1500, `${missionId} extraction through the keydown handler`); await h.key('KeyD', false);
+    const finished = h.snapshot().campaign, receipt = finished.completed[missionId];
+    assert.equal(h.snapshot().campaignWarning, ''); assert.equal(receipt.choice, choice); assert.equal(finished.resources.parts, before.campaign.resources.parts + receipt.partsGranted);
+    for (const [id, old] of Object.entries(before.campaign.completed)) assert.deepEqual(finished.completed[id], old);
+    assert.ok(h.ids.get('result-stats').innerHTML.includes('ILAN / JOURNAL DE BORD'));
+    await h.click('result-menu'); assert.equal(h.ids.get('campaign-progress').textContent, `${number} / ${CAMPAIGN_MISSIONS.length} RAPPORTS CLASSÉS`);
+    await h.data('view', 'archives'); await h.data('archive', 'records'); assert.ok(h.ids.get('archive-content').innerHTML.includes(`aria-label="${mission.name}"`));
+    assert.doesNotMatch(h.ids.get('archive-content').innerHTML, /undefined|NaN|\[object/);
+    await h.data('view', 'hangar'); assert.equal(h.ids.get('workshop-sorties').hidden, false); assert.doesNotMatch(h.ids.get('workshop-sorties').textContent, /undefined|NaN/);
+    const official = JSON.stringify(h.snapshot().campaign), fresh = harness(h.values); await fresh.data('chapter', missionId); await fresh.click('campaign-deploy'); await fresh.click('launch');
+    assert.equal(fresh.snapshot().campaignReplay, true); fresh.frames(60); await fresh.click('pause-button'); assert.equal(JSON.stringify(fresh.snapshot().campaign), official);
+  });
+}
 
 console.log(`UI STATE INTEGRATION PASSED: ${checks} flows against the actual offline application script in a modeled DOM.`);
 console.log('LIMIT: no browser, CSS layout, native focus/dialog behavior, real download, audio or physical touch validation.');

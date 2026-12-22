@@ -31,6 +31,7 @@ import { loadPaintedParticles } from './painted-particles.mjs';
 import { loadPaintedParticleImpacts } from './painted-particle-impacts.mjs';
 import { loadPaintedVesperIndustry, clearPaintedVesperIndustry } from './painted-vesper-industry.mjs';
 import { loadPaintedWalkerFx } from './painted-walker-fx.mjs';
+import { loadPaintedLaboratory, clearPaintedLaboratory } from './painted-laboratory.mjs';
 import { loadPaintedVesperScenery, clearPaintedVesperScenery } from './painted-vesper-scenery.mjs';
 
 const CORE = [loadPaintedWalkers, loadPaintedCombat, loadPaintedHangar, loadPaintedWorlds, loadPaintedFieldProps, loadPaintedProjectiles, loadPaintedParticles, loadPaintedParticleImpacts, loadPaintedWalkerFx];
@@ -41,6 +42,7 @@ const LOTS = Object.freeze({
   'foundry-sites': [loadPaintedFoundrySites, clearPaintedFoundrySites],
   'foundry-steam': [loadPaintedFoundrySteam, null],
   'kharon-scenery': [loadPaintedKharonScenery, clearPaintedKharonScenery],
+  'laboratory': [loadPaintedLaboratory, clearPaintedLaboratory],
   'nacre': [loadPaintedNacre, clearPaintedNacre],
   'nacre-civilians': [loadPaintedNacreCivilians, clearPaintedNacreCivilians],
   'nacre-people': [loadPaintedNacrePeople, clearPaintedNacrePeople],
@@ -61,7 +63,7 @@ export const PLANET_LOTS = Object.freeze({
   PL01: ['vesper', 'vesper-scenery', 'vesper-industry', 'transport'],
   PL02: ['nacre', 'nacre-sites', 'nacre-people', 'nacre-civilians', 'nacre-scenery'],
   PL03: ['thyr', 'thyr-scenery', 'route', 'chemical', 'voice', 'relay', 'cerbere'],
-  PL04: ['kharon-scenery', 'foundry-sites', 'foundry-steam', 'transport', 'sprites'],
+  PL04: ['kharon-scenery', 'foundry-sites', 'foundry-steam', 'transport', 'sprites', 'nacre-civilians', 'laboratory'],
 });
 const active = new Map();
 

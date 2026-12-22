@@ -7,7 +7,7 @@ Le jeu s’appelle **ORDRE DE CENDRE**. Signature : **Chaque pas laisse une trac
 - `data/bible.json` est la source des fiches de conception et du classeur. Garder les IDs stables.
 - `docs/BIBLE_FR.md`, `docs/CAMPAIGN_FR.md` et `docs/ART_DIRECTION.md` développent le canon du projet.
 - `src/content.mjs` décrit uniquement les données actuellement utilisées par le prototype.
-- `src/campaign.mjs` gère les dossiers MI01–MI14, leur progression et la migration additive des sauvegardes v1 à v13 vers v14 ; les opérations OP01–OP03 restent indépendantes.
+- `src/campaign.mjs` gère les dossiers MI01–MI15, leur progression et la migration additive des sauvegardes v1 à v14 vers v15 ; les opérations OP01–OP03 restent indépendantes.
 - L’onglet Prototype précise la différence entre le comportement actuel et le comportement final conçu.
 
 ## Développement
@@ -306,6 +306,16 @@ Le jeu s’appelle **ORDRE DE CENDRE**. Signature : **Chaque pas laisse une trac
 - La barre du magasin affiche des cartouches chargées ; pendant le rechargement elle affiche le temps écoulé, jamais des cartouches non transférées.
 - Le classeur se met à jour avec `python3 tools/build-bible-openpyxl.py` (openpyxl), qui remplace l'exigence de `@oai/artifact-tool` signalée en 0.16. Lancer `--check` après chaque changement de `data/bible.json`.
 - Aucun statut n'est promu. Le dossier reste v14.
+
+## Sorties communes et MI15 — 0.20
+
+- `docs/CAMPAIGN_MISSION_15.md` décrit MI15. À partir d'elle, une mission est une déclaration dans `src/sorties/miXX.mjs`, inscrite dans `src/sorties/index.mjs` et `src/content.mjs` (`type: 'sortie'`). `engine.mjs` reste le seul à écrire positions, dates, pertes et places ; `validation.mjs` est le validateur unique. Ne pas créer un moteur ou un validateur par mission.
+- La déclaration n'est jamais sauvegardée. Changer un nombre, une position ou un identifiant d'une mission publiée invalide ses reprises : ne changer que la prose.
+- Le contexte d'une sortie se recalcule depuis les rapports terminés seulement, jamais depuis la confiance ou les pièces.
+- `groundUnder(s, x)` donne le sol réel, planchers bâtis compris ; décor, traces, reflets et pluie doivent l'utiliser.
+- Le bundler ne lit que `import { … } from` et `export { … } from` ; pas de réexport sans `from`.
+- La sauvegarde est v15 : cale, dépôts, journal, dernier échec et cinq membres d'équipage. La migration ajoute, elle ne réécrit rien. Les fixtures v14 viennent de `306738f`, attestées dans `docs/validation/v020-historic-v14.json`. Le dossier `world.kharon.withdrawal` de la spécification n'existe pas : le rapport suffit.
+- Une nouvelle sortie exige : règles, entrée de contenu, `LEVEL_PLANS`, pilote dans `tests/helpers/sortie-pilots.mjs`, test propre, ligne de bible et classeur. `check:sorties` et les parcours UI la couvrent alors d'eux-mêmes.
 
 ## Outils de développement IA
 

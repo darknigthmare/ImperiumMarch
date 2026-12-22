@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { stripV15 } from './helpers/strip-v15.mjs';
 import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import {
@@ -41,13 +42,13 @@ function editReceipt(save, edit) {
 }
 
 test('reconstruction migrates the two exact public native v11 exports without rewriting a historical fact', () => {
-  assert.equal(CAMPAIGN_SAVE_VERSION, 14);
+  assert.equal(CAMPAIGN_SAVE_VERSION, 15);
   assert.equal(fixtureBytes.length, 443100);
   assert.equal(hash(fixtureBytes), '0b050e807af98718e70c957c712d24abe556d6d130d08a70b7eb534ebf03d52d');
   assert.equal(history.provenance.sourceRevision, '0f77235f7545f33b1a4f298b81a44ee2122d46dc');
   assert.equal(history.provenance.nativeReception, true);
   for (const variant of ['live', 'completed']) {
-    const original = history[variant], migrated = after(variant), historical = clone(migrated);
+    const original = history[variant], migrated = after(variant), historical = stripV15(migrated);
     historical.version = 11; delete historical.world.thyr.relay; delete historical.world.kharon;
     assert.deepEqual(historical, original, variant);
     assert.deepEqual(migrated.world.thyr.relay, createRelayDossier());

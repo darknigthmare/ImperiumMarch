@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { stripV15 } from './helpers/strip-v15.mjs';
 import { readFileSync } from 'node:fs';
 import { WALKERS } from '../src/content.mjs';
 import { updateGame, commandGame } from '../src/simulation.mjs';
@@ -53,7 +54,7 @@ test('the real v0.2 checkpoint preserves old state and resumes public actions wi
   const migrated = parseCampaign(JSON.stringify(old));
   assert.equal(migrated.version, CAMPAIGN_SAVE_VERSION);
   assert.equal(nextCampaignMissionId(migrated), 'MI01');
-  const withoutNewFields = clone(migrated);
+  const withoutNewFields = stripV15(migrated);
   withoutNewFields.version = 1; delete withoutNewFields.world.vesper.rail;
   delete withoutNewFields.world.vesper.communications;
   delete withoutNewFields.world.vesper.industrial;
@@ -82,7 +83,7 @@ test('the real v0.2 completed dossier unlocks MI02 without rewriting MI01 or its
   assert.equal(nextCampaignMissionId(migrated), 'MI02');
   assert.deepEqual(migrated.completed, legacy.completed.completed);
   assert.deepEqual(migrated.lastDebrief, legacy.completed.lastDebrief);
-  assert.deepEqual(migrated.crew, legacy.completed.crew);
+  assert.deepEqual(stripV15(migrated).crew, legacy.completed.crew);
   assert.deepEqual(Object.fromEntries(Object.keys(legacy.completed.fleet).map(id => {
     const condition = clone(migrated.fleet[id]); delete condition.radiator; return [id, condition];
   })), legacy.completed.fleet);

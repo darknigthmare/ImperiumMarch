@@ -3,11 +3,11 @@
     "title": "ORDRE DE CENDRE",
     "tagline": "Chaque pas laisse une trace.",
     "codename": "ImperiumMarch",
-    "version": "0.16.0",
-    "date": "2026-11-18",
+    "version": "0.20.0",
+    "date": "2026-12-22",
     "language": "fr-FR",
     "owner": "Darknigthmare",
-    "scope": "MI01–MI14 jouables au stade prototype ; MI15–MI32, les seize contrats de campagne et les huit épreuves de châssis restent conçus. La 0.16 a établi le canon de la Continuité ; le complément de chronique 0.16.1 ajoute 63 fiches d’histoire et de lore : quatre principes de monde et de fin, quatre systèmes de journal, de calendrier, de cargaison et de résolution, trois factions, douze personnes dont l’équipage, quarante entrées de chronique, de langue, de rite, de lieu et d’archive, et le détail des quatre fins. La campagne se situe en EC 61 ; 1 177 fiches, 20 onglets de conception, 133 critères initiaux conservés, 26 critères QA de tranche à produire (QA232–QA257) et 20 critères QA MI16 à produire (QA258–QA277). Aucun statut promu, aucune fiche ni aucun ID retiré, aucune mission rendue jouable.",
+    "scope": "MI01–MI15 jouables au stade prototype ; MI16–MI32, les seize contrats de campagne et les huit épreuves de châssis restent conçus. La 0.16 a établi le canon de la Continuité ; le complément de chronique 0.16.1 ajoute 63 fiches d’histoire et de lore : quatre principes de monde et de fin, quatre systèmes de journal, de calendrier, de cargaison et de résolution, trois factions, douze personnes dont l’équipage, quarante entrées de chronique, de langue, de rite, de lieu et d’archive, et le détail des quatre fins. La campagne se situe en EC 61 ; 1 177 fiches, 20 onglets de conception, 133 critères initiaux conservés, 26 critères QA de tranche à produire (QA232–QA257) et 20 critères QA MI16 à produire (QA258–QA277). Aucun statut promu, aucune fiche ni aucun ID retiré, aucune mission rendue jouable.",
     "statusDefinitions": {
       "Conçu": "Spécifié dans la bible, sans revendication d’implémentation complète.",
       "Prototype": "Livrable partiel disponible. L’onglet Prototype et les reçus de production précisent son intégration, sa portée et les critères encore ouverts.",
@@ -17,7 +17,7 @@
     "balanceDisclaimer": "Dimensions, charges et valeurs de gameplay décrites ici sont des hypothèses à calibrer.",
     "qualityDisclaimer": "AAA est une ambition de qualité, pas une description du niveau de finition du prototype.",
     "sheetCount": 20,
-    "recordCount": 1177,
+    "recordCount": 1180,
     "release": {
       "playableCampaignMissions": [
         "MI01",
@@ -33,7 +33,8 @@
         "MI11",
         "MI12",
         "MI13",
-        "MI14"
+        "MI14",
+        "MI15"
       ],
       "standaloneOperations": [
         "OP01",
@@ -41,8 +42,8 @@
         "OP03"
       ],
       "campaignMissionDesigns": 32,
-      "remainingCampaignMissionDesigns": 18,
-      "saveFormatVersion": 14,
+      "remainingCampaignMissionDesigns": 17,
+      "saveFormatVersion": 15,
       "playableWalkerIds": [
         "WK01",
         "WK02",
@@ -3181,10 +3182,10 @@
           "planet": "PL04",
           "title": "Sous le même numéro",
           "order": "Saisir l’ingénieure Aline Serrat pour interrogatoire.",
-          "play": "Descendre un laboratoire que la sécurité privée purge étage par étage. Les salles de calibration retiennent des charges C utilisées pour mesurer la tolérance thermique des châssis ; chaque porte ouverte coûte du temps et de la place. Extraire Aline, ses schémas et, si la coque le permet, les personnes encore vivantes.",
+          "play": "Fermer trois arrivées de gaz, ouvrir trois salles et un poste de calcul, puis partager un nombre fini de places : quatre, six ou huit selon le châssis. Une civière en prend deux. Les valides peuvent longer le mur jusqu’à une trappe. Répondre enfin à la délégation et agir à son poste.",
           "truth": "L’instruction 27 porte la signature d’Aline : les essais ont été autorisés, pas seulement subis. Les ordres d’arrêt viennent d’une délégation de la Continuité. Aline reconnaît sa part et refuse de la réduire à une erreur de laboratoire.",
-          "consequence": "TE02 vivant, PT04 copié, et des corps que l’équipage doit décider d’embarquer. La dissension avec Ilan devient ouverte : il a vu les salles et compte les places disponibles.",
-          "status": "Conçu"
+          "consequence": "TE02 et PT04 n’existent que si le témoignage et la copie sont achevés. Les personnes à bord, sorties, mortes ou laissées vivantes sont inscrites une par une. Ilan compte les places et ceux qui restent.",
+          "status": "Prototype"
         },
         {
           "id": "MI16",
@@ -9953,6 +9954,14 @@
           "expected": "Le briefing refuse avec hold-insufficient et nomme le prérequis ou le manque de places ; aucune preuve requise n’est ignorée ni jetée en silence ; une preuve left ou damaged reste lisible sans être restaurée.",
           "priority": "P1",
           "status": "À produire"
+        },
+        {
+          "id": "QA278",
+          "area": "Essai humain MI15",
+          "scenario": "Faire parcourir MI15 à une personne avec un châssis à deux appuis puis un à six appuis.",
+          "expected": "La minuterie, le nombre de places et le sort de chacun sont compris sans aide pendant la sortie.",
+          "priority": "P1",
+          "status": "À produire"
         }
       ]
     },
@@ -11162,6 +11171,24 @@
           "implemented": "Huit atlas PNG transparents, 54 cellules : 24 de personnes, 30 de machines et accessoires. Découpe au rendu, ancres documentées et repli vectoriel. Images sources conservées sans retouche. 0.15.10 ajoute le lot partagé de Kharon : deux atlas/dix cellules de sols et petits décors sur terrain et emplacements existants. Surfaces physiques, refroidissement et températures restent simulés; FL10 et FL11 sont décoratives.",
           "limits": "Production graphique au stade Prototype. Deux poses agenouillées restent des références. Réception du rendu, navigateur et essai humain sont distincts ; les animations finales restent ouvertes.",
           "path": "assets/painted/mi14 ; src/painted-sprites.mjs ; src/painted-sprite-layout.mjs ; src/painted-kharon-scenery.mjs ; assets/painted/kharon-scenery/manifest.json",
+          "status": "Prototype"
+        },
+        {
+          "id": "PX122",
+          "link": "MI15 ; PT04 ; TE02",
+          "name": "MI15 — Sous le même numéro",
+          "implemented": "Quinzième mission : trois niveaux sous minuterie de gaz, sept personnes numérotées, places de coque, instruction 27, cassette PT04, témoignage TE02, remise d’Aline ou cellule inscrite vide, compte des places par Ilan. Sept châssis la terminent par commandes publiques.",
+          "limits": "Voix, animations finales et réception humaine restent ouvertes. Aline n’est pas encore un membre d’équipage du dossier : son sort est celui du rapport.",
+          "path": "src/sorties/mi15.mjs ; src/sortie-renderer.mjs",
+          "status": "Prototype"
+        },
+        {
+          "id": "PX123",
+          "link": "MI15 ; SY135",
+          "name": "Moteur de sorties et dossier v15",
+          "implemented": "Un moteur commun lit une déclaration par mission : pièces, personnes, travaux, alertes, minuteries, places. Un seul validateur recalcule les faits d’un point de reprise ou d’un rapport. Le dossier v15 ajoute la cale, cinq membres d’équipage, l’état des dépôts et le dernier échec, sans réécrire un rapport.",
+          "limits": "La cale, les dépôts et le journal sont vides jusqu’aux missions qui les utilisent.",
+          "path": "src/sorties/engine.mjs ; src/sorties/validation.mjs ; src/campaign.mjs",
           "status": "Prototype"
         }
       ]
