@@ -3,7 +3,7 @@
     "title": "ORDRE DE CENDRE",
     "tagline": "Chaque pas laisse une trace.",
     "codename": "ImperiumMarch",
-    "version": "0.29.0",
+    "version": "0.30.0",
     "date": "2026-12-22",
     "language": "fr-FR",
     "owner": "Darknigthmare",
@@ -654,7 +654,7 @@
           "counterplay": "Contourner une batterie exige un terrain praticable au châssis choisi.",
           "acceptance": "Chaque famille de véhicule impose une réponse de pilotage différente.",
           "priority": "P1",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "SY18",
@@ -843,7 +843,7 @@
           "counterplay": "Détruire la coque n’est pas un moyen universel de délivrer une cargaison ou de sauver ses passagers.",
           "acceptance": "Une fonction peut être neutralisée ou préservée indépendamment quand le niveau l’annonce.",
           "priority": "P1",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "SY39",
@@ -4225,7 +4225,7 @@
           "role": "Camion de filtres à six roues.",
           "encounter": "Suit les voies ouvertes; demande protection contre drones et obstacles.",
           "weakness": "Réservoir exposé derrière cabine; immobilisation réparable si protégée.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "VE02",
@@ -4243,7 +4243,7 @@
           "role": "Char chenillé à canon frontal.",
           "encounter": "Appuie les équipes antichars et cherche une ligne de tir dégagée.",
           "weakness": "Chenilles, dessous et angle arrière; tourner expose son flanc.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "VE04",
@@ -4252,7 +4252,7 @@
           "role": "Batterie à roues de missiles.",
           "encounter": "Tire après installation puis change de place derrière la ligne.",
           "weakness": "Stabilisateurs déployés et délai de repli.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "VE05",
@@ -4261,7 +4261,7 @@
           "role": "Blindé transportant une escouade.",
           "encounter": "Débarque en couvert et retire les blessés quand la voie est libre.",
           "weakness": "Rampe ouverte et moteur; immobilisation peut permettre capture.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "VE06",
@@ -4270,7 +4270,7 @@
           "role": "Aéronef d’appui à rotors carénés.",
           "encounter": "Passages obliques avec zone d’attaque annoncée; doit revenir par un couloir.",
           "weakness": "Optique de guidage et temps de virage hors champ.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "VE07",
@@ -4279,7 +4279,7 @@
           "role": "Véhicule de raid à coussin d’air.",
           "encounter": "Traverse eau ou sable, harponne puis se retire derrière obstacles.",
           "weakness": "Grande jupe fragile et inertie de virage.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "VE08",
@@ -4288,7 +4288,7 @@
           "role": "Navire de harponnage lourd.",
           "encounter": "Tire la machine vers l’eau avec deux câbles; utilise les marées.",
           "weakness": "Treuils et attaches; moteur limité hors chenal.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "VE09",
@@ -4297,7 +4297,7 @@
           "role": "Éclaireur rapide à roues larges.",
           "encounter": "Tourne autour des pieds et désigne une cible aux mortiers.",
           "weakness": "Peu protégée; trajectoire contrainte par les rochers.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "VE10",
@@ -4306,7 +4306,7 @@
           "role": "Fourgon autonome de maintenance.",
           "encounter": "Produit des drones à partir d’un stock fini; répare les unités rentrées.",
           "weakness": "Trappe de lancement, générateur et alimentation des berceaux.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "VE11",
@@ -4315,7 +4315,7 @@
           "role": "Engin minier blindé et téléopéré.",
           "encounter": "Fait effondrer une voie ou cherche à passer sous les appuis.",
           "weakness": "Chaleur de la tête et câble d’énergie externe.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "VE12",
@@ -4333,7 +4333,7 @@
           "role": "Moissonneuse renforcée et réversible.",
           "encounter": "Sert de barricade; préserver sa transmission permet la remise en culture.",
           "weakness": "Cabine et pompe de coupe; ne pas confondre avec un engin civil désarmé.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "VE14",
@@ -4342,7 +4342,7 @@
           "role": "Glisseur sur pistes résonantes.",
           "encounter": "Transporte supports d’archives sous escorte; peut devenir objectif de secours.",
           "weakness": "Dépend des pistes et ne flotte pas librement partout.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "VE15",
@@ -4351,7 +4351,7 @@
           "role": "Plateforme basse sur pattes souples.",
           "encounter": "Déploie des écrans et protège les voies entre cités.",
           "weakness": "Oscillateurs et appuis en phase; grande fragilité après rupture du motif.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "VE16",
@@ -4360,7 +4360,7 @@
           "role": "Hexapode lourd de commandement.",
           "encounter": "Rencontre de boss en phases : canons, appuis, relais de commandement et sortie possible de l’équipage.",
           "weakness": "Chaque phase expose une pièce; aucune barre de vie purement prolongée.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "VE17",
@@ -4378,7 +4378,7 @@
           "role": "Navette de secours à décollage court.",
           "encounter": "Charge seulement dans une fenêtre dégagée; revient selon carburant disponible.",
           "weakness": "Souffle et zone de rotor imposent une distance de sécurité.",
-          "status": "Conçu"
+          "status": "Prototype"
         }
       ]
     },
@@ -10197,6 +10197,22 @@
           "expected": "La différence se voit aux armes, sans lire le texte ; personne ne pense avoir été piégé.",
           "priority": "P1",
           "status": "À produire"
+        },
+        {
+          "id": "QA291",
+          "area": "Lecture des pièces",
+          "scenario": "Faire jouer la reconstitution 09 à cinq personnes sans la fiche.",
+          "expected": "Chacune nomme au moins deux pièces utiles après une seule tentative.",
+          "priority": "P1",
+          "status": "À produire"
+        },
+        {
+          "id": "QA292",
+          "area": "Fin du Décret",
+          "scenario": "Observer dix joueurs quand l’équipage sort du croiseur.",
+          "expected": "Personne ne tire par erreur faute d’avoir compris que le combat est fini.",
+          "priority": "P1",
+          "status": "À produire"
         }
       ]
     },
@@ -11712,6 +11728,33 @@
           "implemented": "Un terrain par doctrine, trois minutes, hors du dossier. La fiche de chaque terrain donne le signe et la réponse ; le bilan dit ce que chacun est devenu.",
           "limits": "Aucun lien avec les conséquences de campagne.",
           "path": "src/exercises.mjs ; src/exercise-ui.mjs ; src/engagement-renderer.mjs",
+          "status": "Prototype"
+        },
+        {
+          "id": "PX156",
+          "link": "VE03–VE16 ; SY17",
+          "name": "Onze véhicules adverses",
+          "implemented": "Une coque et des pièces qui cassent séparément : chenilles, vérins, moteur, optique, jupe, treuils, trappe, générateur, tête, cabine, pompe, transmission. Chaque pièce retire une capacité précise.",
+          "limits": "Présents dans les reconstitutions 09 à 14, pas encore dans les missions.",
+          "path": "src/vehicles.mjs ; src/vehicle-simulation.mjs",
+          "status": "Prototype"
+        },
+        {
+          "id": "PX157",
+          "link": "VE01 ; VE14 ; VE15 ; VE18 ; SY38",
+          "name": "Quatre véhicules à protéger",
+          "implemented": "Coque, chargement et équipage sont trois faits distincts. Le fourgon perdu laisse sortir ses deux occupants ; le skiff arrêté envoie ses supports à pied.",
+          "limits": "L’équipage n’a pas de nom. Rien ne passe au dossier de campagne.",
+          "path": "src/vehicle-simulation.mjs ; src/engagement-renderer.mjs",
+          "status": "Prototype"
+        },
+        {
+          "id": "PX158",
+          "link": "VE16",
+          "name": "Croiseur Décret",
+          "implemented": "Trois phases sans barre de vie : canons, appuis, relais. La coque ne compte pas. À la fin, huit personnes sortent et le bilan les compte.",
+          "limits": "Durée et difficulté non réglées par une personne.",
+          "path": "src/vehicle-simulation.mjs",
           "status": "Prototype"
         }
       ]

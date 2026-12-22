@@ -4,7 +4,9 @@ import { cerbereWeaponPose } from './cerbere-weapon-pose.mjs';
 import { readKit, kitIsEmpty, fitWalker, newLoadout } from './equipment.mjs';
 import { sightFactor, smoked, unitHeld, platesOf, hitPlate, addCloud, hookEnemy, overheat, absorbHeat, throughTiles, updateArms, heardUnits } from './arms-simulation.mjs';
 import { ADVERSARIES } from './adversaries.mjs';
-import { createEngagement, dressUnit, unitPresent, sightBlocked, engagementPeople, hitSite, hitDevice, shotNoise, struckUnit, unitDown, outOfFire, shieldsOf, solidSites, strideFactor, gunLocked, aimSpread, enemyShotLanded, engagementFootfall, updateAdversary, updateEngagement, engagementInteraction, interactEngagement, engagementObjectives, engagementOutcome } from './engagement-simulation.mjs';
+import { VEHICLES } from './vehicles.mjs';
+import { partOnLine } from './vehicle-simulation.mjs';
+import { createEngagement, dressUnit, unitPresent, sightBlocked, engagementPeople, hitSite, hitDevice, shotNoise, struckUnit, unitDown, outOfFire, shieldsOf, solidSites, strideFactor, gunLocked, aimSpread, enemyShotLanded, engagementFootfall, updateAdversary, updateEngagement, engagementInteraction, interactEngagement, engagementObjectives, engagementOutcome, hitRig, breakPart, targetRigs, screensOf } from './engagement-simulation.mjs';
 import { createChemicalMission, chemicalSurface, chemicalSolids, refreshChemicalFacts, chemicalInteraction,
   interactChemicalMission, chooseChemicalMission, chemicalFootfall, hitChemicalPart, updateChemicalMission,
   chemicalObjectives } from './chemical-simulation.mjs';
@@ -87,7 +89,7 @@ function particles(s, x, y, type = 'spark', count = 10) {
 }
 
 function enemy(s, type, x, index) {
-  const def = ENEMY_TYPES[type] || ADVERSARIES[type];
+  const def = ENEMY_TYPES[type] || ADVERSARIES[type] || VEHICLES[type];
   const maxHp = Math.round(def.hp * s.difficulty.enemyHealth);
   return {
     ...def, type, id: `enemy-${index}`, x, spawnX: x,
@@ -1310,6 +1312,7 @@ function updateEnemies(s, dt) {
     if (e.type === 'boss' && !s.sortie && s.decision.choice === 'obey') { e.active = false; e.phase = 'standdown'; e.telegraph = 0; continue; }
     e.facing = e.x > p.x ? -1 : 1;
     let target = p;
+    if (s.engagement) for (const rig of targetRigs(s)) if (Math.abs(e.x - rig.x) < Math.abs(e.x - target.x)) target = rig;
     if (s.convoy && Math.abs(e.x - s.convoy.x) < delta && e.kind !== 'air') target = s.convoy;
     if (s.channel?.boat && s.campaign.channelOpen && !s.channel.boat.arrived && !s.channel.boat.destroyed && Math.abs(e.x - s.channel.boat.x) < delta && e.kind !== 'air') target = s.channel.boat;
     if (s.dike) {
@@ -1488,10 +1491,10 @@ function explosion(s, shot, direct = null) {
       shot.damage * (shot.team === 'enemy' ? s.difficulty.damage : 1) * .55 * Math.max(.25, 1 - d / (radius + part.w / 2)));
   }
   if (s.engagement) {
-    for (const part of [...solidSites(s), ...engagementPeople(s), ...s.engagement.devices]) {
+    for (const part of [...solidSites(s), ...engagementPeople(s), ...s.engagement.devices, ...targetRigs(s)]) {
       const d = dist(shot.x, shot.y, part.x, part.y), damage = shot.damage * .5 * Math.max(.25, 1 - d / (radius + part.w / 2));
       if (part === direct || d >= radius + part.w / 2) continue;
-      if (part.alive !== undefined) hitCivilian(s, part, damage); else if (part.kind && part.r) hitDevice(s, part, damage, engagementRuntime); else hitSite(s, part, damage, engagementRuntime);
+      if (part.friend) hitRig(s, part, damage, engagementRuntime, shot.team === 'player'); else if (part.alive !== undefined) hitCivilian(s, part, damage); else if (part.kind && part.r) hitDevice(s, part, damage, engagementRuntime); else hitSite(s, part, damage, engagementRuntime);
     }
   }
   if (shot.team === 'player') {
@@ -1528,6 +1531,7 @@ function updateProjectiles(s, dt) {
         for (const c of engagementPeople(s)) test(c, 'civilian');
         for (const item of s.engagement.devices) test(item, 'device');
         for (const plate of shieldsOf(s)) if (!shot.gravity) test(plate, 'shield');
+        for (const rig of targetRigs(s)) test(rig, 'rig');
       }
     } else {
       const p = s.player;
@@ -1572,7 +1576,8 @@ function updateProjectiles(s, dt) {
     if (s.channel) for (const part of [...s.channel.winches.filter(w => !w.released), ...s.channel.barges, s.channel.boat, s.channel.fuel]) {
       if (!part.destroyed && !part.arrived && !part.collected) test(part, 'channel');
     }
-    if (s.engagement) for (const site of solidSites(s)) if (site.kind === 'wall' || shot.team === 'player') test(site, 'site');
+    if (s.engagement) for (const site of solidSites(s)) if (['wall', 'rock'].includes(site.kind) || shot.team === 'player') test(site, 'site');
+    if (s.engagement && shot.team === 'enemy') { for (const rig of targetRigs(s)) test(rig, 'rig'); for (const screen of screensOf(s)) if (!shot.gravity) test(screen, 'shield'); }
     for (const plate of platesOf(s)) test(plate, 'plate');
     candidates.sort((a, b) => a.t - b.t);
     // A piercing round goes through the units on its line and stops on the first thing that is not one.
@@ -1584,7 +1589,9 @@ function updateProjectiles(s, dt) {
     if (hit) {
       shot.x = lerp(shot.prevX, shot.x, hit.t); shot.y = lerp(shot.prevY, shot.y, hit.t);
       shot.life = 0;
-      if (hit.kind === 'enemy') { hitEnemy(s, hit.entity, shot.damage * (hit.entity.kind === 'air' && shot.air || 1), shot.type === 'rocket'); s.stats.hits++; }
+      const part = hit.kind === 'enemy' && hit.entity.parts && partOnLine(hit.entity, shot, segmentBox);
+      if (part) { hit.entity.flash = .06; particles(s, shot.x, shot.y, 'spark', 5); breakPart(s, hit.entity, part, shot.damage, engagementRuntime); s.stats.hits++; }
+      else if (hit.kind === 'enemy') { hitEnemy(s, hit.entity, shot.damage * (hit.entity.kind === 'air' && shot.air || 1), shot.type === 'rocket'); s.stats.hits++; }
       if (hit.kind === 'enemy' && shot.kind === 'harpoon') hookEnemy(s, hit.entity, armsRuntime);
       if (hit.kind === 'plate') hitPlate(s, shot.damage, armsRuntime);
       if (shot.kind === 'smoke') addCloud(s, shot.x, shot.y, armsRuntime);
@@ -1592,6 +1599,7 @@ function updateProjectiles(s, dt) {
       if (hit.kind === 'civilian') hitCivilian(s, hit.entity, shot.damage);
       if (hit.kind === 'device') hitDevice(s, hit.entity, shot.damage, engagementRuntime);
       if (hit.kind === 'site') hitSite(s, hit.entity, shot.damage, engagementRuntime);
+      if (hit.kind === 'rig') hitRig(s, hit.entity, shot.damage, engagementRuntime, shot.team === 'player');
       if (hit.kind === 'shield') particles(s, shot.x, shot.y, 'spark', 5);
       if (hit.kind === 'player') damagePlayer(s, shot.damage, shot.x, shot.y);
       if (s.engagement && shot.team === 'enemy' && shot.kind) enemyShotLanded(s, shot, ['player', 'radiator'].includes(hit.kind), engagementRuntime);

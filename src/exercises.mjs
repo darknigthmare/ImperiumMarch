@@ -68,5 +68,50 @@ export const EXERCISES = Object.freeze([
     sites: [{ id: 'archives', kind: 'archive', x: 1150, w: 90, h: 76, hp: 240, docs: 6, label: 'DOSSIERS' }, { id: 'aiguillage', kind: 'lever', x: 3480, w: 34, h: 50, hp: 70, work: 2.5, prompt: 'Bloquer l’aiguillage', label: 'AIGUILLAGE' }],
     people: [{ x: 3560, n: 6, role: 'sort', gap: -22 }],
     goals: [{ id: 'papers', units: ['EN31'], site: 'archives', label: 'Arrêter la destruction des dossiers' }, { id: 'sorter', units: ['EN40'], label: 'Arrêter le tri de la file' }] }),
+  ground('09', 'La rocade', 'PL08', 'Orthe', 'ROCADE DES CASERNES', 'Colonne d’Orthe', '#c9b59a', ['#2d2f38', '#6c6470', '#b7a794'], {
+    difficulty: 'DÉMONTER UNE COLONNE', description: 'Un transport, un char, un lanceur, un aéronef. Aucun ne se bat comme les autres, et chacun a une pièce qui suffit.',
+    briefing: '« Un blindage, c’est ce qu’ils veulent que tu regardes. » — Tess Ardan',
+    hint: 'Visez la pièce encadrée. Moteur du transport avant la rampe, chenilles du char, vérins du lanceur quand ils sont posés, optique de l’aéronef.' }, {
+    units: [{ type: 'VE05', x: 1720, squad: 'h', when: 420 }, { type: 'rifle', x: 1720, squad: 'h', after: 'ramp' }, { type: 'rifle', x: 1760, squad: 'h', after: 'ramp' }, { type: 'rocket', x: 1800, squad: 'h', after: 'ramp' }, { type: 'VE03', x: 2480 }, { type: 'VE04', x: 3300 }, { type: 'VE06', x: 3900, when: 2750 }],
+    sites: [{ id: 'muret', kind: 'wall', x: 1960, w: 80, h: 70, hp: 260 }],
+    goals: [{ id: 'tank', units: ['VE03'], label: 'Mettre le char hors d’état' }, { id: 'launcher', units: ['VE04'], label: 'Coucher le lanceur' }] }),
+  ground('10', 'Le banc aux rochers', 'PL02', 'Nacre', 'BANC DE BASSE-MER', 'Flotte des Brisants', '#82c9c8', ['#132b38', '#406a72', '#b2c5b9'], {
+    difficulty: 'TENIR DEBOUT', description: 'Une moto qui tourne, un patin qui harponne, une barge qui tire. Tout, ici, veut coucher la machine.',
+    briefing: '« Sur l’eau, on ne tue pas un marcheur. On le fait tomber. » — Vann Ostre, par radio',
+    hint: 'Contre un rocher, la moto ne peut plus tourner. Ancrez-vous quand un câble se tend. Cassez les treuils un par un.' }, {
+    units: [{ type: 'VE09', x: 1500 }, { type: 'VE07', x: 2560, when: 1500 }, { type: 'VE09', x: 2900, when: 2350 }, { type: 'VE08', x: 3620, zone: [3420, 4020] }],
+    sites: [{ id: 'rocher-1', kind: 'rock', x: 1180, w: 90, h: 74, hp: 900 }, { id: 'rocher-2', kind: 'rock', x: 2440, w: 110, h: 60, hp: 900 }, { id: 'rocher-3', kind: 'rock', x: 2720, w: 80, h: 70, hp: 900 }],
+    goals: [{ id: 'skimmer', units: ['VE07'], label: 'Arrêter le patin' }, { id: 'winches', units: ['VE08'], label: 'Casser les deux treuils de la barge' }] }),
+  ground('11', 'Le chantier sans ouvriers', 'PL04', 'Kharon', 'FOSSE D’ESSAI ORISON', 'Consortium Orison', '#d08a5c', ['#2a2227', '#6d4238', '#c07a4d'], {
+    difficulty: 'ÉCOUTER LE SOL', description: 'Un fourgon qui fabrique ses gardes, une foreuse qui vient par-dessous. Personne à bord, ni de l’un ni de l’autre.',
+    briefing: '« Ils ont retiré les gens. Ils ont gardé les cadences. » — Aline Serrat',
+    hint: 'La trappe n’est à portée que lorsqu’elle s’ouvre. Quittez le cercle qui tremble. Le bloc électrique arrête la foreuse.' }, {
+    units: [{ type: 'VE10', x: 1650, squad: 'm' }, { type: 'drone', x: 1650, squad: 'm', after: 'berceau-1' }, { type: 'drone', x: 1650, squad: 'm', after: 'berceau-2' }, { type: 'drone', x: 1650, squad: 'm', after: 'berceau-3' }, { type: 'VE11', x: 3000, when: 2250, site: 'courant' }, { type: 'turret', x: 3820 }],
+    sites: [{ id: 'courant', kind: 'feed', x: 3380, w: 44, h: 54, hp: 160, label: 'COURANT' }],
+    goals: [{ id: 'carrier', units: ['VE10'], label: 'Arrêter le porte-drones' }, { id: 'drill', units: ['VE11'], label: 'Arrêter la foreuse' }] }),
+  ground('12', 'Douze filtres', 'PL07', 'Méridien', 'CHEMIN DU SILLON', 'Équipes de secours', '#d9b86a', ['#3b3a35', '#8a7c5c', '#d5bd84'], {
+    difficulty: 'OUVRIR LA VOIE', description: 'Un fourgon de filtres vous suit. Devant, des gravats, des drones, et des paysans qui ont armé leur moissonneuse.',
+    briefing: '« Casse la pompe si tu dois. Pas la transmission. On sème dans vingt jours. » — Ilan',
+    hint: 'Le fourgon s’arrête devant chaque obstacle. Tirez les gravats, éloignez les drones. Sur le Sillon, la cabine suffit.' }, {
+    units: [{ type: 'drone', x: 1450 }, { type: 'VE13', x: 2560 }, { type: 'drone', x: 3250 }, { type: 'rocket', x: 3420 }],
+    sites: [{ id: 'gravats-1', kind: 'debris', x: 1180, w: 100, h: 46, hp: 150, label: 'GRAVATS' }, { id: 'gravats-2', kind: 'debris', x: 3060, w: 110, h: 50, hp: 170, label: 'GRAVATS' }],
+    rigs: [{ type: 'VE01', x: 20, to: 3960, when: 520 }],
+    goals: [{ id: 'filters', units: [], rig: 'VE01', label: 'Faire passer le fourgon de filtres' }, { id: 'reaper', units: ['VE13'], label: 'Faire ouvrir le chemin au Sillon' }] }),
+  ground('13', 'Ce qui chante', 'PL06', 'Ilex', 'PISTES RÉSONANTES', 'Khelt et Rives', '#a9c7c9', ['#1d2a38', '#4f6f7c', '#b3c9c4'], {
+    difficulty: 'MARCHER AUTREMENT', description: 'Un skiff porte six supports d’archives, un porte-arche le couvre. Au bout, une nacelle attend une aire libre pour six personnes.',
+    briefing: '« Leurs pistes ne supportent pas notre pas. Alors enjambe, et ne les suis pas de près. » — Leth, par radio',
+    hint: 'Restez devant, loin du porte-arche. Enjambez les pistes. Près de l’aire, chassez les tireurs puis reculez.' }, {
+    units: [{ type: 'rifle', x: 1560 }, { type: 'rocket', x: 1660 }, { type: 'rifle', x: 2320 }, { type: 'drone', x: 2420 }, { type: 'rifle', x: 3560 }, { type: 'rocket', x: 3660 }],
+    sites: [{ id: 'piste-1', kind: 'track', x: 1150, w: 40, h: 16, hp: 100, label: 'PISTE' }, { id: 'piste-2', kind: 'track', x: 1960, w: 40, h: 16, hp: 100, label: 'PISTE' }, { id: 'piste-3', kind: 'track', x: 2700, w: 40, h: 16, hp: 100, label: 'PISTE' }, { id: 'aire', kind: 'pad', x: 3560, w: 200, h: 8, hp: 0, label: 'AIRE' }],
+    rigs: [{ type: 'VE14', x: -190, to: 3000, when: 640 }, { type: 'VE15', x: 10, to: 3000, when: 640 }, { type: 'VE18', x: 3560, to: 3560, when: 3000 }],
+    people: [{ x: 3700, n: 6, role: 'lift', gap: 22 }],
+    goals: [{ id: 'archives', units: [], rig: 'VE14', label: 'Couvrir le skiff jusqu’à l’abri' }, { id: 'lift', units: [], rig: 'VE18', label: 'Dégager l’aire pour la nacelle' }] }),
+  ground('14', 'Le Décret', 'PL08', 'Orthe', 'GRANDE CHAUSSÉE', 'Force de siège', '#c9b59a', ['#24262e', '#5d5664', '#a99a8a'], {
+    difficulty: 'UNE CHOSE À LA FOIS', description: 'Un croiseur sur six jambes. Il perd ses canons, puis son pas, puis sa voix. Ensuite il reste huit personnes.',
+    briefing: '« Il y a quelqu’un derrière chaque hublot. Garde ça pour la fin. » — Sera Vey, journal de bord',
+    hint: 'Les pièces encadrées sont les seules qui cèdent. Ancrez-vous quand la jambe se lève. Sortez des cercles du relais.' }, {
+    units: [{ type: 'rifle', x: 1420 }, { type: 'rifle', x: 1520 }, { type: 'VE16', x: 2900 }],
+    sites: [{ id: 'muret', kind: 'wall', x: 1900, w: 90, h: 70, hp: 320 }],
+    goals: [{ id: 'cruiser', units: ['VE16'], label: 'Faire taire le croiseur' }, { id: 'crew', units: [], role: 'crew', label: 'Laisser sortir l’équipage' }] }, { supplyPositions: [1300, 2250], difficulty: 'UNE CHOSE À LA FOIS' }),
 ]);
 export const EXERCISE_IDS = EXERCISES.map(item => item.id);

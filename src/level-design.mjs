@@ -179,6 +179,18 @@ export const LEVEL_PLANS = Object.freeze({
     far: [['barn', 460], ['levee', 1140], ['silo', 1840], ['orchard', 2560], ['barn', 3240], ['levee', 3960]], set: [] },
   EX08: { beats: [[0, 'approach'], [900, 'reveal'], [2000, 'arena'], [2800, 'arena'], [3350, 'reveal'], [4000, 'exit']],
     far: [['vault', 460], ['arch', 1140], ['ministry', 1840], ['conduit', 2560], ['vault', 3240], ['arch', 3960]], set: [] },
+  EX09: { beats: [[0, 'approach'], [1000, 'arena'], [2050, 'arena'], [2850, 'arena'], [4020, 'exit']],
+    far: [['arch', 460], ['ministry', 1140], ['conduit', 1840], ['vault', 2560], ['ministry', 3240], ['arch', 3960]], set: [] },
+  EX10: { beats: [[0, 'approach'], [1100, 'arena'], [1900, 'reveal'], [2350, 'arena'], [3200, 'arena'], [4040, 'exit']],
+    far: [['nettower', 460], ['seawall', 1140], ['lighthouse', 1840], ['hull', 2560], ['seawall', 3240], ['lighthouse', 3960]], set: [] },
+  EX11: { beats: [[0, 'approach'], [1050, 'arena'], [2250, 'reveal'], [2700, 'arena'], [4000, 'exit']],
+    far: [['columns', 460], ['furnace', 1140], ['columns', 1840], ['furnace', 2560], ['columns', 3240], ['furnace', 3960]], set: [] },
+  EX12: { beats: [[0, 'approach'], [900, 'reveal'], [1400, 'arena'], [2150, 'arena'], [2950, 'arena'], [4000, 'exit']],
+    far: [['barn', 460], ['levee', 1140], ['silo', 1840], ['orchard', 2560], ['barn', 3240], ['levee', 3960]], set: [] },
+  EX13: { beats: [[0, 'approach'], [1000, 'reveal'], [1450, 'arena'], [2250, 'arena'], [3050, 'arena'], [4000, 'exit']],
+    far: [['terraces', 460], ['greenhouse', 1140], ['lattice', 1840], ['bridge', 2560], ['resonator', 3240], ['terraces', 3960]], set: [] },
+  EX14: { beats: [[0, 'approach'], [1300, 'arena'], [1950, 'reveal'], [2500, 'arena'], [3950, 'exit']],
+    far: [['vault', 460], ['arch', 1140], ['ministry', 1840], ['conduit', 2560], ['vault', 3240], ['arch', 3960]], set: [] },
 });
 
 const IGNORED = new Set(['player', 'walker', 'mission', 'enemies', 'convoy', 'decision', 'events', 'projectiles', 'particles', 'objectives']);

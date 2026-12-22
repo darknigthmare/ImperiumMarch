@@ -1,4 +1,4 @@
-import { drawEngagementSites, drawEngagementPeople, drawAdversary, drawAdversaryTell, drawEngagementFront, drawEngagementLabels, drawEngagementHud } from './engagement-renderer.mjs';
+import { drawEngagementRigs, drawVehicleGround, drawEngagementSites, drawEngagementPeople, drawAdversary, drawAdversaryTell, drawEngagementFront, drawEngagementLabels, drawEngagementHud } from './engagement-renderer.mjs';
 import { unitPresent } from './engagement-simulation.mjs';
 import { drawMountedArm, drawArmsWorld, drawArmsSmoke, drawArmShot, drawArmsHud } from './arms-renderer.mjs';
 import { sortieForcePresent } from './sorties/engine.mjs';
@@ -243,7 +243,7 @@ export class Renderer {
     if (s.foundry) drawFoundrySite(this, s, t);
     if (s.workshop) drawWorkshopSite(this, s, t);
     if (s.sortie) drawSortieSite(this, s, t);
-    if (s.engagement) { drawEngagementSites(this, s, t); drawEngagementPeople(this, s, t); }
+    if (s.engagement) { drawVehicleGround(this, s); drawEngagementSites(this, s, t); drawEngagementRigs(this, s, t); drawEngagementPeople(this, s, t); }
     for (const r of s.relays) if (this.visible(r.x, 150)) this.drawRelay(r, s);
     if (!s.train && !s.industrial && !s.dike && !s.ambulance && !s.departure && !s.livingRoute && !s.chemical && !s.voice && !s.relay && !s.foundry && !s.workshop && !s.sortie && !s.engagement) this.drawEvidence(s, t);
     this.drawExtraction(s, t);

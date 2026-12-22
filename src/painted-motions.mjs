@@ -48,7 +48,22 @@ const SHEETS = Object.freeze({
   fu21: { atlas: singlePaintedAtlas('motion:fu21', new URL('../assets/production/mouvements-catalogue/biotope/fu21.webp', import.meta.url).href, 1200, 540), cell: [300, 180], columns: 4, frames: 12, fps: 15, anchor: [150, 158] },
   fu22: { atlas: singlePaintedAtlas('motion:fu22', new URL('../assets/production/mouvements-catalogue/biotope/fu22.webp', import.meta.url).href, 1200, 741), cell: [300, 247], columns: 4, frames: 12, fps: 11, anchor: [150, 225] },
   fu23: { atlas: singlePaintedAtlas('motion:fu23', new URL('../assets/production/mouvements-catalogue/biotope/fu23.webp', import.meta.url).href, 1200, 519), cell: [300, 173], columns: 4, frames: 12, fps: 17, anchor: [150, 151] },
+  ve03: { atlas: singlePaintedAtlas('motion:ve03', new URL('../assets/production/mouvements-catalogue/vehicules/ve03.webp', import.meta.url).href, 1200, 597), cell: [300, 199], columns: 4, frames: 12, fps: 13, anchor: [150, 177] },
+  ve04: { atlas: singlePaintedAtlas('motion:ve04', new URL('../assets/production/mouvements-catalogue/vehicules/ve04.webp', import.meta.url).href, 1200, 591), cell: [300, 197], columns: 4, frames: 12, fps: 12, anchor: [150, 175] },
+  ve05: { atlas: singlePaintedAtlas('motion:ve05', new URL('../assets/production/mouvements-catalogue/vehicules/ve05.webp', import.meta.url).href, 1200, 561), cell: [300, 187], columns: 4, frames: 12, fps: 16, anchor: [150, 165] },
+  ve06: { atlas: singlePaintedAtlas('motion:ve06', new URL('../assets/production/mouvements-catalogue/vehicules/ve06.webp', import.meta.url).href, 1200, 516), cell: [300, 172], columns: 4, frames: 12, fps: 16, anchor: [150, 150] },
+  ve08: { atlas: singlePaintedAtlas('motion:ve08', new URL('../assets/production/mouvements-catalogue/vehicules/ve08.webp', import.meta.url).href, 1200, 510), cell: [300, 170], columns: 4, frames: 12, fps: 12, anchor: [150, 148] },
+  ve09: { atlas: singlePaintedAtlas('motion:ve09', new URL('../assets/production/mouvements-catalogue/vehicules/ve09.webp', import.meta.url).href, 1200, 585), cell: [300, 195], columns: 4, frames: 12, fps: 18, anchor: [150, 173] },
+  ve10: { atlas: singlePaintedAtlas('motion:ve10', new URL('../assets/production/mouvements-catalogue/vehicules/ve10.webp', import.meta.url).href, 1200, 600), cell: [300, 200], columns: 4, frames: 12, fps: 14, anchor: [150, 178] },
+  ve11: { atlas: singlePaintedAtlas('motion:ve11', new URL('../assets/production/mouvements-catalogue/vehicules/ve11.webp', import.meta.url).href, 1200, 573), cell: [300, 191], columns: 4, frames: 12, fps: 17, anchor: [150, 169] },
+  ve13: { atlas: singlePaintedAtlas('motion:ve13', new URL('../assets/production/mouvements-catalogue/vehicules/ve13.webp', import.meta.url).href, 1200, 519), cell: [300, 173], columns: 4, frames: 12, fps: 14, anchor: [150, 151] },
+  ve14: { atlas: singlePaintedAtlas('motion:ve14', new URL('../assets/production/mouvements-catalogue/vehicules/ve14.webp', import.meta.url).href, 1200, 531), cell: [300, 177], columns: 4, frames: 12, fps: 15, anchor: [150, 155] },
+  ve15: { atlas: singlePaintedAtlas('motion:ve15', new URL('../assets/production/mouvements-catalogue/vehicules/ve15.webp', import.meta.url).href, 1200, 468), cell: [300, 156], columns: 4, frames: 12, fps: 14, anchor: [150, 134] },
+  ve16: { atlas: singlePaintedAtlas('motion:ve16', new URL('../assets/production/mouvements-catalogue/vehicules/ve16.webp', import.meta.url).href, 1200, 582), cell: [300, 194], columns: 4, frames: 12, fps: 13, anchor: [150, 172] },
+  ve18: { atlas: singlePaintedAtlas('motion:ve18', new URL('../assets/production/mouvements-catalogue/vehicules/ve18.webp', import.meta.url).href, 1200, 522), cell: [300, 174], columns: 4, frames: 12, fps: 16, anchor: [150, 152] },
   wk12: { atlas: singlePaintedAtlas('motion:wk12', new URL('../assets/production/marches-catalogue/wk12.webp', import.meta.url).href, 2688, 1800), cell: [448, 360], columns: 6, frames: 12, fps: 9, anchor: [224, 334] },
+  ve01: { atlas: singlePaintedAtlas('motion:ve01', new URL('../assets/production/complements-vehicules/ve01-intact.webp', import.meta.url).href, 491, 258), cell: [491, 258], columns: 1, frames: 1, fps: 1, anchor: [245, 256] },
+  ve07: { atlas: singlePaintedAtlas('motion:ve07', new URL('../assets/production/complements-vehicules/ve07-intact.webp', import.meta.url).href, 486, 187), cell: [486, 187], columns: 1, frames: 1, fps: 1, anchor: [243, 185] },
 });
 const LOTS = Object.freeze({
   PL05: ['fu14', 'fu15', 'en31', 'en38', 'en39'],
@@ -66,6 +81,12 @@ const LOTS = Object.freeze({
   EX06: ['en25', 'en26', 'en27', 'en28'],
   EX07: ['en29', 'en30', 'en37', 'en38', 'en39'],
   EX08: ['en31', 'en32', 'en33', 'en40'],
+  EX09: ['ve03', 've04', 've05', 've06'],
+  EX10: ['ve07', 've08', 've09'],
+  EX11: ['ve10', 've11'],
+  EX12: ['ve01', 've13'],
+  EX13: ['ve14', 've15', 've18'],
+  EX14: ['ve16'],
 });
 
 export const MOTIONS = Object.freeze(Object.keys(SHEETS));

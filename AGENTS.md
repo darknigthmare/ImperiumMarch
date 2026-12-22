@@ -389,6 +389,13 @@ Le jeu s’appelle **ORDRE DE CENDRE**. Signature : **Chaque pas laisse une trac
 - Une unité rendue sort de la ligne de tir et ne redevient jamais hostile. EN32 n'est pas une exception : sa fausse reddition est un état distinct, armes à la bretelle.
 - Après un changement de `src/exercises.mjs`, relancer `python3 tools/index-motions.py` : il lit les unités de chaque terrain.
 
+## Véhicules — 0.30
+
+- `docs/VEHICULES_V030.md` décrit la tranche. `src/vehicles.mjs` est le catalogue (hostiles et amis), `src/vehicle-simulation.mjs` les règles ; `engagement-simulation.mjs` lui fournit les gestes communs.
+- Une pièce cassée retire une capacité nommée ; sinon elle n'a pas à exister. `mode` dit quand elle est à portée, `rear` d'où, `stage` à quelle phase. Aucune barre de vie prolongée pour VE16.
+- Un véhicule ami vit dans `s.engagement.rigs`. Sa coque, son chargement et son équipage restent trois faits : perdre l'une ne supprime pas les autres.
+- VE01 et VE07 n'ont pas de boucle peinte ; ils utilisent leur image fixe.
+
 ## Outils de développement IA
 
 Ce dépôt peut utiliser [Spec Kit](https://github.com/github/spec-kit),

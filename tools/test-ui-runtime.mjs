@@ -202,6 +202,12 @@ await check('a training ground opens from its card, ends in its own debrief and 
   assert.deepEqual(h.snapshot().campaign, before); await h.click('next-operation'); assert.equal(h.snapshot().settings.missionId, 'EX07');
 });
 
+await check('a vehicle ground lists what to protect and reports its load', async () => {
+  const h = harness(); await h.data('view', 'operations'); await h.data('mission', 'EX12'); assert.match(h.ids.get('exercise-sheet').innerHTML, /À PROTÉGER/); assert.match(h.ids.get('exercise-cards').innerHTML, /2 VÉHICULES/);
+  await h.click('deploy'); await h.click('launch'); assert.equal(h.snapshot().game.engagement.rigs.length, 1); h.frames(120); await h.click('pause-button'); await h.click('to-menu');
+  await h.data('view', 'operations'); await h.data('mission', 'EX14'); await h.click('deploy'); await h.click('launch'); h.frames(60); assert.equal(h.snapshot().game.enemies.at(-1).parts.length, 5);
+});
+
 await check('decision, debrief, pipe repair and replay leave one official dossier', async () => {
   const values = new Map([[CAMPAIGN_SAVE_KEY, serializeCampaign(nearDecisionDossier())]]), h = harness(values);
   await h.click('campaign-resume'); h.frames(2); assert.equal(h.ids.get('decision-dialog').open, true);

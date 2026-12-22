@@ -1,7 +1,10 @@
 /** Public-command pilot of the training grounds. Its notes stay beside the game, never in it. */
 import { updateGame, commandGame } from '../../src/simulation.mjs';
 import { unitPresent, unitOver } from '../../src/engagement-simulation.mjs';
+import { partOpen, partBox } from '../../src/vehicle-simulation.mjs';
 const notes = new WeakMap();
+/** The part worth shooting now, or nothing while none is within reach. */
+function aimPart(e, p) { const skip = e.type === 'VE13' ? ['transmission'] : []; return e.parts.filter(part => partOpen(e, part) && !skip.includes(part.id) && (!part.rear || (e.x - p.x) * e.facing > 0)).map(part => partBox(e, part))[0]; }
 const DEFAULTS = { talk: true, spare: ['EN06', 'EN25', 'EN26', 'EN27', 'EN28', 'EN29', 'EN37', 'EN38', 'EN39', 'EN40', 'EN31', 'EN20', 'EN12'] };
 export function pilotExercise(s, options = {}) {
   const o = { ...DEFAULTS, ...options }, dt = 1 / 60;
@@ -19,6 +22,16 @@ export function pilotExercise(s, options = {}) {
       || alive.filter(e => !o.spare.includes(e.type) && !['false', 'grip', 'climb', 'plant'].includes(e.mode) && Math.abs(e.x - p.x) < 720).sort((a, b) => Math.abs(a.x - p.x) - Math.abs(b.x - p.x))[0];
     if (target) { input.aimX = target.x; input.aimY = target.y; input.fire = !p.overheated && p.heat < 82 && !(target.type === 'EN09'); input.secondary = target.type === 'EN09' || target.type === 'EN36' || target.maxHp > 200;
       if (!g.effects.tether && !g.effects.boarder && Math.abs(target.x - p.x) < 420 && !site && !alive.some(e => e.mode === 'grip')) input.move = o.hold === false ? 1 : 0; }
+    if (target?.parts) { const box = aimPart(target, p); if (box) { input.aimX = box.x; input.aimY = box.y; } else if (target.type === 'VE16') input.fire = false; }
+    const rigs = g.rigs.filter(rig => !rig.destroyed && !rig.safe && !rig.over), ward = rigs.find(rig => rig.type !== 'VE18' && rig.mode !== 'wait'), lift = rigs.find(rig => rig.type === 'VE18'), rubble = g.sites.find(site => site.kind === 'debris' && !site.destroyed && Math.abs(site.x - p.x) < 640);
+    if (!target && rubble) { input.aimX = rubble.x; input.aimY = rubble.y; input.fire = !p.overheated && p.heat < 82; if (Math.abs(rubble.x - p.x) < 420) input.move = 0; }
+    if (ward && !target) { const front = Math.max(...rigs.filter(rig => rig.type !== 'VE18').map(rig => rig.mode === 'left' ? Math.max(...g.people.filter(person => person.rig === rig.id).map(person => person.x)) : rig.x)); if (p.x > front + 560) input.move = 0; }
+    if (lift && !target && p.x > lift.goalX - 420) input.move = p.x > lift.goalX - 300 ? -1 : 0;
+    if (g.effects.haul && !target) input.brace = true;
+    const digger = alive.find(e => e.type === 'VE11' && e.mode === 'rise'); if (digger) input.move = p.x < digger.x ? -1 : 1;
+    const giant = alive.find(e => e.type === 'VE16' && e.stage === 1 && e.phase === 'attack'); if (giant) { input.brace = true; input.move = 0; }
+    if (g.people.some(person => person.role === 'crew' && person.alive && !person.safe)) input.move = 0;
+    const ring = g.zones.find(zone => Math.abs(zone.x - p.x) < zone.r + 60); if (ring && !g.effects.haul) input.move = p.x < ring.x ? -1 : 1;
     if (alive.some(e => ['grip', 'climb', 'plant'].includes(e.mode)) && !note.hold) input.move = 1;
     if (target?.type === 'EN09') input.move = 1;
     input.vent = p.overheated || p.heat > 82;
