@@ -381,6 +381,14 @@ Le jeu s’appelle **ORDRE DE CENDRE**. Signature : **Chaque pas laisse une trac
 - Une pièce n'entre au catalogue que si la simulation exerce son effet et son coût. Une épreuve n'accepte aucun équipement.
 - Aucune date dans `intro` : elle vient du calendrier.
 
+## Adversaires et reconstitutions — 0.29
+
+- `docs/ADVERSAIRES_V029.md` décrit la tranche. `src/adversaries.mjs` est le catalogue, `src/engagement-simulation.mjs` les règles (`BRAINS`, une entrée par unité), `src/exercises.mjs` les huit terrains, `src/engagement-renderer.mjs` le dessin (il n'écrit rien).
+- Une reconstitution n'écrit pas dans le dossier de campagne. `s.engagement` n'existe que là ; ne pas l'ajouter à une mission sans migration ni validateur.
+- Une unité nouvelle exige un signe, une réponse qui n'est pas seulement tirer, un test propre et une boucle peinte. `MISSIONS` garde ses trois opérations.
+- Une unité rendue sort de la ligne de tir et ne redevient jamais hostile. EN32 n'est pas une exception : sa fausse reddition est un état distinct, armes à la bretelle.
+- Après un changement de `src/exercises.mjs`, relancer `python3 tools/index-motions.py` : il lit les unités de chaque terrain.
+
 ## Outils de développement IA
 
 Ce dépôt peut utiliser [Spec Kit](https://github.com/github/spec-kit),

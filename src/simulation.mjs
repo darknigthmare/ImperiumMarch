@@ -3,6 +3,8 @@ import { ENEMY_WEAPON_RIGS, enemyWeaponPose } from './enemy-weapon-pose.mjs';
 import { cerbereWeaponPose } from './cerbere-weapon-pose.mjs';
 import { readKit, kitIsEmpty, fitWalker, newLoadout } from './equipment.mjs';
 import { sightFactor, smoked, unitHeld, platesOf, hitPlate, addCloud, hookEnemy, overheat, absorbHeat, throughTiles, updateArms, heardUnits } from './arms-simulation.mjs';
+import { ADVERSARIES } from './adversaries.mjs';
+import { createEngagement, dressUnit, unitPresent, sightBlocked, engagementPeople, hitSite, hitDevice, shotNoise, struckUnit, unitDown, outOfFire, shieldsOf, solidSites, strideFactor, gunLocked, aimSpread, enemyShotLanded, engagementFootfall, updateAdversary, updateEngagement, engagementInteraction, interactEngagement, engagementObjectives, engagementOutcome } from './engagement-simulation.mjs';
 import { createChemicalMission, chemicalSurface, chemicalSolids, refreshChemicalFacts, chemicalInteraction,
   interactChemicalMission, chooseChemicalMission, chemicalFootfall, hitChemicalPart, updateChemicalMission,
   chemicalObjectives } from './chemical-simulation.mjs';
@@ -30,6 +32,8 @@ const sortieRuntime = { terrainAt, emit, finish, damagePlayer };
 const chemicalRuntime = { terrainAt, emit };
 const voiceRuntime = { terrainAt, emit };
 const armsRuntime = { random, emit, particles, ground: groundUnder, present: enemyPresent, rocket: s => fire(s, true), shoot: launch };
+const engagementRuntime = { random, emit, particles, ground: groundUnder, held: unitHeld, hitEnemy, hitPerson: hitCivilian, hurt: damagePlayer,
+  shot: (s, shot) => s.projectiles.push({ id: `enemy-shot-${++s.entityId}`, prevX: shot.x, prevY: shot.y, team: 'enemy', type: 'bullet', radius: 2, trail: [], ...shot }) };
 /** Ground units the microphone places outside the picture. */
 export const listenGround = s => heardUnits(s, enemyPresent);
 
@@ -83,7 +87,7 @@ function particles(s, x, y, type = 'spark', count = 10) {
 }
 
 function enemy(s, type, x, index) {
-  const def = ENEMY_TYPES[type];
+  const def = ENEMY_TYPES[type] || ADVERSARIES[type];
   const maxHp = Math.round(def.hp * s.difficulty.enemyHealth);
   return {
     ...def, type, id: `enemy-${index}`, x, spawnX: x,
@@ -394,7 +398,9 @@ export function createGame(options = {}) {
   if (mission.id === 'MI13') createFoundryMission(state, options.campaignContext || {}, foundryRuntime);
   if (mission.id === 'MI14') createWorkshopMission(state, options.campaignContext || {}, workshopRuntime);
   if (mission.type === 'sortie') createSortie(state, options.campaignContext, sortieRuntime);
+  if (mission.type === 'engagement') createEngagement(state, engagementRuntime);
   state.enemies = spawnEnemies(state);
+  if (state.engagement) state.enemies = mission.engagement.units.map((rule, i) => dressUnit(state, enemy(state, rule.type, rule.x, i), rule, engagementRuntime));
   if (state.sortie) {
     state.enemies.push(...sortieForces(state, (type, x, index) => enemy(state, type, x, index)));
     for (const unit of state.enemies) unit.y = groundUnder(state, unit.x) - (unit.type === 'drone' ? 190 : unit.h / 2);
@@ -514,7 +520,7 @@ function step(s, group) {
   if ((p.x < 155 && direction < 0) || (p.x > s.mission.length - 155 && direction > 0)) return false;
   const feet = p.feet.filter(f => f.group === group);
   const integrity = feet.reduce((sum, f) => sum + f.health / 100, 0) / feet.length;
-  const stride = s.walker.stride * (0.65 + integrity * 0.35) * (s.channel ? gripped(s, channelSurfaceAt(s, p.x).traction) : 1);
+  const stride = s.walker.stride * strideFactor(s) * (0.65 + integrity * 0.35) * (s.channel ? gripped(s, channelSurfaceAt(s, p.x).traction) : 1);
   if (s.livingRoute && direction > 0 && p.x + stride / 2 >= s.mission.livingRoute.canopyFrom && p.x < s.mission.livingRoute.canopyTo && s.walker.height + p.height / 2 > s.livingRoute.approach.clearance) {
     if (!s.notified.thyrHeight) { s.notified.thyrHeight = true; emit(s, 'radio', 'Tess : « Notre coque ne passe pas sous cette branche. Reviens au repère et prépare le contournement avec E, ancré. »'); }
     return false;
@@ -774,6 +780,7 @@ function interactTrainMission(s) {
 
 function interact(s) {
   if (s.status !== 'playing' || s.decision.active) return false;
+  if (s.engagement) return interactEngagement(s, engagementRuntime);
   if (s.sortie) { const changed = interactSortie(s, sortieRuntime); refreshObjectives(s); return changed; }
   if (s.missionId === 'MI12') { const changed = interactRelayMission(s, relayRuntime); refreshRelayFacts(s); refreshObjectives(s); return changed; }
   if (s.missionId === 'MI13') { const changed = interactFoundryMission(s, foundryRuntime); refreshFoundryFacts(s); refreshObjectives(s); return changed; }
@@ -973,6 +980,7 @@ function destroyEnemy(s, e) {
   if (e.dead) return;
   e.dead = true; e.hp = 0;
   s.stats.kills++; s.stats.score += e.score;
+  if (s.engagement) unitDown(s, e, engagementRuntime);
   particles(s, e.x, e.y, 'blast', e.kind === 'infantry' ? 8 : 24);
   particles(s, e.x, e.y, 'smoke', 8);
   s.cameraShake = Math.max(s.cameraShake, e.type === 'boss' ? 1 : 0.3);
@@ -989,12 +997,14 @@ function enemyPresent(s, e) {
   if (e.id.startsWith('foundry-private-') && !s.foundry?.alert.ready) return false;
   if (e.id === 'workshop-security-1' && !s.workshop?.alert.ready) return false;
   if (s.sortie && !sortieForcePresent(s, e)) return false;
+  if (s.engagement && !unitPresent(s, e)) return false;
   if (e.id === 'private-hauler' && s.industrial?.retreatEscaped) return false;
   return e.id !== 'holt-observer' || Boolean(s.network?.scrutinyTriggered);
 }
 
 function hitEnemy(s, e, damage, piercing = false) {
   if (e.dead || !enemyPresent(s, e) || s.sortie && sortieStoodDown(s, e)) return;
+  if (s.engagement && !struckUnit(s, e, damage, engagementRuntime)) return;
   e.hp -= damage * (piercing ? 1 : 1 - e.armor); e.flash = 0.09;
   particles(s, e.x, e.y, 'spark', 4);
   if (e.hp <= 0) destroyEnemy(s, e);
@@ -1107,6 +1117,7 @@ function stomp(s, f) {
   if (s.foundry) foundryFootfall(s, f, foundryRuntime);
   if (s.workshop) workshopFootfall(s, f, workshopRuntime);
   if (s.sortie) sortieFootfall(s, f, sortieRuntime);
+  if (s.engagement) engagementFootfall(s, f, engagementRuntime);
   // A pipe incident is caused by a real planted foot, never by camera/body position.
   if (s.missionId === 'MI01' && f.contact && !s.campaign.passageSecured && s.campaign.pipeIntact &&
       f.x >= s.mission.passage.pipeFrom && f.x <= s.mission.passage.pipeTo &&
@@ -1204,9 +1215,9 @@ function updateWalker(s, dt, input) {
 
 function fire(s, rocket) {
   const p = s.player;
-  if (p.venting || p.overheated || p.reloadTime > 0 || (rocket ? p.rocketCooldown > 0 || p.rockets <= 0 : p.fireCooldown > 0 || p.ammo <= 0)) return;
+  if (gunLocked(s) || p.venting || p.overheated || p.reloadTime > 0 || (rocket ? p.rocketCooldown > 0 || p.rockets <= 0 : p.fireCooldown > 0 || p.ammo <= 0)) return;
   const spread = (random(s) - 0.5) * (100 - p.stability) * (rocket ? 0.0003 : 0.0018);
-  const angle = p.aimAngle + spread;
+  const angle = p.aimAngle + spread + (aimSpread(s) ? (random(s) - 0.5) * aimSpread(s) : 0);
   const muzzle = s.walker.legs === 4 ? 112 : s.walker.legs === 6 ? 101 : 92;
   const x = p.x + 9 + Math.cos(angle) * muzzle;
   const y = p.y + 8 + Math.sin(angle) * muzzle;
@@ -1221,6 +1232,7 @@ function fire(s, rocket) {
   else { p.ammo--; p.fireCooldown = s.walker.fireRate; }
   s.stats.shots++;
   if (s.livingRoute) livingRouteNoise(s, p.x, 1, 3);
+  if (s.engagement) shotNoise(s, p.x);
   particles(s, x, y, 'spark', 3);
   emit(s, rocket ? 'rocket' : 'shot', '', x, y);
   if (p.heat >= 100) overheat(s, armsRuntime);
@@ -1230,6 +1242,7 @@ function fire(s, rocket) {
 function launch(s, shot) {
   s.projectiles.push({ id: `shot-${++s.entityId}`, prevX: shot.x, prevY: shot.y, team: 'player', radius: 2, trail: [], ...shot });
   if (s.livingRoute) livingRouteNoise(s, s.player.x, 1, 3);
+  if (s.engagement) shotNoise(s, s.player.x);
 }
 
 function enemyFire(s, e) {
@@ -1254,6 +1267,7 @@ function updateEnemies(s, dt) {
   for (const e of s.enemies) {
     e.flash = Math.max(0, e.flash - dt);
     if (e.dead) continue;
+    if (s.engagement && updateAdversary(s, e, dt, engagementRuntime)) continue;
     if (e.id.startsWith('seizure-drone-') && !s.ambulance?.raidTriggered) { e.active = false; e.phase = 'idle'; continue; }
     if (e.id.startsWith('aval-control-drone-') && !s.departure?.alert.triggered) { e.active = false; e.phase = 'idle'; continue; }
     if (e.id.startsWith('thyr-sniper-') && !s.livingRoute?.alert.triggered) { e.active = false; e.phase = 'idle'; continue; }
@@ -1353,7 +1367,7 @@ function updateEnemies(s, dt) {
       }
       // A cold, padded chassis is picked up later. The first long burst ends that.
       const seenFrom = target === p ? e.range * sightFactor(s) : e.range;
-      if (e.timer <= 0 && td < seenFrom && !smoked(s, e.x, e.y, target.x, target.y)) {
+      if (e.timer <= 0 && td < seenFrom && !smoked(s, e.x, e.y, target.x, target.y) && !(s.engagement && sightBlocked(s, e.x, e.y - e.h * .3, target.x, target.y))) {
         e.phase = 'attack'; e.telegraph = 0;
         e.targetX = target.x + (target === p ? p.speed * 0.18 : 0);
         // Rocket troopers deliberately attack vulnerable legs, drones the upper hull.
@@ -1473,6 +1487,13 @@ function explosion(s, shot, direct = null) {
     if (d < radius + part.w / 2) hitChannelPart(s, part,
       shot.damage * (shot.team === 'enemy' ? s.difficulty.damage : 1) * .55 * Math.max(.25, 1 - d / (radius + part.w / 2)));
   }
+  if (s.engagement) {
+    for (const part of [...solidSites(s), ...engagementPeople(s), ...s.engagement.devices]) {
+      const d = dist(shot.x, shot.y, part.x, part.y), damage = shot.damage * .5 * Math.max(.25, 1 - d / (radius + part.w / 2));
+      if (part === direct || d >= radius + part.w / 2) continue;
+      if (part.alive !== undefined) hitCivilian(s, part, damage); else if (part.kind && part.r) hitDevice(s, part, damage, engagementRuntime); else hitSite(s, part, damage, engagementRuntime);
+    }
+  }
   if (shot.team === 'player') {
     for (const e of s.enemies) {
       if (e.dead || e === direct || !enemyPresent(s, e)) continue;
@@ -1500,9 +1521,14 @@ function updateProjectiles(s, dt) {
       if (t !== null) candidates.push({ entity, kind, t });
     };
     if (shot.team === 'player') {
-      for (const e of s.enemies) if (!e.dead && enemyPresent(s, e) && !shot.struck?.includes(e.id)) test(e, 'enemy');
+      for (const e of s.enemies) if (!e.dead && enemyPresent(s, e) && !shot.struck?.includes(e.id) && !outOfFire(s, e)) test(e, 'enemy');
       for (const r of s.relays) if (!r.destroyed) test(r, 'relay');
       for (const c of s.civilians) if (c.alive && !c.safe) test(c, 'civilian');
+      if (s.engagement) {
+        for (const c of engagementPeople(s)) test(c, 'civilian');
+        for (const item of s.engagement.devices) test(item, 'device');
+        for (const plate of shieldsOf(s)) if (!shot.gravity) test(plate, 'shield');
+      }
     } else {
       const p = s.player;
       const radiator = radiatorBounds(s);
@@ -1546,6 +1572,7 @@ function updateProjectiles(s, dt) {
     if (s.channel) for (const part of [...s.channel.winches.filter(w => !w.released), ...s.channel.barges, s.channel.boat, s.channel.fuel]) {
       if (!part.destroyed && !part.arrived && !part.collected) test(part, 'channel');
     }
+    if (s.engagement) for (const site of solidSites(s)) if (site.kind === 'wall' || shot.team === 'player') test(site, 'site');
     for (const plate of platesOf(s)) test(plate, 'plate');
     candidates.sort((a, b) => a.t - b.t);
     // A piercing round goes through the units on its line and stops on the first thing that is not one.
@@ -1563,7 +1590,11 @@ function updateProjectiles(s, dt) {
       if (shot.kind === 'smoke') addCloud(s, shot.x, shot.y, armsRuntime);
       if (hit.kind === 'relay') { hitRelay(s, hit.entity, shot.damage); s.stats.hits++; }
       if (hit.kind === 'civilian') hitCivilian(s, hit.entity, shot.damage);
+      if (hit.kind === 'device') hitDevice(s, hit.entity, shot.damage, engagementRuntime);
+      if (hit.kind === 'site') hitSite(s, hit.entity, shot.damage, engagementRuntime);
+      if (hit.kind === 'shield') particles(s, shot.x, shot.y, 'spark', 5);
       if (hit.kind === 'player') damagePlayer(s, shot.damage, shot.x, shot.y);
+      if (s.engagement && shot.team === 'enemy' && shot.kind) enemyShotLanded(s, shot, ['player', 'radiator'].includes(hit.kind), engagementRuntime);
       if (hit.kind === 'radiator') damageRadiator(s, shot.damage, shot.x, shot.y);
       if (hit.kind === 'ambulance') hitAmbulancePart(s, hit.entity, shot.damage * (shot.team === 'enemy' ? s.difficulty.damage : 1));
       if (hit.kind === 'living-route') hitLivingRoutePart(s, hit.entity, shot.damage * (shot.team === 'enemy' ? s.difficulty.damage : 1));
@@ -1585,6 +1616,7 @@ function updateProjectiles(s, dt) {
       if (shot.bounces > 0) { shot.bounces--; shot.y = groundUnder(s, shot.x) - 3; shot.vy = -Math.abs(shot.vy) * .5; shot.vx *= .62; continue; }
       shot.life = 0;
       if (shot.kind === 'smoke') addCloud(s, shot.x, shot.y, armsRuntime);
+      else if (shot.kind === 'grenade') enemyShotLanded(s, shot, false, engagementRuntime);
       else if (shot.type === 'rocket') explosion(s, shot);
       else particles(s, shot.x, shot.y, 'dust', 3);
     }
@@ -3529,7 +3561,8 @@ function updateWorld(s, dt) {
     }
   }
   s.interaction = '';
-  if (s.missionId === 'MI02') s.interaction = trainInteraction(s);
+  if (s.engagement) { updateEngagement(s, dt, engagementRuntime); s.interaction = engagementInteraction(s); }
+  else if (s.missionId === 'MI02') s.interaction = trainInteraction(s);
   else if (s.missionId === 'MI03') s.interaction = networkInteraction(s);
   else if (s.missionId === 'MI04') s.interaction = industrialInteraction(s);
   else if (s.missionId === 'MI05') s.interaction = channelInteraction(s);
@@ -3553,6 +3586,7 @@ function updateWorld(s, dt) {
   if (p.hull <= 0) finish(s, false, 'Marcheur immobilisé. Votre équipage a déclenché la balise de secours.');
   else if (s.convoy && s.convoy.hp <= 0) finish(s, false, s.campaign ? s.campaign.filtersDelivered ? 'Le camion de Sami est perdu au poste. Les filtres ont été livrés, mais l’escorte a échoué. Reprenez le dernier point de contrôle pour retenter la mission.' : 'Le camion de Sami est perdu. Les filtres n’atteindront pas le poste des mineurs. Reprenez le dernier point de contrôle pour retenter l’escorte.' : 'Le transport est perdu. La route du bac se ferme.');
   else if (s.extraction.active && Math.abs(p.x - s.extraction.x) < s.extraction.radius) {
+    if (s.engagement) { finish(s, true, engagementOutcome(s)); return; }
     if (s.sortie) { refreshSortieFacts(s); s.campaign.phase = 'complete'; finish(s, true, sortieRules(s.missionId).outcome(s)); return; }
     if (s.missionId === 'MI12') { refreshRelayFacts(s); s.campaign.phase = 'complete'; finish(s, true, 'Les trois relais ont reçu une intervention matérielle. Le rapport conserve les copies effectivement obtenues, les pertes et la réponse donnée à Holt. Aucune défection n’est encore actée.'); return; }
     if (s.missionId === 'MI13') { refreshFoundryFacts(s); s.campaign.phase = 'complete'; finish(s, true, `Porteur arrivé et opérations de transfert résolues. ${s.campaign.pt03Acquired ? 'PT03 conservé : deux marquages, bordereau et analyse achevée.' : 'Le dossier garde les pièces acquises et leurs absences ; PT03 reste incomplet.'} La chaîne politique reste à établir.`); return; }
@@ -3693,6 +3727,7 @@ function refreshObjectives(s) {
     s.objectives = goals; return;
   }
 
+  if (s.engagement) { s.objectives = engagementObjectives(s); return; }
   if (s.missionId === 'MI04') {
     const c = s.campaign;
     goals.push({ id: 'coolant', label: c.coolantRestored ? 'Liquide de refroidissement disponible' : 'Brancher la pompe portative : conduite interrompue', current: c.coolantRestored ? 1 : 0, target: 1, complete: c.coolantRestored });

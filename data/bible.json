@@ -3,7 +3,7 @@
     "title": "ORDRE DE CENDRE",
     "tagline": "Chaque pas laisse une trace.",
     "codename": "ImperiumMarch",
-    "version": "0.28.0",
+    "version": "0.29.0",
     "date": "2026-12-22",
     "language": "fr-FR",
     "owner": "Darknigthmare",
@@ -645,7 +645,7 @@
           "counterplay": "Un chef neutralisé désorganise l’équipe sans rendre tous les soldats immobiles.",
           "acceptance": "Un soldat ne vise pas à travers les obstacles opaques; sorties de couverture lisibles.",
           "priority": "P1",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "SY17",
@@ -663,7 +663,7 @@
           "counterplay": "Une reddition n’est pas une permission de traverser leur groupe avec la machine.",
           "acceptance": "Les unités rendues ne redeviennent pas hostiles sans événement narratif explicite.",
           "priority": "P2",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "SY19",
@@ -834,7 +834,7 @@
           "counterplay": "Neutraliser un rôle ouvre une fenêtre; les autres unités adaptent leur conduite sans omniscience.",
           "acceptance": "Le joueur peut identifier le rôle qui rendait la rencontre difficile et sa réponse possible.",
           "priority": "P1",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "SY38",
@@ -3840,7 +3840,7 @@
           "behavior": "Place des charges sur les zones probables de pas.",
           "telegraph": "Travail accroupi et lumière clignotante de la charge.",
           "response": "Scanner le sol, déclencher à distance, raccourcir le pas.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "EN04",
@@ -3849,7 +3849,7 @@
           "behavior": "Désigne une zone puis se déplace après réception du tir.",
           "telegraph": "Faisceau vertical et cercle de mise à feu lisible.",
           "response": "Briser sa vue et quitter la zone annoncée.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "EN05",
@@ -3858,7 +3858,7 @@
           "behavior": "Lance en cloche vers les pieds en restant sous l’angle d’un gros canon.",
           "telegraph": "Arc de lancer et minuterie sonore.",
           "response": "Recul court, pas latéral de posture ou arme à faible débattement.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "EN06",
@@ -3867,7 +3867,7 @@
           "behavior": "Récupère les blessés et rejoint un abri; combat seulement sous menace immédiate.",
           "telegraph": "Brancard et gestes d’évacuation.",
           "response": "Séparer combat et transfert; capturer ou laisser sortir selon contexte.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "EN07",
@@ -3876,7 +3876,7 @@
           "behavior": "Attend l’ouverture d’un radiateur ou d’une trappe de rechargement.",
           "telegraph": "Reflet de lunette et préparation immobile.",
           "response": "Ancrage derrière couverture puis changement de position.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "EN08",
@@ -3885,7 +3885,7 @@
           "behavior": "Coordonne une salve sur deux pattes successives.",
           "telegraph": "Ordres radio et alternance de points de visée.",
           "response": "Rompre le motif de marche ou brouiller la coordination.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "EN09",
@@ -3894,7 +3894,7 @@
           "behavior": "Protège un spécialiste antichar avec un bouclier physique porté.",
           "telegraph": "Plaque inclinée et déplacement lent en tandem.",
           "response": "Tir courbe ou flanc, sans compter sur la simple saturation frontale.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "EN10",
@@ -3912,7 +3912,7 @@
           "behavior": "S’accroche à une patte et chauffe un joint au contact.",
           "telegraph": "Approche lente et bras rouge avant contact.",
           "response": "Secouer par petit pas ou utiliser arme courte sans toucher la propre jambe.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "EN12",
@@ -3921,7 +3921,7 @@
           "behavior": "Répare tourelles et remet un relais en ligne pendant la bataille.",
           "telegraph": "Câble de maintenance visible.",
           "response": "Couper le câble, isoler l’alimentation ou capturer le technicien.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "EN13",
@@ -3939,7 +3939,7 @@
           "behavior": "Confond marqueurs et verrouillages proches sans bloquer la visée visuelle.",
           "telegraph": "Antenne haute et pulsations régulières.",
           "response": "Observer les silhouettes, approcher sous couvert et neutraliser l’émetteur.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "EN15",
@@ -3948,7 +3948,7 @@
           "behavior": "Court sous le canon et marque le marcheur pour les drones.",
           "telegraph": "Balise déployée sur le dos avant émission.",
           "response": "Pas maîtrisé, arme de proximité ou EMP.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "EN16",
@@ -3957,7 +3957,7 @@
           "behavior": "Rampe sur quelques mètres jusqu’à un point d’appui prévu.",
           "telegraph": "Traces au sol et signal intermittent.",
           "response": "Faire un faux pas de préparation puis changer le contact réel.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "EN17",
@@ -3966,7 +3966,7 @@
           "behavior": "Tire sur une articulation puis tend son câble depuis un couvert.",
           "telegraph": "Harpon visible et câble tendu.",
           "response": "Se rapprocher pour détendre, couper ou ancrer face à la traction.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "EN18",
@@ -3975,7 +3975,7 @@
           "behavior": "Monte vers un accès extérieur et tente d’y placer une charge.",
           "telegraph": "Trajectoire du grappin et silhouette sur coque.",
           "response": "Incliner la machine, se protéger sous un portique ou intervention d’équipage conçue.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "EN19",
@@ -3984,7 +3984,7 @@
           "behavior": "Alterne passerelles et tirs sur les optiques.",
           "telegraph": "Volet d’abri ouvert avant la salve.",
           "response": "Changer hauteur ou angle de tir; ne pas effondrer le quai des civils.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "EN20",
@@ -3993,7 +3993,7 @@
           "behavior": "Menace une cargaison pour imposer un arrêt, puis cherche sa propre fuite.",
           "telegraph": "Câble de mise à feu et gestes radio.",
           "response": "Identifier la source, isoler le circuit et ouvrir une reddition.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "EN21",
@@ -4002,7 +4002,7 @@
           "behavior": "Observe de loin, appelle une embuscade puis se retire.",
           "telegraph": "Miroir et relais manuel.",
           "response": "Négocier, rompre l’observation ou neutraliser la transmission.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "EN22",
@@ -4011,7 +4011,7 @@
           "behavior": "Vise munitions et réacteurs militaires, évite les maisons quand la discipline tient.",
           "telegraph": "Charge marquée à la craie et câble de retrait.",
           "response": "Couper l’angle, protéger les stocks et comprendre le but de l’attaque.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "EN23",
@@ -4020,7 +4020,7 @@
           "behavior": "Exploite une crête et se replie avant le contre-tir.",
           "telegraph": "Poussière du départ de coup et silhouette brève.",
           "response": "Avancer sous couverture, fumée ou visée précise.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "EN24",
@@ -4029,7 +4029,7 @@
           "behavior": "Refuse les accords locaux et attaque des cibles à haute valeur symbolique.",
           "telegraph": "Comportement distinct et avertissement narratif préalable.",
           "response": "Intercepter l’attaque même après alliance avec la Ligue.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "EN25",
@@ -4038,7 +4038,7 @@
           "behavior": "Défend une limite territoriale, signale avant d’engager puis cesse si l’intrus recule.",
           "telegraph": "Balise sonore et motif au sol traduisible.",
           "response": "Respecter la limite ou démontrer le motif du passage.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "EN26",
@@ -4047,7 +4047,7 @@
           "behavior": "Transmet une onde ciblée par le sol vers un pied longtemps immobile.",
           "telegraph": "Cristaux autour de l’appui vibrent avant l’onde.",
           "response": "Alterner les appuis ou casser le chemin conducteur.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "EN27",
@@ -4056,7 +4056,7 @@
           "behavior": "Se fond dans les réfractions et marque un angle d’articulation.",
           "telegraph": "Distorsion locale et échange lumineux avec un allié.",
           "response": "Capteur de sol, rotation de coque ou écran diffusant.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "EN28",
@@ -4065,7 +4065,7 @@
           "behavior": "Déploie un voile optique pour couvrir une retraite ou un site sacré.",
           "telegraph": "Tiges déployées et bords scintillants.",
           "response": "Observer le mouvement, patienter ou négocier la sortie.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "EN29",
@@ -4074,7 +4074,7 @@
           "behavior": "Défend pompe, silo ou foyer sans poursuivre hors de son quartier.",
           "telegraph": "Position reliée à un objectif civil identifiable.",
           "response": "Éviter l’ouvrage protégé et prouver le maintien du service.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "EN30",
@@ -4083,7 +4083,7 @@
           "behavior": "Utilise un engin agricole équipé pour barrer une route.",
           "telegraph": "Grandes lames lentes et cabine exposée.",
           "response": "Immobiliser l’engin; son moteur peut ensuite servir aux récoltes.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "EN31",
@@ -4092,7 +4092,7 @@
           "behavior": "Détruit documents et supports puis évacue par itinéraire préparé.",
           "telegraph": "Incinérateur portatif et progression de destruction affichée.",
           "response": "Couper ses sorties et préserver les supports restants.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "EN32",
@@ -4101,7 +4101,7 @@
           "behavior": "Combine fumée, tirs précis et faux signaux de reddition prévus par scénario.",
           "telegraph": "Équipement uniforme sans identifiant; indices propres à la mission.",
           "response": "Maintenir distance et vérifier les armes, sans transformer toute reddition en piège systématique.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "EN33",
@@ -4110,7 +4110,7 @@
           "behavior": "Cherche à verrouiller les logiciels d’un ancien marcheur impérial.",
           "telegraph": "Progression de connexion, antenne et lignes de diagnostic.",
           "response": "Couper le lien, passer en mode local ou protéger le technicien de bord.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "EN34",
@@ -4119,7 +4119,7 @@
           "behavior": "Tire en plongée sur la coque d’un marcheur haut.",
           "telegraph": "Obturateur qui s’ouvre au-dessus de la route.",
           "response": "Passer bas, changer de terrasse ou viser l’alimentation.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "EN35",
@@ -4128,7 +4128,7 @@
           "behavior": "Plusieurs petits drones repèrent la route des convois et transmettent plutôt que tirer.",
           "telegraph": "Balayage de lumière et trajectoires en grille.",
           "response": "Brouiller ou se déplacer sous couvert; les détruire tous n’est pas obligatoire.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "EN36",
@@ -4137,7 +4137,7 @@
           "behavior": "Transporte une charge de brèche sous protection pour détruire une voie de fuite.",
           "telegraph": "Masse portée, progression lente et escorte resserrée.",
           "response": "Immobiliser la charge loin des civils avant de la neutraliser.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "EN37",
@@ -4146,7 +4146,7 @@
           "behavior": "Avance avec quatre gardes, ne tire pas : il lit des numéros et tamponne des révocations. Sa présence transforme une foule en files. Abattu, il devient un martyr et la garnison durcit le couvre-feu.",
           "telegraph": "Formulaire levé, tampon en main, lecture lente du registre ; les gardes écartent les personnes.",
           "response": "Interrompre le tampon, confisquer le registre, ouvrir une porte ou faire parler un greffier. Le tuer ferme des dialogues et accélère les représailles.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "EN38",
@@ -4155,7 +4155,7 @@
           "behavior": "Quatre soldats et un camion à ridelles : ils appellent des numéros au haut-parleur, séparent les dépendants des productifs et chargent les catégories C. Ils ne poursuivent pas un marcheur, ils bouclent un pâté de maisons.",
           "telegraph": "Haut-parleur, barrières posées, moteur du camion maintenu au ralenti.",
           "response": "Bloquer le camion, ouvrir le cordon, couper le haut-parleur, détourner l’escorte. Tirer dans la file tue les personnes que l’on prétend libérer.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "EN39",
@@ -4164,7 +4164,7 @@
           "behavior": "Quadrupède de pistage accouplé aux bracelets de conduite. Il suit un titre révoqué à travers les foules et signale la position sans combattre. Les civils le craignent plus qu’une patrouille.",
           "telegraph": "Oreilles qui pivotent, pulsation basse, arrêt net devant une piste.",
           "response": "Couper les bracelets, masquer une odeur, noyer le signal sous un bruit industriel. L’abattre attire l’escouade sans supprimer les fiches.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "EN40",
@@ -4173,7 +4173,7 @@
           "behavior": "Bras de tri sur convoyeur, dans une station : il mesure chaleur, masse et démarche, puis oriente vers l’atelier, l’infirmerie ou la colonne. Il ne poursuit personne et continue de classer sous le feu.",
           "telegraph": "Cône de balayage, aiguillage qui s’oriente, tampon automatique avant le basculement.",
           "response": "Enrayer le convoyeur, couper l’aiguillage, sortir des files. Le détruire arrête le tri local sans restaurer les fiches déjà émises.",
-          "status": "Conçu"
+          "status": "Prototype"
         }
       ]
     },
@@ -10181,6 +10181,22 @@
           "expected": "Les scènes restent implicites et ne sont pas reçues comme un spectacle ni comme une récompense morale.",
           "priority": "P0",
           "status": "À produire"
+        },
+        {
+          "id": "QA289",
+          "area": "Lecture des adversaires",
+          "scenario": "Faire jouer une reconstitution à cinq personnes sans leur montrer la fiche, puis leur demander quel rôle les gênait.",
+          "expected": "Au moins quatre nomment le rôle et une réponse qui n’est pas seulement tirer.",
+          "priority": "P1",
+          "status": "À produire"
+        },
+        {
+          "id": "QA290",
+          "area": "Reddition",
+          "scenario": "Observer dix joueurs devant une reddition et une fausse reddition.",
+          "expected": "La différence se voit aux armes, sans lire le texte ; personne ne pense avoir été piégé.",
+          "priority": "P1",
+          "status": "À produire"
         }
       ]
     },
@@ -11669,6 +11685,33 @@
           "implemented": "Le Hangar montre l’effet, le coût, la masse et le rapport attendu de chaque pièce ; le tableau de bord suit son état. Le montage se conserve avec les préférences, la sortie en cours garde le sien.",
           "limits": "Le montage n’est pas exporté avec le dossier.",
           "path": "src/equipment-ui.mjs ; src/main.mjs",
+          "status": "Prototype"
+        },
+        {
+          "id": "PX153",
+          "link": "EN03–EN40 ; SY16 ; SY37",
+          "name": "Trente-six adversaires",
+          "implemented": "Chacun a son signe, son geste et sa réponse dans la simulation : charge au sol, désignation d’artillerie, câble, abordage, voile, registre, liaison du calculateur.",
+          "limits": "Présents dans les huit reconstitutions, pas encore dans les missions. Réglages non joués par une personne.",
+          "path": "src/adversaries.mjs ; src/engagement-simulation.mjs",
+          "status": "Prototype"
+        },
+        {
+          "id": "PX154",
+          "link": "SY18",
+          "name": "Reddition",
+          "implemented": "Un homme seul ou blessé peut poser son arme. Il sort de la ligne de tir, s’écarte et ne redevient pas hostile. Le toucher après coup est noté au rapport.",
+          "limits": "La capture et le départ escorté n’existent pas.",
+          "path": "src/engagement-simulation.mjs",
+          "status": "Prototype"
+        },
+        {
+          "id": "PX155",
+          "link": "SY16 ; SY37",
+          "name": "Huit reconstitutions",
+          "implemented": "Un terrain par doctrine, trois minutes, hors du dossier. La fiche de chaque terrain donne le signe et la réponse ; le bilan dit ce que chacun est devenu.",
+          "limits": "Aucun lien avec les conséquences de campagne.",
+          "path": "src/exercises.mjs ; src/exercise-ui.mjs ; src/engagement-renderer.mjs",
           "status": "Prototype"
         }
       ]

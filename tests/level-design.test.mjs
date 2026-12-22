@@ -104,11 +104,11 @@ test('every walker can walk every mission to its exit; only the marked low branc
   for (const mission of ALL_MISSIONS.filter(m => m.id !== 'CT23')) for (const walker of PLAYABLE_WALKERS.filter(w => !mission.walkerId || w.id === mission.walkerId)) {
     const game = createGame({ missionId: mission.id, walkerId: walker.id, seed: 3 }); game.enemies = [];
     let last = game.player.x, still = 0;
-    while (still < 480 && game.player.x < mission.extractionX) {
+    while (still < 480 && game.player.x < mission.extractionX && game.status === 'playing') {
       updateGame(game, 1 / 60, { move: 1, aimX: game.player.x + 400, aimY: game.player.y });
       if (game.player.x > last + 2) { last = game.player.x; still = 0; } else still++;
     }
-    if (game.player.x < mission.extractionX) {
+    if (game.player.x < mission.extractionX && game.status !== 'won') {
       stopped.push(`${mission.id} ${walker.id}`);
       assert.equal(mission.id, 'MI09', `${mission.id} ${walker.id} stops at ${Math.round(game.player.x)}`);
       assert.ok(game.notified.thyrHeight, 'the detour is announced');

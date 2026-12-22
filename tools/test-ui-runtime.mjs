@@ -193,6 +193,15 @@ await check('switching to a simulation preserves the campaign and its resume but
   await h.data('view', 'campaign'); await h.click('campaign-resume'); assert.deepEqual(h.snapshot().game, checkpoint);
 });
 
+await check('a training ground opens from its card, ends in its own debrief and leaves the dossier alone', async () => {
+  const h = harness(), before = h.snapshot().campaign; await h.data('view', 'operations'); assert.equal(h.ids.get('exercise-sheet').hidden, true);
+  await h.data('mission', 'EX06'); assert.equal(h.ids.get('exercise-sheet').hidden, false); assert.match(h.ids.get('exercise-sheet').innerHTML, /Porte-voile Khelt/); assert.match(h.ids.get('exercise-cards').innerHTML, /Trois files/);
+  await h.click('deploy'); await h.click('launch'); assert.equal(h.snapshot().game.missionId, 'EX06'); await h.key('KeyD');
+  for (let i = 0; i < 9000 && h.snapshot().game.status === 'playing'; i++) h.frames(1);
+  assert.equal(h.snapshot().game.status, 'won'); h.frames(2); assert.equal(h.ids.get('result-dialog').open, true); assert.match(h.ids.get('result-stats').innerHTML, /CE QU’ILS SONT DEVENUS/); assert.match(h.ids.get('result-stats').innerHTML, /PERSONNES SAUVES/);
+  assert.deepEqual(h.snapshot().campaign, before); await h.click('next-operation'); assert.equal(h.snapshot().settings.missionId, 'EX07');
+});
+
 await check('decision, debrief, pipe repair and replay leave one official dossier', async () => {
   const values = new Map([[CAMPAIGN_SAVE_KEY, serializeCampaign(nearDecisionDossier())]]), h = harness(values);
   await h.click('campaign-resume'); h.frames(2); assert.equal(h.ids.get('decision-dialog').open, true);

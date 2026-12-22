@@ -76,6 +76,9 @@ export const PLANET_LOTS = Object.freeze({
 const CONTRACT_LOTS = Object.freeze({
   all: ['sortie-common', 'nacre-civilians', 'sprites', 'laboratory'], PL01: ['sortie-CTPL01', 'motions-CTPL01', 'route', 'foundry-sites'], PL02: ['relay', 'sortie-CTPL06'], PL03: ['route', 'chemical'], PL04: ['motions-CTPL04', 'foundry-sites', 'sortie-CTPL04'], PL05: ['nacre-sites', 'motions-CTPL05'], PL06: ['sortie-CTPL06', 'foundry-sites'], PL07: ['sortie-CTPL07'],
 });
+/** Each training ground adds its adversaries and the few sheets it borrows. */
+const EXERCISE_LOTS = Object.freeze({ EX01: [], EX02: ['sortie-PL07', 'nacre-civilians'], EX03: ['foundry-sites'], EX04: ['relay'], EX05: ['sortie-PL07'], EX06: ['nacre-civilians'], EX07: ['route'], EX08: ['sortie-PL07'] });
+const exerciseLots = (planetId, id) => [...new Set([...PLANET_LOTS[planetId], ...EXERCISE_LOTS[id], `motions-${id}`])];
 export const contractLots = planetId => [...new Set([...PLANET_LOTS[planetId], ...CONTRACT_LOTS.all, ...(CONTRACT_LOTS[planetId] || [])])];
 const active = new Map();
 
@@ -97,8 +100,8 @@ const start = (name, loadImage) => {
 export function streamCore({ loadImage = decodedImage } = {}) { return Promise.all(CORE.map(load => load({ loadImage }))); }
 
 /** exclusive releases the atlases that only other planets use; prefetching keeps them. */
-export function streamPlanet(planetId, { contract = false, exclusive = false, loadImage = decodedImage } = {}) {
-  const planet = PLANET_LOTS[planetId], wanted = planet && contract ? contractLots(planetId) : planet;
+export function streamPlanet(planetId, { contract = false, exercise = null, exclusive = false, loadImage = decodedImage } = {}) {
+  const planet = PLANET_LOTS[planetId], wanted = planet && exercise ? exerciseLots(planetId, exercise) : planet && contract ? contractLots(planetId) : planet;
   if (!wanted) return Promise.resolve([]);
   if (exclusive) for (const name of [...active.keys()]) {
     const release = LOTS[name][1];
@@ -107,5 +110,5 @@ export function streamPlanet(planetId, { contract = false, exclusive = false, lo
   }
   return Promise.all(wanted.map(name => start(name, loadImage)));
 }
-export function streamEverything(options) { return Promise.all(Object.keys(PLANET_LOTS).map(planetId => streamPlanet(planetId, { ...options, contract: true }))); }
+export function streamEverything({ loadImage = decodedImage } = {}) { return Promise.all(Object.keys(LOTS).map(name => start(name, loadImage))); }
 export const streamingStatus = () => [...active.keys()].sort();

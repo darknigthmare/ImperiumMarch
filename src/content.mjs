@@ -1,4 +1,5 @@
 import { CONTRACTS } from './contracts.mjs';
+import { EXERCISES } from './exercises.mjs';
 import { CATALOGUE_WALKERS } from './chassis.mjs';
 
 /** Original design data. Full production designs live in data/bible.json. */
@@ -799,7 +800,7 @@ export const CAMPAIGN_MISSIONS = [
   },
 ];
 
-export const ALL_MISSIONS = [...MISSIONS, ...CAMPAIGN_MISSIONS, ...CONTRACTS];
+export const ALL_MISSIONS = [...MISSIONS, ...CAMPAIGN_MISSIONS, ...CONTRACTS, ...EXERCISES];
 
 // French renderings kept distinct: the imperial record versus Leth's explanation.
 // These are not a transcription of the Khelt language and reveal no later orders.

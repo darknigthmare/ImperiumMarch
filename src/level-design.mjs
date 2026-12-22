@@ -162,6 +162,23 @@ export const LEVEL_PLANS = Object.freeze({
     far: [['arch', 480], ['ministry', 1140], ['conduit', 1780], ['vault', 2700], ['ministry', 3400]], set: [] },
   CT24: { beats: [[0, 'approach'], [420, 'reveal'], [1440, 'arena'], [3040, 'reveal'], [3800, 'exit']],
     far: [['nettower', 460], ['seawall', 1140], ['lighthouse', 1760], ['hull', 2700], ['seawall', 3500]], set: [] },
+  // Training grounds: one adversary at a time comes into play, then the last screen before the exit is quiet.
+  EX01: { beats: [[0, 'approach'], [1050, 'arena'], [2200, 'arena'], [3000, 'reveal'], [3900, 'exit']],
+    far: [['icecliff', 460], ['drill', 1180], ['crystals', 1860], ['icecliff', 2560], ['drill', 3260], ['icecliff', 4000]], set: [] },
+  EX02: { beats: [[0, 'approach'], [1100, 'arena'], [2100, 'arena'], [2800, 'reveal'], [4110, 'exit']],
+    far: [['arch', 460], ['ministry', 1160], ['conduit', 1840], ['vault', 2560], ['ministry', 3240], ['arch', 3960]], set: [] },
+  EX03: { beats: [[0, 'approach'], [900, 'arena'], [1600, 'arena'], [2500, 'arena'], [3200, 'reveal'], [4110, 'exit']],
+    far: [['columns', 460], ['furnace', 1140], ['columns', 1840], ['furnace', 2540], ['columns', 3240], ['furnace', 3960]], set: [] },
+  EX04: { beats: [[0, 'approach'], [1100, 'arena'], [2300, 'reveal'], [3050, 'arena'], [4000, 'exit']],
+    far: [['nettower', 460], ['seawall', 1140], ['lighthouse', 1840], ['hull', 2560], ['seawall', 3240], ['lighthouse', 3960]], set: [] },
+  EX05: { beats: [[0, 'approach'], [1200, 'arena'], [2050, 'reveal'], [2800, 'arena'], [3700, 'approach'], [4130, 'exit']],
+    far: [['headframe', 460], ['pylons', 1140], ['conveyor', 1840], ['arch', 2560], ['pylons', 3240], ['headframe', 3960]], set: [] },
+  EX06: { beats: [[0, 'approach'], [900, 'reveal'], [1850, 'arena'], [2900, 'reveal'], [3950, 'exit']],
+    far: [['column', 460], ['watchpost', 1140], ['column', 1840], ['rootarch', 2560], ['watchpost', 3240], ['column', 3960]], set: [] },
+  EX07: { beats: [[0, 'approach'], [900, 'reveal'], [1750, 'arena'], [2250, 'reveal'], [3150, 'arena'], [3900, 'exit']],
+    far: [['barn', 460], ['levee', 1140], ['silo', 1840], ['orchard', 2560], ['barn', 3240], ['levee', 3960]], set: [] },
+  EX08: { beats: [[0, 'approach'], [900, 'reveal'], [2000, 'arena'], [2800, 'arena'], [3350, 'reveal'], [4000, 'exit']],
+    far: [['vault', 460], ['arch', 1140], ['ministry', 1840], ['conduit', 2560], ['vault', 3240], ['arch', 3960]], set: [] },
 });
 
 const IGNORED = new Set(['player', 'walker', 'mission', 'enemies', 'convoy', 'decision', 'events', 'projectiles', 'particles', 'objectives']);

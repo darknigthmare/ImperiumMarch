@@ -2,6 +2,10 @@
 import json, os
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'); P = 'assets/production/mouvements-catalogue/'
 LOTS = {'PL05': ['FU14', 'FU15', 'EN31', 'EN38', 'EN39'], 'PL06': ['FU16', 'FU17', 'FU18', 'EN24', 'EN25', 'EN27', 'EN28', 'EN31'], 'PL07': ['FU19', 'FU20', 'FU21', 'EN29', 'EN30', 'EN37', 'EN38', 'EN39'], 'PL08': ['FU22', 'FU23', 'EN34', 'EN35', 'EN36', 'EN37', 'EN38', 'EN39'], 'CTPL04': ['EN34'], 'CTPL01': ['EN34', 'EN37', 'EN39'], 'CTPL05': ['EN34']}
+# Adversaries of each training ground, taken from its unit list so that none is forgotten.
+import re
+for block in re.split(r"\n  ground\(", open(os.path.join(ROOT, 'src/exercises.mjs')).read())[1:]:
+    LOTS['EX' + block[1:3]] = sorted(set(re.findall(r"type: '(EN\d\d)'", block)))
 records = {r['id']: r for r in json.load(open(os.path.join(ROOT, P + 'manifest.json')))['records']}
 WALKER = 'assets/production/marches-catalogue/'  # Walk loops of whole chassis: the first twelve cells are the forward gait.
 WALKERS = {'CTPL04': ['WK12']}

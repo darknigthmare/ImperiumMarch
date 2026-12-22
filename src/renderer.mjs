@@ -1,3 +1,5 @@
+import { drawEngagementSites, drawEngagementPeople, drawAdversary, drawAdversaryTell, drawEngagementFront, drawEngagementLabels, drawEngagementHud } from './engagement-renderer.mjs';
+import { unitPresent } from './engagement-simulation.mjs';
 import { drawMountedArm, drawArmsWorld, drawArmsSmoke, drawArmShot, drawArmsHud } from './arms-renderer.mjs';
 import { sortieForcePresent } from './sorties/engine.mjs';
 import { groundUnder, terrainAt, radiatorBounds, channelSurfaceAt, departureGateBounds, departureWindow } from './simulation.mjs';
@@ -241,12 +243,13 @@ export class Renderer {
     if (s.foundry) drawFoundrySite(this, s, t);
     if (s.workshop) drawWorkshopSite(this, s, t);
     if (s.sortie) drawSortieSite(this, s, t);
+    if (s.engagement) { drawEngagementSites(this, s, t); drawEngagementPeople(this, s, t); }
     for (const r of s.relays) if (this.visible(r.x, 150)) this.drawRelay(r, s);
-    if (!s.train && !s.industrial && !s.dike && !s.ambulance && !s.departure && !s.livingRoute && !s.chemical && !s.voice && !s.relay && !s.foundry && !s.workshop && !s.sortie) this.drawEvidence(s, t);
+    if (!s.train && !s.industrial && !s.dike && !s.ambulance && !s.departure && !s.livingRoute && !s.chemical && !s.voice && !s.relay && !s.foundry && !s.workshop && !s.sortie && !s.engagement) this.drawEvidence(s, t);
     this.drawExtraction(s, t);
     for (const item of s.pickups) if (!item.collected && this.visible(item.x, 100)) this.drawSupply(item, t);
-    const visibleEnemies = s.enemies.filter(e => !e.dead && this.visible(e.x, 200) && (e.id !== 'holt-observer' || s.network?.scrutinyTriggered) && (e.id !== 'private-hauler' || !s.industrial?.retreatEscaped) && (!e.id.startsWith('seizure-drone-') || s.ambulance?.raidTriggered) && (!e.id.startsWith('aval-control-drone-') || s.departure?.alert.triggered) && (!e.id.startsWith('thyr-sniper-') || s.livingRoute?.alert.triggered) && (!e.id.startsWith('chemical-private-') || s.chemical?.alert.ready) && (!e.id.startsWith('voice-private-') || s.voice?.alert.ready) && (!e.id.startsWith('foundry-private-') || s.foundry?.alert.ready) && (e.id !== 'workshop-security-1' || s.workshop?.alert.ready) && (!s.sortie || sortieForcePresent(s, e)));
-    for (const e of visibleEnemies) this.drawTelegraph(e, s, t);
+    const visibleEnemies = s.enemies.filter(e => !e.dead && this.visible(e.x, 200) && (!s.engagement || unitPresent(s, e)) && (e.id !== 'holt-observer' || s.network?.scrutinyTriggered) && (e.id !== 'private-hauler' || !s.industrial?.retreatEscaped) && (!e.id.startsWith('seizure-drone-') || s.ambulance?.raidTriggered) && (!e.id.startsWith('aval-control-drone-') || s.departure?.alert.triggered) && (!e.id.startsWith('thyr-sniper-') || s.livingRoute?.alert.triggered) && (!e.id.startsWith('chemical-private-') || s.chemical?.alert.ready) && (!e.id.startsWith('voice-private-') || s.voice?.alert.ready) && (!e.id.startsWith('foundry-private-') || s.foundry?.alert.ready) && (e.id !== 'workshop-security-1' || s.workshop?.alert.ready) && (!s.sortie || sortieForcePresent(s, e)));
+    for (const e of visibleEnemies) if (s.engagement) drawAdversaryTell(this, s, e); else this.drawTelegraph(e, s, t);
     for (const civilian of s.civilians) if (civilian.alive && !civilian.safe && this.visible(civilian.x, 100)) this.drawHuman(civilian, t, true);
     if (s.convoy && this.visible(s.convoy.x, 200)) this.drawConvoy(s.convoy, t);
     if (s.train) this.drawTrain(s, t);
@@ -271,6 +274,7 @@ export class Renderer {
     this.drawParticles(s);
     if (s.loadout) drawArmsSmoke(this, s, t);
     if (s.sortie) drawTrialFront(this, s, t);
+    if (s.engagement) drawEngagementFront(this, s, t);
     if (!tilt && s.missionId !== 'CT19') this.drawForeground(s, t); // No fern grows under an arch.
     if (air) {
       c.restore();
@@ -290,6 +294,7 @@ export class Renderer {
     if (s.voice) drawVoiceLabels(this, s);
     if (s.relay) drawRelayLabels(this, s);
     if (s.workshop) drawWorkshopLabels(this, s);
+    if (s.engagement) drawEngagementLabels(this, s);
     if (s.sortie && !tilt) { drawSortieLabels(this, s); drawTrialLabels(this, s); }
     c.restore();
     if (tilt) drawTrialLabels(this, s, (x, y) => this.toScreen(x, y));
@@ -297,6 +302,7 @@ export class Renderer {
     this.drawAtmosphere(s, t);
     this.drawMarkers(s);
     if (s.loadout && !tilt) drawArmsHud(this, s, W);
+    if (s.engagement) drawEngagementHud(this, s);
     if (s.channel && options.tideInstrument !== false) this.drawChannelTide(s);
     if (s.departure && options.departureInstrument !== false) this.drawDepartureInstrument(s);
     if (s.foundry && options.foundryInstrument !== false) drawFoundryInstrument(this, s);
@@ -1446,7 +1452,7 @@ export class Renderer {
 
   drawEnemy(e, s, t) {
     const c = this.ctx;
-    const painted = s.sortie && drawSortieForce(this, s, e, t) || drawPaintedCombatEnemy(c, e, { time: t, reducedMotion: this.combatReducedMotion,
+    const painted = s.engagement && drawAdversary(this, s, e, t) || s.sortie && drawSortieForce(this, s, e, t) || drawPaintedCombatEnemy(c, e, { time: t, reducedMotion: this.combatReducedMotion,
       shadow: (x, y, width, height) => this.drawShadow(x, y, width, height) });
     if (!painted) {
     if (e.kind === 'infantry') this.drawHuman(e, t);
@@ -1608,7 +1614,7 @@ export class Renderer {
   }
 
   drawCampaignLandmarks(s, t) {
-    if (s.channel || s.dike || s.ambulance || s.departure || s.livingRoute || s.chemical || s.voice || s.relay || s.foundry || s.workshop || s.sortie) return;
+    if (s.channel || s.dike || s.ambulance || s.departure || s.livingRoute || s.chemical || s.voice || s.relay || s.foundry || s.workshop || s.sortie || s.engagement) return;
     if (s.train) { this.drawRailHarpoons(s, t); return; }
     if (s.network) { this.drawNetworkStations(s, t); return; }
     if (s.industrial) { this.drawIndustrialStation(s, t); return; }
@@ -2215,7 +2221,7 @@ export class Renderer {
       circle(c, toX(s.mission.passage.stationX), by, 4, s.campaign.passageSecured ? '#91bea8' : '#d4ae73');
       line(c, toX(s.mission.passage.pipeFrom), by + 5, toX(s.mission.passage.pipeTo), by + 5, s.campaign.pipeIntact ? '#afb68a' : '#d88e6b', 3);
     }
-    if (!s.livingRoute && !s.chemical && !s.voice && !s.relay && !s.foundry && !s.workshop && !s.sortie) { const ex = toX(s.evidence.x); poly(c, [[ex, by - 5], [ex + 4, by], [ex, by + 5], [ex - 4, by]], s.evidence.collected ? '#91bea8' : '#e6c284'); }
+    if (!s.livingRoute && !s.chemical && !s.voice && !s.relay && !s.foundry && !s.workshop && !s.sortie && !s.engagement) { const ex = toX(s.evidence.x); poly(c, [[ex, by - 5], [ex + 4, by], [ex, by + 5], [ex - 4, by]], s.evidence.collected ? '#91bea8' : '#e6c284'); }
     if (s.convoy) { c.fillStyle = '#91d2c4'; c.fillRect(toX(s.convoy.x) - 3, by - 3, 6, 6); }
     if (s.train) {
       for (const h of s.train.harpoons) circle(c, toX(h.x), by, 4, h.released ? '#91bea8' : '#d4ae73');
