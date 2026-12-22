@@ -319,6 +319,15 @@ Le jeu s’appelle **ORDRE DE CENDRE**. Signature : **Chaque pas laisse une trac
 - La sauvegarde est v15 : cale, dépôts, journal, dernier échec et cinq membres d'équipage. La migration ajoute, elle ne réécrit rien. Les fixtures v14 viennent de `306738f`, attestées dans `docs/validation/v020-historic-v14.json`. Le dossier `world.kharon.withdrawal` de la spécification n'existe pas : le rapport suffit.
 - Une nouvelle sortie exige : règles, entrée de contenu, `LEVEL_PLANS`, pilote dans `tests/helpers/sortie-pilots.mjs`, test propre, ligne de bible et classeur. `check:sorties` et les parcours UI la couvrent alors d'eux-mêmes.
 
+## Sereis, MI17 à MI20 — 0.21
+
+- Contrats : `docs/CAMPAIGN_MISSION_17.md` à `20`. Un groupe (`group: n`) est un seul corps simulé dessiné en file ; il compte ses places et ses morts en personnes.
+- `src/far-worlds.mjs` porte sol, horizon, petits décors et faune d'ambiance de PL05–PL08. Les feuilles viennent de `python3 tools/build-far-worlds.py`, recadrées et étalonnées depuis des peintures du projet ; ce ne sont pas de nouvelles peintures. La faune d'ambiance n'a ni collision ni état.
+- `src/painted-motions.mjs` et `src/painted-sorties.mjs` sont générés. Un nom de dessin absent s'affiche en boîte grise : `tests/act3-sorties.test.mjs` vérifie les noms et le lot chargé.
+- Une règle de sortie ne lit jamais `s.player` ni une unité sans garde dans `facts`, `objectives` ou `check` : le validateur les rejoue sur un rapport, sans marcheur.
+- `stoodDown` suspend le feu d'une unité sans la déclarer morte. `surface().rise` relève le sol physique : ne l'activer que loin du marcheur.
+- Les pieds écrasent les personnes en marche. Un pilote d'essai doit suivre un convoi à plus de 330 unités.
+
 ## Outils de développement IA
 
 Ce dépôt peut utiliser [Spec Kit](https://github.com/github/spec-kit),

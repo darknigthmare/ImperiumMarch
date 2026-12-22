@@ -70,8 +70,11 @@ export function kharonGroundProp(index) {
 }
 
 /** The original terrain remains the sole foot-contact surface. */
-export function drawPaintedKharonTerrain(ctx, { from, to, groundAt, bottom = 930 } = {}) {
-  const image = images.get('terrain');
+export function drawPaintedKharonTerrain(ctx, options = {}) {
+  return paintGroundStrips(ctx, images.get('terrain'), tile => PAINTED_KHARON_SCENERY_LAYOUT.terrain.frames[PAINTED_KHARON_GROUND_FRAMES[modulo(tile, 4)]].materialSource, options, () => fail('terrain'));
+}
+/** World-anchored material strips under a ground line. `cellAt(tile)` gives the source rectangle of each 512-unit tile. */
+export function paintGroundStrips(ctx, image, cellAt, { from, to, groundAt, bottom = 930 } = {}, onError = () => {}) {
   if (!image || typeof ctx?.drawImage !== 'function' || typeof groundAt !== 'function' || !finite([from, to, bottom]) || to <= from) return false;
   const tileWidth = 512, depth = 180, step = 8, blendWidth = 96;
   const first = Math.floor(from / tileWidth), last = Math.ceil(to / tileWidth);
@@ -79,14 +82,13 @@ export function drawPaintedKharonTerrain(ctx, { from, to, groundAt, bottom = 930
   // without partially committing a patch or poisoning valid image decoding.
   const columns = [];
   for (let tile = first; tile < last; tile++) {
-    const frame = PAINTED_KHARON_SCENERY_LAYOUT.terrain.frames[PAINTED_KHARON_GROUND_FRAMES[modulo(tile, 4)]];
+    const frame = cellAt(tile);
     for (let offset = 0; offset < tileWidth; offset += step) {
       const x = tile * tileWidth + offset;
       if (x + step < from || x > to) continue;
       const y = groundAt(x + step / 2);
       if (!Number.isFinite(y)) return false;
-      const previous = offset < blendWidth
-        ? PAINTED_KHARON_SCENERY_LAYOUT.terrain.frames[PAINTED_KHARON_GROUND_FRAMES[modulo(tile - 1, 4)]] : null;
+      const previous = offset < blendWidth ? cellAt(tile - 1) : null;
       columns.push({ x, y, frame, previous, offset });
     }
   }
@@ -107,13 +109,13 @@ export function drawPaintedKharonTerrain(ctx, { from, to, groundAt, bottom = 930
       matrix.a > 0 && Math.abs(matrix.b) < 1e-10 && Math.abs(matrix.c) < 1e-10;
     const rasterX = axisAligned ? x => (Math.round(matrix.a * x + matrix.e) - matrix.e) / matrix.a : x => x;
     for (const { x, y, frame, previous, offset } of columns) {
-      const [u, v, w, h] = frame.materialSource;
+      const [u, v, w, h] = frame;
       const left = rasterX(x), width = rasterX(x + step) - left;
       // Continue the preceding material's edge into this tile before fading in
       // the next rock. Mirroring that short tail keeps every source crop within
       // its measured cell. All offsets are world-relative, never camera-relative.
       if (previous) {
-        const [pu, pv, pw, ph] = previous.materialSource;
+        const [pu, pv, pw, ph] = previous;
         ctx.drawImage(image, pu + pw * (tileWidth - step - offset) / tileWidth, pv,
           pw * step / tileWidth, ph, left, y - 1, width, depth);
         const progress = (offset + step / 2) / blendWidth;
@@ -127,7 +129,7 @@ export function drawPaintedKharonTerrain(ctx, { from, to, groundAt, bottom = 930
       ctx.fillStyle = shade; ctx.fillRect(left, y + 70, width, depth - 70);
     }
     return true;
-  } catch { fail('terrain'); return false; }
+  } catch { onError(); return false; }
   finally { ctx.restore(); }
 }
 

@@ -2,6 +2,8 @@
  * Set-dressing structures cut at runtime from the painted terrain materials: no new image, no request.
  * Each piece is baked once on its own canvas, base centred at the bottom. Presentation only.
  */
+import { farKitSource } from './far-worlds.mjs';
+import { drawPaintedSortie, sortieSpriteSize } from './painted-sorties.mjs';
 import { PAINTED_VESPER_SCENERY_LAYOUT } from './painted-vesper-scenery-layout.mjs';
 import { PAINTED_NACRE_SCENERY_LAYOUT } from './painted-nacre-scenery-layout.mjs';
 import { PAINTED_THYR_SCENERY_LAYOUT } from './painted-thyr-scenery-layout.mjs';
@@ -21,6 +23,12 @@ export const KIT_PLANETS = Object.freeze({
     rock: 'mossy-shale', loose: 'dark-humus', wall: 'mossy-shale', metal: 'mossy-shale', bark: 'layered-peat', tone: { rock: '#c4ceb4', loose: '#c2b592', wall: '#b9bda4', metal: '#96a39c', bark: '#d6c4b4' }, haze: '#86a392', rim: '#c9d6ae', small: ['moss-stone', 'ground-fern', 'dead-bark', 'ground-fern', 'fallen-leaves', 'lichen-pebble'] },
   PL04: { layout: PAINTED_KHARON_SCENERY_LAYOUT, image: paintedKharonSceneryImage, prop: drawPaintedKharonSceneryPart, crop: 0,
     rock: 'fractured-basalt', loose: 'compact-scoria', wall: 'refractory-masonry', metal: 'graphite-metal', tone: { rock: '#d8d2cc', loose: '#c9beb6', wall: '#d0beae', metal: '#c8b6a6' }, haze: '#4b4a4e', rim: '#c3aa94', small: ['basalt-cluster', 'scoria-gravel', 'scoria-moss', 'furnace-fern', 'cold-copper-pipe', 'sulphur-stone'] },
+  ...Object.fromEntries(Object.entries({
+    PL05: { rock: 'ice', loose: 'snow', wall: 'salt', metal: 'metal', tone: { rock: '#cfdfe4', loose: '#e2ebee', wall: '#c9cfcc', metal: '#a9b2b4' }, haze: '#8ea6b4', rim: '#f1fafb' },
+    PL06: { rock: 'silica', loose: 'silica', wall: 'cream', metal: 'metal', tone: { rock: '#d5c6d2', loose: '#cbb6b4', wall: '#d8c9b8', metal: '#b7a58c' }, haze: '#a08fa2', rim: '#f0dcd6' },
+    PL07: { rock: 'clay', loose: 'clay', wall: 'canal', metal: 'metal', tone: { rock: '#c9b592', loose: '#b89c74', wall: '#c6bea2', metal: '#b08a78' }, haze: '#a39a86', rim: '#e9d3a2' },
+    PL08: { rock: 'rubble', loose: 'rubble', wall: 'ashlar', metal: 'metal', tone: { rock: '#c4b8ac', loose: '#b7aa9e', wall: '#d2c2ac', metal: '#a5aa98' }, haze: '#8b7672', rim: '#ecd6b4' },
+  }).map(([id, look]) => [id, { ...farKitSource(id), ...look, crop: 0, rubble: true }])),
 });
 
 const TAU = Math.PI * 2, PAD = 24;
@@ -94,10 +102,14 @@ class Bench {
   }
   small(part, x, y, width) { const frame = this.p.layout.props.frames[part]; if (frame) this.p.prop(this.c, { part, x, y, scale: width / frame.size[0] }); }
   /** Rubble hides the joint between a structure and the ground. */
-  footing(from, to, size = 38) { for (let x = from; x <= to; x += size * .9) this.small(this.p.small[Math.floor(noise(++this.seed) * 3)], x + noise(++this.seed) * size * .5, 1, size * (.65 + noise(++this.seed) * .7)); }
+  footing(from, to, size = 38) {
+    if (this.p.rubble) { for (let x = from; x <= to; x += size * .8) { const w = size * (.5 + noise(++this.seed) * .8); this.boulder(x + noise(++this.seed) * size * .4, w, w * .5, 'loose'); } return; }
+    for (let x = from; x <= to; x += size * .9) this.small(this.p.small[Math.floor(noise(++this.seed) * 3)], x + noise(++this.seed) * size * .5, 1, size * (.65 + noise(++this.seed) * .7)); }
   boulder(x, w, h, material = 'rock') { this.solid(this.rough([[x - w * .5, 0], [x - w * .42, -h * .5], [x - w * .16, -h * .94], [x + w * .12, -h], [x + w * .36, -h * .62], [x + w * .5, 0]], h * .06, 26), material, { grain: .42 }); }
 }
 
+/** A painted structure of the production catalogue, standing on its measured base. */
+const cut = (name, width) => { const [w, h] = sortieSpriteSize(name), height = Math.round(width * h / w); return [width, height, b => drawPaintedSortie(b.c, name, 0, 0, height)]; };
 const ruin = (b, w, h, { material = 'wall', windows = 3, floors = 2 } = {}) => {
   b.solid([[-w * .44, -h * .72], [w * .4, -h * .6], [w * .4, 0], [-w * .44, 0]], material, { dark: .6 });
   for (let i = 1; i < floors + 1; i++) b.beam(-w * .44, -h * i / (floors + 1), w * .36, -h * i / (floors + 1) + 6, 6, 'metal', { dark: .25 });
@@ -107,7 +119,16 @@ const ruin = (b, w, h, { material = 'wall', windows = 3, floors = 2 } = {}) => {
   for (let i = 0; i < windows + 1; i++) b.windowAt(-w * .43 + i * w * .14, -h * .32, w * .07, h * .16);
   b.footing(-w * .1, w * .5, 44);
 };
+const hallbay = b => { b.solid([[-160, -436], [-160, -508], [-96, -522], [-20, -506], [58, -526], [118, -510], [160, -508], [160, -436]], 'rock', { grain: .5, dark: .2, light: false }); b.box(-160, -430, 320, 430, 'metal', { grain: .9, dark: .55, light: false }); for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) b.box(-130 + i * 66, -338 + j * 78, 62, 74, 'metal', { grain: 1.6, dark: .3 + (i * 7 + j * 5) % 4 * .035 });
+  b.box(-160, -26, 320, 26, 'metal', { grain: .4, dark: .25 }); for (const [y, w] of [[-386, 16], [-362, 11]]) b.beam(-160, y, 160, y, w, 'metal', { dark: .2 });
+  for (const x of [-160, 132]) b.box(x, -430, 28, 430, 'metal', { grain: .4, dark: .12 }); b.box(-160, -440, 320, 20, 'metal', { grain: .4 }); b.box(-44, -330, 88, 9, 'metal', { dark: .4 }); };
 const boulders = b => { b.boulder(-38, 118, 96); b.boulder(34, 92, 62); b.footing(-90, 84, 34); };
+
+const slabs = b => { b.solid(b.rough([[-88, 0], [-78, -40], [-18, -64], [6, -30], [12, 0]], 3, 16), 'rock', { grain: .4 }); b.solid(b.rough([[-6, 0], [22, -86], [66, -70], [84, 0]], 3, 16), 'rock', { grain: .4, dark: .12 }); b.footing(-70, 80, 30); };
+const post = b => { b.beam(0, 0, 0, -150, 7); b.beam(-22, -132, 22, -132, 5); b.box(-9, -164, 18, 20, 'metal', { grain: .3 }); b.windowAt(-5, -160, 10, 10); b.footing(-24, 26, 24); };
+const lowwall = b => { b.solid(b.rough([[-78, 0], [-78, -46], [-30, -50], [-8, -34], [30, -38], [46, -18], [76, -14], [78, 0]], 2, 14), 'wall', { grain: .42 }); b.footing(-40, 80, 26); };
+const drums = b => { for (const [x, h] of [[-46, 44], [-10, 50], [28, 42]]) { b.box(x - 16, -h, 32, h, 'metal', { grain: .3 }); b.beam(x - 16, -h * .66, x + 16, -h * .66, 3); b.beam(x - 16, -h * .33, x + 16, -h * .33, 3); } b.footing(-60, 56, 26); };
+const medium = { boulders: [200, 110, boulders], slabs: [180, 96, slabs], post: [60, 170, post], lowwall: [170, 60, lowwall], drums: [120, 60, drums] };
 
 /** [width, height, builder, fade]. fade is the share of the height that dissolves upward into the canopy.
  * Sizes are world units; WK01 stands about 200 high. */
@@ -159,11 +180,13 @@ export const KIT = Object.freeze({
     boulders: [200, 110, boulders],
     spires: [130, 150, b => { for (const [x, h] of [[-48, 82], [-20, 138], [10, 104], [36, 56]]) b.solid([[x, 0], [x + 2, -h + 9], [x + 11, -h], [x + 25, -h + 8], [x + 28, 0]], 'rock', { grain: .36, dark: noise(x) * .2 }); b.footing(-54, 60, 30); }],
     // Rear wall of an underground hall: one bay, repeated by the sortie renderer.
-    hallbay: [320, 530, b => { b.solid([[-160, -436], [-160, -508], [-96, -522], [-20, -506], [58, -526], [118, -510], [160, -508], [160, -436]], 'rock', { grain: .5, dark: .2, light: false }); b.box(-160, -430, 320, 430, 'metal', { grain: .9, dark: .55, light: false }); for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) b.box(-130 + i * 66, -338 + j * 78, 62, 74, 'metal', { grain: 1.6, dark: .3 + (i * 7 + j * 5) % 4 * .035 });
-      b.box(-160, -26, 320, 26, 'metal', { grain: .4, dark: .25 }); for (const [y, w] of [[-386, 16], [-362, 11]]) b.beam(-160, y, 160, y, w, 'metal', { dark: .2 });
-      for (const x of [-160, 132]) b.box(x, -430, 28, 430, 'metal', { grain: .4, dark: .12 }); b.box(-160, -440, 320, 20, 'metal', { grain: .4 }); b.box(-44, -330, 88, 9, 'metal', { dark: .4 }); }],
+    hallbay: [320, 530, hallbay],
     deflector: [170, 84, b => { b.solid([[-78, 0], [-70, -72], [70, -72], [78, 0]], 'metal', { grain: .36 }); for (const x of [-56, 0, 48]) b.beam(x, -70, x + 14, 0, 7, 'metal', { dark: .2 }); b.footing(-70, 74, 24); }],
   },
+  PL05: { icecliff: cut('pl05-1', 420), crystals: cut('pl05-2', 330), drill: cut('pl05-4', 230), refuge: cut('pl05-5', 380), dish: cut('pl05-6', 330), hallbay: [320, 530, hallbay], ...medium, thicket: cut('fl13', 170) },
+  PL06: { terraces: cut('pl06-1', 420), greenhouse: cut('pl06-2', 400), lattice: cut('pl06-3', 400), walkway: cut('pl06-4', 380), bridge: cut('pl06-5', 420), resonator: cut('pl06-6', 300), hallbay: [320, 530, hallbay], ...medium, lamellae: cut('fl17', 110) },
+  PL07: { levee: cut('pl07-1', 420), lock: cut('pl07-2', 380), barn: cut('pl07-3', 400), sluice: cut('pl07-4', 340), silo: cut('pl07-5', 210), footbridge: cut('pl07-6', 420), hallbay: [320, 530, hallbay], ...medium, orchard: cut('fl21', 170) },
+  PL08: { stairs: cut('pl08-1', 420), vault: cut('pl08-2', 400), arch: cut('pl08-3', 380), checkpoint: cut('pl08-4', 340), ministry: cut('pl08-5', 480), conduit: cut('pl08-6', 400), hallbay: [320, 530, hallbay], ...medium, plane: cut('fl23', 170) },
 });
 
 const baked = new Map();

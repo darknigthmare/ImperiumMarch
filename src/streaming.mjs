@@ -33,6 +33,8 @@ import { loadPaintedVesperIndustry, clearPaintedVesperIndustry } from './painted
 import { loadPaintedWalkerFx } from './painted-walker-fx.mjs';
 import { loadPaintedLaboratory, clearPaintedLaboratory } from './painted-laboratory.mjs';
 import { SORTIE_LOTS, loadPaintedSortie, clearPaintedSortie } from './painted-sorties.mjs';
+import { FAR_PLANETS, loadFarWorld, clearFarWorld } from './far-worlds.mjs';
+import { MOTION_LOTS, loadPaintedMotions, clearPaintedMotions } from './painted-motions.mjs';
 import { loadPaintedVesperScenery, clearPaintedVesperScenery } from './painted-vesper-scenery.mjs';
 
 const CORE = [loadPaintedWalkers, loadPaintedCombat, loadPaintedHangar, loadPaintedWorlds, loadPaintedFieldProps, loadPaintedProjectiles, loadPaintedParticles, loadPaintedParticleImpacts, loadPaintedWalkerFx];
@@ -59,6 +61,8 @@ const LOTS = Object.freeze({
   'vesper-industry': [loadPaintedVesperIndustry, clearPaintedVesperIndustry],
   'vesper-scenery': [loadPaintedVesperScenery, clearPaintedVesperScenery],
   'voice': [loadPaintedVoice, clearPaintedVoice],
+  ...Object.fromEntries(FAR_PLANETS.map(id => [`far-${id}`, [options => loadFarWorld(id, options), () => clearFarWorld(id)]])),
+  ...Object.fromEntries(MOTION_LOTS.map(lot => [`motions-${lot}`, [options => loadPaintedMotions(lot, options), () => clearPaintedMotions(lot)]])),
   ...Object.fromEntries(SORTIE_LOTS.map(lot => [`sortie-${lot}`, [options => loadPaintedSortie(lot, options), () => clearPaintedSortie(lot)]])),
 });
 export const PLANET_LOTS = Object.freeze({
@@ -66,6 +70,7 @@ export const PLANET_LOTS = Object.freeze({
   PL02: ['nacre', 'nacre-sites', 'nacre-people', 'nacre-civilians', 'nacre-scenery'],
   PL03: ['thyr', 'thyr-scenery', 'route', 'chemical', 'voice', 'relay', 'cerbere'],
   PL04: ['kharon-scenery', 'foundry-sites', 'foundry-steam', 'transport', 'sprites', 'nacre-civilians', 'laboratory', 'sortie-common', 'sortie-PL04'],
+  ...Object.fromEntries(FAR_PLANETS.map(id => [id, [`far-${id}`, `sortie-${id}`, `motions-${id}`, 'sortie-common', 'nacre-civilians', 'sprites', 'laboratory', ...(id === 'PL05' ? ['cerbere'] : [])]])),
 });
 const active = new Map();
 

@@ -2305,7 +2305,7 @@ for (const missionId of SORTIE_IDS) {
   for (const choice of ['obey', 'defy']) await check(`${missionId} ${choice} extracts, files one report and shows it in the hangar and archives`, async () => {
     const h = harness(new Map([[CAMPAIGN_SAVE_KEY, serializeCampaign(sortiePoint(missionId, choice, s => s.campaign.reportTransmitted && s.extraction.active && Math.abs(s.player.x - s.extraction.x) >= s.extraction.radius))]]));
     await h.click('campaign-resume'); const before = h.snapshot(); await h.key('KeyD');
-    voiceUIUntil(h, s => s.status === 'won', 1500, `${missionId} extraction through the keydown handler`); await h.key('KeyD', false);
+    voiceUIUntil(h, s => s.status === 'won', 2400, `${missionId} extraction through the keydown handler`); await h.key('KeyD', false);
     const finished = h.snapshot().campaign, receipt = finished.completed[missionId];
     assert.equal(h.snapshot().campaignWarning, ''); assert.equal(receipt.choice, choice); assert.equal(finished.resources.parts, before.campaign.resources.parts + receipt.partsGranted);
     for (const [id, old] of Object.entries(before.campaign.completed)) assert.deepEqual(finished.completed[id], old);

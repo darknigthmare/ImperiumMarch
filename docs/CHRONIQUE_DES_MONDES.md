@@ -313,7 +313,7 @@ Les fiches `PN01`–`PN22` restent la référence. Ce que la chronique ajoute, c
 
 ## 13. La campagne — arc par acte
 
-Quatre actes, trente-deux missions, seize contrats de campagne, huit épreuves de châssis (`VI11`, `VI35`). Les missions MI15–MI32 restent **Conçu** ; le détail de leur déroulement est dans [CAMPAIGN_FR.md](CAMPAIGN_FR.md) et dans l’onglet Campagne.
+Quatre actes, trente-deux missions, seize contrats de campagne, huit épreuves de châssis (`VI11`, `VI35`). Les missions MI21–MI32 restent **Conçu** ; le détail de leur déroulement est dans [CAMPAIGN_FR.md](CAMPAIGN_FR.md) et dans l’onglet Campagne.
 
 ### Acte I — Le poids de l’ordre (Vesper, Nacre) · 12 Compte – 4 Poids EC 61
 
@@ -392,7 +392,7 @@ Trois conséquences de conception :
 
 ## 16. Ce que ce complément ne fait pas
 
-- Aucune mission MI15–MI32 n’est jouable ; aucun châssis `WK13`, `WK15`–`WK20` n’a de marche simulée.
+- Aucune mission MI21–MI32 n’est jouable ; aucun châssis `WK13`, `WK15`–`WK20` n’a de marche simulée.
 - Aucun dialogue n’est enregistré, aucune cinématique tournée, aucun asset produit pour ce complément. Les images existantes ne sont pas modifiées.
 - Aucune ligne de code, de style ou de sauvegarde n’est touchée : la version applicative reste 0.16.0, le dossier reste v14, et aucune reconstruction autonome n’est requise.
 - L’export `docs/ORDRE_DE_CENDRE_Bible.xlsx` n’a pas été reconstruit (`@oai/artifact-tool` absent) : la source `data/bible.json` fait foi, l’écart est signalé.

@@ -7,10 +7,11 @@ import { drawChemicalSite, drawChemicalLabels } from './chemical-renderer.mjs';
 import { drawVoiceSite, drawVoiceActor, drawVoiceLabels } from './voice-renderer.mjs';
 import { drawRelaySite, drawRelayActor, drawRelayLabels } from './relay-renderer.mjs';
 import { drawFoundrySite, drawFoundryCarrier, drawFoundryInstrument } from './foundry-renderer.mjs';
-import { drawSortieBackdrop, drawSortieSite, drawSortieActors, drawSortieLabels, drawSortieInstrument, drawSortieMarkers } from './sortie-renderer.mjs';
+import { drawSortieBackdrop, drawSortieSite, drawSortieActors, drawSortieLabels, drawSortieInstrument, drawSortieMarkers, drawSortieForce, sortieForceName, sortieIndoors } from './sortie-renderer.mjs';
 import { drawWorkshopSite, drawWorkshopActors, drawWorkshopLabels, drawWorkshopInstrument } from './workshop-renderer.mjs';
 import { WALKERS } from './content.mjs';
 import { drawPaintedHangarPart } from './painted-hangar.mjs';
+import { drawFarGround, drawFarLife, drawFarProp, farEdge, farHorizon, farSoil } from './far-worlds.mjs';
 import { drawPaintedWorld, worldPanoramaProjection } from './painted-worlds.mjs';
 import { drawPaintedCombatEnemy, drawPaintedCombatCivilian, drawPaintedCombatConvoy, drawCombatWeapon, combatMotion } from './painted-combat.mjs';
 import { ENEMY_WEAPON_RIGS, enemyWeaponPose } from './enemy-weapon-pose.mjs';
@@ -186,7 +187,7 @@ export class Renderer {
     this.drawBackground(s, t);
     air?.drawFar();
     // The game always passes a graphics setting; reception tools without one keep the historical framing.
-    if (options.graphics) drawLevelFar(c, s, this.cameraX);
+    if (options.graphics) { drawLevelFar(c, s, this.cameraX); drawFarLife(c, s.planetId, { cameraX: this.cameraX, time: t, still: this.combatReducedMotion }); }
     const shake = options.shake !== false && !options.reducedMotion && s.cameraShake > 0.01;
     const enterWorld = () => {
       this.ctx.save();
@@ -1143,7 +1144,10 @@ export class Renderer {
     const sky = c.createLinearGradient(0, 0, 0, 720);
     sky.addColorStop(0, s.mission.sky[0]); sky.addColorStop(0.54, s.mission.sky[1]); sky.addColorStop(1, s.mission.sky[2]);
     c.fillStyle = sky; c.fillRect(0, 0, W, H);
-    const worldPainted = drawPaintedWorld(c, { planetId: planet, cameraX: cam, worldLength: s.mission.length,
+    const horizon = farHorizon(planet), farPose = horizon && worldPanoramaProjection({ imageWidth: horizon.naturalWidth || horizon.width, imageHeight: horizon.naturalHeight || horizon.height,
+      cameraX: cam, worldLength: s.mission.length, width: W, height: 740, reducedMotion: this.combatReducedMotion });
+    if (farPose) c.drawImage(horizon, farPose.x, farPose.y, farPose.width, farPose.height);
+    const worldPainted = Boolean(farPose) || drawPaintedWorld(c, { planetId: planet, cameraX: cam, worldLength: s.mission.length,
       width: W, height: 740, reducedMotion: this.combatReducedMotion });
     const vesperPose = planet === 'PL01' && this.panoramaReady
       ? worldPanoramaProjection({ imageWidth: this.panorama.width, imageHeight: this.panorama.height,
@@ -1326,16 +1330,16 @@ export class Renderer {
     const pts = [[start, H + 30]];
     for (let x = start; x <= end; x += 20) pts.push([x, groundUnder(s, x)]);
     pts.push([end, H + 30]);
-    const colors = s.planetId === 'PL04' ? ['#756258', '#302d32'] : s.planetId === 'PL03' ? ['#607159', '#233b35'] : s.planetId === 'PL02' ? ['#7f8c82', '#263c40'] : ['#a99576', '#3a4846'];
+    const colors = farSoil(s.planetId) || (s.planetId === 'PL04' ? ['#756258', '#302d32'] : s.planetId === 'PL03' ? ['#607159', '#233b35'] : s.planetId === 'PL02' ? ['#7f8c82', '#263c40'] : ['#a99576', '#3a4846']);
     const soil = c.createLinearGradient(0, 650, 0, 900); soil.addColorStop(0, colors[0]); soil.addColorStop(0.35, colors[1]); soil.addColorStop(1, '#10252d');
     poly(c, pts, soil);
     const groundOptions = { from: start, to: end, groundAt: x => groundUnder(s, x) };
     const paintedGround = s.planetId === 'PL01' ? drawPaintedVesperTerrain(c, groundOptions)
       : s.planetId === 'PL02' ? drawPaintedNacreTerrain(c, groundOptions)
         : s.planetId === 'PL03' ? drawPaintedThyrTerrain(c, groundOptions)
-          : s.planetId === 'PL04' ? drawPaintedKharonTerrain(c, groundOptions) : false;
+          : s.planetId === 'PL04' ? drawPaintedKharonTerrain(c, groundOptions) : drawFarGround(c, s.planetId, groundOptions);
     c.beginPath(); for (let x = start; x <= end; x += 14) { const y = groundUnder(s, x); if (x === start) c.moveTo(x, y); else c.lineTo(x, y); }
-    c.strokeStyle = s.planetId === 'PL03' ? '#a8ac78' : '#d9bf8e'; c.lineWidth = 2; c.stroke();
+    c.strokeStyle = farEdge(s.planetId) || (s.planetId === 'PL03' ? '#a8ac78' : '#d9bf8e'); c.lineWidth = 2; c.stroke();
     // Geologic layers are anchored in the world, so texture never swims with the camera.
     for (let k = Math.floor(start / 83); k < end / 83; k++) {
       const x = k * 83 + hash(k * 2) * 25, ground = groundUnder(s, x);
@@ -1344,7 +1348,7 @@ export class Renderer {
         const ry = ground + 15 + hash(k * 3) * 130;
         poly(c, [[x + 8, ry], [x + 23, ry - 3], [x + 32, ry + 4], [x + 17, ry + 8]], '#afad8a17');
       }
-      if (k % 3 === 0) {
+      if (k % 3 === 0 && !(s.sortie && sortieIndoors(s, x))) {
         const atGround = { x: x + 16, y: groundUnder(s, x + 16) };
         const paintedProp = s.planetId === 'PL01'
           ? drawPaintedVesperSceneryPart(c, { part: vesperGroundProp(k / 3), ...atGround })
@@ -1353,7 +1357,7 @@ export class Renderer {
             : s.planetId === 'PL03'
               ? drawPaintedThyrSceneryPart(c, { part: thyrGroundProp(k / 3), ...atGround })
               : s.planetId === 'PL04'
-                ? drawPaintedKharonSceneryPart(c, { part: kharonGroundProp(k / 3), ...atGround }) : false;
+                ? drawPaintedKharonSceneryPart(c, { part: kharonGroundProp(k / 3), ...atGround }) : drawFarProp(c, s.planetId, k / 3, atGround.x, atGround.y);
         if (!paintedProp) poly(c, [[x, ground], [x + 8, ground - 9], [x + 22, ground - 11], [x + 32, ground - 1]], '#65756a', '#c0b88e55', 1);
       }
     }
@@ -1407,7 +1411,7 @@ export class Renderer {
 
   drawEnemy(e, s, t) {
     const c = this.ctx;
-    const painted = drawPaintedCombatEnemy(c, e, { time: t, reducedMotion: this.combatReducedMotion,
+    const painted = s.sortie && drawSortieForce(this, s, e, t) || drawPaintedCombatEnemy(c, e, { time: t, reducedMotion: this.combatReducedMotion,
       shadow: (x, y, width, height) => this.drawShadow(x, y, width, height) });
     if (!painted) {
     if (e.kind === 'infantry') this.drawHuman(e, t);
@@ -1463,7 +1467,7 @@ export class Renderer {
     } else if (e.kind === 'walker') {
       const ground = terrainAt(e.x, s.planetId);
       drawCerbere(c, e, { ground, time: t, reducedMotion: this.combatReducedMotion });
-      label(c, e.phase === 'standdown' ? 'CERBÈRE · REPLI AUTORISÉ' : 'CERBÈRE', e.x, ground - 265, 13, e.phase === 'standdown' ? '#a6c3aa' : '#f2ad83', 'center');
+      label(c, e.phase === 'standdown' ? `${sortieForceName(s, e) || 'CERBÈRE'} · ${s.sortie ? 'FEU SUSPENDU' : 'REPLI AUTORISÉ'}` : sortieForceName(s, e) || 'CERBÈRE', e.x, ground - 265, 13, e.phase === 'standdown' ? '#a6c3aa' : '#f2ad83', 'center');
     }
     if (e.kind !== 'infantry') drawCombatWeapon(c, e);
     }

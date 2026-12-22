@@ -22,7 +22,7 @@ export function floorRise(mission, x) {
 }
 export function sortieSurface(s, x, groundY) {
   const special = rulesOf(s).surface?.(s, x);
-  return { groundY: groundY - floorRise(s.mission, x), traction: special?.traction ?? 1 };
+  return { groundY: groundY - floorRise(s.mission, x) - (special?.rise || 0), traction: special?.traction ?? 1 };
 }
 const groundOf = (s, x, runtime) => sortieSurface(s, x, runtime.terrainAt(x, s.planetId)).groundY;
 
@@ -42,7 +42,7 @@ export function createSortie(s, previous, runtime) {
   for (const alert of rules.alerts || []) scene.alerts[alert.id] = { triggeredAt: null, readyAt: null, clearedAt: null, reason: 'none' };
   for (const clock of rules.clocks || []) scene.clocks[clock.id] = { startedAt: null, stoppedAt: null, expiredAt: null };
   for (const flag of rules.flags || []) scene.flags[flag] = null;
-  for (const load of rules.loads || []) scene.loads[load.id] = { at: null, leftAt: null };
+  for (const load of rules.loads || []) scene.loads[load.id] = { at: load.carried ? 0 : null, leftAt: null };
   for (const [id, gauge] of Object.entries(rules.gauges || {})) scene.gauges[id] = gauge.start;
   Object.assign(s.campaign, sortieFacts(s));
   s.evidence.scanning = false;
@@ -60,6 +60,9 @@ export function sortieForcePresent(s, unit) {
   const alert = sortieForceAlert(s, unit.id);
   return !alert || s.sortie.alerts[alert.id].readyAt !== null;
 }
+
+/** A force that has agreed to stop shooting stays where it is: it neither aims nor can be aimed at. */
+export const sortieStoodDown = (s, unit) => { const alert = sortieForceAlert(s, unit.id); return Boolean(alert && rulesOf(s).stoodDown?.(s, alert.id, unit)); };
 
 const allJobs = (rules, context) => typeof rules.jobs === 'function' ? rules.jobs(context) : rules.jobs;
 const jobIds = (rules, context) => allJobs(rules, context).filter(job => !job.decision).map(job => job.id);
@@ -136,6 +139,7 @@ export function acts(s, runtime) {
     wreck(id) { const p = scene.parts[id]; if (!p.destroyed) { p.hp = 0; p.destroyed = true; p.destroyedAt = now(); rules.onLost?.(s, p, api); } },
     move(id, goalX) { const p = scene.parts[id]; if (!p.destroyed && p.departedAt === null) { p.goalX = goalX; p.departedAt = now(); } },
     heat(amount) { s.player.heat = clamp(s.player.heat + amount, 0, 100); if (s.player.heat >= 100) s.player.overheated = true; },
+    limp(damage) { for (const foot of s.player.feet) foot.health = Math.max(5, foot.health - damage); s.cameraShake = 1; },
     gauge(id, value) { scene.gauges[id] = clamp(value, rules.gauges[id].min, rules.gauges[id].max); },
     hurt(id, damage) { hitSortiePart(s, scene.people[id] || scene.parts[id], damage, runtime); },
     fail: text => runtime.finish(s, false, text),
@@ -168,7 +172,7 @@ export function sortieFootfall(s, foot, runtime) {
   }
 }
 
-const placeOf = (s, job) => typeof job.at === 'number' ? job.at : (s.sortie.parts[job.at] || s.sortie.people[job.at]).x + (job.dx || 0);
+const placeOf = (s, job) => typeof job.at === 'number' ? job.at : typeof job.at === 'function' ? job.at(s) : (s.sortie.parts[job.at] || s.sortie.people[job.at]).x + (job.dx || 0);
 const text = (value, s) => typeof value === 'function' ? value(s) : value;
 export const jobDuration = (s, job) => text(job.time, s);
 /** Prerequisites are named, so that the validator can compare their dates. */

@@ -1,6 +1,7 @@
 /** Connects the weather model and GPU passes to the 2D renderer. Reads the game; never writes to it. */
 import { atmosphereAt, GRAPHICS_TIERS } from './atmosphere-model.mjs';
 import { GpuAtmosphere } from './gpu-atmosphere.mjs';
+import { farHorizon } from './far-worlds.mjs';
 import { paintedWorldImage, worldPanoramaProjection } from './painted-worlds.mjs';
 import { groundUnder, terrainAt } from './simulation.mjs';
 import { clipHalls } from './sortie-renderer.mjs';
@@ -48,7 +49,7 @@ export class SceneAtmosphere {
 
   panorama() {
     const { planetId } = this.state, r = this.renderer;
-    return planetId === 'PL01' ? r.panoramaReady ? r.panorama : null : paintedWorldImage(planetId);
+    return planetId === 'PL01' ? r.panoramaReady ? r.panorama : null : paintedWorldImage(planetId) || farHorizon(planetId);
   }
   drawFar() {
     if (!this.state) return;
@@ -118,6 +119,28 @@ export class SceneAtmosphere {
     c.restore();
   }
 
+  /** Flakes ride the wind; past half strength the gusts draw streaks close to the ground. */
+  drawSnow(plane, snow) {
+    const { wind, time: t } = this.state, c = this.renderer.ctx, camera = this.renderer.cameraX;
+    for (const depth of plane ? [.8, 1.25] : [.3, .5]) {
+      const count = Math.round((plane ? 90 : 170) * snow * this.tier.drops), fall = 50 + 70 * depth, span = W + 260, slant = this.state.drift * (.4 + depth * .8);
+      c.beginPath();
+      for (let i = 0; i < count; i++) {
+        const k = i + depth * 1000, y = modulo(hash(k * 3) * H + t * fall * (.7 + hash(k) * .6), H + 40) - 20, x = modulo(hash(k * 5) * span + slant + Math.sin(t * 1.3 + k) * 13 - camera * depth, span) - 130, size = (.9 + hash(k * 9) * 1.5) * (.5 + depth * .7);
+        if (plane && y > groundUnder(this.game, x + camera) + 20) continue;
+        c.moveTo(x + size, y); c.arc(x, y, size, 0, TAU);
+      }
+      c.fillStyle = `rgba(240,248,252,${(.28 + depth * .34).toFixed(3)})`; c.fill();
+    }
+    if (!plane || snow < .5) return;
+    c.beginPath(); c.lineWidth = 1.3; const count = Math.round(46 * (snow - .4) * this.tier.drops), direction = Math.sign(wind) || 1;
+    for (let i = 0; i < count; i++) {
+      const x = modulo(hash(i * 7) * (W + 500) + this.state.drift * (2.6 + hash(i) * 1.6) - camera, W + 500) - 250, y = groundUnder(this.game, x + camera) - 4 - hash(i * 5) ** 2 * 170, length = 60 + hash(i * 11) * 130;
+      c.moveTo(x, y); c.quadraticCurveTo(x - direction * length * .5, y - 5, x - direction * length, y - 1);
+    }
+    c.strokeStyle = `rgba(236,246,250,${(.16 + snow * .2).toFixed(3)})`; c.stroke();
+  }
+
   /** plane 0 falls behind the actors, plane 1 in front. Reduced motion shows no precipitation. */
   drawPrecipitation(plane) {
     const { rain, ash, wind, time: t, planetId } = this.state, c = this.renderer.ctx, camera = this.renderer.cameraX;
@@ -148,6 +171,8 @@ export class SceneAtmosphere {
         c.strokeStyle = 'rgba(208,226,228,.42)'; c.lineWidth = 1.1; c.stroke();
       }
     }
+    const { snow } = this.state;
+    if (snow > .02) this.drawSnow(plane, snow);
     if (ash > .02) {
       const count = Math.round((plane ? 60 : 90) * ash * this.tier.drops), depth = plane ? 1 : .4, span = W + 120;
       for (let i = 0; i < count; i++) {

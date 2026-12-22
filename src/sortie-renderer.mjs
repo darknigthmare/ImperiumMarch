@@ -8,6 +8,7 @@ import { drawWorkshopAsset } from './workshop-assets.mjs';
 import { drawPaintedNacreCivilian } from './painted-nacre-civilians.mjs';
 import { drawPaintedLaboratory } from './painted-laboratory.mjs';
 import { drawPaintedSortie } from './painted-sorties.mjs';
+import { drawPaintedMotion } from './painted-motions.mjs';
 import { bakedPiece, levelKitReady } from './level-kit.mjs';
 
 const W = 1600, HALL = 430;
@@ -21,6 +22,7 @@ function poly(c, points, fill) { c.beginPath(); points.forEach(([x, y], i) => i 
 function label(c, value, x, y, size = 10, color = '#d9d2b2', width = 350) { c.font = `500 ${size}px "IBM Plex Mono", "Courier New", monospace`; c.fillStyle = color; c.textAlign = 'center'; c.fillText(value, x, y, width); }
 
 const halls = s => sortieRules(s.missionId).halls || [];
+export const sortieIndoors = (s, x) => halls(s).some(hall => x > hall.from - 60 && x < hall.to + 40);
 /** Lowest ground of the hall, so that its wall never floats. */
 const floorOf = (s, hall) => { let y = 0; for (let x = hall.from; x <= hall.to; x += 60) y = Math.max(y, groundUnder(s, x)); return y; };
 const floors = new Map();
@@ -61,6 +63,7 @@ function drawHatch(c, x, y) {
   c.fillStyle = '#a9d3b6'; c.fillRect(x - 12, y - 72, 24, 5); label(c, 'TRAPPE', x, y - 78, 9, INK.mint);
 }
 
+const snowLips = (c, x, y, half) => { for (const side of [-1, 1]) poly(c, [[x + side * half, y - 3], [x + side * (half - 34), y - 9], [x + side * (half - 60), y + 3], [x + side * half, y + 9]], '#e8f1f4'); };
 const rubble = (c, x, y, w, color = '#2c3032') => { for (let k = 0; k < 7; k++) { const px = x + (noise(x + k) - .5) * w, r = 5 + noise(k + x * 3) * 9; poly(c, [[px - r, y], [px - r * .4, y - r], [px + r * .7, y - r * .7], [px + r, y]], k % 2 ? color : '#4b4d49'); } };
 /** A crate already carried away, or not yet available, is neither drawn nor named. */
 const standing = (s, part) => { const rule = artOf(s, part.id); return !(rule.shown && !rule.shown(s)) && !(rule.takeAway && jobDone(s, rule.job)); };
@@ -120,6 +123,33 @@ const ART = {
     if (!drawPaintedSortie(c, 'veilleuse-0', x, y, 0, { width: part.w, facing: -1 })) { c.fillStyle = '#8a806a'; c.fillRect(x - part.w / 2, y - part.h * .8, part.w, part.h * .6); }
     if (s.sortie.gauges.hull < 100) { const gx = x + part.w * .3, g = c.createRadialGradient(gx, y - 70, 2, gx, y - 70, 38); g.addColorStop(0, s.sortie.gauges.hull > 50 ? '#1b1d1ecc' : '#d9743fcc'); g.addColorStop(1, '#1b1d1e00'); c.fillStyle = g; c.fillRect(gx - 40, y - 110, 80, 80); }
   },
+  // A floating plate: tight cracks at rest, open water once it has given way.
+  plate(c, s, part, x, y) {
+    const strain = s.sortie.gauges[artOf(s, part.id).gauge] || 0, half = part.w / 2;
+    if (part.destroyed) {
+      const water = c.createLinearGradient(0, y - 4, 0, y + 74); water.addColorStop(0, '#0f3a4a'); water.addColorStop(1, '#061820');
+      poly(c, [[x - half, y - 2], [x - half * .5, y + 2], [x + half * .4, y], [x + half, y - 2], [x + half * .8, y + 46], [x, y + 74], [x - half * .8, y + 44]], water);
+      for (let k = 0; k < 6; k++) { const px = x - half * .8 + k * half * .32, w = 26 + noise(k + x) * 34, tip = (noise(k * 3 + x) - .5) * 14; poly(c, [[px - w / 2, y + 6 + tip], [px - w * .2, y - 5], [px + w / 2, y + 3 - tip], [px + w * .3, y + 13]], k % 2 ? '#dbe9ee' : '#a9c8d3'); }
+      return;
+    }
+    c.save(); c.globalAlpha = .5 + strain / 200;
+    for (let k = 0; k < 7; k++) { let px = x - half + (k + .5) * part.w / 7, py = y; c.beginPath(); c.moveTo(px, py); for (let i = 0; i < 4; i++) { px += (noise(k * 9 + i) - .5) * 30; py += 9 + noise(k * 5 + i) * 13; c.lineTo(px, py); } c.strokeStyle = '#123644'; c.lineWidth = 1.4 + strain / 34; c.stroke(); }
+    line(c, x - half, y + 1, x + half, y + 1, '#5fa3b8', 2 + strain / 40); c.restore();
+  },
+  // A production loop on a simulated body. It runs only while the body really moves.
+  motion(c, s, part, x, y, t, still) {
+    const rule = artOf(s, part.id); if (!standing(s, part)) return;
+    if (part.destroyed) { rubble(c, x, y, part.w, '#3b3f40'); return; }
+    drawPaintedMotion(c, rule.motion, x, y, rule.drawW || part.w * 1.3, { time: t, still: still || part.departedAt === null || part.arrivedAt !== null || Boolean(rule.moving && !rule.moving(s, part)), facing: part.goalX !== null && part.goalX < x ? -1 : 1 });
+  },
+  // A thawed cut in the ground. Row of tags on their stakes, nothing else is shown.
+  pit(c, s, part, x, y) {
+    const half = part.w / 2; c.save(); c.translate(x, y + 2); c.scale(half / 60, 1);
+    const hollow = c.createRadialGradient(0, 0, 6, 0, 0, 60); hollow.addColorStop(0, 'rgba(6,16,22,.9)'); hollow.addColorStop(.62, 'rgba(12,28,36,.72)'); hollow.addColorStop(1, 'rgba(20,44,54,0)');
+    c.beginPath(); c.rect(-60, 0, 120, 60); c.clip(); c.fillStyle = hollow; c.fillRect(-60, 0, 120, 60); c.restore();
+    for (let k = 0; k < 9; k++) { const px = x - half * .8 + k * half * .2, h = 18 + noise(k) * 9; line(c, px, y + 6, px + (noise(k * 3) - .5) * 5, y - h, '#7a6f5c', 3); c.fillStyle = jobDone(s, jobOf(s, part)) ? INK.mint : '#d8cfae'; c.fillRect(px - 5, y - h, 11, 7); }
+    snowLips(c, x, y, half);
+  },
   // A covered body: the sheet and the number, nothing else.
   body(c, s, part, x, y) {
     poly(c, [[x - 32, y], [x - 30, y - 9], [x - 20, y - 15], [x - 8, y - 11], [x + 12, y - 13], [x + 27, y - 9], [x + 33, y]], '#a9a695');
@@ -127,11 +157,22 @@ const ART = {
   },
 };
 
+/** [motion, drawn width]. A unit may be shown by a production loop instead of the generic atlas. */
+const SKINS = { purge: ['en31', 42], squad: ['en38', 172], hound: ['en39', 92], militia: ['en29', 38], harvester: ['en30', 132], commissar: ['en37', 112], gunner: ['en34', 104], swarm: ['en35', 96], charge: ['en36', 128], radical: ['en24', 44], watcher: ['en25', 50] };
+const unitRule = (s, e) => { const alert = sortieForceAlert(s, e.id); return alert ? alert.units[Number(e.id.slice(e.id.lastIndexOf('-') + 1)) - 1] : null; };
+export const sortieForceName = (s, e) => s.sortie && unitRule(s, e)?.[3] || null;
+export function drawSortieForce(renderer, s, e, t) {
+  const skin = SKINS[unitRule(s, e)?.[2]]; if (!skin) return false;
+  const y = e.y + e.h / 2;
+  renderer.drawShadow(e.x, y, skin[1] * .36, 4);
+  return drawPaintedMotion(renderer.ctx, skin[0], e.x, y, skin[1], { time: t + e.x * .01, facing: e.facing || -1, still: renderer.combatReducedMotion });
+}
+
 const crowdActor = (k, x, y) => ({ id: `colonne-${k}`, role: 'resident', homeId: 'sortie', alive: true, x, y: y - 19, w: 22, h: 38, phase: 'waiting' });
 export function drawSortieSite(renderer, s, t = s.elapsed) {
   const c = renderer.ctx;
   for (const part of Object.values(s.sortie.parts)) if (renderer.visible(part.x, 220)) {
-    const y = part.y + part.h / 2; ART[artOf(s, part.id).art](c, s, part, part.x, y);
+    const y = part.y + part.h / 2; ART[artOf(s, part.id).art](c, s, part, part.x, y, t, renderer.combatReducedMotion);
     if (!part.destroyed && part.hp < part.maxHp) { c.fillStyle = '#31474e'; c.fillRect(part.x - 40, y - part.h - 8, 80, 3); c.fillStyle = INK.lost; c.fillRect(part.x - 40, y - part.h - 8, 80 * part.hp / part.maxHp, 3); }
   }
   for (const hall of halls(s)) if (hall.gas) drawGas(renderer, s, hall, t);
@@ -159,6 +200,11 @@ function actorOf(p) {
   if (!actor) { actor = { id: p.id, role: 'resident', homeId: 'sortie', alive: true }; actors.set(p, actor); }
   return Object.assign(actor, { x: p.x, y: p.y, h: Math.max(36, p.h), w: p.w, phase: p.state === 'walking' ? 'moving' : 'waiting', alive: !p.destroyed });
 }
+const groups = new WeakMap(), groupOf = (s, p) => sortieRules(s.missionId).people(s.campaign.context).find(item => item.id === p.id)?.group || 1;
+function groupActor(p, k) {
+  if (!groups.has(p)) groups.set(p, []);
+  return groups.get(p)[k] ??= { id: `${p.id}-${k}`, role: 'resident', homeId: 'sortie', alive: true };
+}
 /** The pose is one drawing; while the person really walks it takes the rhythm of the ground covered. */
 function drawLook(renderer, s, rules, p, y, t) {
   const look = rules.looks?.[p.id]; if (!look) return false;
@@ -169,11 +215,16 @@ function drawLook(renderer, s, rules, p, y, t) {
 }
 export function drawSortieActors(renderer, s, t = s.elapsed) {
   const c = renderer.ctx, rules = sortieRules(s.missionId);
-  for (const item of rules.figures || []) if (renderer.visible(item.x, 90)) drawPaintedSortie(c, item.sprite(s), item.x, groundUnder(s, item.x), item.h);
+  for (const item of rules.figures || []) if (renderer.visible(item.x, 90) && item.sprite(s)) drawPaintedSortie(c, item.sprite(s), item.x, groundUnder(s, item.x), item.h);
   for (const p of Object.values(s.sortie.people)) {
     if (!['here', 'walking'].includes(p.state) || !renderer.visible(p.x, 90)) continue;
     const y = p.y + p.h / 2;
     if (!p.destroyed && drawLook(renderer, s, rules, p, y, t)) { /* Named person with a production portrait of the whole body. */ }
+    else if (groupOf(s, p) > 1 && !p.destroyed) for (let k = groupOf(s, p) - 1; k >= 0; k--) { // A family walks as a file, on one rope. It is one simulated body.
+      const x = p.x - (k - (groupOf(s, p) - 1) / 2) * 21, foot = groundUnder(s, x), member = groupActor(p, k); Object.assign(member, { x, h: k % 3 === 2 ? 27 : 38 - k % 2 * 3, w: 22, phase: p.state === 'walking' ? 'moving' : 'waiting' }); member.y = foot - member.h / 2;
+      if (!drawPaintedNacreCivilian(c, member, { role: 'resident', time: t, reducedMotion: renderer.combatReducedMotion, groundY: foot, shadow: (...args) => renderer.drawShadow(...args) })) renderer.drawHuman({ ...p, x, fleeing: p.goalX > p.x }, t, true, '');
+      if (k) line(c, x + 4, foot - 17, x + 17, foot - 19, '#c9a95c', 1.4);
+    }
     else if (p.slots === 2) { // Stretcher case: two poles, a blanket, a head. It never stands.
       line(c, p.x - 30, y - 9, p.x + 30, y - 9, '#8b8468', 3); for (const d of [-24, 24]) line(c, p.x + d, y - 9, p.x + d, y, '#5e5f55', 3);
       poly(c, [[p.x - 22, y - 10], [p.x - 20, y - 19], [p.x + 8, y - 21], [p.x + 18, y - 14], [p.x + 20, y - 10]], p.destroyed ? '#77776b' : '#8fa39a');

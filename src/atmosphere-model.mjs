@@ -18,6 +18,10 @@ export const CLIMATES = Object.freeze({
   PL02: { sun: [-.35, .72, .6], sunColor: [.86, .93, .95], skyTop: [.4, .5, .55], skyLow: [.42, .5, .53], ground: [.34, .44, .45], fog: [.55, .67, .69], horizon: 478, fade: [.5, .65], sky: { threshold: 9, limit: .66 } },
   PL03: { sun: [-.45, .8, .4], sunColor: [.92, 1, .74], skyTop: [.42, .56, .46], skyLow: [.5, .64, .52], ground: [.36, .44, .3], fog: [.56, .72, .58], horizon: 400, fade: null, sky: null },
   PL04: { sun: [.4, .6, .7], sunColor: [.86, .76, .7], skyTop: [.3, .29, .31], skyLow: [.43, .39, .39], ground: [.32, .28, .27], fog: [.5, .43, .4], horizon: 430, fade: [.3, .47], sky: { threshold: 6, limit: .55 } },
+  PL05: { sun: [-.5, .3, .8], sunColor: [.8, .92, 1.02], skyTop: [.2, .27, .34], skyLow: [.5, .59, .66], ground: [.62, .72, .78], fog: [.72, .81, .87], horizon: 430, fade: null, sky: null },
+  PL06: { sun: [.5, .7, .5], sunColor: [1, .88, .92], skyTop: [.42, .38, .5], skyLow: [.7, .6, .66], ground: [.5, .36, .4], fog: [.76, .67, .74], horizon: 420, fade: null, sky: null },
+  PL07: { sun: [.55, .55, .6], sunColor: [1.04, .9, .68], skyTop: [.4, .44, .5], skyLow: [.66, .63, .6], ground: [.52, .42, .26], fog: [.78, .73, .62], horizon: 410, fade: null, sky: null },
+  PL08: { sun: [.7, .28, .6], sunColor: [1.02, .76, .6], skyTop: [.3, .27, .3], skyLow: [.6, .48, .46], ground: [.42, .34, .3], fog: [.66, .54, .5], horizon: 420, fade: null, sky: null },
 });
 
 /** cover: cloud fraction. rain needs cloud. ash/dust/fog are independent local matter. wind: world units/s. */
@@ -26,6 +30,10 @@ const PLANET_WEATHER = {
   PL02: { cover: .8, rain: .5, ash: 0, dust: 0, fog: .4, wind: -62, storm: 0 },
   PL03: { cover: .5, rain: 0, ash: 0, dust: 0, fog: .55, wind: 14, storm: 0 },
   PL04: { cover: .76, rain: 0, ash: .75, dust: .2, fog: .42, wind: 34, storm: 0 },
+  PL05: { cover: .7, rain: 0, snow: .45, sheen: .3, ash: 0, dust: 0, fog: .34, wind: -85, storm: 0 },
+  PL06: { cover: .4, rain: 0, ash: 0, dust: .3, fog: .3, wind: 30, storm: 0 },
+  PL07: { cover: .55, rain: 0, ash: 0, dust: .35, fog: .24, wind: 40, storm: 0 },
+  PL08: { cover: .72, rain: 0, ash: .3, dust: .1, fog: .34, wind: -28, storm: 0 },
 };
 const MISSION_WEATHER = {
   op02: { cover: .92, rain: .95, fog: .5, wind: -120, storm: 1 },
@@ -37,6 +45,10 @@ const MISSION_WEATHER = {
   MI08: { cover: .94, rain: 1, wind: -125, storm: 1 },
   MI10: { fog: .7 },
   MI12: { rain: .4, cover: .85, fog: .6 },
+  MI17: { snow: .3, fog: .22, wind: -120, swell: { from: 60, to: 330, snow: 1, fog: .72 } },
+  MI18: { snow: .3, fog: .3, wind: -60 },
+  MI19: { snow: .6, fog: .5, wind: -110 },
+  MI20: { snow: .75, fog: .42, wind: 130 },
 };
 
 export function atmosphereAt({ missionId, planetId, time = 0, reducedMotion = false } = {}) {
@@ -45,11 +57,13 @@ export function atmosphereAt({ missionId, planetId, time = 0, reducedMotion = fa
   const base = { ...PLANET_WEATHER[planetId], ...MISSION_WEATHER[missionId] }, seed = seedOf(missionId);
   const t = reducedMotion ? 0 : Math.max(0, time);
   // Fronts take minutes to cross; gusts take seconds.
+  // A storm that rises over the mission, on the same clock as everything else.
+  const swell = base.swell ? smooth(base.swell.from, base.swell.to, t) : 0, risen = key => (base[key] || 0) + (swell ? (base.swell[key] - (base[key] || 0)) * swell : 0);
   const front = t ? drift(seed, t / 80) - drift(seed, 0) : 0, gust = drift(seed + 400, t / 5);
   const cover = clamp(base.cover + front * .12), rain = base.rain * smooth(.55, .78, cover);
   const light = lightningAt(seed, t) * base.storm * (reducedMotion ? 0 : 1);
-  return { missionId, planetId, climate, time: t, seed, cover, rain, wet: rain > 0 ? clamp(.35 + rain * .65) : 0,
-    ash: base.ash, dust: base.dust * (1 + gust * .35), fog: clamp(base.fog + front * .08), wind: base.wind * (1 + gust * .22),
+  return { missionId, planetId, climate, time: t, seed, cover, rain, wet: rain > 0 ? clamp(.35 + rain * .65) : base.sheen || 0, snow: clamp(risen('snow') * (1 + gust * .2)),
+    ash: base.ash, dust: base.dust * (1 + gust * .35), fog: clamp(risen('fog') + front * .08), wind: base.wind * (1 + gust * .22),
     // The integral of mean wind, not wind × t: gusts must never make clouds jump backwards.
     drift: base.wind * t, sunlight: clamp(1.12 - cover * .62 - rain * .15, .25, 1), lightning: light };
 }

@@ -27,10 +27,13 @@ def whole(pattern, lot, rename=lambda s: s):
         frames[rename(name)] = [sheet(path, lot), *box(path)]
 
 whole('equipage-veilleuse/sprites/*.png', 'common')
-whole('fret-veilleuse/sprites/*.png', 'PL04')
+whole('fret-veilleuse/sprites/*.png', 'common')
 for group in json.load(open(os.path.join(ROOT, P + 'quai-mi16/manifest.json')))['groups']:
     path = P + 'quai-mi16/' + group['file']
-    for i, frame in enumerate(group['frames']): frames[f"{group['id']}-{i}"] = [sheet(path, 'PL04'), *box(path, frame['rect'])]
+    for i, frame in enumerate(group['frames']): frames[f"{group['id']}-{i}"] = [sheet(path, 'common' if group['id'] == 'pesee' else 'PL04'), *box(path, frame['rect'])]
+# The two loads of the weighing sheet, cut above the scale so that they can stand on the ground.
+for name, source, (dx, dy, w, h) in (('crate', 'pesee-1', (126, 54, 142, 88)), ('rack', 'pesee-2', (119, 9, 154, 133))):
+    key, x, y, *_ = frames[source]; frames[name] = [key, x + dx, y + dy, w, h]
 state = lambda name: name.replace('-de-depot-independante', '') if 'station-de' in name else name.split('-')[0] + '-' + name.rsplit('-', 1)[1] if name.count('-') > 1 and name.split('-')[0] not in ('mi17', 'mi18', 'mi32') else name
 for lot, missions in {'PL05': (17, 18, 19, 20), 'PL06': (21, 22, 23, 24), 'PL07': (25, 26, 27, 28), 'PL08': (29, 30, 31, 32)}.items():
     for mission in missions:
@@ -57,6 +60,10 @@ out += [f"  {k}: [{', '.join(q(s) for s in v)}]," for k, v in lots.items()]
 out += ['});', '''
 export const SORTIE_SPRITES = Object.freeze(Object.keys(FRAMES));
 export const SORTIE_LOTS = Object.freeze(Object.keys(LOTS));
+/** Size in source pixels, or null for an unknown name. */
+export const sortieSpriteSize = name => FRAMES[name] ? FRAMES[name].slice(3) : null;
+export const sortieSpriteReady = name => Boolean(FRAMES[name] && SHEETS[FRAMES[name][0]].image);
+export const sortieSpriteLots = name => Object.keys(LOTS).filter(lot => LOTS[lot].includes(FRAMES[name]?.[0]));
 export const loadPaintedSortie = (lot, options) => Promise.all(LOTS[lot].map(key => SHEETS[key].load(options)));
 export const clearPaintedSortie = lot => LOTS[lot].forEach(key => SHEETS[key].fail());
 export const paintedSortieStatus = () => Object.assign({}, ...Object.values(SHEETS).map(item => item.status()));

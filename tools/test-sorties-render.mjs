@@ -14,7 +14,7 @@ import { ALL_MISSIONS } from '../src/content.mjs';
 import { SORTIE_PILOTS } from '../tests/helpers/sortie-pilots.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const output = resolve(process.argv[2] || resolve(root, 'docs/validation/sorties-v020'));
+const output = resolve(process.argv[2] || resolve(root, 'docs/validation/sorties-v021'));
 const require = createRequire(import.meta.url); let api;
 try { api = require('@napi-rs/canvas'); }
 catch (cause) { if (!process.env.CODEX_PRIMARY_RUNTIME_NODE_MODULES) throw new Error('Sortie rendering requires @napi-rs/canvas', { cause }); api = require(resolve(process.env.CODEX_PRIMARY_RUNTIME_NODE_MODULES, '@napi-rs/canvas')); }

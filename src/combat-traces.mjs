@@ -5,7 +5,7 @@
 import { groundUnder, terrainAt } from './simulation.mjs';
 
 const MARKS = 180, CASINGS = 40, CASING_LIFE = 6, RICOCHET_LIFE = .16, GRAVITY = 900;
-const RIM = { PL01: '#e0b48c', PL02: '#c3d2cc', PL03: '#b9c794', PL04: '#a8a09a' };
+const RIM = { PL01: '#e0b48c', PL02: '#c3d2cc', PL03: '#b9c794', PL04: '#a8a09a', PL05: '#dbe8ec', PL06: '#d8bccb', PL07: '#d8bd84', PL08: '#cfc0a8' };
 const noise = n => { const x = Math.sin(n * 91.7 + 47.3) * 24634.6345; return x - Math.floor(x); };
 const memory = new WeakMap();
 

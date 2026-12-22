@@ -82,6 +82,14 @@ export const LEVEL_PLANS = Object.freeze({
   MI16: { beats: [[0, 'approach'], [800, 'reveal'], [1400, 'arena'], [2130, 'rest'], [3380, 'reveal'], [4500, 'reveal'], [5100, 'rest'], [5450, 'exit']],
     far: [['columns', 420], ['furnace', 1080], ['hoppers', 1620], ['columns', 2300], ['kiln', 3000], ['columns', 3700], ['furnace', 4300], ['columns', 4980], ['hoppers', 5700]],
     set: [] },
+  MI17: { beats: [[0, 'approach'], [700, 'reveal'], [1300, 'rest'], [2000, 'reveal'], [2700, 'arena'], [4100, 'reveal'], [4900, 'approach'], [5400, 'reveal'], [5760, 'exit']],
+    far: [['drill', 480], ['icecliff', 1240], ['dish', 1980], ['icecliff', 2560], ['crystals', 3200], ['icecliff', 3900], ['drill', 4560], ['crystals', 5120], ['dish', 5660]], set: [['icecliff', 480]] },
+  MI18: { beats: [[0, 'approach'], [900, 'reveal'], [1700, 'reveal'], [2700, 'reveal'], [3340, 'arena'], [3760, 'reveal'], [4400, 'rest'], [5400, 'exit']],
+    far: [['icecliff', 460], ['dish', 1480], ['crystals', 2100], ['refuge', 2900], ['drill', 3620], ['icecliff', 4260], ['crystals', 4900], ['icecliff', 5600]], set: [['icecliff', 1000], ['crystals', 5150]] },
+  MI19: { beats: [[0, 'approach'], [760, 'reveal'], [1400, 'reveal'], [2500, 'reveal'], [3000, 'arena'], [4560, 'reveal'], [5300, 'exit']],
+    far: [['icecliff', 480], ['dish', 1120], ['crystals', 1780], ['drill', 2660], ['icecliff', 3340], ['crystals', 4060], ['refuge', 4760], ['icecliff', 5480]], set: [] },
+  MI20: { beats: [[0, 'approach'], [900, 'rest'], [1500, 'reveal'], [3520, 'arena'], [4900, 'exit']],
+    far: [['icecliff', 460], ['drill', 1080], ['dish', 1760], ['icecliff', 2400], ['crystals', 3100], ['icecliff', 3820], ['drill', 4460], ['icecliff', 5200]], set: [['icecliff', 780]] },
 });
 
 const IGNORED = new Set(['player', 'walker', 'mission', 'enemies', 'convoy', 'decision', 'events', 'projectiles', 'particles', 'objectives']);

@@ -15,7 +15,7 @@ export { relayContext, relayDecisionBody, relayReceiptRoster, relayDerivedFacts 
 import { createFoundryMission, foundrySurface, foundrySolids, refreshFoundryFacts, foundryInteraction, interactFoundryMission, chooseFoundryMission, foundryFootfall, hitFoundryPart, updateFoundryMission, foundryObjectives } from './foundry-simulation.mjs';
 export { foundryContext, foundryDecisionBody, foundryReceiptRoster, foundryDerivedFacts } from './foundry-simulation.mjs';
 import { createWorkshopMission, workshopSurface, workshopSolids, refreshWorkshopFacts, workshopInteraction, interactWorkshopMission, chooseWorkshopMission, workshopFootfall, hitWorkshopPart, updateWorkshopMission, workshopObjectives } from './workshop-simulation.mjs';
-import { sortieRules, createSortie, sortieForces, sortieForcePresent, sortieSurface, sortieSolids, sortieTargets, sortieShotHits, refreshSortieFacts, sortieInteraction, interactSortie, chooseSortie, sortieFootfall, hitSortiePart, updateSortie, sortieObjectives } from './sorties/engine.mjs';
+import { sortieRules, createSortie, sortieForces, sortieForcePresent, sortieStoodDown, sortieSurface, sortieSolids, sortieTargets, sortieShotHits, refreshSortieFacts, sortieInteraction, interactSortie, chooseSortie, sortieFootfall, hitSortiePart, updateSortie, sortieObjectives } from './sorties/engine.mjs';
 import { SORTIE_IDS as REGISTERED_SORTIES } from './sorties/index.mjs';
 export const SORTIE_IDS = REGISTERED_SORTIES;
 export { workshopContext, workshopDecisionBody, workshopReceiptRoster, workshopDerivedFacts } from './workshop-simulation.mjs';
@@ -35,6 +35,10 @@ const finite = (n, fallback = 0) => Number.isFinite(n) ? n : fallback;
 export function terrainAt(x, planetId = 'PL01') {
   if (planetId === 'PL02') return 681 + Math.sin(x / 290) * 5 + Math.sin(x / 80) * 1.5;
   if (planetId === 'PL03') return 680 + Math.sin(x / 260) * 19 + Math.sin(x / 79) * 5;
+  if (planetId === 'PL05') return 683 + Math.sin(x / 410) * 9 + Math.sin(x / 97) * 3;
+  if (planetId === 'PL06') return 680 + Math.sin(x / 240) * 15 + Math.sin(x / 67) * 4;
+  if (planetId === 'PL07') return 683 + Math.sin(x / 520) * 6 + Math.sin(x / 130) * 2;
+  if (planetId === 'PL08') return 682 + Math.sin(x / 360) * 8 + Math.sin(x / 110) * 2;
   return 681 + Math.sin(x / 320) * 12 + Math.sin(x / 105) * 4;
 }
 
@@ -964,7 +968,7 @@ function destroyEnemy(s, e) {
   particles(s, e.x, e.y, 'blast', e.kind === 'infantry' ? 8 : 24);
   particles(s, e.x, e.y, 'smoke', 8);
   s.cameraShake = Math.max(s.cameraShake, e.type === 'boss' ? 1 : 0.3);
-  emit(s, 'explosion', e.type === 'boss' ? 'Cerbère neutralisé.' : '', e.x, e.y);
+  emit(s, 'explosion', e.type === 'boss' ? s.sortie ? 'Marcheur adverse immobilisé.' : 'Cerbère neutralisé.' : '', e.x, e.y);
 }
 
 function enemyPresent(s, e) {
@@ -982,7 +986,7 @@ function enemyPresent(s, e) {
 }
 
 function hitEnemy(s, e, damage, piercing = false) {
-  if (e.dead || !enemyPresent(s, e)) return;
+  if (e.dead || !enemyPresent(s, e) || s.sortie && sortieStoodDown(s, e)) return;
   e.hp -= damage * (piercing ? 1 : 1 - e.armor); e.flash = 0.09;
   particles(s, e.x, e.y, 'spark', 4);
   if (e.hp <= 0) destroyEnemy(s, e);
@@ -1265,8 +1269,9 @@ function updateEnemies(s, dt) {
       || Boolean(s.departure && (s.departure.boats.some(boat => boat.departureOrdered && !boat.destroyed && !boat.departed && Math.abs(e.x - boat.x) < 900)
         || s.departure.people.some(person => departureExposed(person) && Math.abs(e.x - person.x) < 900)));
     if (!e.active) { e.phase = 'idle'; continue; }
-    if (e.type === 'boss' && !s.bossReleased) { e.phase = 'guard'; continue; }
-    if (e.type === 'boss' && s.decision.choice === 'obey') { e.active = false; e.phase = 'standdown'; e.telegraph = 0; continue; }
+    if (s.sortie && sortieStoodDown(s, e)) { e.active = false; e.phase = 'standdown'; e.telegraph = 0; continue; }
+    if (e.type === 'boss' && !s.sortie && !s.bossReleased) { e.phase = 'guard'; continue; }
+    if (e.type === 'boss' && !s.sortie && s.decision.choice === 'obey') { e.active = false; e.phase = 'standdown'; e.telegraph = 0; continue; }
     e.facing = e.x > p.x ? -1 : 1;
     let target = p;
     if (s.convoy && Math.abs(e.x - s.convoy.x) < delta && e.kind !== 'air') target = s.convoy;
