@@ -9,6 +9,7 @@ import { drawPaintedNacreCivilian } from './painted-nacre-civilians.mjs';
 import { drawPaintedLaboratory } from './painted-laboratory.mjs';
 import { drawPaintedSortie } from './painted-sorties.mjs';
 import { drawPaintedMotion } from './painted-motions.mjs';
+import { drawPaintedTrainCar } from './painted-transport.mjs';
 import { bakedPiece, levelKitReady } from './level-kit.mjs';
 
 const W = 1600, HALL = 430;
@@ -104,10 +105,16 @@ const ART = {
     const name = list[finished ? list.length - 1 : jobBusy(s, rule.job) ? Math.min(1, list.length - 1) : 0];
     if (!drawPaintedSortie(c, name, x, y, rule.drawH || part.h)) { c.fillStyle = '#5b5f58'; c.fillRect(x - part.w / 2, y - part.h, part.w, part.h); c.strokeStyle = '#1b2225'; c.lineWidth = 2; c.strokeRect(x - part.w / 2, y - part.h, part.w, part.h); }
   },
+  // Rolling stock: the wheels turn with the real distance.
+  car(c, s, part, x, y) {
+    const loco = artOf(s, part.id).loco, car = { ...part, kind: 'ore' }, train = loco ? car : { moving: false };
+    if (!drawPaintedTrainCar(c, car, train, {})) { c.fillStyle = part.destroyed ? '#2f3132' : '#5a5148'; c.fillRect(x - part.w / 2, y - part.h, part.w, part.h - 14); for (const dx of [-1, 1]) { c.beginPath(); c.arc(x + dx * (part.w / 2 - 24), y - 12, 12, 0, 7); c.fillStyle = '#23282b'; c.fill(); } }
+  },
   // People counted as charges, standing behind a rail. They are part of the place, not simulated.
   crowd(c, s, part, x, y) {
-    for (let k = 0; k < 13; k++) { const px = x - part.w / 2 + 14 + k * (part.w - 28) / 12;
-      if (!drawPaintedNacreCivilian(c, crowdActor(k, px, y), { role: 'resident', time: 0, reducedMotion: true, groundY: y - (k % 3) * 2 })) { c.fillStyle = '#40453f'; c.fillRect(px - 5, y - 38, 10, 38); } }
+    const { rows = 1, share } = artOf(s, part.id), here = Math.ceil(13 * rows * (share ? share(s) : 1)); // Emptied from the front as people really leave.
+    for (let k = here - 1; k >= 0; k--) { const row = rows - 1 - Math.floor(k / 13), px = x - part.w / 2 + 14 + k % 13 * (part.w - 28) / 12 + row % 2 * 13, ground = y - (k % 3) * 2 - row * 9;
+      if (!drawPaintedNacreCivilian(c, crowdActor(k, px, ground), { role: 'resident', time: 0, reducedMotion: true, groundY: ground })) { c.fillStyle = '#40453f'; c.fillRect(px - 5, ground - 38, 10, 38); } }
     c.fillStyle = '#11181c30'; c.fillRect(x - part.w / 2, y - 46, part.w, 46);
     for (const h of [14, 30]) line(c, x - part.w / 2 - 6, y - h, x + part.w / 2 + 6, y - h, '#8f8a6f', 3);
     for (let px = x - part.w / 2 - 6; px <= x + part.w / 2 + 7; px += 72) line(c, px, y, px, y - 34, '#6c7468', 4);
@@ -200,6 +207,7 @@ function actorOf(p) {
   if (!actor) { actor = { id: p.id, role: 'resident', homeId: 'sortie', alive: true }; actors.set(p, actor); }
   return Object.assign(actor, { x: p.x, y: p.y, h: Math.max(36, p.h), w: p.w, phase: p.state === 'walking' ? 'moving' : 'waiting', alive: !p.destroyed });
 }
+const adultsOf = (s, p) => sortieRules(s.missionId).people(s.campaign.context).find(item => item.id === p.id)?.adults === true;
 const groups = new WeakMap(), groupOf = (s, p) => sortieRules(s.missionId).people(s.campaign.context).find(item => item.id === p.id)?.group || 1;
 function groupActor(p, k) {
   if (!groups.has(p)) groups.set(p, []);
@@ -218,17 +226,29 @@ function drawLook(renderer, s, rules, p, y, t) {
   renderer.drawShadow(p.x, y, lying ? 34 : 14, 3);
   return drawPaintedSortie(c, name, p.x, y - rise, lying ? 36 : 46, options) || drawPaintedLaboratory(c, name, p.x, y - rise, 46, { facing });
 }
+/** People already counted out by a gauge: a presentation of that flow, no body is added to the simulation. */
+function drawFlow(renderer, s, [from, to], t) {
+  const c = renderer.ctx, span = to - from, still = renderer.combatReducedMotion;
+  for (let k = 0; k < 14; k++) {
+    const u = ((still ? 0 : t * 46) + k * span / 14 + k * k * 7 % 19) % span, x = from + u, ground = groundUnder(s, x), actor = flowActor(k);
+    if (!renderer.visible(x, 40)) continue;
+    Object.assign(actor, { x, y: ground - 19, phase: still ? 'waiting' : 'moving' });
+    c.save(); c.globalAlpha = Math.min(1, u / 50, (span - u) / 160); drawPaintedNacreCivilian(c, actor, { role: 'resident', time: t, reducedMotion: still, groundY: ground, facing: 1 }); c.restore();
+  }
+}
+const flowActors = [], flowActor = k => flowActors[k] ??= { id: `rampe-${k}`, role: 'resident', homeId: 'sortie', alive: true, w: 22, h: k % 5 === 3 ? 27 : 38 };
 export function drawSortieActors(renderer, s, t = s.elapsed) {
-  const c = renderer.ctx, rules = sortieRules(s.missionId);
+  const c = renderer.ctx, rules = sortieRules(s.missionId), flow = rules.flow?.(s);
+  if (flow) drawFlow(renderer, s, flow, t);
   for (const item of rules.figures || []) if (renderer.visible(item.x, 90) && item.sprite(s)) drawPaintedSortie(c, item.sprite(s), item.x, groundUnder(s, item.x), item.h);
   for (const p of Object.values(s.sortie.people)) {
     if (!['here', 'walking'].includes(p.state) || !renderer.visible(p.x, 90)) continue;
     const y = p.y + p.h / 2;
     if (!p.destroyed && drawLook(renderer, s, rules, p, y, t)) { /* Named person with a production portrait of the whole body. */ }
     else if (groupOf(s, p) > 1 && !p.destroyed) for (let k = groupOf(s, p) - 1; k >= 0; k--) { // A family walks as a file, on one rope. It is one simulated body.
-      const x = p.x - (k - (groupOf(s, p) - 1) / 2) * 21, foot = groundUnder(s, x), member = groupActor(p, k); Object.assign(member, { x, h: k % 3 === 2 ? 27 : 38 - k % 2 * 3, w: 22, phase: p.state === 'walking' ? 'moving' : 'waiting' }); member.y = foot - member.h / 2;
+      const x = p.x - (k - (groupOf(s, p) - 1) / 2) * 21, foot = groundUnder(s, x), member = groupActor(p, k); Object.assign(member, { x, h: k % 3 === 2 && !adultsOf(s, p) ? 27 : 38 - k % 2 * 3, w: 22, phase: p.state === 'walking' ? 'moving' : 'waiting' }); member.y = foot - member.h / 2;
       if (!drawPaintedNacreCivilian(c, member, { role: 'resident', time: t, reducedMotion: renderer.combatReducedMotion, groundY: foot, shadow: (...args) => renderer.drawShadow(...args) })) renderer.drawHuman({ ...p, x, fleeing: p.goalX > p.x }, t, true, '');
-      if (k) line(c, x + 4, foot - 17, x + 17, foot - 19, '#c9a95c', 1.4);
+      if (k && s.mission.planetId === 'PL05') line(c, x + 4, foot - 17, x + 17, foot - 19, '#c9a95c', 1.4);
     }
     else if (p.slots === 2) { // Stretcher case: two poles, a blanket, a head. It never stands.
       line(c, p.x - 30, y - 9, p.x + 30, y - 9, '#8b8468', 3); for (const d of [-24, 24]) line(c, p.x + d, y - 9, p.x + d, y, '#5e5f55', 3);

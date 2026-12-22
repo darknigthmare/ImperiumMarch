@@ -10,6 +10,7 @@ import { RELAY_COMMAND_EXCERPT } from './relay-simulation.mjs';
 import { foundrySummary } from './foundry-renderer.mjs';
 import { workshopSummary } from './workshop-renderer.mjs';
 import { SORTIE_IDS } from './sorties/index.mjs';
+import { nameOf } from './sorties/kit.mjs';
 import { sortieRules, sortieSummary } from './sorties/engine.mjs';
 import { paintedSpriteStatus } from './painted-sprites.mjs';
 import { paintedCombatStatus } from './painted-combat.mjs';
@@ -421,8 +422,10 @@ function renderCampaignUI() {
   $('campaign-debrief').hidden = !receipt;
   $('campaign-open-workshop').hidden = !receipt;
   if (receipt) {
-    const facts = campaignReceiptFacts(receipt);
-    $('campaign-debrief').innerHTML = `<div class="debrief-heading"><p class="eyebrow">${receipt.missionId} / RAPPORT CONSERVÉ</p><h3>${escapeHTML(receipt.missionName)}</h3></div><div class="debrief-facts">${facts.map(([name, value]) => `<span>${name}<strong>${escapeHTML(value)}</strong></span>`).join('')}</div><div class="crew-lines"><blockquote><span>TESS ARDAN</span>${escapeHTML(receipt.tessLine)}</blockquote><blockquote><span>SAMI PELL</span>${escapeHTML(receipt.samiLine)}</blockquote></div>`;
+    const facts = campaignReceiptFacts(receipt), closing = sortieRules(receipt.missionId)?.ui.closing?.(receipt);
+    const names = closing ? SORTIE_IDS.filter(id => campaign.completed[id]).flatMap(id => Object.entries(campaign.completed[id].roster.people).filter(([, seen]) => seen.destroyed).map(([person]) => nameOf(id, campaign.completed[id].sortieContext, person))).filter(Boolean) : [];
+    const ending = closing ? `<div class="campaign-ending"><p class="eyebrow">CE QUI RESTE</p><h3>${escapeHTML(closing.title)}</h3><ol>${closing.places.map(({ place, text }) => `<li><strong>${escapeHTML(place)}</strong><p>${escapeHTML(text)}</p></li>`).join('')}</ol><p class="ending-cost">${escapeHTML(closing.cost)}</p><p class="ending-names"><strong>Noms perdus depuis la rupture</strong> ${escapeHTML(names.length ? `${names.join(' ; ')}.` : 'aucun au dossier.')}</p></div>` : '';
+    $('campaign-debrief').innerHTML = `${ending}<div class="debrief-heading"><p class="eyebrow">${receipt.missionId} / RAPPORT CONSERVÉ</p><h3>${escapeHTML(receipt.missionName)}</h3></div><div class="debrief-facts">${facts.map(([name, value]) => `<span>${name}<strong>${escapeHTML(value)}</strong></span>`).join('')}</div><div class="crew-lines"><blockquote><span>TESS ARDAN</span>${escapeHTML(receipt.tessLine)}</blockquote><blockquote><span>SAMI PELL</span>${escapeHTML(receipt.samiLine)}</blockquote></div>`;
   }
   renderCampaignStatus();
 }

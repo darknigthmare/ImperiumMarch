@@ -335,6 +335,15 @@ Le jeu s’appelle **ORDRE DE CENDRE**. Signature : **Chaque pas laisse une trac
 - Une boucle peinte (`en…`) peut habiller une personne par `looks` ; la réduction des mouvements la fige.
 - Les cycles longs débordent le point visé : un pilote d'essai peut demander `settle` pour laisser le pas finir.
 
+## Méridien, Orthe et les fins — 0.23
+
+- Contrats : `docs/CAMPAIGN_MISSION_25.md` à `32`, et `docs/FINS_V023.md`. Les 32 missions sont jouables au stade prototype ; contrats et épreuves restent conçus.
+- `src/sorties/endings.mjs` est la seule règle de fin (SY143) : une lecture pure des rapports et de la dernière sortie. Ne pas ajouter de choix de fin dans un dialogue. Un épilogue commence par un fait du dossier ; tout nouveau lieu exige une version tenue et une version perdue.
+- `screen: true` sur une pièce : elle arrête les tirs du marcheur, pas ceux de l'ennemi, et les pieds ne la détruisent pas. `arrival` d'une alerte peut être une fonction de l'état.
+- `flow` (MI32) et la foule qui se vide illustrent une jauge déjà simulée ; ils n'ajoutent aucun corps.
+- Une peau d'ennemi suit sa taille : `squad`, `gunner`, `commissar` sont des véhicules ou des groupes, pas des tireurs seuls.
+- Changer `src/content.mjs` exige `node tools/build-sentinelle-assets.mjs`, dont le manifeste suit l'empreinte du contenu.
+
 ## Outils de développement IA
 
 Ce dépôt peut utiliser [Spec Kit](https://github.com/github/spec-kit),

@@ -98,6 +98,22 @@ export const LEVEL_PLANS = Object.freeze({
     far: [['lattice', 460], ['terraces', 1120], ['greenhouse', 1800], ['resonator', 2440], ['terraces', 3160], ['bridge', 3880], ['greenhouse', 4560], ['lattice', 5180]], set: [] },
   MI24: { beats: [[0, 'approach'], [800, 'rest'], [1500, 'reveal'], [2100, 'reveal'], [2900, 'arena'], [4300, 'reveal'], [4860, 'arena'], [5500, 'exit']],
     far: [['terraces', 460], ['resonator', 1080], ['lattice', 1680], ['greenhouse', 2420], ['resonator', 3080], ['bridge', 3780], ['resonator', 4480], ['terraces', 5180], ['greenhouse', 5760]], set: [] },
+  MI25: { beats: [[0, 'approach'], [560, 'rest'], [1300, 'reveal'], [2620, 'arena'], [3340, 'reveal'], [3860, 'arena'], [4300, 'reveal'], [5380, 'exit']],
+    far: [['barn', 500], ['levee', 1160], ['silo', 1840], ['orchard', 2480], ['barn', 3140], ['levee', 3720], ['orchard', 4420], ['barn', 5020], ['silo', 5600]], set: [] },
+  MI26: { beats: [[0, 'approach'], [700, 'rest'], [1180, 'reveal'], [1760, 'arena'], [2080, 'reveal'], [3620, 'arena'], [4120, 'reveal'], [4820, 'approach'], [5180, 'exit']],
+    far: [['sluice', 420], ['lock', 1080], ['silo', 1780], ['levee', 3740], ['lock', 4380], ['sluice', 4900], ['barn', 5380]], set: [] },
+  MI27: { beats: [[0, 'approach'], [500, 'rest'], [1120, 'arena'], [1780, 'reveal'], [2360, 'approach'], [2960, 'reveal'], [3820, 'reveal'], [4500, 'approach'], [5400, 'arena']],
+    far: [['barn', 480], ['silo', 1120], ['barn', 1800], ['levee', 2460], ['barn', 3120], ['orchard', 3820], ['barn', 4480], ['levee', 5140]], set: [] },
+  MI28: { beats: [[0, 'approach'], [620, 'arena'], [1000, 'rest'], [1500, 'reveal'], [2640, 'arena'], [2960, 'reveal'], [4900, 'arena'], [5480, 'exit']],
+    far: [['levee', 460], ['silo', 1120], ['barn', 1720], ['orchard', 2320], ['silo', 2940], ['levee', 3580], ['barn', 4220], ['orchard', 4860], ['levee', 5480]], set: [] },
+  MI29: { beats: [[0, 'approach'], [680, 'rest'], [1240, 'reveal'], [2380, 'arena'], [2720, 'reveal'], [3960, 'rest'], [4840, 'arena'], [5300, 'exit']],
+    far: [['arch', 440], ['checkpoint', 1100], ['vault', 2620], ['conduit', 4600], ['ministry', 5240]], set: [] },
+  MI30: { beats: [[0, 'approach'], [800, 'rest'], [1360, 'reveal'], [2240, 'reveal'], [3700, 'approach'], [4260, 'reveal'], [5000, 'arena'], [5460, 'exit']],
+    far: [['ministry', 480], ['stairs', 1080], ['arch', 1860], ['vault', 3980], ['stairs', 4880], ['ministry', 5440]], set: [] },
+  MI31: { beats: [[0, 'approach'], [720, 'rest'], [1440, 'reveal'], [2060, 'reveal'], [3260, 'arena'], [4460, 'rest'], [5080, 'reveal'], [5420, 'exit']],
+    far: [['arch', 460], ['checkpoint', 1160], ['stairs', 3080], ['arch', 3800], ['vault', 4460], ['conduit', 5520]], set: [] },
+  MI32: { beats: [[0, 'approach'], [700, 'rest'], [1240, 'reveal'], [1900, 'arena'], [2200, 'reveal'], [3700, 'reveal'], [5240, 'arena'], [5760, 'exit']],
+    far: [['conduit', 460], ['arch', 1140], ['vault', 2420], ['ministry', 3640], ['stairs', 5080], ['arch', 5760]], set: [] },
 });
 
 const IGNORED = new Set(['player', 'walker', 'mission', 'enemies', 'convoy', 'decision', 'events', 'projectiles', 'particles', 'objectives']);

@@ -37,7 +37,8 @@ for name, source, (dx, dy, w, h) in (('crate', 'pesee-1', (126, 54, 142, 88)), (
 state = lambda name: name.replace('-de-depot-independante', '') if 'station-de' in name else name.split('-')[0] + '-' + name.rsplit('-', 1)[1] if name.count('-') > 1 and name.split('-')[0] not in ('mi17', 'mi18', 'mi32') else name
 for lot, missions in {'PL05': (17, 18, 19, 20), 'PL06': (21, 22, 23, 24), 'PL07': (25, 26, 27, 28), 'PL08': (29, 30, 31, 32)}.items():
     for mission in missions:
-        for folder in ('interactions-mi17-mi18', 'interactions-mi19-mi32', 'orthe-mi32'): whole(f'{folder}/sprites/mi{mission}-*.png', lot, state)
+        for folder in ('interactions-mi17-mi18', 'interactions-mi19-mi32', 'orthe-mi32'): whole(f'{folder}/sprites/mi{mission}-*.png', 'common' if mission == 30 else lot, state)
+for lot in ('PL08',): whole('interactions-mi17-mi18/sprites/mi18-antenne-3.png', lot)  # The broadcasting mast of MI31.
 whole('gestes-khelt/sprites/*.png', 'PL06')
 catalogue = {item['id']: item for item in json.load(open(os.path.join(ROOT, P + 'catalogue-peint/manifest.json')))['sheets']}
 def grid(name, lot, only=None):

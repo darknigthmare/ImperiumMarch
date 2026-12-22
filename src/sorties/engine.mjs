@@ -106,7 +106,9 @@ const inLane = part => !Object.hasOwn(part, 'state') || part.state === 'walking'
 /** Wall fittings stand behind the lane. Only a shot aimed at them, or a blast, reaches them. */
 export function sortieShotHits(s, part, shot) {
   if (!inLane(part)) return false;
-  if (!rulesOf(s).parts.find(item => item.id === part.id)?.wall) return true;
+  const rule = rulesOf(s).parts.find(item => item.id === part.id);
+  if (rule?.screen) return shot.team === 'player'; // A civil building used as a shield: those behind it fire over it.
+  if (!rule?.wall) return true;
   if (shot.team !== 'player') return defended(s).includes(part);
   const { aimX, aimY } = s.player;
   if (s.enemies.some(e => !e.dead && e.active && Math.abs(aimX - e.x) < e.w / 2 + 20 && Math.abs(aimY - e.y) < e.h / 2 + 20)) return false; // A unit in front takes the shot.
@@ -167,7 +169,7 @@ export function sortieFootfall(s, foot, runtime) {
     if (part.destroyed || !inLane(part) || part.lastStep === s.stats.steps) continue;
     if (Math.abs(foot.x - part.x) > part.w / 2 + 22 || Math.abs(foot.y - (part.y + part.h / 2)) > 24) continue;
     const rule = rulesOf(s).parts.find(item => item.id === part.id);
-    if (rule?.wall) continue; // Fitted in the rear wall: the walker passes in front of it.
+    if (rule?.wall || rule?.screen) continue; // Fitted in the rear wall: the walker passes in front of it.
     part.lastStep = s.stats.steps;
     hitSortiePart(s, part, Object.hasOwn(part, 'state') ? 90 : Math.max(3, s.walker.weight * .035), runtime);
   }
@@ -214,7 +216,7 @@ export function updateSortie(s, dt, runtime) {
   for (const rule of rules.alerts || []) {
     const a = scene.alerts[rule.id];
     if (a.triggeredAt === null && rule.when?.(s)) api.alert(rule.id, rule.reason || 'approach');
-    if (a.triggeredAt !== null && a.readyAt === null && s.elapsed - a.triggeredAt >= rule.delay - 1e-9) { a.readyAt = s.elapsed; if (rule.arrival) api.radio(rule.arrival); }
+    if (a.triggeredAt !== null && a.readyAt === null && s.elapsed - a.triggeredAt >= rule.delay - 1e-9) { a.readyAt = s.elapsed; const word = typeof rule.arrival === 'function' ? rule.arrival(s) : rule.arrival; if (word) api.radio(word); }
     if (a.readyAt !== null && a.clearedAt === null && s.enemies.every(e => e.dead || !e.id.startsWith(`sortie-${rule.id}-`))) { a.clearedAt = s.elapsed; if (rule.cleared) api.note(rule.cleared); }
   }
   for (const rule of rules.clocks || []) {

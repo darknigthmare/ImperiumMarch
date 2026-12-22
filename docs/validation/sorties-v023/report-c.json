@@ -1,0 +1,65 @@
+{
+  "type": "Canvas rendering of the shared sorties along public-command runs",
+  "browserExecuted": false,
+  "humanPlaytestPerformed": false,
+  "missions": {
+    "MI29": {
+      "withoutImages": 18,
+      "withImages": 50
+    },
+    "MI30": {
+      "withoutImages": 32,
+      "withImages": 83
+    }
+  },
+  "views": [
+    {
+      "file": "MI29-021s.jpg",
+      "elapsed": 21.08,
+      "x": 1544,
+      "sha256": "4d8e44792a57dd3e53c88a2d24c44849f7a1e14c4785c43a993d8d9a41b6bd6d"
+    },
+    {
+      "file": "MI29-069s.jpg",
+      "elapsed": 69.35,
+      "x": 2784,
+      "sha256": "1c5cdf1421f6f42c1d10da3456f1b9f78ef9a50484028f8c3ca0af8427e576d4"
+    },
+    {
+      "file": "MI29-118s.jpg",
+      "elapsed": 117.62,
+      "x": 3959,
+      "sha256": "65ba9132d5e1890f3ff5315080a926c911cbbab5b3aa18531ecfde7e4a486ce1"
+    },
+    {
+      "file": "MI30-021s.jpg",
+      "elapsed": 21.08,
+      "x": 1683,
+      "sha256": "f38834df3cbf25cd5f00e14cbeac936d04445645d9c1b0fe9582486954be2e4e"
+    },
+    {
+      "file": "MI30-069s.jpg",
+      "elapsed": 69.35,
+      "x": 3093,
+      "sha256": "884e1574d8dd33a24c75d09a68f220a1263f4f86c6292822df7b2f8c34571a03"
+    },
+    {
+      "file": "MI30-118s.jpg",
+      "elapsed": 117.62,
+      "x": 2876,
+      "sha256": "357ca4147521c527b88c3d8d53cfb5e976ecbd2078105a4b740b43d2a3affb68"
+    },
+    {
+      "file": "MI30-166s.jpg",
+      "elapsed": 165.67,
+      "x": 3008,
+      "sha256": "21302ff662750b6d0e8becb48b00800a590582fbaa923cb91cb59e572372a875"
+    },
+    {
+      "file": "MI30-214s.jpg",
+      "elapsed": 213.67,
+      "x": 3102,
+      "sha256": "81c31fc276b47cffa7e0de93db8c1550134bdced5bb90bd44e41b91624d9ab21"
+    }
+  ]
+}

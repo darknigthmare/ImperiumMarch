@@ -3,11 +3,11 @@
     "title": "ORDRE DE CENDRE",
     "tagline": "Chaque pas laisse une trace.",
     "codename": "ImperiumMarch",
-    "version": "0.22.0",
+    "version": "0.23.0",
     "date": "2026-12-22",
     "language": "fr-FR",
     "owner": "Darknigthmare",
-    "scope": "MI01–MI24 jouables au stade prototype ; MI25–MI32, les seize contrats de campagne et les huit épreuves de châssis restent conçus. La 0.16 a établi le canon de la Continuité ; le complément de chronique 0.16.1 ajoute 63 fiches d’histoire et de lore : quatre principes de monde et de fin, quatre systèmes de journal, de calendrier, de cargaison et de résolution, trois factions, douze personnes dont l’équipage, quarante entrées de chronique, de langue, de rite, de lieu et d’archive, et le détail des quatre fins. La campagne se situe en EC 61 ; 1 177 fiches, 20 onglets de conception, 133 critères initiaux conservés, 26 critères QA de tranche à produire (QA232–QA257) et 20 critères QA MI16 à produire (QA258–QA277). Aucun statut promu, aucune fiche ni aucun ID retiré, aucune mission rendue jouable.",
+    "scope": "MI01–MI32 jouables au stade prototype ; les seize contrats de campagne et les huit épreuves de châssis restent conçus. La 0.16 a établi le canon de la Continuité ; le complément de chronique 0.16.1 ajoute 63 fiches d’histoire et de lore : quatre principes de monde et de fin, quatre systèmes de journal, de calendrier, de cargaison et de résolution, trois factions, douze personnes dont l’équipage, quarante entrées de chronique, de langue, de rite, de lieu et d’archive, et le détail des quatre fins. La campagne se situe en EC 61 ; 1 177 fiches, 20 onglets de conception, 133 critères initiaux conservés, 26 critères QA de tranche à produire (QA232–QA257) et 20 critères QA MI16 à produire (QA258–QA277). Aucun statut promu, aucune fiche ni aucun ID retiré, aucune mission rendue jouable.",
     "statusDefinitions": {
       "Conçu": "Spécifié dans la bible, sans revendication d’implémentation complète.",
       "Prototype": "Livrable partiel disponible. L’onglet Prototype et les reçus de production précisent son intégration, sa portée et les critères encore ouverts.",
@@ -17,7 +17,7 @@
     "balanceDisclaimer": "Dimensions, charges et valeurs de gameplay décrites ici sont des hypothèses à calibrer.",
     "qualityDisclaimer": "AAA est une ambition de qualité, pas une description du niveau de finition du prototype.",
     "sheetCount": 20,
-    "recordCount": 1193,
+    "recordCount": 1204,
     "release": {
       "playableCampaignMissions": [
         "MI01",
@@ -43,7 +43,15 @@
         "MI21",
         "MI22",
         "MI23",
-        "MI24"
+        "MI24",
+        "MI25",
+        "MI26",
+        "MI27",
+        "MI28",
+        "MI29",
+        "MI30",
+        "MI31",
+        "MI32"
       ],
       "standaloneOperations": [
         "OP01",
@@ -51,7 +59,7 @@
         "OP03"
       ],
       "campaignMissionDesigns": 32,
-      "remainingCampaignMissionDesigns": 8,
+      "remainingCampaignMissionDesigns": 0,
       "saveFormatVersion": 15,
       "playableWalkerIds": [
         "WK01",
@@ -1754,7 +1762,7 @@
           "counterplay": "Le joueur agit sur les axes par des actes de mission, pas par un dernier dialogue. Une preuve diffusée trop tôt ferme certaines issues.",
           "acceptance": "Un dossier ne peut pas atteindre une fin sans ses conditions. Aucun épilogue ne contredit un fait du journal ; les pertes restent nommées.",
           "priority": "P0",
-          "status": "Conçu"
+          "status": "Prototype"
         }
       ]
     },
@@ -2982,7 +2990,7 @@
     },
     {
       "name": "Campagne",
-      "description": "32 missions principales : MI01–MI24 jouables au stade prototype ; 8 autres conçues. OP01–OP03 restent autonomes.",
+      "description": "32 missions principales : MI01–MI32 jouables au stade prototype. OP01–OP03 restent autonomes.",
       "columns": [
         {
           "key": "id",
@@ -3304,7 +3312,7 @@
           "play": "Protéger des machines civiles, contourner des serres et désarmer une batterie qui utilise un silo comme bouclier. La ration punitive est déjà appliquée au secteur voisin ; le quota du centre exige que d’autres restent sous le seuil.",
           "truth": "La famine est administrée. Jo connaît le chiffre et le cache parce qu’il doit choisir quel quartier mange. Personne ne propose une solution sans perte.",
           "consequence": "Stocks et confiance. Un silo touché affame un quartier nommé ; les rations sont une arme, pas une générosité.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "MI26",
@@ -3315,7 +3323,7 @@
           "play": "Neutraliser la défense par les alimentations militaires, maintenir les pompes civiles et copier les contrats. Le mur des fiches relie chaque catastrophe à une dette et chaque dette à une signature.",
           "truth": "Les bénéfices des catastrophes financent les rations bon marché d’Orthe. Des fonctionnaires signent sans lire ; d’autres lisent et appellent cela de la continuité.",
           "consequence": "PO02, réseaux d’eau tenus, soutien de fonctionnaires dissidents. Détruire les fiches efface des droits autant que des crimes.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "MI27",
@@ -3326,7 +3334,7 @@
           "play": "Couvrir une négociation, tenir les groupes impatients et escorter les soldats désarmés jusqu’au point convenu. Une cellule de la Ligue veut violer l’accord et filmer une exécution.",
           "truth": "La garnison a exécuté la circulaire 9-B la semaine précédente. Les soldats sont des exécutants et des voisins ; les deux faits tiennent ensemble.",
           "consequence": "Fiabilité du pacte, survivants de la garnison et attitude d’Ilan. Une exécution rend la reddition impossible ailleurs.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "MI28",
@@ -3337,7 +3345,7 @@
           "play": "Séparer un train de ravitaillement d’une batterie mobile, protéger les aiguillages et répartir les wagons. Chaque wagon envoyé au front est retiré à un secteur nommé.",
           "truth": "Approvisionner l’offensive seule gagnerait du temps en affamant des secteurs déjà fragiles. Le choix est un partage, pas une collecte.",
           "consequence": "Logistique du dernier acte, confiance des communes et population évacuée. Aucune répartition ne satisfait tout le monde.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "MI29",
@@ -3348,7 +3356,7 @@
           "play": "Progression basse sous les portiques, coopération avec les ateliers en grève et désactivation d’identifiants impériaux. Sous la chaîne, une chambre de mesure où les châssis étaient calibrés sur des charges C.",
           "truth": "Les ouvriers ont fabriqué les berceaux de calibration sans savoir. Certains refusent d’aider tant que les faits restent vagues ; d’autres veulent que la chambre soit montrée, pas seulement détruite.",
           "consequence": "Accès de secours ouvert. Les anciens contacts réapparaissent selon les preuves diffusées. La chambre reste un lieu de la campagne, pas un niveau supplémentaire.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "MI30",
@@ -3359,7 +3367,7 @@
           "play": "Franchir les terrasses sans effondrer les voies basses, contenir la contre-attaque et tenir les ascenseurs civils. Le bureau des charges est un mur de fiches, un nom par fiche, classé par rue et par rendement.",
           "truth": "La responsabilité est distribuée entre signatures, délégations et tampons. Détruire le mur libère du classement et efface des droits à la ration ; le copier conserve les deux.",
           "consequence": "PO03 et le choix du mur : copier, saisir, détruire ou publier. Les témoins du centre et les archives ne sont pas la même protection.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "MI31",
@@ -3370,7 +3378,7 @@
           "play": "Affronter le marcheur de Holt ; casser son armement ou obtenir un passage en tenant un corridor de secours sous ses yeux. Il a ordonné le verrouillage de trois districts après un sabotage.",
           "truth": "Holt peut reconnaître les faits et refuser l’effondrement de l’armée. Le verrouillage est une représaille collective : un acte, trois districts, aucun nom.",
           "consequence": "Sort de Holt, de la Cohorte et du corridor. Aucune discussion ne ressuscite les pertes ; aucun ordre ne les annule.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "MI32",
@@ -3381,7 +3389,7 @@
           "play": "Tenir trois sites : arrêt des terraformes, station de preuves et voie d’évacuation. La station de continuité d’Orthe retient quatre mille charges ; Norn propose de sauver le réseau en effaçant les ordres.",
           "truth": "Le réseau peut survivre sans les archives ; les archives peuvent survivre sans le réseau. Nell et les noms cousus peuvent être publiés ou protégés, pas les deux sans coût.",
           "consequence": "FI01–FI04 selon preuves, survie, coalition et continuité. Les épilogues montrent les lieux et les noms, pas un score.",
-          "status": "Conçu"
+          "status": "Prototype"
         }
       ]
     },
@@ -4908,7 +4916,7 @@
           "name": "Les communes debout",
           "rule": "Les communes debout — Conditions : PALINODE arrêté, dossier triangulé (technique, testimonial, politique) distribué à au moins deux dépositaires indépendants, coalition capable de tenir l’eau, l’air et les soins sur trois mondes. Épilogues : le quai d’Aval pompe sans titre ; le verger de Thyr rend une récolte avec la dette écrite ; l’atelier de Kharon rouvre sans poche de froid ; la banquise publie ses dates ; le jardin d’Ilex reçoit une restitution ; Méridien tient un conseil des rations ; Orthe copie le Mur sans le détruire. Coût explicite : les mondes les plus pauvres perdent une saison d’air, et l’équipage ne reçoit aucun pardon officiel.",
           "sources": "Preuves techniques + politiques + témoins protégés; pactes majeurs tenus; évacuation et services préservés.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "FI02",
@@ -4916,7 +4924,7 @@
           "name": "La vérité sous les décombres",
           "rule": "La vérité sous les décombres — Conditions : crimes prouvés et rendus publics, mais réseaux d’eau, d’air ou de soins détruits et alliances rompues. Épilogues : les noms sont lus une fois par an dans une salle vide ; Aval se reconstruit sur pilotis sans registre ; le verger est reverdi par ceux qui restent ; l’atelier est un musée sans machine ; la banquise fond avec ses caves ; Ilex garde un jardin sans porteur ; Méridien compte les morts au lieu des rations ; Orthe expose les fiches sous verre. Coût : la vérité survit aux services, et certains témoins ne survivent pas à la publication.",
           "sources": "Dossier solide et diffusion réussie; services ou pactes gravement compromis.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "FI03",
@@ -4924,7 +4932,7 @@
           "name": "Un autre uniforme",
           "rule": "Un autre uniforme — Conditions : le commandement tombe, mais le dossier reste incomplet sur la chaîne politique ; une autorité de remplacement (Karr ou un Conseil recomposé) reprend la continuité avec un vocabulaire neuf. Épilogues : les mêmes guichets, une nouvelle encre ; les communes signent un contrat de secours révisé qui reste une dette ; l’atelier redémarre avec un comité ; la banquise est « modernisée » ; Ilex obtient une restitution partielle ; Méridien garde le quota ; Orthe change les portraits. Coût : les formes changent, la dépendance demeure, et Sera devient un symbole qu’elle refuse.",
           "sources": "Victoire militaire et réseaux tenus; preuves politiques ou indépendance des dépositaires insuffisantes.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "FI04",
@@ -4932,7 +4940,7 @@
           "name": "Ceux qui ont traversé",
           "rule": "Ceux qui ont traversé — Conditions : le réseau de pouvoir survit à court terme, l’équipage privilégie l’extraction et conserve les preuves pour plus tard ; les personnes sauvées existent et sont nommées. Épilogues : La Veilleuse devient un remorqueur de passage ; le quai d’Aval garde une place pour Milo ; le verger accueille quatre bêtes et aucun tractoriste ; l’atelier tient un an ; la banquise échange des cahiers contre du carburant ; Ilex attend ; Méridien rationne ; Orthe continue. Coût : le programme continue ailleurs, et la vérité reste une cargaison qu’on ne décharge pas.",
           "sources": "Diffusion empêchée ou force finale insuffisante; voie d’évacuation tenue.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "NA13",
@@ -9995,6 +10003,22 @@
           "expected": "Le rythme du sol, le partage des six places, la condition de la rencontre et la fermeture du réseau sont compris sans aide.",
           "priority": "P1",
           "status": "À produire"
+        },
+        {
+          "id": "QA282",
+          "area": "Essai humain acte IV",
+          "scenario": "Faire jouer MI25 à MI32 à la suite par une personne qui n’a pas lu les fiches.",
+          "expected": "Les partages, l’escorte, le corridor et les trois lieux de la dernière nuit sont compris sans aide.",
+          "priority": "P1",
+          "status": "À produire"
+        },
+        {
+          "id": "QA283",
+          "area": "Réception des fins",
+          "scenario": "Faire lire les quatre fins à quatre personnes dont le dossier diffère.",
+          "expected": "Chacune reconnaît ses propres faits dans les épilogues et n’en trouve aucun qui les contredise.",
+          "priority": "P1",
+          "status": "À produire"
         }
       ]
     },
@@ -11274,7 +11298,7 @@
           "link": "PL05 ; PL06 ; PL07 ; PL08",
           "name": "Mondes de fin de campagne",
           "implemented": "Sol, horizon, petits décors, météo, relief, faune d’ambiance et pièces de décor de Sereis, d’Ilex, de Méridien et d’Orthe.",
-          "limits": "Sereis et Ilex sont employées par des missions. Matières recadrées depuis les peintures du projet, sans nouvelle peinture.",
+          "limits": "Les quatre mondes sont employés par des missions. Matières recadrées depuis les peintures du projet, sans nouvelle peinture.",
           "path": "src/far-worlds.mjs ; tools/build-far-worlds.py",
           "status": "Prototype"
         },
@@ -11312,6 +11336,87 @@
           "implemented": "Vingt-quatrième mission : trois relais, débit cumulé, fermeture du réseau, dix témoins, sources brutes ou conclusions, commissaire des Poids.",
           "limits": "Réponses des mondes par radio seulement. Voix et réception humaine ouvertes.",
           "path": "src/sorties/mi24.mjs",
+          "status": "Prototype"
+        },
+        {
+          "id": "PX134",
+          "link": "MI25",
+          "name": "MI25 — Le pain des autres",
+          "implemented": "Vingt-cinquième mission : silo qui arrête les tirs du marcheur, trois moissonneuses, laissez-passer, tableau des rations, deux portions pour trois quartiers.",
+          "limits": "Voix et réception humaine ouvertes.",
+          "path": "src/sorties/mi25.mjs",
+          "status": "Prototype"
+        },
+        {
+          "id": "PX135",
+          "link": "MI26 ; PO02",
+          "name": "MI26 — Les comptes de la pluie",
+          "implemented": "Vingt-sixième mission : courant partagé entre batteries et pompes, contrats à copier ou brûler, certification, PO02, Oda Mell et son fils, incendie réglementaire.",
+          "limits": "Voix et réception humaine ouvertes.",
+          "path": "src/sorties/mi26.mjs",
+          "status": "Prototype"
+        },
+        {
+          "id": "PX136",
+          "link": "MI27",
+          "name": "MI27 — Une ville ne se prend pas",
+          "implemented": "Vingt-septième mission : escorte de douze soldats désarmés, colère de la ville, circulaire 9-B, cellule radicale, commissariat.",
+          "limits": "Voix et réception humaine ouvertes.",
+          "path": "src/sorties/mi27.mjs",
+          "status": "Prototype"
+        },
+        {
+          "id": "PX137",
+          "link": "MI28",
+          "name": "MI28 — La ligne que nous choisissons",
+          "implemented": "Vingt-huitième mission : trois wagons, cinq aiguilles, porte-charges, saisie et batterie du train.",
+          "limits": "Voix et réception humaine ouvertes.",
+          "path": "src/sorties/mi28.mjs",
+          "status": "Prototype"
+        },
+        {
+          "id": "PX138",
+          "link": "MI29",
+          "name": "MI29 — Retour par les ateliers",
+          "implemented": "Vingt-neuvième mission : portiques d’identification, berceau de calibration montré ou détruit, délégués, monte-charge.",
+          "limits": "Voix et réception humaine ouvertes.",
+          "path": "src/sorties/mi29.mjs",
+          "status": "Prototype"
+        },
+        {
+          "id": "PX139",
+          "link": "MI30 ; PO03 ; PN05",
+          "name": "MI30 — Les marches du ministère",
+          "implemented": "Trentième mission : mur des fiches, Gan Vey et Emre Calt, délégations PO03, deux ascenseurs civils.",
+          "limits": "Voix et réception humaine ouvertes.",
+          "path": "src/sorties/mi30.mjs",
+          "status": "Prototype"
+        },
+        {
+          "id": "PX140",
+          "link": "MI31",
+          "name": "MI31 — Le dernier ordre de Holt",
+          "implemented": "Trente et unième mission : ordre à la ligne vide, corridor de quinze personnes, feu retenu, duel, saboteurs.",
+          "limits": "Voix et réception humaine ouvertes.",
+          "path": "src/sorties/mi31.mjs",
+          "status": "Prototype"
+        },
+        {
+          "id": "PX141",
+          "link": "MI32 ; TE03 ; PN10 ; PN20",
+          "name": "MI32 — Après le fracas",
+          "implemented": "Trente-deuxième mission : purge des réseaux, trois dépositaires, rampe des quatre mille, offre de Norn, Nell Ash.",
+          "limits": "Voix et réception humaine ouvertes.",
+          "path": "src/sorties/mi32.mjs",
+          "status": "Prototype"
+        },
+        {
+          "id": "PX142",
+          "link": "SY143 ; FI01 ; FI02 ; FI03 ; FI04",
+          "name": "Résolution des fins",
+          "implemented": "Lecture déterministe des trente-deux rapports, quatre familles, sept lieux par fin avec version tenue ou perdue, coût et noms perdus au retour de mission.",
+          "limits": "Épilogues écrits, non joués. Réception humaine ouverte.",
+          "path": "src/sorties/endings.mjs ; docs/FINS_V023.md",
           "status": "Prototype"
         }
       ]

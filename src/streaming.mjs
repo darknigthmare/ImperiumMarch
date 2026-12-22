@@ -70,7 +70,7 @@ export const PLANET_LOTS = Object.freeze({
   PL02: ['nacre', 'nacre-sites', 'nacre-people', 'nacre-civilians', 'nacre-scenery'],
   PL03: ['thyr', 'thyr-scenery', 'route', 'chemical', 'voice', 'relay', 'cerbere'],
   PL04: ['kharon-scenery', 'foundry-sites', 'foundry-steam', 'transport', 'sprites', 'nacre-civilians', 'laboratory', 'sortie-common', 'sortie-PL04'],
-  ...Object.fromEntries(FAR_PLANETS.map(id => [id, [`far-${id}`, `sortie-${id}`, `motions-${id}`, 'sortie-common', 'nacre-civilians', 'sprites', 'laboratory', ...(id === 'PL05' ? ['cerbere'] : [])]])),
+  ...Object.fromEntries(FAR_PLANETS.map(id => [id, [`far-${id}`, `sortie-${id}`, `motions-${id}`, 'sortie-common', 'nacre-civilians', 'sprites', 'laboratory', ...(id === 'PL05' ? ['cerbere'] : id === 'PL07' ? ['transport'] : [])]])),
 });
 const active = new Map();
 
