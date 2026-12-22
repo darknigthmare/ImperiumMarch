@@ -12,7 +12,7 @@ const done = {
 };
 const play = (missionId, options = {}, deployment = {}) => SORTIE_PILOTS[missionId](createGame({ missionId, walkerId: 'WK09', difficulty: 'story', seed: 31, campaignContext: { completed: done }, ...deployment }), options);
 
-for (const missionId of ['MI29', 'MI30', 'MI31', 'MI32']) test(`${missionId} is finished by public commands with the seven walkers and both decisions`, () => {
+for (const missionId of ['MI29', 'MI30', 'MI31', 'MI32']) test(`${missionId} is finished by public commands with every walker and both decisions`, () => {
   for (const walker of PLAYABLE_WALKERS) for (const choice of ['obey', 'defy']) { const s = play(missionId, { choice }, { walkerId: walker.id, difficulty: 'normal' }); assert.equal(s.status, 'won', `${walker.id} ${choice} ${s.outcome}`); }
 });
 test('MI29: a shown room makes witnesses and allies; a destroyed one makes neither', () => {

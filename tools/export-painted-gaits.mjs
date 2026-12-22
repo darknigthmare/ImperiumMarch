@@ -26,7 +26,7 @@ mkdirSync(destination, { recursive: true });
 const width = 448, height = 360, samplesPerStep = 6;
 const origin = [width / 2, height - 38];
 const report = { id: 'marches-peintes', source: 'MI01', seed: 1533, stepSeconds: 1 / 120, frameSize: [width, height], origin, atlases: [] };
-for (const walker of PLAYABLE_WALKERS) {
+for (const walker of PLAYABLE_WALKERS.filter(w => !w.unlock)) {
   const sheet = createCanvas(width * samplesPerStep, height * 4);
   const ctx = sheet.getContext('2d');
   const renderer = Object.create(Renderer.prototype);

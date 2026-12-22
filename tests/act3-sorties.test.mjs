@@ -8,7 +8,7 @@ import { SORTIE_PILOTS } from './helpers/sortie-pilots.mjs';
 const done = { MI16: { defected: true, sparesBoarded: 1, proofsArrived: ['pt01', 'pt03'] }, MI17: { fuelKept: 2, sheltered: ['n1184', 'n1190'] }, MI18: { pt05Acquired: true, published: true }, MI19: { evacuated: 9 } };
 const play = (missionId, options = {}, deployment = {}) => SORTIE_PILOTS[missionId](createGame({ missionId, walkerId: 'WK09', difficulty: 'story', seed: 21, campaignContext: { completed: done }, ...deployment }), options);
 
-for (const missionId of ['MI17', 'MI18', 'MI19', 'MI20']) test(`${missionId} is finished by public commands with the seven walkers and both decisions`, () => {
+for (const missionId of ['MI17', 'MI18', 'MI19', 'MI20']) test(`${missionId} is finished by public commands with every walker and both decisions`, () => {
   for (const walker of PLAYABLE_WALKERS) for (const choice of ['obey', 'defy']) { const s = play(missionId, { choice }, { walkerId: walker.id, difficulty: 'normal' }); assert.equal(s.status, 'won', `${walker.id} ${choice} ${s.outcome}`); }
 });
 test('MI17: an unprobed plate gives way under a full rack, never under a probed or light one', () => {

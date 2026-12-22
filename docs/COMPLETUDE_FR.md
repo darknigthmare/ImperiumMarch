@@ -44,14 +44,14 @@ La 0.16.1 satisfait la **conception narrative** de ce périmètre, pas sa produc
 | --- | ---: | ---: | --- |
 | Missions de campagne | 32 | 32 (prototype) | réception humaine, équilibrage, voix |
 | Contrats de campagne | 16 | 16 (prototype) | réception humaine, équilibrage |
-| Épreuves de châssis | 8 | 0 | `CT17`–`CT24` ; sept châssis `WK13`, `WK15`–`WK20` sans marche ni tir |
-| Châssis | 12 (`WK01`–`WK12`) + `WK14` | 6 jouables peints + `WK14` vectoriel | aptitudes de tunnel, secours, amphibie, franchissement |
+| Épreuves de châssis | 8 | 8 (prototype) | réception humaine, équilibrage |
+| Châssis | 20 (`WK01`–`WK20`) | 20 jouables | aptitudes de tunnel et de secours, réception humaine |
 | Armes | 18 familles | 1 famille déclinée (`AR01`) | recul, dispersion, munitions spéciales, composants |
 | Modules | 16 | partiels (radiateur, kits, caisses) | nacelles, brouilleurs, plaques, treuils |
 | Ennemis | 40 | sous-ensemble | composants localisés, doctrines d’escouade, reddition |
 | Véhicules | 18 | quelques-uns | conduite, amphibie, convois |
 | Faune / flore | 24 / 24 | décoratif | interactions écologiques, dangers, filtration |
-| Fins | 4 familles (`FI01`–`FI04`) | 0 | calcul `SY143`, épilogues, écrans de fin |
+| Fins | 4 familles (`FI01`–`FI04`) | 4 (prototype) | réception humaine |
 | Codex | `SY140` | 0 | interface, déblocage par faits, texte localisé |
 | Calendrier et dates | `SY141` | 0 | affichage, saisons, effets de terrain |
 | Cargaison de bord | `SY142` | 0 | capacité, réconciliation, choix de MI16/MI17 |

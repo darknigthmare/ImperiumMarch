@@ -7,10 +7,9 @@
  * ne reprend une franchise existante. Les archétypes de référence servent
  * seulement de brief de conception (fonction et proportions).
  *
- * État : conçu, sauf WK14. Depuis la tranche Sentinelle, la S-3 possède une
- * géométrie de production, des contacts simulés et une assignation au départ
- * (`PLAYABLE_WALKERS` dans content.mjs). Les sept autres restent des dessins
- * de conception : ni marche, ni tir, ni sauvegarde.
+ * État : pilotables. La S-3 l'est depuis la tranche Sentinelle ; les sept autres
+ * depuis la 0.26 (`chassis.mjs`), chacun à bord après sa propre épreuve.
+ * Les silhouettes de ce répertoire restent des dessins de conception.
  */
 
 export const CORPS_FILTERS = [
@@ -21,13 +20,13 @@ export const CORPS_FILTERS = [
 ];
 
 export const CORPS_STATUS = {
-  level: 'Conçu',
-  note: 'Silhouettes de conception et fiches de fonction. La Sentinelle S-3 est désormais pilotable : géométrie de production, contacts simulés et assignation au départ. Les sept autres restent non assignables.',
+  level: 'Pilotable',
+  note: 'La S-3 est à bord depuis le début. Les sept autres sont prêtés le temps de leur épreuve, puis restent au parc une fois le rapport classé. Les silhouettes ci-dessous sont des dessins d’atelier, pas des captures.',
 };
 
 export const WALKER_CORPS = [
   {
-    id: 'WK13', name: 'Chacal', designation: 'CH-8', legs: 2,
+    id: 'WK13', name: 'Chacal', designation: 'CH-8', legs: 2, playable: true,
     role: 'ÉCLAIREUR DE PROXIMITÉ',
     archetype: 'Marcheur éclaireur léger, poste découvert',
     heightM: 4.8, massT: 8, crew: '1 pilote, à découvert',
@@ -81,7 +80,7 @@ export const WALKER_CORPS = [
     },
   },
   {
-    id: 'WK15', name: 'Cormoran', designation: 'C-11', legs: 2,
+    id: 'WK15', name: 'Cormoran', designation: 'C-11', legs: 2, playable: true,
     role: 'VEILLEUR DE CORRIDOR',
     archetype: 'Marcheur de surveillance très haut et étroit',
     heightM: 11.4, massT: 18, crew: '2 pilotes, cellule étroite',
@@ -108,7 +107,7 @@ export const WALKER_CORPS = [
     },
   },
   {
-    id: 'WK16', name: 'Bison', designation: 'B-30', legs: 4,
+    id: 'WK16', name: 'Bison', designation: 'B-30', legs: 4, playable: true,
     role: 'TRANSPORT BLINDÉ',
     archetype: 'Transport lourd quadrupède à soute',
     heightM: 14.2, massT: 96, crew: '3 servants + 12 passagers',
@@ -139,7 +138,7 @@ export const WALKER_CORPS = [
     },
   },
   {
-    id: 'WK17', name: 'Tisserand', designation: 'T-4', legs: 4,
+    id: 'WK17', name: 'Tisserand', designation: 'T-4', legs: 4, playable: true,
     role: 'ASSAUT RAMPANT',
     archetype: 'Marcheur bas quadrupède à pattes rayonnantes',
     heightM: 5.6, massT: 26, crew: '1 pilote en capsule',
@@ -167,7 +166,7 @@ export const WALKER_CORPS = [
     },
   },
   {
-    id: 'WK18', name: 'Baliste', designation: 'BL-9', legs: 4,
+    id: 'WK18', name: 'Baliste', designation: 'BL-9', legs: 4, playable: true,
     role: 'BATTERIE MOBILE',
     archetype: 'Marcheur d’artillerie quadrupède à bêche',
     heightM: 7.8, massT: 44, crew: '3 servants',
@@ -196,7 +195,7 @@ export const WALKER_CORPS = [
     },
   },
   {
-    id: 'WK19', name: 'Broyeur', designation: 'BR-2', legs: 4,
+    id: 'WK19', name: 'Broyeur', designation: 'BR-2', legs: 4, playable: true,
     role: 'BRISEUR DE LIGNE',
     archetype: 'Marcheur lourd quadrupède à avant massif',
     heightM: 10.2, massT: 78, crew: '2 pilotes, soute de siège',
@@ -225,7 +224,7 @@ export const WALKER_CORPS = [
     },
   },
   {
-    id: 'WK20', name: 'Mulet', designation: 'MU-6', legs: 6,
+    id: 'WK20', name: 'Mulet', designation: 'MU-6', legs: 6, playable: true,
     role: 'PORTEUR DE SECTION',
     archetype: 'Porteur hexapode bas, tourelle de toit',
     heightM: 9.4, massT: 64, crew: '2 pilotes + 8 passagers',

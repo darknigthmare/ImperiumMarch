@@ -37,8 +37,9 @@ test('every contract has its content, its requester, its opening report and know
     for (const [, name] of source.matchAll(/'([a-z-]+\/[a-z-]+\/[a-z0-9-]+|(?:mi|pt|te)\d+(?:-\d)?)'/g)) assert.ok(paintedNameKnown(name), `${c.id} ${name}`);
   }
 });
-for (const id of CONTRACT_IDS) test(`${id} is finished by public commands with the seven walkers and both decisions, and files a valid receipt once`, () => {
-  for (const walker of PLAYABLE_WALKERS) for (const choice of ['obey', 'defy']) { const s = play(id, { choice }, { walkerId: walker.id, difficulty: 'normal' }); assert.equal(s.status, 'won', `${walker.id} ${choice} ${s.outcome}`); }
+for (const id of CONTRACT_IDS) test(`${id} is finished by public commands with every walker and both decisions, and files a valid receipt once`, () => {
+  const loan = CONTRACTS.find(c => c.id === id).walkerId; // A trial is only ever walked in the machine it lends.
+  for (const walker of PLAYABLE_WALKERS.filter(w => !loan || w.id === loan)) for (const choice of ['obey', 'defy']) { const s = play(id, { choice }, { walkerId: walker.id, difficulty: 'normal' }); assert.equal(s.status, 'won', `${walker.id} ${choice} ${s.outcome}`); }
   for (const choice of ['obey', 'defy']) {
     const started = beginContract(dossier, { missionId: id, walkerId: 'WK09', difficulty: 'story', seed: 9 }); assert.equal(started.ok, true, started.message);
     CONTRACT_PILOTS[id](started.game, { choice });

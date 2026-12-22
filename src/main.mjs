@@ -19,7 +19,7 @@ import { paintedHangarStatus } from './painted-hangar.mjs';
 import { paintedFieldPropsStatus } from './painted-field-props.mjs';
 import { paintedFoundrySteamStatus } from './painted-foundry-steam.mjs';
 import { paintedProjectilesStatus } from './painted-projectiles.mjs';
-import { paintedWalkerStatus } from './painted-walkers.mjs';
+import { loadPaintedChassis, paintedWalkerStatus } from './painted-walkers.mjs';
 import { paintedThyrStatus } from './painted-thyr.mjs';
 import { paintedCerbereStatus } from './painted-cerbere.mjs';
 import { paintedTransportStatus } from './painted-transport.mjs';
@@ -47,7 +47,7 @@ import { GraphicsGovernor, GRAPHICS_SETTINGS } from './atmosphere-model.mjs';
 import { streamCore, streamPlanet, streamEverything, streamingStatus } from './streaming.mjs';
 import { CONTROL_ACTIONS, normalizeBindings, bindingLabel, remapBinding, keyboardActions, GamepadInput, defaultBindings, formatControlText } from './controls.mjs';
 import { renderContracts } from './contract-ui.mjs';
-import { beginContract, finishContract, createCampaign, readCampaign, writeCampaign, beginCampaignMission, checkpointCampaign, restoreCampaignGame, finishCampaignMission, serviceCampaignWalker, repairCampaignPipe, campaignRepairCost, serializeCampaign, parseCampaign, nextCampaignMissionId } from './campaign.mjs';
+import { chassisOpen, beginContract, finishContract, createCampaign, readCampaign, writeCampaign, beginCampaignMission, checkpointCampaign, restoreCampaignGame, finishCampaignMission, serviceCampaignWalker, repairCampaignPipe, campaignRepairCost, serializeCampaign, parseCampaign, nextCampaignMissionId } from './campaign.mjs';
 import { renderArenaView, illustrationLot } from './arena-ui.mjs';
 import { renderWalkerCorps } from './walker-corps-ui.mjs';
 import { corpsChassis } from './walker-corps.mjs';
@@ -91,7 +91,7 @@ const padAim = { x: 1, y: 0 };
 const keyLabel = id => bindingLabel(settings.bindings[id]);
 const controlsText = text => formatControlText(text, settings.bindings);
 const pointer = { x: 1100, y: 570, clientX: 0, clientY: 0, visible: false, fire: false, secondary: false, touched: false };
-const selectedWalker = () => PLAYABLE_WALKERS.find(w => w.id === settings.walkerId);
+const selectedWalker = () => PLAYABLE_WALKERS.find(w => w.id === settings.walkerId && chassisOpen(campaign, w.id)) || PLAYABLE_WALKERS[0];
 const selectedMission = () => MISSIONS.find(m => m.id === settings.missionId);
 /** A defeat of these missions is kept in the dossier. */
 const PERSISTENT_SORTIES = ['MI06', 'MI07', 'MI08', 'MI09', 'MI10', 'MI11', 'MI12', 'MI13', 'MI14', ...SORTIE_IDS];
@@ -530,7 +530,7 @@ $('campaign-resume').addEventListener('click', () => {
   activeMode = 'campaign'; campaignReplay = false; enterMission(restored);
 });
 $('campaign-repair').addEventListener('click', () => {
-  const result = serviceCampaignWalker(campaign, settings.walkerId);
+  const result = serviceCampaignWalker(campaign, selectedWalker().id);
   if (result.ok) { campaign = result.campaign; saveCampaign(); }
   toast(result.message); renderHangarUI(); renderCampaignUI();
 });
@@ -621,6 +621,7 @@ function renderMissionCards() {
 }
 function renderHangarUI() {
   const w = selectedWalker();
+  loadPaintedChassis(w.id);
   $('rig-class').textContent = `${w.legs} APPUIS / ${w.weight} TONNES`;
   $('rig-role').textContent = `${w.designation} / ${w.role}`;
   $('rig-name').textContent = w.name.toUpperCase();
@@ -628,7 +629,8 @@ function renderHangarUI() {
   $('rig-weapon').textContent = w.weapon; $('rig-secondary').textContent = w.secondary;
   $('rig-strength').textContent = `${w.strength}. Point de vigilance : ${w.weakness.toLowerCase()}. Départ avec ${w.ammo} tirs chargés, ${w.ammo * 8} en réserve et ${w.rockets} roquettes. Les dépôts ne servent qu’une fois.`;
   $('rig-stats').innerHTML = [['BLINDAGE', Math.round(w.armor * 250)], ['MOBILITÉ', Math.round(w.speed)], ['DISSIPATION', Math.round(w.cooling * 4)]].map(([label, value]) => `<div class="rig-stat"><span>${label}</span><div class="meter"><i style="width:${clamp(value, 0, 100)}%"></i></div><b>${value}</b></div>`).join('');
-  $('walker-cards').innerHTML = PLAYABLE_WALKERS.map(rig => `<button class="walker-card ${w.id === rig.id ? 'active' : ''}" data-walker="${rig.id}" aria-pressed="${w.id === rig.id}"><span class="legs-icon">${rig.legs === 2 ? 'II' : rig.legs === 4 ? 'IV' : 'VI'}</span><span><strong>${rig.designation} ${rig.name}</strong><small>${rig.profile.toUpperCase()}</small></span></button>`).join('');
+  const waiting = rig => { const from = CONTRACTS.find(c => c.id === rig.unlock) || CAMPAIGN_MISSIONS.find(m => m.id === rig.unlock); return `${from.contract ? 'ÉPREUVE' : 'APRÈS'} ${rig.unlock} · ${from.name}`; };
+  $('walker-cards').innerHTML = PLAYABLE_WALKERS.map(rig => { const aboard = chassisOpen(campaign, rig.id); return `<button class="walker-card ${w.id === rig.id ? 'active' : ''}" ${aboard ? `data-walker="${rig.id}"` : 'disabled'} aria-pressed="${w.id === rig.id}"><span class="legs-icon">${rig.legs === 2 ? 'II' : rig.legs === 4 ? 'IV' : 'VI'}</span><span><strong>${rig.designation} ${rig.name}</strong><small>${escapeHTML(aboard ? rig.profile.toUpperCase() : waiting(rig))}</small></span></button>`; }).join('');
   all('[data-walker]').forEach(el => el.addEventListener('click', () => { settings.walkerId = el.dataset.walker; saveSettings(); renderHangarUI(); renderMissionCards(); renderCampaignUI(); audio.event('reload'); }));
   renderCorps();
   renderWorkshop();
@@ -816,7 +818,7 @@ function applySettings() {
 for (const key of ['difficulty', 'assist', 'shake', 'motion', 'contrast', 'volume', 'graphics']) $(key).addEventListener('input', () => { settings[key] = key === 'difficulty' || key === 'graphics' ? $(key).value : key === 'volume' ? Number($(key).value) : $(key).checked; applySettings(); saveSettings(); });
 
 function showBriefing() {
-  const m = pendingMode === 'campaign' ? CAMPAIGN_MISSIONS.find(m => m.id === pendingCampaignId) : pendingMode === 'contract' ? CONTRACTS.find(m => m.id === pendingCampaignId) : selectedMission(), w = selectedWalker();
+  const m = pendingMode === 'campaign' ? CAMPAIGN_MISSIONS.find(m => m.id === pendingCampaignId) : pendingMode === 'contract' ? CONTRACTS.find(m => m.id === pendingCampaignId) : selectedMission(), w = PLAYABLE_WALKERS.find(item => item.id === m.walkerId) || selectedWalker();
   streamPlanet(m.planetId, { contract: Boolean(m.contract) }); // Reading the briefing covers most of the loading time.
   $('briefing-planet').textContent = `${pendingMode === 'contract' ? 'CONTRAT' : pendingMode === 'campaign' ? 'MISSION' : 'SIMULATION'} ${m.number} / ${m.planet.toUpperCase()} / ${m.biome}`;
   $('briefing-title').textContent = m.name; $('briefing-quote').textContent = m.briefing;
@@ -879,27 +881,29 @@ function startMission() {
   captureCampaign();
   if (pendingMode === 'campaign') {
     if (campaignBlocked) return;
-    const started = beginCampaignMission(campaign, { missionId: pendingCampaignId, walkerId: settings.walkerId, difficulty: settings.difficulty, assist: settings.assist, restart: true, replay: pendingReplay });
+    const started = beginCampaignMission(campaign, { missionId: pendingCampaignId, walkerId: selectedWalker().id, difficulty: settings.difficulty, assist: settings.assist, restart: true, replay: pendingReplay });
     if (!started.ok) { toast(started.message); return; }
     campaign = started.campaign; campaignReplay = started.replay; activeMode = 'campaign';
     if (!campaignReplay) saveCampaign();
     enterMission(started.game);
   } else if (pendingMode === 'contract') {
     if (campaignBlocked) return;
-    const started = beginContract(campaign, { missionId: pendingCampaignId, walkerId: settings.walkerId, difficulty: settings.difficulty, assist: settings.assist });
+    const started = beginContract(campaign, { missionId: pendingCampaignId, walkerId: selectedWalker().id, difficulty: settings.difficulty, assist: settings.assist });
     if (!started.ok) { toast(started.message); return; }
     activeMode = 'contract'; campaignReplay = started.replay;
     enterMission(started.game);
   } else {
     activeMode = 'operations'; campaignReplay = false;
-    enterMission(createGame({ walkerId: settings.walkerId, missionId: settings.missionId, difficulty: settings.difficulty, assist: settings.assist }));
+    enterMission(createGame({ walkerId: selectedWalker().id, missionId: settings.missionId, difficulty: settings.difficulty, assist: settings.assist }));
   }
 }
 function enterMission(nextGame) {
   closeDialogs(); clearInput();
   game = nextGame;
   streamPlanet(game.planetId, { exclusive: !observed, contract: Boolean(game.mission.contract) }); governor.reset(); lastDrawnAt = 0;
-  settings.walkerId = game.walkerId; settings.assist = game.assist; settings.difficulty = game.difficultyId;
+  loadPaintedChassis(game.walkerId);
+  if (!game.mission.walkerId) settings.walkerId = game.walkerId; // A lent chassis does not replace the assigned one.
+  settings.assist = game.assist; settings.difficulty = game.difficultyId;
   applySettings(); saveSettings();
   inGame = true; paused = false; lastEventId = game.elapsed > 0 ? game.eventId : 0; resultRecorded = false; hudTick = 0;
   lastObjectives = ''; radioUntil = 0; radioQueue = game.elapsed > 0 ? [{ type: 'radio', text: `Liaison rétablie. ${game.checkpointText}` }] : []; decisionCheckpointTaken = false; lastCampaignSaveAt = game.elapsed;
@@ -933,9 +937,9 @@ function returnToMenu() {
   $('resume').hidden = activeMode === 'campaign' || !game || game.status !== 'playing'; renderMissionCards(); renderCampaignUI(); showView({ campaign: 'campaign', contract: 'contracts' }[activeMode] || 'operations');
 }
 $('pause-button').addEventListener('click', pauseMission); $('unpause').addEventListener('click', resumeMission);
-$('resume').addEventListener('click', resumeMission); $('restart').addEventListener('click', () => { settings.walkerId = game.walkerId; if (activeMode === 'operations') settings.missionId = game.missionId; else pendingCampaignId = game.missionId; pendingMode = activeMode; pendingReplay = campaignReplay; startMission(); });
+$('resume').addEventListener('click', resumeMission); $('restart').addEventListener('click', () => { if (!game.mission.walkerId) settings.walkerId = game.walkerId; if (activeMode === 'operations') settings.missionId = game.missionId; else pendingCampaignId = game.missionId; pendingMode = activeMode; pendingReplay = campaignReplay; startMission(); });
 $('to-menu').addEventListener('click', returnToMenu); $('result-menu').addEventListener('click', returnToMenu);
-$('replay').addEventListener('click', () => { settings.walkerId = game.walkerId; if (activeMode === 'operations') settings.missionId = game.missionId; else pendingCampaignId = game.missionId; pendingMode = activeMode; pendingReplay = activeMode === 'campaign' ? Boolean(campaign.completed[game.missionId]) : activeMode === 'contract' && Boolean(campaign.contracts[game.missionId]); startMission(); });
+$('replay').addEventListener('click', () => { if (!game.mission.walkerId) settings.walkerId = game.walkerId; if (activeMode === 'operations') settings.missionId = game.missionId; else pendingCampaignId = game.missionId; pendingMode = activeMode; pendingReplay = activeMode === 'campaign' ? Boolean(campaign.completed[game.missionId]) : activeMode === 'contract' && Boolean(campaign.contracts[game.missionId]); startMission(); });
 $('next-operation').addEventListener('click', () => { if (activeMode !== 'operations') { returnToMenu(); showView('hangar'); return; } const index = MISSIONS.findIndex(m => m.id === game.missionId); settings.missionId = MISSIONS[(index + 1) % MISSIONS.length].id; saveSettings(); pendingMode = 'operations'; returnToMenu(); showBriefing(); });
 $('pause-dialog').addEventListener('cancel', event => { event.preventDefault(); resumeMission(); });
 $('decision-dialog').addEventListener('cancel', event => event.preventDefault());
@@ -1282,6 +1286,7 @@ function input() {
     const target = targets.find(e => Math.abs(e.x - game.player.x) < 1000);
     aimX = target?.x ?? game.player.x + 600; aimY = target?.y ?? game.player.y + 60;
   }
+  if (renderer.tilt) { const free = code => !Object.values(settings.bindings).some(codes => codes.includes(code)); keyboard.right ||= ['ArrowUp', 'KeyW'].some(code => keys.has(code) && free(code)); keyboard.left ||= ['ArrowDown', 'KeyS'].some(code => keys.has(code) && free(code)); } // On a wall, up is ahead.
   return { move: clamp((keyboard.right || touch.right ? 1 : 0) - (keyboard.left || touch.left ? 1 : 0) + pad.move, -1, 1), fire: pointer.fire || touch.fire || pad.fire, secondary: pointer.secondary || touch.secondary || pad.secondary,
     aimX, aimY, brace: keyboard.brace || touch.brace || pad.brace, vent: keyboard.vent || touch.vent || pad.vent, reload: keyboard.reload || pad.reload, repair: keyboard.repair || pad.repair, stepA: keyboard.stepA || pad.stepA, stepB: keyboard.stepB || pad.stepB, interact: keyboard.interact || pad.interact };
 }

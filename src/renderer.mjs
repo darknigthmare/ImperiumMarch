@@ -7,6 +7,7 @@ import { drawChemicalSite, drawChemicalLabels } from './chemical-renderer.mjs';
 import { drawVoiceSite, drawVoiceActor, drawVoiceLabels } from './voice-renderer.mjs';
 import { drawRelaySite, drawRelayActor, drawRelayLabels } from './relay-renderer.mjs';
 import { drawFoundrySite, drawFoundryCarrier, drawFoundryInstrument } from './foundry-renderer.mjs';
+import { drawTrialSky, drawTrialBack, drawTrialGround, drawTrialFront, drawTrialLabels, trialTilt, tiltAnchor } from './trial-renderer.mjs';
 import { drawSortieBackdrop, drawSortieSite, drawSortieActors, drawSortieLabels, drawSortieInstrument, drawSortieMarkers, drawSortieForce, sortieForceName, sortieIndoors } from './sortie-renderer.mjs';
 import { drawWorkshopSite, drawWorkshopActors, drawWorkshopLabels, drawWorkshopInstrument } from './workshop-renderer.mjs';
 import { WALKERS } from './content.mjs';
@@ -91,9 +92,14 @@ function drawWalkerPart(c, options) {
   return drawPaintedWalkerPart(c, options) || drawProductionPart(c, options);
 }
 
+function ram(c, x1, y1, x2, y2, back) {
+  const mx = mix(x1, x2, .56), my = mix(y1, y2, .56);
+  line(c, x1, y1, x2, y2, back ? '#4d585a' : '#8f9891', 2.6);
+  line(c, x1, y1, mx, my, '#12191c', 6.4); line(c, x1, y1 - .8, mx, my - .8, back ? '#2c3639' : '#46524f', 3.4);
+}
 function drawLeg(c, p, walker, f, back) {
   const pose = productionLegPose(p, walker, f), [hx, hy] = pose.hip, [kx, ky] = pose.knee;
-  const thickness = walker.legs === 2 ? 23 : 18, state = f.health < 45 ? 'damaged' : p.braced ? 'braced' : 'normal';
+  const thickness = walker.limb || (walker.legs === 2 ? 23 : 18), state = f.health < 45 ? 'damaged' : p.braced ? 'braced' : 'normal';
   // Painted plates already include their mechanical body. The old thick offset
   // underlays only support vector parts; keeping them behind the PNGs creates
   // detached dark bars and extends them below the true soles. Real hydraulic
@@ -109,9 +115,15 @@ function drawLeg(c, p, walker, f, back) {
       rotation: Math.atan2(end[1] - start[1], end[0] - start[0]), back, state });
   }
   const ox = back ? -8 : 9;
-  line(c, hx + ox, hy + 12, mix(kx, f.x, .3) + ox, mix(ky, f.y, .3), '#101a1d', 8);
-  line(c, hx + ox, hy + 12, kx + ox, ky + 9, back ? '#667377' : '#c6c9bd', 4);
-  line(c, kx + ox, ky + 9, mix(kx, f.x, .3) + ox, mix(ky, f.y, .3), '#48595b', 6);
+  if (canPaint && isPaintedWalkerPartReady({ walkerId: walker.id, part: 'upper', state })) {
+    // One ram per segment: a cased cylinder, then its polished rod, fixed on the limb and not beyond it.
+    ram(c, mix(hx, kx, .14), mix(hy, ky, .14) + thickness * .55, mix(hx, kx, .86), mix(hy, ky, .86) + thickness * .3, back);
+    ram(c, mix(kx, f.x, .16) + ox * .5, mix(ky, f.y, .16), mix(kx, f.x, .72) + ox * .3, mix(ky, f.y, .72), back);
+  } else {
+    line(c, hx + ox, hy + 12, mix(kx, f.x, .3) + ox, mix(ky, f.y, .3), '#101a1d', 8);
+    line(c, hx + ox, hy + 12, kx + ox, ky + 9, back ? '#667377' : '#c6c9bd', 4);
+    line(c, kx + ox, ky + 9, mix(kx, f.x, .3) + ox, mix(ky, f.y, .3), '#48595b', 6);
+  }
   for (const [part, x, y, scale] of [['hip', hx, hy, 1.24], ['knee', kx, ky, 1.3]])
     drawWalkerPart(c, { walkerId: walker.id, part, x, y, width: thickness * scale, height: thickness * scale, back, state });
   drawWalkerPart(c, { walkerId: walker.id, part: 'foot', x: f.x, y: f.y, back, state });
@@ -159,7 +171,17 @@ export class Renderer {
 
   worldPoint(clientX, clientY) {
     const r = this.canvas.getBoundingClientRect();
-    return { x: (clientX - r.left) / r.width * this.width + this.cameraX, y: (clientY - r.top) / r.height * this.height };
+    const x = (clientX - r.left) / r.width * this.width, y = (clientY - r.top) / r.height * this.height;
+    return this.tilt ? this.fromScreen(x, y) : { x: x + this.cameraX, y };
+  }
+
+  /** The climb of CT21 is seen upright: these two are exact inverses of the transform used by enterWorld. */
+  toScreen(x, y) {
+    const v = this.tilt; if (!v) return [x - this.cameraX, y];
+    const dx = x - v.x, dy = y - v.y, cos = Math.cos(v.angle), sin = Math.sin(v.angle); return [v.sx + dx * cos - dy * sin, v.sy + dx * sin + dy * cos];
+  }
+  fromScreen(x, y) {
+    const v = this.tilt, dx = x - v.sx, dy = y - v.sy, cos = Math.cos(v.angle), sin = Math.sin(v.angle); return { x: v.x + dx * cos + dy * sin, y: v.y - dx * sin + dy * cos };
   }
 
   prepare(width, height) {
@@ -181,25 +203,30 @@ export class Renderer {
     if (this.lastGame !== s) { this.cameraX = targetCamera; this.lastGame = s; }
     else this.cameraX = mix(this.cameraX, targetCamera, options.reducedMotion ? 1 : 0.12);
     const t = options.reducedMotion ? 0 : s.elapsed;
+    const view = this.cameraX, tilt = this.tilt = s.sortie ? trialTilt(s) : null;
+    if (tilt) { [tilt.sx, tilt.sy] = tiltAnchor(tilt, view); this.cameraX = mix(view, 0, tilt.k); } // The horizon does not slide while the walker climbs.
     c.clearRect(0, 0, W, H);
     const air = options.graphics && options.graphics !== 'classic' ? (this.atmosphere ||= new SceneAtmosphere(this)) : null;
     air?.begin(s, options);
     this.drawBackground(s, t);
     air?.drawFar();
+    if (tilt) drawTrialSky(c, tilt);
     // The game always passes a graphics setting; reception tools without one keep the historical framing.
-    if (options.graphics) { drawLevelFar(c, s, this.cameraX); drawFarLife(c, s.planetId, { cameraX: this.cameraX, time: t, still: this.combatReducedMotion }); }
+    if (options.graphics && !tilt) { drawLevelFar(c, s, this.cameraX); drawFarLife(c, s.planetId, { cameraX: this.cameraX, time: t, still: this.combatReducedMotion }); }
     const shake = options.shake !== false && !options.reducedMotion && s.cameraShake > 0.01;
     const enterWorld = () => {
       this.ctx.save();
       if (shake) this.ctx.translate(Math.sin(t * 127) * s.cameraShake * 6, Math.cos(t * 97) * s.cameraShake * 4);
-      this.ctx.translate(-this.cameraX, 0);
+      if (tilt) { this.ctx.translate(tilt.sx, tilt.sy); this.ctx.rotate(tilt.angle); this.ctx.translate(-tilt.x, -tilt.y); } else this.ctx.translate(-this.cameraX, 0);
     };
+    if (tilt) this.cameraX = tilt.x - W / 2; // Visibility tests now centre on the walker.
     // With light enabled, solid matter is drawn on its own layer: its alpha is the occluder.
     if (air?.lit) { this.screen = c; c = this.ctx = air.sceneLayer(); }
     enterWorld();
     if (options.graphics) drawLevelSet(this.ctx, s, this.cameraX);
-    if (s.sortie) drawSortieBackdrop(this, s, t);
+    if (s.sortie) { drawSortieBackdrop(this, s, t); drawTrialBack(this, s, t); }
     this.drawTerrain(s, t);
+    if (s.sortie) drawTrialGround(this, s, t);
     if (options.graphics) drawGroundTraces(this.ctx, s, this.cameraX, W);
     if (s.campaign) this.drawCampaignLandmarks(s, t);
     if (s.channel) this.drawChannel(s, t);
@@ -239,13 +266,14 @@ export class Renderer {
     for (const e of visibleEnemies) if (e.kind === 'air') this.drawEnemy(e, s, t);
     this.drawShots(s);
     this.drawParticles(s);
-    this.drawForeground(s, t);
+    if (s.sortie) drawTrialFront(this, s, t);
+    if (!tilt && s.missionId !== 'CT19') this.drawForeground(s, t); // No fern grows under an arch.
     if (air) {
       c.restore();
       if (this.screen) { c = this.ctx = this.screen; this.screen = null; }
       air.composite(); enterWorld();
     }
-    if (options.graphics) { c.save(); c.translate(this.cameraX, 0); drawLevelFront(c, s, this.cameraX); c.restore(); }
+    if (options.graphics && !tilt) { c.save(); c.translate(this.cameraX, 0); drawLevelFront(c, s, this.cameraX); c.restore(); }
     if (s.train) this.drawTrainLabels(s);
     if (s.network) this.drawNetworkLabels(s);
     if (s.industrial) this.drawIndustrialLabels(s);
@@ -258,8 +286,10 @@ export class Renderer {
     if (s.voice) drawVoiceLabels(this, s);
     if (s.relay) drawRelayLabels(this, s);
     if (s.workshop) drawWorkshopLabels(this, s);
-    if (s.sortie) drawSortieLabels(this, s);
+    if (s.sortie && !tilt) { drawSortieLabels(this, s); drawTrialLabels(this, s); }
     c.restore();
+    if (tilt) drawTrialLabels(this, s, (x, y) => this.toScreen(x, y));
+    this.cameraX = view;
     this.drawAtmosphere(s, t);
     this.drawMarkers(s);
     if (s.channel && options.tideInstrument !== false) this.drawChannelTide(s);
@@ -1559,7 +1589,7 @@ export class Renderer {
   }
 
   drawExtraction(s, t) {
-    const e = s.extraction, c = this.ctx;
+    const e = { ...s.extraction, y: groundUnder(s, s.extraction.x) }, c = this.ctx;
     if (!this.visible(e.x, 250)) return;
     const color = e.active ? '#acd3b1' : '#9ca897';
     for (const side of [-1, 1]) {
@@ -2279,9 +2309,9 @@ export class Renderer {
     const c = this.ctx;
     // Accept client coordinates or already-converted logical screen coordinates.
     let x = pointer.x, y = pointer.y;
-    if (pointer.clientX !== undefined) { const p = this.worldPoint(pointer.clientX, pointer.clientY); x = p.x - this.cameraX; y = p.y; }
+    if (pointer.clientX !== undefined) { const p = this.worldPoint(pointer.clientX, pointer.clientY); [x, y] = this.toScreen(p.x, p.y); }
     if (!Number.isFinite(x) || !Number.isFinite(y)) return;
-    if (pointer.world) x -= this.cameraX;
+    if (pointer.world) [x, y] = this.toScreen(x, y);
     const color = s.player.overheated || s.player.venting ? '#e99b75' : '#e3cc9d';
     circle(c, x, y, 13, null, color, 1);
     for (const a of [0, Math.PI / 2, Math.PI, Math.PI * 1.5]) line(c, x + Math.cos(a) * 18, y + Math.sin(a) * 18, x + Math.cos(a) * 24, y + Math.sin(a) * 24, color, 1.5);
@@ -2329,14 +2359,14 @@ export class Renderer {
       }
     }
     // Keep one scale for the fleet: height is a meaningful chassis choice.
-    const scale = Math.min(1.5, 326 / (Math.max(...WALKERS.map(w => w.height)) + 82));
+    const scale = Math.min(1.5, 326 / (Math.max(walker.height, ...WALKERS.map(w => w.height)) + 82));
     const centre = 485, floor = 407;
     this.drawShadow(centre, floor, 205, 22);
     glow(c, centre, floor - 100, 260, '#b0bea016');
     c.save(); c.translate(centre, floor); c.scale(scale, scale);
     const offsets = walker.footOffsets || (walker.legs === 2 ? [-40, 40] : walker.legs === 4 ? [-71, 71, -89, 89] : [-88, 0, 88, -105, 5, 105]);
     const bob = Math.sin(t * 0.8) * 0.8;
-    const p = { x: 0, y: -walker.height + bob, width: walker.width, height: walker.legs === 2 ? 70 : 62,
+    const p = { x: 0, y: -walker.height + bob, width: walker.width, height: walker.bodyHeight || (walker.legs === 2 ? 70 : 62),
       aimAngle: -0.045 + Math.sin(t * 0.3) * 0.02, heat: 0, flash: 0,
       feet: offsets.map((o, i) => ({ x: o, y: 0, homeOffset: o, side: i < walker.legs / 2 ? 'back' : 'front', health: 100, phase: 'stance', contact: true })) };
     drawWalker(c, p, walker, t, { hangar: true });

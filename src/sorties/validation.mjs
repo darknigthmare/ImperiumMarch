@@ -39,7 +39,7 @@ function validateScene(view, template, finished) {
     for (const key of ['id', 'w', 'h', 'maxHp', 'slots']) need(person[key] === base[key], `identité ${id}`);
     need(['held', 'here', 'walking', 'safe', 'aboard', 'handed'].includes(person.state), `situation ${id}`);
     need(Number.isFinite(person.hp) && person.hp >= 0 && person.hp <= person.maxHp && person.destroyed === (person.hp === 0) && person.destroyed === (person.destroyedAt !== null), `vie ${id}`);
-    need(!person.destroyed || ['held', 'here', 'walking'].includes(person.state), `perte de ${id} après sa mise à l’abri`);
+    need(!person.destroyed || ['held', 'here', 'walking'].includes(person.state) || rules.holdLosses && person.state === 'aboard', `perte de ${id} après sa mise à l’abri`);
     for (const key of ['destroyedAt', 'freedAt', 'departedAt', 'arrivedAt', 'boardedAt']) date(person[key], elapsed, `${id} ${key}`);
     need((person.state === 'held') === (person.freedAt === null), `libération ${id}`);
     need(person.state !== 'aboard' || person.boardedAt !== null, `embarquement ${id}`);

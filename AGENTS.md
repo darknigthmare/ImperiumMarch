@@ -358,6 +358,14 @@ Le jeu s’appelle **ORDRE DE CENDRE**. Signature : **Chaque pas laisse une trac
 - CT10 : la charge, la glace et l'appui du marcheur font la jauge `strain` ; le pont dessiné (`trestle`) lit cette jauge et ne décide rien. CT14 : la résistance des sacs est calibrée en appuis réels, deux ou quatre jambes passent, six les écrasent.
 - Les unités d'un groupe à écouter plutôt qu'à combattre se placent hors de portée des pieds : un pied tue un fantassin.
 
+## Vingt châssis et épreuves CT17 à CT24 — 0.26
+
+- `docs/EPREUVES_V026.md` décrit la tranche. `src/chassis.mjs` porte les treize châssis ajoutés, `src/chassis-layout.mjs` est produit par `tools/build-chassis-sprites.py`. `WALKERS` reste la liste historique ; `chassisOpen` décide seul de ce qui est à bord.
+- Une épreuve est un contrat avec `trial: true` et `walkerId` : la machine est prêtée intacte, la première réussite la débloque. Les tests ne la jouent qu'avec ce châssis.
+- `src/trial-renderer.mjs` est de la présentation : il lit horloges, jauges et positions, n'en écrit aucune. Un nombre partagé (faisceau, prise, niveau d'eau) s'exporte depuis la règle, jamais recopié.
+- CT21 : la simulation reste horizontale, l'image tourne d'un quart. `toScreen` et `fromScreen` sont inverses exacts ; toute lecture de pointeur, de lumière ou d'étiquette passe par eux.
+- Un pilote d'essai garde ses notes dans une `WeakMap` : un champ ajouté à la partie fait refuser le reçu.
+
 ## Outils de développement IA
 
 Ce dépôt peut utiliser [Spec Kit](https://github.com/github/spec-kit),

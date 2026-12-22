@@ -20,7 +20,8 @@ for (const sheet of bible.sheets) {
   }
 }
 assert.deepEqual(WALKERS.map(w => w.id), ['WK01', 'WK02', 'WK05', 'WK06', 'WK09', 'WK10']);
-assert.deepEqual(PLAYABLE_WALKERS.map(w => w.id), ['WK01', 'WK02', 'WK05', 'WK06', 'WK09', 'WK10', 'WK14']);
+assert.deepEqual(PLAYABLE_WALKERS.filter(w => !w.unlock).map(w => w.id), ['WK01', 'WK02', 'WK05', 'WK06', 'WK09', 'WK10', 'WK14']);
+assert.equal(new Set(PLAYABLE_WALKERS.map(w => w.id)).size, 20);
 for (const legs of [2, 4, 6]) {
   const family = PLAYABLE_WALKERS.filter(w => w.legs === legs);
   assert.ok(family.length >= 2, `At least two playable profiles expected for ${legs} legs`);

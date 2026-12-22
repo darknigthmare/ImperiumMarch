@@ -39,6 +39,7 @@ test('the evidence, relays and supplies of each mission are covered by the exclu
 
 test('no screen is left without a landmark and a layout never changes', () => {
   for (const mission of ALL_MISSIONS) {
+    if (mission.id === 'CT21') continue; // Upright, the wall itself fills the picture and the far plane is not drawn.
     const { far } = levelLayout(mission.id);
     // Parallax .5 shows 3200 world units of landmarks per screen.
     for (let camera = 0; camera <= mission.length - 1500; camera += 100) assert.ok(far.some(item => Math.abs((item.x - camera - 800) * .5) < 780), `${mission.id} camera ${camera}`);
@@ -97,9 +98,10 @@ test('OP01 brings each enemy type into range alone before mixing it', () => {
   });
 });
 
-test('all seven walkers can walk every mission to its exit; only the marked low branch of MI09 stops tall hulls', () => {
+test('every walker can walk every mission to its exit; only the marked low branch of MI09 stops tall hulls', () => {
   const stopped = [];
-  for (const mission of ALL_MISSIONS) for (const walker of PLAYABLE_WALKERS) {
+  // A trial is only walked in the machine it lends, and the armoured door of CT23 is broken by momentum, not by walking.
+  for (const mission of ALL_MISSIONS.filter(m => m.id !== 'CT23')) for (const walker of PLAYABLE_WALKERS.filter(w => !mission.walkerId || w.id === mission.walkerId)) {
     const game = createGame({ missionId: mission.id, walkerId: walker.id, seed: 3 }); game.enemies = [];
     let last = game.player.x, still = 0;
     while (still < 480 && game.player.x < mission.extractionX) {
@@ -112,5 +114,5 @@ test('all seven walkers can walk every mission to its exit; only the marked low 
       assert.ok(game.notified.thyrHeight, 'the detour is announced');
     }
   }
-  assert.deepEqual(stopped, ['MI09 WK01', 'MI09 WK06', 'MI09 WK14']);
+  assert.deepEqual(stopped, ['WK01', 'WK06', 'WK14', 'WK03', 'WK08', 'WK11', 'WK15', 'WK16', 'WK19'].map(id => `MI09 ${id}`));
 });

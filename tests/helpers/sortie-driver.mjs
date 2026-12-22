@@ -20,7 +20,7 @@ function clearLine(s, target) {
  * Plays any sortie with public commands only.
  * order(jobs, s) returns the wanted job id, or null to walk to `approach(s)`.
  */
-export function pilotSortie(s, { choice = 'defy', pick, approach, stopAt = null, observe = null, maxFrames = 90000, standOff = 420, destroy = null, fight = true, patient = true, hunt = 760, hold = null, settle = 22, spare = null } = {}) {
+export function pilotSortie(s, { choice = 'defy', pick, approach, stopAt = null, observe = null, maxFrames = 90000, standOff = 420, destroy = null, fight = true, patient = true, hunt = 760, hold = null, settle = 22, spare = null, aim = null, steer = null } = {}) {
   let stopped = null; // Once it brakes for a job, the pilot lets the long strides finish instead of turning back.
   for (let frame = 0; frame < maxFrames && s.status === 'playing'; frame++) {
     if (stopAt?.(s)) break;
@@ -38,7 +38,8 @@ export function pilotSortie(s, { choice = 'defy', pick, approach, stopAt = null,
     } else if (patient && !working && Object.values(s.sortie.people).some(q => q.state === 'walking' && !q.destroyed && Math.abs(q.x - p.x) < 330)) move = 0;
     else if (Math.abs(goal - p.x) > (job ? stopped === job.id ? settle : 22 : 30)) { move = Math.sign(goal - p.x); stopped = null; }
     else if (job) { stopped = job.id; if (!working) commandGame(s, 'interact'); }
-    updateGame(s, 1 / 60, { move, brace: !move, vent, fire, aimX: foe?.x, aimY: foe?.y, repair: p.radiator?.health < 40 });
+    const sight = !fire && aim?.(s), wheel = steer?.(s, job); if (wheel !== null && wheel !== undefined) move = wheel; // A trial may impose its own pace.
+    updateGame(s, 1 / 60, { move, brace: !move, vent, fire, aimX: sight ? sight[0] : foe?.x, aimY: sight ? sight[1] : foe?.y, repair: p.radiator?.health < 40 });
     observe?.(s, frame);
   }
   return s;

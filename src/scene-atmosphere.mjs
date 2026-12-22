@@ -85,17 +85,17 @@ export class SceneAtmosphere {
       this.gpu.renderAir(this.state, camera, this.strength);
       screen.save(); screen.globalCompositeOperation = 'screen'; screen.drawImage(this.gpu.canvas, 0, 0, W, H); screen.restore();
       screen.drawImage(this.layer, 0, 0, W, H);
-      if (this.tier.reflections && this.state.wet) this.drawReflections();
+      if (this.tier.reflections && this.state.wet && !r.tilt) this.drawReflections();
       screen.save(); screen.globalCompositeOperation = 'screen'; screen.globalAlpha = .5; screen.drawImage(this.gpu.canvas, 0, 0, W, H); screen.restore();
     }
     this.drawPrecipitation(1);
   }
 
   drawEmission() {
-    const c = this.glow.getContext('2d'), k = FIELD_W / W, camera = this.renderer.cameraX;
+    const c = this.glow.getContext('2d'), k = FIELD_W / W;
     c.globalCompositeOperation = 'source-over'; c.fillStyle = '#000'; c.fillRect(0, 0, FIELD_W, FIELD_H); c.globalCompositeOperation = 'lighter';
     for (const [x, y, radius, red, green, blue] of sceneLights(this.game)) {
-      const px = (x - camera) * k, py = y * k, size = Math.max(4, radius * k);
+      const at = this.renderer.toScreen(x, y), px = at[0] * k, py = at[1] * k, size = Math.max(4, radius * k);
       if (px < -size || px > FIELD_W + size) continue;
       const g = c.createRadialGradient(px, py, 0, px, py, size);
       g.addColorStop(0, `rgb(${red | 0},${green | 0},${blue | 0})`); g.addColorStop(1, '#000');

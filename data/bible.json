@@ -3,11 +3,11 @@
     "title": "ORDRE DE CENDRE",
     "tagline": "Chaque pas laisse une trace.",
     "codename": "ImperiumMarch",
-    "version": "0.25.0",
+    "version": "0.26.0",
     "date": "2026-12-22",
     "language": "fr-FR",
     "owner": "Darknigthmare",
-    "scope": "MI01–MI32 jouables au stade prototype ; les seize contrats aussi ; les huit épreuves de châssis restent conçus. La 0.16 a établi le canon de la Continuité ; le complément de chronique 0.16.1 ajoute 63 fiches d’histoire et de lore : quatre principes de monde et de fin, quatre systèmes de journal, de calendrier, de cargaison et de résolution, trois factions, douze personnes dont l’équipage, quarante entrées de chronique, de langue, de rite, de lieu et d’archive, et le détail des quatre fins. La campagne se situe en EC 61 ; 1 177 fiches, 20 onglets de conception, 133 critères initiaux conservés, 26 critères QA de tranche à produire (QA232–QA257) et 20 critères QA MI16 à produire (QA258–QA277). Aucun statut promu, aucune fiche ni aucun ID retiré, aucune mission rendue jouable.",
+    "scope": "MI01–MI32 jouables au stade prototype ; les seize contrats et les huit épreuves de châssis aussi. La 0.16 a établi le canon de la Continuité ; le complément de chronique 0.16.1 ajoute 63 fiches d’histoire et de lore : quatre principes de monde et de fin, quatre systèmes de journal, de calendrier, de cargaison et de résolution, trois factions, douze personnes dont l’équipage, quarante entrées de chronique, de langue, de rite, de lieu et d’archive, et le détail des quatre fins. La campagne se situe en EC 61 ; 1 177 fiches, 20 onglets de conception, 133 critères initiaux conservés, 26 critères QA de tranche à produire (QA232–QA257) et 20 critères QA MI16 à produire (QA258–QA277). Aucun statut promu, aucune fiche ni aucun ID retiré, aucune mission rendue jouable.",
     "statusDefinitions": {
       "Conçu": "Spécifié dans la bible, sans revendication d’implémentation complète.",
       "Prototype": "Livrable partiel disponible. L’onglet Prototype et les reçus de production précisent son intégration, sa portée et les critères encore ouverts.",
@@ -17,7 +17,7 @@
     "balanceDisclaimer": "Dimensions, charges et valeurs de gameplay décrites ici sont des hypothèses à calibrer.",
     "qualityDisclaimer": "AAA est une ambition de qualité, pas une description du niveau de finition du prototype.",
     "sheetCount": 20,
-    "recordCount": 1209,
+    "recordCount": 1221,
     "release": {
       "playableCampaignMissions": [
         "MI01",
@@ -60,7 +60,7 @@
       ],
       "campaignMissionDesigns": 32,
       "remainingCampaignMissionDesigns": 0,
-      "saveFormatVersion": 15,
+      "saveFormatVersion": 16,
       "playableWalkerIds": [
         "WK01",
         "WK02",
@@ -68,7 +68,20 @@
         "WK06",
         "WK09",
         "WK10",
-        "WK14"
+        "WK14",
+        "WK03",
+        "WK04",
+        "WK07",
+        "WK08",
+        "WK11",
+        "WK12",
+        "WK13",
+        "WK15",
+        "WK16",
+        "WK17",
+        "WK18",
+        "WK19",
+        "WK20"
       ],
       "playableWalkerNames": [
         "Vigie",
@@ -77,7 +90,20 @@
         "Arpenteur",
         "Pèlerin",
         "Cloporte",
-        "Sentinelle"
+        "Sentinelle",
+        "Héron",
+        "Linceul",
+        "Loutre",
+        "Cataphracte",
+        "Mégalithe",
+        "Noria",
+        "Chacal",
+        "Cormoran",
+        "Bison",
+        "Tisserand",
+        "Baliste",
+        "Broyeur",
+        "Mulet"
       ]
     },
     "productionBaseline": {
@@ -1856,7 +1882,7 @@
           "gait": "Membres télescopiques, grandes enjambées contrôlées et tirs depuis les canopées ouvertes.",
           "weakness": "Profil visible à très grande distance; terrain latéral instable dangereux.",
           "weapons": "AR04; AR15",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "WK04",
@@ -1868,7 +1894,7 @@
           "gait": "Appuis amortis, sources thermiques isolées et silhouette recroquevillée.",
           "weakness": "Armure légère; rafales longues annulent la discrétion thermique.",
           "weapons": "AR06; AR13",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "WK05",
@@ -1904,7 +1930,7 @@
           "gait": "Pieds déployables répartissant la charge; coque étanche pour gués peu profonds.",
           "weakness": "Ce n’est pas un sous-marin; immersion prolongée coupe les armes et surcharge les joints.",
           "weapons": "AR08; AR12",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "WK08",
@@ -1916,7 +1942,7 @@
           "gait": "Verrouillage des quatre appuis, blindage frontal et deux armes de brèche.",
           "weakness": "Temps d’ancrage long; flancs et ravitaillement exigent une escorte.",
           "weapons": "AR09; AR03",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "WK09",
@@ -1952,7 +1978,7 @@
           "gait": "Porte une batterie lourde avec larges plaques d’appui; déploie une ligne de tir en retrait.",
           "weakness": "Masse incompatible avec ponts civils et quais; angles morts proches importants.",
           "weapons": "AR11; AR09",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "WK12",
@@ -1964,7 +1990,103 @@
           "gait": "Six appuis autour d’une nacelle protégée; treuils, écoutilles latérales et transfert de blessés.",
           "weakness": "Capacité de feu réduite; chargement de personnes exige l’arrêt et une zone sécurisée.",
           "weapons": "AR16; AR18",
-          "status": "Conçu"
+          "status": "Prototype"
+        },
+        {
+          "id": "WK13",
+          "name": "Chacal CH-8",
+          "legs": "2",
+          "profile": "Bipède bas ouvert",
+          "height": "6 m",
+          "role": "ÉCLAIREUR DE PROXIMITÉ",
+          "gait": "Le plus rapide du parc",
+          "weakness": "Aucun blindage · coque minuscule",
+          "weapons": "Mitrailleuse J-9 ; Fumigènes de repli",
+          "status": "Prototype"
+        },
+        {
+          "id": "WK14",
+          "name": "Sentinelle S-3",
+          "legs": "2",
+          "profile": "Bipède de patrouille",
+          "height": "13,5 m",
+          "role": "PATROUILLEUR DE BLOCAGE",
+          "gait": "Poste d’observation surélevé · tir de menton précis",
+          "weakness": "Genoux exposés · recul sans ancrage",
+          "weapons": "Double canon de menton S-3 ; Lance-grenades fumigènes",
+          "status": "Prototype"
+        },
+        {
+          "id": "WK15",
+          "name": "Cormoran C-11",
+          "legs": "2",
+          "profile": "Bipède très haut",
+          "height": "14 m",
+          "role": "VEILLEUR DE CORRIDOR",
+          "gait": "Ligne de vue · vitesse en ligne droite",
+          "weakness": "Coque fine · appuis serrés",
+          "weapons": "Canon long C-11 ; Marqueur de cible",
+          "status": "Prototype"
+        },
+        {
+          "id": "WK16",
+          "name": "Bison B-30",
+          "legs": "4",
+          "profile": "Quadrupède massif",
+          "height": "12,5 m",
+          "role": "TRANSPORT BLINDÉ",
+          "gait": "Coque la plus épaisse",
+          "weakness": "Très lent · exige de la place",
+          "weapons": "Quadruple canon B-30 ; Tourelles de flanc",
+          "status": "Prototype"
+        },
+        {
+          "id": "WK17",
+          "name": "Tisserand T-4",
+          "legs": "4",
+          "profile": "Quadrupède rampant",
+          "height": "5,5 m",
+          "role": "ASSAUT RAMPANT",
+          "gait": "S’accroche à une paroi",
+          "weakness": "Portée courte · pattes exposées",
+          "weapons": "Éclateur T-4 ; Charges de démolition",
+          "status": "Prototype"
+        },
+        {
+          "id": "WK18",
+          "name": "Baliste BL-9",
+          "legs": "4",
+          "profile": "Quadrupède trapu",
+          "height": "8 m",
+          "role": "BATTERIE MOBILE",
+          "gait": "Tir lourd et tendu",
+          "weakness": "Cadence très lente",
+          "weapons": "Fauconneau BL-9 ; Roquettes de saturation",
+          "status": "Prototype"
+        },
+        {
+          "id": "WK19",
+          "name": "Broyeur BR-2",
+          "legs": "4",
+          "profile": "Quadrupède d’épaule",
+          "height": "10 m",
+          "role": "BRISEUR DE LIGNE",
+          "gait": "Enfonce · encaisse de face",
+          "weakness": "Chauffe · demi-tour pénible",
+          "weapons": "Double automatique BR-2 ; Bélier de contact",
+          "status": "Prototype"
+        },
+        {
+          "id": "WK20",
+          "name": "Mulet MU-6",
+          "legs": "6",
+          "profile": "Hexapode porteur",
+          "height": "9 m",
+          "role": "PORTEUR DE SECTION",
+          "gait": "Stable en pente · endurant",
+          "weakness": "Long · tourelle exposée",
+          "weapons": "Canon de toit MU-6 ; Treuil de dépannage",
+          "status": "Prototype"
         }
       ]
     },
@@ -3585,7 +3707,7 @@
           "requester": "Bureau des Poids et des Conduites (épreuve WK13)",
           "action": "Courir trois checkpoints de couvre-feu sans être identifié, en portant des titres de présence à un quartier promis au reclassement. Le Chacal n’a ni blindage ni place pour un passager.",
           "outcome": "Le quartier garde ses titres ou perd une nuit. Une chute coûte le pilote, pas la coque.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "CT18",
@@ -3594,7 +3716,7 @@
           "requester": "Garnison d’Orthe (épreuve WK14)",
           "action": "Tenir un carrefour de contrôle, trier une foule selon les fiches et décider d’ouvrir ou de fermer le cordon à une famille sans titre. La Sentinelle bloque la rue par sa seule présence.",
           "outcome": "Le carrefour reste ouvert ou devient une souricière. La fiche de la famille existe encore, ou a été copiée.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "CT19",
@@ -3603,7 +3725,7 @@
           "requester": "Cohorte des Serments (épreuve WK15)",
           "action": "Depuis un viaduc, marquer une colonne de reclassement pour une batterie. Le Cormoran voit des silhouettes, pas des visages ; une marque décalée tue dans le rang voisin.",
           "outcome": "La batterie frappe la colonne, le convoi de vivres ou le refuge. Le marquage est conservé dans le journal.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "CT20",
@@ -3612,7 +3734,7 @@
           "requester": "Service des Rations (épreuve WK16)",
           "action": "Transporter douze charges dans une soute non aménagée : la chaleur, le poids et les secousses changent la marche du Bison. Ouvrir la soute en route ou livrer au quai.",
           "outcome": "Les personnes livrées, évadées ou mortes de chaleur restent comptées séparément. La soute garde les traces.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "CT21",
@@ -3621,7 +3743,7 @@
           "requester": "Institut de la Mémoire Matérielle (épreuve WK17)",
           "action": "Escalader une falaise de silice de deux cent dix mètres pour ouvrir une cellule d’archive scellée. Quatre appuis rayonnants, aucune plateforme, des prises de hasard et un jet de caloporteur depuis la lèvre.",
           "outcome": "La cellule est ouverte, copiée ou refermée. Une chute laisse la machine et l’équipage sur la paroi ; les noms du jardin restent scellés.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "CT22",
@@ -3630,7 +3752,7 @@
           "requester": "Garnison de Sereis (épreuve WK18)",
           "action": "Détruire une station de continuité au tir indirect sans écraser le quartier ouvrier adossé. La Baliste doit mordre la glace avec sa bêche avant chaque salve.",
           "outcome": "La station tombe, le quartier encaisse ou la batterie se déplace trop tard. Les dégâts civils restent inscrits.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "CT23",
@@ -3639,7 +3761,7 @@
           "requester": "Directoire de la Continuité (épreuve WK19)",
           "action": "Enfoncer la porte d’une station pour reprendre six cents charges. La ruée rencontre les automates de tri ; le Broyeur peut tenir la porte ouverte ou la refermer sur la file.",
           "outcome": "Les charges sortent, restent enfermées ou se dispersent dans les tunnels. Le bélier d’épaule ne distingue pas un garde d’un fuyard.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "CT24",
@@ -3648,7 +3770,7 @@
           "requester": "Compagnies de secours libres (épreuve WK20)",
           "action": "Monter douze personnes par une rampe noyée avant que l’eau ne la ferme. Chaque passager change l’appui du Mulet ; deux enfants et un informateur demandent une place.",
           "outcome": "Le nombre réellement monté, les laissés et l’état de la rampe sont conservés. Le treuil ne remplace pas une place.",
-          "status": "Conçu"
+          "status": "Prototype"
         }
       ]
     },
@@ -10043,6 +10165,22 @@
           "expected": "Chacune comprend la jauge propre au contrat avant qu’elle ne lui coûte une perte.",
           "priority": "P1",
           "status": "À produire"
+        },
+        {
+          "id": "QA287",
+          "area": "Réception des épreuves",
+          "scenario": "Faire grimper CT21 à trois personnes sans explication préalable, au clavier puis à la manette.",
+          "expected": "Chacune comprend en moins de trente secondes quelles prises tiennent et quand se plaquer ; aucune ne perd l’orientation quand l’image tourne.",
+          "priority": "P1",
+          "status": "À produire"
+        },
+        {
+          "id": "QA288",
+          "area": "Réception des épreuves",
+          "scenario": "Faire jouer CT18, CT20 et CT23 à des personnes concernées par les sujets de contrôle et de déportation, avec avertissement préalable.",
+          "expected": "Les scènes restent implicites et ne sont pas reçues comme un spectacle ni comme une récompense morale.",
+          "priority": "P0",
+          "status": "À produire"
         }
       ]
     },
@@ -11459,6 +11597,24 @@
           "implemented": "Huit sorties courtes sur Sereis, Ilex, Méridien et Orthe : pont chargé, résonance, règle négociée, appuis entre des semences, purge minutée.",
           "limits": "Aucune reprise en cours de contrat. Durée, difficulté et plaisir de jeu non éprouvés par une personne.",
           "path": "src/sorties/ct09.mjs–ct16.mjs ; docs/CONTRATS_V025.md",
+          "status": "Prototype"
+        },
+        {
+          "id": "PX145",
+          "link": "CT17 ; CT18 ; CT19 ; CT20 ; CT21 ; CT22 ; CT23 ; CT24",
+          "name": "Épreuves de châssis",
+          "implemented": "Huit épreuves avec machine prêtée, deux choix, conséquences mesurées, reçu classé une fois ; paroi de CT21 simulée et vue à la verticale.",
+          "limits": "Ni capsule séparée, ni escouade sur la paroi, ni refus payé en pièces. Durée, difficulté et lisibilité non éprouvées par une personne.",
+          "path": "src/sorties/ct17.mjs–ct24.mjs ; src/trial-renderer.mjs ; docs/EPREUVES_V026.md",
+          "status": "Prototype"
+        },
+        {
+          "id": "PX146",
+          "link": "WK03 ; WK04 ; WK07 ; WK08 ; WK11 ; WK12 ; WK13 ; WK15 ; WK16 ; WK17 ; WK18 ; WK19 ; WK20",
+          "name": "Hangar de vingt machines",
+          "implemented": "Treize châssis ajoutés : appuis simulés, chauffe, arme, planche peinte et déblocage par un rapport ou une épreuve.",
+          "limits": "Aptitudes de tunnel et de secours absentes ; équilibrage non éprouvé par une personne.",
+          "path": "src/chassis.mjs ; src/chassis-layout.mjs ; assets/painted/chassis",
           "status": "Prototype"
         }
       ]

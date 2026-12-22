@@ -24,7 +24,7 @@ export { workshopContext, workshopDecisionBody, workshopReceiptRoster, workshopD
 const relayRuntime = { terrainAt, emit, finish };
 const foundryRuntime = { terrainAt, emit, finish };
 const workshopRuntime = { terrainAt, emit, finish };
-const sortieRuntime = { terrainAt, emit, finish };
+const sortieRuntime = { terrainAt, emit, finish, damagePlayer };
 const chemicalRuntime = { terrainAt, emit };
 const voiceRuntime = { terrainAt, emit };
 
@@ -103,8 +103,8 @@ function spawnEnemies(s) {
 }
 
 export function createGame(options = {}) {
-  const walker = PLAYABLE_WALKERS.find(w => w.id === options.walkerId) || PLAYABLE_WALKERS[0];
   const mission = ALL_MISSIONS.find(m => m.id === options.missionId) || MISSIONS[0];
+  const walker = PLAYABLE_WALKERS.find(w => w.id === (mission.walkerId || options.walkerId)) || PLAYABLE_WALKERS[0]; // A trial is run with its own chassis.
   const difficultyId = Object.hasOwn(DIFFICULTIES, options.difficulty) ? options.difficulty : 'normal';
   // A chassis may declare its own stance; the six painted profiles keep their
   // historical offsets so saved foot chains and fixtures remain byte-identical.
@@ -124,7 +124,7 @@ export function createGame(options = {}) {
     assist: options.assist !== false, elapsed: 0, status: 'playing', outcome: '',
     player: {
       x: startX, y: terrainAt(startX, mission.planetId) - walker.height, width: walker.width,
-      height: walker.legs === 2 ? 70 : 62, groundY: terrainAt(startX, mission.planetId),
+      height: walker.bodyHeight || (walker.legs === 2 ? 70 : 62), groundY: terrainAt(startX, mission.planetId),
       facing: 1, aimAngle: 0, hull: walker.hull, maxHull: walker.hull, armor: walker.armor,
       heat: 0, energy: 100, stability: 100, ammo: walker.ammo, maxAmmo: walker.ammo,
       reserveAmmo: walker.ammo * 8, maxReserveAmmo: walker.ammo * 8,
@@ -1314,7 +1314,7 @@ function updateEnemies(s, dt) {
       }
     } else {
       e.timer -= dt;
-      const desiredDistance = e.type === 'fauna' ? 55 : e.type === 'buggy' ? 480 : e.range * 0.72;
+      const desiredDistance = e.type === 'fauna' ? 55 : e.type === 'buggy' ? 480 : e.range * 0.72 * (target === p && s.walker.quiet && p.heat < 35 ? s.walker.quiet : 1);
       if (td > desiredDistance && e.speed > 0) {
         const direction = Math.sign(target.x - e.x);
         let nextX = e.x + direction * e.speed * dt;
@@ -1329,7 +1329,9 @@ function updateEnemies(s, dt) {
         }
         e.x = nextX;
       }
-      if (e.timer <= 0 && td < e.range) {
+      // A cold, padded chassis is picked up later. The first long burst ends that.
+      const seenFrom = target === p && s.walker.quiet && p.heat < 35 ? e.range * s.walker.quiet : e.range;
+      if (e.timer <= 0 && td < seenFrom) {
         e.phase = 'attack'; e.telegraph = 0;
         e.targetX = target.x + (target === p ? p.speed * 0.18 : 0);
         // Rocket troopers deliberately attack vulnerable legs, drones the upper hull.
@@ -1839,7 +1841,7 @@ export function channelSurfaceAt(s, x) {
   if (!bank || bank.bridgeRaised) return { kind: bank ? 'bridge' : 'quay', traction: 1, submerged: false };
   const submerged = !s.channel.tide.walkable;
   return { kind: submerged ? 'submerged' : 'mud', submerged,
-    traction: submerged ? s.walker.legs === 6 ? .66 : .46 : s.walker.legs === 6 ? .93 : .77 };
+    traction: s.walker.wading ? submerged ? .86 : .97 : submerged ? s.walker.legs === 6 ? .66 : .46 : s.walker.legs === 6 ? .93 : .77 };
 }
 
 export function channelDecisionBody(s) {
@@ -1966,7 +1968,7 @@ function updateChannelMission(s, dt) {
     emit(s, 'objective', 'Sami : « Les douze sont au dock. La rampe est remontée ; les passagers ont quitté le bateau. Leur arrivée est confirmée. »');
   }
   for (const foot of p.feet) if (foot.contact && channelSurfaceAt(s, foot.x).submerged) {
-    const wear = dt * (s.walker.legs === 6 ? .55 : 1.25);
+    const wear = dt * (s.walker.wading ? .12 : s.walker.legs === 6 ? .55 : 1.25);
     foot.health = Math.max(0, foot.health - wear);
     if (!s.notified.submergedAppui) { s.notified.submergedAppui = true; emit(s, 'radio', 'Tess : « Un appui travaille sous l’eau. La vase freine la marche et use les articulations. Rejoins le tablier ou la rive. »'); }
   }

@@ -12,6 +12,7 @@ import { drawPaintedName } from './painted-cells.mjs';
 import { drawPaintedMotion } from './painted-motions.mjs';
 import { drawPaintedTrainCar } from './painted-transport.mjs';
 import { bakedPiece, levelKitReady } from './level-kit.mjs';
+import { TRIAL_ART } from './trial-renderer.mjs';
 
 const W = 1600, HALL = 430;
 const INK = { edge: '#b0bdac', amber: '#e1b370', mint: '#b7d9bc', lost: '#d69a7e', dark: '#1a2329' };
@@ -72,6 +73,7 @@ const standing = (s, part) => { const rule = artOf(s, part.id); return !(rule.sh
 const jobOf = (s, part) => artOf(s, part.id).job || 'operate';
 /** One drawing per declared `art`. x is the centre of the body, y its base. */
 const ART = {
+  ...TRIAL_ART,
   door(c, s, part, x, y) {
     const n = part.id.slice(5), open = jobDone(s, part.id) || part.destroyed, job = s.sortie.jobs[part.id], clock = s.sortie.clocks[`gas-${n}`];
     if (open) {
@@ -304,14 +306,14 @@ export function drawSortieLabels(renderer, s) {
   const c = renderer.ctx, jobs = sortieJobs(s), near = jobs.filter(job => Math.abs(job.x - s.player.x) <= s.mission.sortie.interactionRadius).sort((a, b) => Math.abs(a.x - s.player.x) - Math.abs(b.x - s.player.x))[0];
   const busy = jobs.find(job => job.work?.working) || near;
   for (const part of Object.values(s.sortie.parts)) {
-    if (!standing(s, part) || !renderer.visible(part.x, 120) || busy && Math.abs(busy.x - part.x) < 175 || Math.abs(part.x - s.player.x) > 700 || artOf(s, part.id).art === 'body') continue;
+    if (part.id.startsWith('pad-') || !standing(s, part) || !renderer.visible(part.x, 120) || busy && Math.abs(busy.x - part.x) < 175 || Math.abs(part.x - s.player.x) > 700 || ['body', 'ram-door'].includes(artOf(s, part.id).art)) continue;
     if (Math.abs(part.x - s.player.x) < s.player.width / 2 + 90) continue; // Behind the hull.
     label(c, artOf(s, part.id).label, part.x, part.y - part.h / 2 - 16, 10, part.destroyed ? INK.lost : INK.edge, 250);
   }
   for (const p of Object.values(s.sortie.people)) if (['here', 'walking'].includes(p.state) && renderer.visible(p.x, 60))
     label(c, `${p.id.startsWith('c-') ? p.id.slice(2) : (sortieRules(s.missionId).people(s.campaign.context).find(item => item.id === p.id)?.name || '').replace(/^(Père|Sœur) /, '').split(/,? /)[0].toLocaleUpperCase('fr-FR')}${p.destroyed ? ' · MORT' : ''}`, p.x, p.y - p.h / 2 - 12, 10, p.destroyed ? INK.lost : p.state === 'walking' ? INK.mint : INK.amber, 78);
   if (busy && s.status === 'playing' && !s.decision.active) {
-    const x = Math.max(renderer.cameraX + 190, Math.min(renderer.cameraX + W - 190, busy.x)), top = s.player.y - s.player.height / 2 - 78;
+    const x = Math.max(renderer.cameraX + 190, Math.min(renderer.cameraX + W - 190, busy.x)), top = Math.max(262, s.player.y - s.player.height / 2 - 78);
     c.fillStyle = '#18232be8'; c.fillRect(x - 176, top - 17, 352, busy.work?.working ? 40 : 26); line(c, x - 176, top - 17, x + 176, top - 17, INK.amber, 1); line(c, x, top + (busy.work?.working ? 23 : 9), x, s.player.y - s.player.height / 2, '#e1b37055', 1);
     label(c, busy.text.toLocaleUpperCase('fr-FR'), x, top, 11, '#ecd9ac', 338);
     if (busy.work?.working) { c.fillStyle = '#33454c'; c.fillRect(x - 160, top + 10, 320, 6); c.fillStyle = INK.amber; c.fillRect(x - 160, top + 10, 320 * busy.work.progress, 6); }

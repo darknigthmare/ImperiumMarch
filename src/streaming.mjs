@@ -74,8 +74,9 @@ export const PLANET_LOTS = Object.freeze({
 });
 /** A contract borrows a few sheets from other places. They load with it and leave with it. */
 const CONTRACT_LOTS = Object.freeze({
-  all: ['sortie-common', 'nacre-civilians', 'sprites', 'laboratory'], PL01: ['sortie-CTPL01'], PL02: ['relay'], PL03: ['route', 'chemical'], PL04: ['motions-CTPL04', 'foundry-sites'], PL06: ['sortie-CTPL06'], PL07: ['sortie-CTPL07'],
+  all: ['sortie-common', 'nacre-civilians', 'sprites', 'laboratory'], PL01: ['sortie-CTPL01', 'motions-CTPL01', 'route', 'foundry-sites'], PL02: ['relay', 'sortie-CTPL06'], PL03: ['route', 'chemical'], PL04: ['motions-CTPL04', 'foundry-sites', 'sortie-CTPL04'], PL05: ['nacre-sites', 'motions-CTPL05'], PL06: ['sortie-CTPL06', 'foundry-sites'], PL07: ['sortie-CTPL07'],
 });
+export const contractLots = planetId => [...new Set([...PLANET_LOTS[planetId], ...CONTRACT_LOTS.all, ...(CONTRACT_LOTS[planetId] || [])])];
 const active = new Map();
 
 /** Decoding before a lot is declared ready moves the cost out of the first drawn frame. */
@@ -97,7 +98,7 @@ export function streamCore({ loadImage = decodedImage } = {}) { return Promise.a
 
 /** exclusive releases the atlases that only other planets use; prefetching keeps them. */
 export function streamPlanet(planetId, { contract = false, exclusive = false, loadImage = decodedImage } = {}) {
-  const planet = PLANET_LOTS[planetId], wanted = planet && contract ? [...new Set([...planet, ...CONTRACT_LOTS.all, ...(CONTRACT_LOTS[planetId] || [])])] : planet;
+  const planet = PLANET_LOTS[planetId], wanted = planet && contract ? contractLots(planetId) : planet;
   if (!wanted) return Promise.resolve([]);
   if (exclusive) for (const name of [...active.keys()]) {
     const release = LOTS[name][1];

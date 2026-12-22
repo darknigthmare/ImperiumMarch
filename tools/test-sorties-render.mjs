@@ -15,7 +15,7 @@ import { SORTIE_PILOTS } from '../tests/helpers/sortie-pilots.mjs';
 import { CONTRACT_PILOTS } from '../tests/helpers/contract-pilots.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const output = resolve(process.argv[2] || resolve(root, 'docs/validation/sorties-v024'));
+const output = resolve(process.argv[2] || resolve(root, 'docs/validation/sorties-v026'));
 const only = new RegExp(process.argv[3] || '.'), ids = [...SORTIE_IDS, ...CONTRACT_IDS].filter(id => only.test(id)); // A slice records its own missions; earlier folders stay as received.
 const require = createRequire(import.meta.url); let api;
 try { api = require('@napi-rs/canvas'); }

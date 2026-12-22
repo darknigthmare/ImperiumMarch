@@ -190,6 +190,7 @@
 /* Contract board: the scene carries the card, the state line says whether it can be read. */
 .contracts-view{padding-bottom:34px}
 .contract-count{font:10px var(--mono);letter-spacing:1.4px;color:var(--copper);margin:0 0 16px}
+.contract-heading{font-size:17px;font-weight:500;margin:34px 0 6px}.contract-note{font-size:13px;color:var(--muted);margin:0 0 16px}
 .contract-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:18px}
 .contract-card{display:flex;flex-direction:column;border:1px solid var(--line);background:#142124dd;min-width:0}
 .contract-card.open{border-color:#c9a47d88}

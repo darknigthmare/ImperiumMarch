@@ -32,7 +32,9 @@ const LOTS = Object.freeze({
   PL06: ['fu16', 'fu17', 'fu18', 'en24', 'en25', 'en27', 'en28', 'en31'],
   PL07: ['fu19', 'fu20', 'fu21', 'en29', 'en30', 'en37', 'en38', 'en39'],
   PL08: ['fu22', 'fu23', 'en34', 'en35', 'en36', 'en37', 'en38', 'en39'],
-  CTPL04: ['wk12'],
+  CTPL04: ['en34', 'wk12'],
+  CTPL01: ['en34', 'en37', 'en39'],
+  CTPL05: ['en34'],
 });
 
 export const MOTIONS = Object.freeze(Object.keys(SHEETS));

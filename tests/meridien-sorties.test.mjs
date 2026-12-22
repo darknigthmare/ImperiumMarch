@@ -8,7 +8,7 @@ import { SORTIE_PILOTS } from './helpers/sortie-pilots.mjs';
 const done = { MI23: { pact: 'signed', prisoner: 'heard' }, MI24: { reach: 'worlds' }, MI25: { hungry: ['Les Briques'], figuresPosted: true }, MI26: { dry: false }, MI27: { accordKept: true } };
 const play = (missionId, options = {}, deployment = {}) => SORTIE_PILOTS[missionId](createGame({ missionId, walkerId: 'WK09', difficulty: 'story', seed: 31, campaignContext: { completed: done }, ...deployment }), options);
 
-for (const missionId of ['MI25', 'MI26', 'MI27', 'MI28']) test(`${missionId} is finished by public commands with the seven walkers and both decisions`, () => {
+for (const missionId of ['MI25', 'MI26', 'MI27', 'MI28']) test(`${missionId} is finished by public commands with every walker and both decisions`, () => {
   for (const walker of PLAYABLE_WALKERS) for (const choice of ['obey', 'defy']) { const s = play(missionId, { choice }, { walkerId: walker.id, difficulty: 'normal' }); assert.equal(s.status, 'won', `${walker.id} ${choice} ${s.outcome}`); }
 });
 test('MI25: the silo stops the walker’s own shots and lets the battery fire over it', () => {

@@ -1,4 +1,5 @@
 import { CONTRACTS } from './contracts.mjs';
+import { CATALOGUE_WALKERS } from './chassis.mjs';
 
 /** Original design data. Full production designs live in data/bible.json. */
 export const WALKERS = [
@@ -83,7 +84,7 @@ export const CORPS_PLAYABLE_WALKERS = [
 ];
 
 /** Les sept châssis réellement pilotables : les six profils 0.4 et la Sentinelle. */
-export const PLAYABLE_WALKERS = [...WALKERS, ...CORPS_PLAYABLE_WALKERS];
+export const PLAYABLE_WALKERS = [...WALKERS, ...CORPS_PLAYABLE_WALKERS, ...CATALOGUE_WALKERS];
 
 export const MISSIONS = [
   {

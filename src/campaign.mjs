@@ -7,6 +7,7 @@ import { WALKERS, PLAYABLE_WALKERS, DIFFICULTIES, ENEMY_TYPES } from './content.
 import { sortieContextFor, sortieReceipt, sortieReceiptKeys, validateSortieMission, validateSortieProgress, validateSortieReceipt } from './sorties/validation.mjs';
 import { sortieRules } from './sorties/engine.mjs';
 import { shipLedger } from './sorties/ledger.mjs';
+import { CONTRACTS } from './contracts.mjs';
 import { SORTIE_IDS, CONTRACT_IDS, createGame, channelTideAt, terrainAt, dikeSupportReady, ambulanceStopClear } from './simulation.mjs';
 
 import { createDepartureDossier, departureContextFor, departureDossierFromGame, validateDepartureMission, validateDepartureFacts, validateDepartureReceipt } from './departure-validation.mjs';
@@ -435,7 +436,7 @@ export function createCampaign() {
       nacre: { passage: createChannelDossier(), dike: createDikeDossier(), fuelSpent: 0, ambulance: createAmbulanceDossier(), departure: createDepartureDossier() },
       thyr: { route: createLivingRouteDossier(), chemical: createChemicalDossier(), voice: createVoiceDossier(), relay: createRelayDossier() },
       kharon: { foundry: createFoundryDossier(), workshop: createWorkshopDossier() } },
-    fleet: Object.fromEntries(PLAYABLE_WALKERS.map(walker => [walker.id, { hull: walker.hull, feet: Array(walker.legs).fill(100), radiator: 100 }])),
+    fleet: Object.fromEntries(PLAYABLE_WALKERS.filter(walker => !walker.unlock).map(walker => [walker.id, { hull: walker.hull, feet: Array(walker.legs).fill(100), radiator: 100 }])),
     checkpoint: null, preDecisionCheckpoint: null, lastDebrief: null, maintenanceLog: [],
   };
 }
@@ -1051,7 +1052,7 @@ function validateCampaign(campaign) {
   number(world.communications.residentsLost, 0, 1000, 'Vesper habitants perdus', true);
   requireValue(isObject(campaign.fleet) && WALKERS.every(walker => own(campaign.fleet, walker.id)), 'parc de marcheurs');
   for (const id of Object.keys(campaign.fleet))
-    requireValue(PLAYABLE_WALKERS.some(walker => walker.id === id), 'châssis inconnu au parc');
+    requireValue(chassisOpen(campaign, id), 'châssis inconnu au parc');
   for (const walker of PLAYABLE_WALKERS) {
     const condition = campaign.fleet[walker.id];
     if (!condition) continue;
@@ -1480,6 +1481,7 @@ export function beginCampaignMission(campaign, options = {}) {
   const before = MISSION_IDS[MISSION_IDS.indexOf(missionId) - 1];
   if (SORTIE_IDS.includes(missionId) && !campaign.completed[before]) return { ok: false, campaign, game: null, replay: false, message: sortieRules(missionId).locked || `Terminez le dossier ${before} avant cette affectation.` };
   const walkerId = PLAYABLE_WALKERS.some(walker => walker.id === options.walkerId) ? options.walkerId : PLAYABLE_WALKERS[0].id;
+  if (!chassisOpen(campaign, walkerId)) return { ok: false, campaign, game: null, replay: false, message: 'Ce châssis n’est pas encore à bord.' };
   const replay = Boolean(options.replay || own(campaign.completed, missionId));
   if (!replay && campaign.stage === 'mission' && !options.restart) return { ok: false, campaign, game: null, replay: false, message: 'Une sortie est déjà en cours. Reprenez-la ou recommencez-la explicitement.' };
   const campaignContext = campaignContextFor(campaign, missionId);
@@ -1514,6 +1516,11 @@ export function beginCampaignMission(campaign, options = {}) {
   return { ok: true, campaign: next, game, replay: false, message };
 }
 
+/** A catalogue chassis comes aboard with one report: a mission's, or that of its own trial. */
+export function chassisOpen(campaign, id) {
+  const walker = PLAYABLE_WALKERS.find(item => item.id === id);
+  return Boolean(walker) && (!walker.unlock || own(campaign.completed, walker.unlock) || own(campaign.contracts, walker.unlock));
+}
 /** A contract opens with one campaign report. It is short, has no checkpoint, and never touches a running mission. */
 export const contractOpen = (campaign, id) => CONTRACT_IDS.includes(id) && own(campaign.completed, sortieRules(id).after);
 export function beginContract(campaign, options = {}) {
@@ -1521,11 +1528,13 @@ export function beginContract(campaign, options = {}) {
   const id = options.missionId, refuse = message => ({ ok: false, campaign, game: null, replay: false, message });
   if (!CONTRACT_IDS.includes(id)) return refuse('Ce contrat n’existe pas.');
   if (!contractOpen(campaign, id)) return refuse(`Ce contrat attend le rapport ${sortieRules(id).after}.`);
-  const walkerId = PLAYABLE_WALKERS.some(walker => walker.id === options.walkerId) ? options.walkerId : PLAYABLE_WALKERS[0].id;
+  const loan = CONTRACTS.find(item => item.id === id).walkerId; // A trial lends its machine, intact, and takes it back.
+  const walkerId = loan || (PLAYABLE_WALKERS.some(walker => walker.id === options.walkerId) ? options.walkerId : PLAYABLE_WALKERS[0].id);
+  if (!loan && !chassisOpen(campaign, walkerId)) return refuse('Ce châssis n’est pas encore à bord.');
   const replay = own(campaign.contracts, id);
   const game = createGame({ missionId: id, walkerId, difficulty: options.difficulty, assist: options.assist, seed: options.seed, campaignContext: sortieContextFor(campaign, id) });
   const condition = campaign.fleet[walkerId];
-  if (!replay && condition) { // The walker leaves the workshop as the last report left it.
+  if (!replay && !loan && condition) { // The walker leaves the workshop as the last report left it.
     game.player.hull = condition.hull; game.player.radiator.health = condition.radiator;
     game.player.feet.forEach((foot, index) => { foot.health = condition.feet[index]; });
   }
@@ -1542,7 +1551,7 @@ export function finishContract(campaign, game) {
   const next = clone(campaign), rules = sortieRules(id), effect = rules.consequences(game.campaign);
   const receipt = { ...receiptOf(game), ...sortieReceipt(game), partsGranted: effect.parts, decisionLabel: rules.decisionLabel(game.campaign) };
   next.contracts[id] = receipt; next.revision++; next.resources.parts += receipt.partsGranted;
-  next.fleet[game.walkerId] = walkerCondition(game);
+  if (!game.mission.walkerId) next.fleet[game.walkerId] = walkerCondition(game);
   applyTrust(next, effect);
   validateCampaign(next);
   return { ok: true, campaign: next, receipt: clone(receipt), applied: true, message: `Contrat rempli. ${receipt.partsGranted} ${receipt.partsGranted > 1 ? 'lots reçus' : 'lot reçu'}.` };

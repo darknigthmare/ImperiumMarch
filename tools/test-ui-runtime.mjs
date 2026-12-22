@@ -162,11 +162,11 @@ let checks = 0;
 const flowFilter = process.env.IMPERIUM_UI_FILTER ? new RegExp(process.env.IMPERIUM_UI_FILTER) : null;
 async function check(name, fn) { if (flowFilter && !flowFilter.test(name)) return; await fn(); checks++; console.log(`PASS ${name}`); }
 
-await check('cold start, five views, seven selectable chassis and independent simulation launch', async () => {
+await check('cold start, five views, the chassis already aboard and independent simulation launch', async () => {
   const h = harness(); assert.equal(h.snapshot().view, 'campaign'); assert.equal(h.ids.get('menu').hidden, false);
   for (const view of ['hangar', 'archives', 'settings', 'operations', 'campaign']) { await h.data('view', view); assert.equal(h.snapshot().view, view); h.frames(1); }
   await h.data('view', 'hangar');
-  for (const walker of PLAYABLE_WALKERS) {
+  for (const walker of PLAYABLE_WALKERS.filter(w => !w.unlock)) {
     await h.data('walker', walker.id); h.frames(1);
     assert.equal(h.snapshot().settings.walkerId, walker.id);
     assert.match(h.ids.get('rig-class').textContent, new RegExp(`${walker.legs} APPUIS`));

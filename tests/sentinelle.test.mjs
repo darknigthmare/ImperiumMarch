@@ -23,8 +23,8 @@ const sentinelle = () => createGame({ walkerId: 'WK14', missionId: 'MI01' });
 test('WK14 Sentinelle: the seventh playable chassis keeps its design record and production rig', () => {
   assert.deepEqual(WALKERS.map(w => w.id), ['WK01', 'WK02', 'WK05', 'WK06', 'WK09', 'WK10'],
     'The painted 0.15.3 fleet and its fixtures stay unchanged.');
-  assert.deepEqual(PLAYABLE_WALKERS.map(w => w.id), ['WK01', 'WK02', 'WK05', 'WK06', 'WK09', 'WK10', 'WK14']);
-  const walker = PLAYABLE_WALKERS.at(-1);
+  assert.deepEqual(PLAYABLE_WALKERS.filter(w => !w.unlock).map(w => w.id), ['WK01', 'WK02', 'WK05', 'WK06', 'WK09', 'WK10', 'WK14']);
+  const walker = PLAYABLE_WALKERS.find(w => w.id === 'WK14');
   assert.equal(CORPS_PLAYABLE_WALKERS.length, 1);
   assert.deepEqual(walker, CORPS_PLAYABLE_WALKERS[0], 'Assignment and catalogue share one record.');
   for (const key of ['id', 'name', 'designation', 'role', 'profile', 'description', 'weapon', 'strength', 'weakness'])
@@ -175,7 +175,7 @@ test('WK14 keeps the existing muzzle distance and firing rules', () => {
 
 test('WK14 is assigned at campaign start, carried by the save and repairable in the workshop', () => {
   const fresh = createCampaign();
-  assert.deepEqual(Object.keys(fresh.fleet), PLAYABLE_WALKERS.map(walker => walker.id));
+  assert.deepEqual(Object.keys(fresh.fleet), PLAYABLE_WALKERS.filter(walker => !walker.unlock).map(walker => walker.id));
   assert.deepEqual(fresh.fleet.WK14, { hull: 560, feet: [100, 100], radiator: 100 });
 
   const damaged = clone(fresh);

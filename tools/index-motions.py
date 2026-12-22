@@ -1,7 +1,7 @@
 """Select the painted motion sheets shown by the game and write src/painted-motions.mjs. No sheet is modified."""
 import json, os
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'); P = 'assets/production/mouvements-catalogue/'
-LOTS = {'PL05': ['FU14', 'FU15', 'EN31', 'EN38', 'EN39'], 'PL06': ['FU16', 'FU17', 'FU18', 'EN24', 'EN25', 'EN27', 'EN28', 'EN31'], 'PL07': ['FU19', 'FU20', 'FU21', 'EN29', 'EN30', 'EN37', 'EN38', 'EN39'], 'PL08': ['FU22', 'FU23', 'EN34', 'EN35', 'EN36', 'EN37', 'EN38', 'EN39']}
+LOTS = {'PL05': ['FU14', 'FU15', 'EN31', 'EN38', 'EN39'], 'PL06': ['FU16', 'FU17', 'FU18', 'EN24', 'EN25', 'EN27', 'EN28', 'EN31'], 'PL07': ['FU19', 'FU20', 'FU21', 'EN29', 'EN30', 'EN37', 'EN38', 'EN39'], 'PL08': ['FU22', 'FU23', 'EN34', 'EN35', 'EN36', 'EN37', 'EN38', 'EN39'], 'CTPL04': ['EN34'], 'CTPL01': ['EN34', 'EN37', 'EN39'], 'CTPL05': ['EN34']}
 records = {r['id']: r for r in json.load(open(os.path.join(ROOT, P + 'manifest.json')))['records']}
 WALKER = 'assets/production/marches-catalogue/'  # Walk loops of whole chassis: the first twelve cells are the forward gait.
 WALKERS = {'CTPL04': ['WK12']}
@@ -12,7 +12,7 @@ for i in ids:
     out.append(f"  {i.lower()}: {{ atlas: singlePaintedAtlas({q('motion:' + i.lower())}, new URL('../{P}{r['file']}', import.meta.url).href, {w * r['columns']}, {h * rows}), cell: [{w}, {h}], columns: {r['columns']}, frames: {r['frames']}, fps: {r['fps']}, anchor: [{', '.join(map(str, r['anchor']))}] }},")
 for i in sorted({i for lot in WALKERS.values() for i in lot}):
     out.append(f"  {i.lower()}: {{ atlas: singlePaintedAtlas({q('motion:' + i.lower())}, new URL('../{WALKER}{i.lower()}.webp', import.meta.url).href, 2688, 1800), cell: [448, 360], columns: 6, frames: 12, fps: 9, anchor: [224, 334] }},")
-out += ['});', 'const LOTS = Object.freeze({'] + [f"  {k}: [{', '.join(q(i.lower()) for i in v)}]," for k, v in {**LOTS, **WALKERS}.items()] + ['});', '''
+out += ['});', 'const LOTS = Object.freeze({'] + [f"  {k}: [{', '.join(q(i.lower()) for i in v)}]," for k, v in {**LOTS, **{lot: LOTS.get(lot, []) + ids_ for lot, ids_ in WALKERS.items()}}.items()] + ['});', '''
 export const MOTIONS = Object.freeze(Object.keys(SHEETS));
 export const MOTION_LOTS = Object.freeze(Object.keys(LOTS));
 export const loadPaintedMotions = (lot, options) => Promise.all(LOTS[lot].map(key => SHEETS[key].atlas.load(options)));

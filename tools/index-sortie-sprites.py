@@ -39,7 +39,7 @@ for lot, missions in {'PL05': (17, 18, 19, 20), 'PL06': (21, 22, 23, 24), 'PL07'
     for mission in missions:
         for folder in ('interactions-mi17-mi18', 'interactions-mi19-mi32', 'orthe-mi32'): whole(f'{folder}/sprites/mi{mission}-*.png', 'common' if mission == 30 else lot, state)
 for lot in ('PL08',): whole('interactions-mi17-mi18/sprites/mi18-antenne-3.png', lot)  # The broadcasting mast of MI31.
-for mission in (26, 28): whole(f'interactions-mi19-mi32/sprites/mi{mission}-*.png', 'CTPL01', state)  # Contracts of Vesper reuse the pump and the switch.
+for mission in (26, 27, 28): whole(f'interactions-mi19-mi32/sprites/mi{mission}-*.png', 'CTPL01', state)  # Contracts of Vesper reuse the pump, the barrier and the switch.
 for mission, lot in ((19, 'CTPL06'), (31, 'CTPL06'), (23, 'CTPL07')): whole(f'interactions-mi19-mi32/sprites/mi{mission}-*.png', lot, state)  # Post, enclosure and table of the later contracts.
 whole('gestes-khelt/sprites/*.png', 'PL06')
 catalogue = {item['id']: item for item in json.load(open(os.path.join(ROOT, P + 'catalogue-peint/manifest.json')))['sheets']}
@@ -50,6 +50,7 @@ def grid(name, lot, only=None):
         frames[frame['id'].lower()] = [sheet(path, lot), *box(path, frame['source'])]
 for n in (5, 6, 7, 8): grid(f'decor-pl0{n}', f'PL0{n}'); grid(f'biotope-pl0{n}', f'PL0{n}')
 grid('ennemis-en36', 'common')
+whole('interactions-mi19-mi32/sprites/mi32-station*.png', 'CTPL04', state); grid('decor-pl08', 'CTPL04', ('PL08-6',))  # The quay and the shaft of the hold trial.
 
 assert len(frames) == len(set(frames))
 q = lambda s: "'" + s + "'"

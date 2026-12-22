@@ -1,7 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { PAINTED_WALKER_LAYOUT } from '../src/painted-walker-layout.mjs';
-import { PLAYABLE_WALKERS as WALKERS, ENEMY_TYPES } from '../src/content.mjs';
+import { PLAYABLE_WALKERS, ENEMY_TYPES } from '../src/content.mjs';
+const WALKERS = PLAYABLE_WALKERS.filter(walker => !walker.unlock); // The catalogue chassis have their own lot and their own tests.
 import { PRODUCTION_PART_NAMES, productionPartGeometry, productionLegPose } from '../src/production-assets.mjs';
 import { createGame, updateGame, radiatorBounds } from '../src/simulation.mjs';
 import { Renderer, drawWalker } from '../src/renderer.mjs';
@@ -81,7 +82,7 @@ test('normal walker rendering preserves each true foot, limb endpoint, depth ord
     const before = JSON.stringify(state), record = drawState(state), calls = imageCalls(record);
     assert.equal(calls.length, walker.legs * 5 + 3, `${walker.id}: one image for each visible part`);
     assert.equal(record.calls.filter(call => call.method === 'stroke' && call.strokeStyle === '#152123').length, 0, 'Painted segments have no duplicate offset vector underlays');
-    assert.equal(record.calls.filter(call => call.method === 'stroke' && call.strokeStyle === '#101a1d' && call.lineWidth === 8).length, walker.legs, 'The real articulated hydraulic links remain visible');
+    assert.equal(record.calls.filter(call => call.method === 'stroke' && call.strokeStyle === '#12191c' && call.lineWidth === 6.4).length, walker.legs * 2, 'The real articulated hydraulic links remain visible');
     const orderedFeet = [...state.player.feet.filter(foot => foot.side === 'back'), ...state.player.feet.filter(foot => foot.side !== 'back')];
     const footCalls = calls.filter(call => frameName(call) === 'foot');
     const upperCalls = calls.filter(call => frameName(call) === 'upper'), lowerCalls = calls.filter(call => frameName(call) === 'lower');
@@ -174,7 +175,7 @@ test('missing or failed painted atlases preserve the complete vector walker and 
   const pending = loadPaintedWalkers({ loadImage: (_, id) => id === 'WK01' ? delayed : Promise.reject(new Error('not available')) });
   clearPaintedWalkers(); release(standIns().WK01); await pending;
   assert.ok(Object.values(paintedWalkerStatus()).every(status => status.state === 'idle'));
-  assert.throws(() => setPaintedWalkerImage('WK03', { width: 10, height: 10 }), /Unknown/);
+  assert.throws(() => setPaintedWalkerImage('WK99', { width: 10, height: 10 }), /Unknown/);
   assert.throws(() => setPaintedWalkerImage('WK01', { width: 0, height: 0 }), /Undecoded/);
   assert.throws(() => setPaintedWalkerImage('WK01', { width: 1, height: 1 }), /dimensions/);
 });
@@ -182,7 +183,7 @@ test('missing or failed painted atlases preserve the complete vector walker and 
 test('Cerbère, unrelated production parts and unavailable states cannot inherit a painted playable chassis', () => {
   setPaintedWalkerImages(standIns());
   assert.equal(paintedWalkerPartFrame({ part: 'hull' }), null);
-  assert.equal(paintedWalkerPartFrame({ walkerId: 'WK03', part: 'hull' }), null);
+  assert.equal(paintedWalkerPartFrame({ walkerId: 'WK99', part: 'hull' }), null);
   assert.equal(paintedWalkerPartFrame({ walkerId: 'WK01', part: 'ambulance' }), null);
   assert.equal(paintedWalkerPartFrame({ walkerId: 'WK01', part: 'radiator', state: 'repairing' }), null);
   assert.equal(paintedWalkerPartFrame({ walkerId: 'WK01', part: 'radiator', state: 'hit' }), null, 'The vector hit flashes have no painted equivalent');
@@ -190,7 +191,7 @@ test('Cerbère, unrelated production parts and unavailable states cannot inherit
   assert.equal(isPaintedWalkerPartReady({ walkerId: 'WK01', part: 'upper' }), true);
   assert.equal(isPaintedWalkerPartReady({ walkerId: 'WK01', part: 'upper', state: 'repaired' }), false);
   assert.equal(isPaintedWalkerPartReady({ part: 'upper' }), false);
-  assert.equal(paintedWalkerFrame('WK03', 'hull'), null);
+  assert.equal(paintedWalkerFrame('WK99', 'hull'), null);
   const enemy = { ...ENEMY_TYPES.boss, type: 'boss', x: 500, y: 500, maxHp: ENEMY_TYPES.boss.hp, phase: 'attack', flash: 0 };
   const state = createGame({ missionId: 'op01' }), before = JSON.stringify(enemy), record = walkerRecorder();
   rendererFor(record).drawEnemy(enemy, state, 0);

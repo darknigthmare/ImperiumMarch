@@ -146,6 +146,22 @@ export const LEVEL_PLANS = Object.freeze({
     far: [['arch', 480], ['ministry', 1140], ['conduit', 1780], ['arch', 2460], ['vault', 3160], ['ministry', 3800]], set: [] },
   CT16: { beats: [[0, 'approach'], [900, 'rest'], [1560, 'reveal'], [2900, 'arena'], [3520, 'exit']],
     far: [['arch', 480], ['ministry', 1140], ['conduit', 1780], ['arch', 2460], ['vault', 3160], ['ministry', 3800]], set: [] },
+  CT17: { beats: [[0, 'approach'], [900, 'reveal'], [1760, 'rest'], [1900, 'reveal'], [2720, 'arena'], [3900, 'exit']],
+    far: [['headframe', 460], ['arch', 1080], ['pylons', 1700], ['conveyor', 2420], ['arch', 3160], ['headframe', 3860]], set: [] },
+  CT18: { beats: [[0, 'approach'], [1100, 'reveal'], [2500, 'rest'], [3300, 'exit']],
+    far: [['pylons', 460], ['conveyor', 1080], ['arch', 1760], ['headframe', 2480], ['pylons', 3180]], set: [] },
+  CT19: { beats: [[0, 'approach'], [820, 'reveal'], [3300, 'arena'], [3780, 'exit']],
+    far: [['column', 460], ['terrace', 3560]], set: [] },
+  CT20: { beats: [[0, 'approach'], [760, 'rest'], [1240, 'arena'], [2000, 'reveal'], [2860, 'arena'], [3780, 'exit']],
+    far: [['columns', 460], ['furnace', 1060], ['columns', 1700], ['furnace', 2500], ['columns', 3080], ['furnace', 3780]], set: [] },
+  CT21: { beats: [[0, 'approach'], [520, 'reveal'], [3560, 'arena'], [4120, 'exit']],
+    far: [['terraces', 300]], set: [] },
+  CT22: { beats: [[0, 'approach'], [560, 'reveal'], [2200, 'rest'], [3100, 'reveal'], [4060, 'exit']],
+    far: [['icecliff', 480], ['drill', 1140], ['crystals', 1780], ['icecliff', 2460]], set: [] },
+  CT23: { beats: [[0, 'approach'], [600, 'arena'], [1300, 'reveal'], [2000, 'arena'], [3240, 'exit']],
+    far: [['arch', 480], ['ministry', 1140], ['conduit', 1780], ['vault', 2700], ['ministry', 3400]], set: [] },
+  CT24: { beats: [[0, 'approach'], [420, 'reveal'], [1440, 'arena'], [3040, 'reveal'], [3800, 'exit']],
+    far: [['nettower', 460], ['seawall', 1140], ['lighthouse', 1760], ['hull', 2700], ['seawall', 3500]], set: [] },
 });
 
 const IGNORED = new Set(['player', 'walker', 'mission', 'enemies', 'convoy', 'decision', 'events', 'projectiles', 'particles', 'objectives']);

@@ -22,7 +22,7 @@ function bundle(file) {
     if (!bindings.every(name => /^[A-Za-z_$][\w$]*$/.test(name))) throw new Error(`Unsupported re-export binding in ${id}`);
     exports.push(...bindings);
     return `const { ${bindings.join(', ')} } = __modules[${JSON.stringify(dependency)}];`;
-  }).replace(/\bexport\s+(const|let|function|class)\s+([\w$]+)/g, (_, kind, name) => { exports.push(name); return `${kind} ${name}`; });
+  }).replace(/\bexport\s+(const|let|(?:async\s+)?function|class)\s+([\w$]+)/g, (_, kind, name) => { exports.push(name); return `${kind} ${name}`; });
   source = source.replace(/new URL\(['"]([^'"]+)['"],\s*import\.meta\.url\)\.href/g, (_, path) => JSON.stringify(dataURL(resolve(dirname(file), path))));
   if (/^\s*(?:import|export)\s/m.test(source) || /\bimport\.meta\b/.test(source)) throw new Error(`Unsupported module syntax in ${id}`);
   if (moduleCount++) write('\n');

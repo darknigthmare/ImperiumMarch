@@ -36,8 +36,8 @@ export function createSortie(s, previous, runtime) {
   for (const part of rules.parts) scene.parts[part.id] = { id: part.id, x: part.x, y: at(part.x) - part.h / 2 - (part.lift || 0), w: part.w, h: part.h,
     hp: part.hp, maxHp: part.hp, destroyed: false, destroyedAt: null, flash: 0, lastStep: -1, goalX: null, departedAt: null, arrivedAt: null };
   for (const person of rules.people(context)) scene.people[person.id] = { id: person.id, x: person.x, y: at(person.x) - 19, w: 22, h: 38, hp: person.hp || 75, maxHp: person.hp || 75,
-    destroyed: false, destroyedAt: null, flash: 0, lastStep: -1, state: person.state || 'held', slots: person.slots ?? 1, startX: person.x, goalX: null, freedAt: person.state === 'here' ? 0 : null,
-    departedAt: null, arrivedAt: null, boardedAt: null };
+    destroyed: false, destroyedAt: null, flash: 0, lastStep: -1, state: person.state || 'held', slots: person.slots ?? 1, startX: person.x, goalX: null, freedAt: ['here', 'aboard'].includes(person.state) ? 0 : null,
+    departedAt: null, arrivedAt: null, boardedAt: person.state === 'aboard' ? 0 : null };
   for (const id of jobIds(rules, context)) scene.jobs[id] = newJob();
   for (const alert of rules.alerts || []) scene.alerts[alert.id] = { triggeredAt: null, readyAt: null, clearedAt: null, reason: 'none' };
   for (const clock of rules.clocks || []) scene.clocks[clock.id] = { startedAt: null, stoppedAt: null, expiredAt: null };
@@ -138,6 +138,11 @@ export function acts(s, runtime) {
       const p = scene.people[id]; if (p.destroyed || ['aboard', 'safe', 'handed'].includes(p.state)) return;
       p.hp = 0; p.destroyed = true; p.destroyedAt = now(); s.stats.collateral++; if (text) api.radio(text);
     },
+    /** The hold is not a shelter in every machine: only a mission that declares `holdLosses` may use this. */
+    loseAboard(id, text) { const p = scene.people[id]; if (p.state === 'aboard' && !p.destroyed) { p.hp = 0; p.destroyed = true; p.destroyedAt = now(); s.stats.collateral++; if (text) api.radio(text); } },
+    /** A shock moves the whole machine, feet included: it does not teleport the hull over its own legs. */
+    shove(dx) { const p = s.player, to = clamp(p.x + dx, 110, s.mission.length - 110) - p.x; p.x += to; for (const foot of p.feet) for (const key of ['x', 'fromX', 'targetX']) if (Number.isFinite(foot[key])) foot[key] += to; s.cameraShake = 1; },
+    strike: (damage, x) => runtime.damagePlayer(s, damage, x, s.player.y - 200),
     wreck(id) { const p = scene.parts[id]; if (!p.destroyed) { p.hp = 0; p.destroyed = true; p.destroyedAt = now(); rules.onLost?.(s, p, api); } },
     move(id, goalX) { const p = scene.parts[id]; if (!p.destroyed && p.departedAt === null) { p.goalX = goalX; p.departedAt = now(); } },
     heat(amount) { s.player.heat = clamp(s.player.heat + amount, 0, 100); if (s.player.heat >= 100) s.player.overheated = true; },
