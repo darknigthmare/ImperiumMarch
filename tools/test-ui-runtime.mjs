@@ -2317,7 +2317,10 @@ for (const missionId of SORTIE_IDS) {
     await h.data('view', 'archives'); await h.data('archive', 'records'); assert.ok(h.ids.get('archive-content').innerHTML.includes(`aria-label="${mission.name}"`));
     assert.doesNotMatch(h.ids.get('archive-content').innerHTML, /undefined|NaN|\[object/);
     await h.data('archive', 'facts'); assert.ok(h.ids.get('archive-content').innerHTML.includes(`· ${missionId}</span>`)); assert.doesNotMatch(h.ids.get('archive-content').innerHTML, /undefined|NaN|\[object/);
-    await h.data('view', 'hangar'); assert.doesNotMatch(h.ids.get('kit-panel').innerHTML, /undefined|NaN|\[object/); await h.data('kit-part', 'AR02'); await h.data('kit-tab', 'feet'); await h.data('kit-part', 'MD01');
+    await h.data('view', 'hangar'); assert.doesNotMatch(h.ids.get('kit-panel').innerHTML, /undefined|NaN|\[object/); 
+    // The panel delegates its clicks; this DOM model does not bubble, so the panel receives the chosen button.
+    const press = async (kind, value) => { assert.ok(h.ids.get('kit-panel').innerHTML.includes(`data-kit-${kind}="${value}"`), `${kind} ${value} absent`); await h.ids.get('kit-panel').dispatch('click', { target: { closest: selector => selector === `[data-kit-${kind}]` ? { disabled: false, dataset: { [kind === 'tab' ? 'kitTab' : 'kitPart']: value } } : null } }); };
+    await press('part', 'AR02'); await press('tab', 'feet'); await press('part', 'MD01'); await press('tab', 'arm');
     assert.match(h.ids.get('rig-secondary').textContent, /Jumelées/); assert.match(h.ids.get('kit-panel').innerHTML, /<b>2 \/ /);
     assert.equal(h.ids.get('ship-manifest').hidden, Number(number) < 16); assert.equal(h.ids.get('workshop-sorties').hidden, false); assert.doesNotMatch(h.ids.get('workshop-sorties').textContent, /undefined|NaN/);
     const official = JSON.stringify(h.snapshot().campaign), fresh = harness(h.values); await fresh.data('chapter', missionId); await fresh.click('campaign-deploy'); await fresh.click('launch');
