@@ -352,6 +352,12 @@ Le jeu s’appelle **ORDRE DE CENDRE**. Signature : **Chaque pas laisse une trac
 - `src/painted-cells.mjs` donne accès à toute cellule peinte par `lot/feuille/cellule`. Le lot doit être chargé : planète, ou `CONTRACT_LOTS` dans `src/streaming.mjs`. Ne pas référencer un PNG depuis un second module, le paquet autonome le dupliquerait.
 - Une personne sortie d'un piège attend que le marcheur s'écarte avant de marcher.
 
+## Contrats CT09 à CT16 — 0.25
+
+- `docs/CONTRATS_V025.md` décrit la tranche. Le dossier reste v16 ; la fixture `campaign-v16-mi32.json` vient de la 0.24 figée, attestée dans `docs/validation/v025-historic-v16.json`.
+- CT10 : la charge, la glace et l'appui du marcheur font la jauge `strain` ; le pont dessiné (`trestle`) lit cette jauge et ne décide rien. CT14 : la résistance des sacs est calibrée en appuis réels, deux ou quatre jambes passent, six les écrasent.
+- Les unités d'un groupe à écouter plutôt qu'à combattre se placent hors de portée des pieds : un pied tue un fantassin.
+
 ## Outils de développement IA
 
 Ce dépôt peut utiliser [Spec Kit](https://github.com/github/spec-kit),

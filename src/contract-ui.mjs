@@ -12,6 +12,14 @@ const SCENES = {
   CT06: new URL('../assets/production/contrats/ct06.webp', import.meta.url).href,
   CT07: new URL('../assets/production/contrats/ct07.webp', import.meta.url).href,
   CT08: new URL('../assets/production/contrats/ct08.webp', import.meta.url).href,
+  CT09: new URL('../assets/production/contrats/ct09.webp', import.meta.url).href,
+  CT10: new URL('../assets/production/contrats/ct10.webp', import.meta.url).href,
+  CT11: new URL('../assets/production/contrats/ct11.webp', import.meta.url).href,
+  CT12: new URL('../assets/production/contrats/ct12.webp', import.meta.url).href,
+  CT13: new URL('../assets/production/contrats/ct13.webp', import.meta.url).href,
+  CT14: new URL('../assets/production/contrats/ct14.webp', import.meta.url).href,
+  CT15: new URL('../assets/production/contrats/ct15.webp', import.meta.url).href,
+  CT16: new URL('../assets/production/contrats/ct16.webp', import.meta.url).href,
 };
 const escape = value => String(value).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 

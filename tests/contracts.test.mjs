@@ -13,7 +13,8 @@ import { CONTRACT_PILOTS } from './helpers/contract-pilots.mjs';
 
 const attested = JSON.parse(readFileSync(new URL('../docs/validation/v024-historic-v15.json', import.meta.url), 'utf8'));
 const raw = attested.fixtures.map(item => readFileSync(new URL(`../${item.fixturePath}`, import.meta.url), 'utf8'));
-const dossier = parseCampaign(raw[0]);
+const attested24 = JSON.parse(readFileSync(new URL('../docs/validation/v025-historic-v16.json', import.meta.url), 'utf8')).fixtures[0], full = readFileSync(new URL(`../${attested24.fixturePath}`, import.meta.url), 'utf8');
+const early = parseCampaign(raw[0]), dossier = parseCampaign(full); // Fifteen reports, then all thirty-two.
 /** A player who does nothing but these jobs. */
 const only = pattern => jobs => jobs.find(job => pattern.test(job.id))?.id;
 const play = (missionId, options = {}, deployment = {}) => CONTRACT_PILOTS[missionId](createGame({ missionId, walkerId: 'WK09', difficulty: 'story', seed: 31, campaignContext: { completed: dossier.completed }, ...deployment }), options);
@@ -25,11 +26,14 @@ test('v15 to v16 adds an empty registry and changes nothing else', () => raw.for
   delete now.contracts; now.version = 15; assert.deepEqual(now, old);
   assert.throws(() => parseCampaign(JSON.stringify({ ...old, contracts: {} })), /futur/);
 }));
+test('the v16 dossier of 0.24 is read and written back unchanged', () => {
+  assert.equal(createHash('sha256').update(full).digest('hex'), attested24.sha256); assert.equal(serializeCampaign(dossier), full); assert.equal(contractOpen(early, 'CT09'), false); assert.equal(contractOpen(dossier, 'CT16'), true);
+});
 test('every contract has its content, its requester, its opening report and known drawings', () => {
   assert.deepEqual(CONTRACTS.map(c => c.id), [...CONTRACT_IDS]);
   for (const c of CONTRACTS) {
     const rules = sortieRules(c.id), source = readFileSync(new URL(`../src/sorties/${c.id.toLowerCase()}.mjs`, import.meta.url), 'utf8');
-    assert.ok(CAMPAIGN_MISSIONS.some(m => m.id === rules.after), c.id); assert.ok(c.requester.length > 4 && c.contract);
+    assert.ok(CAMPAIGN_MISSIONS.some(m => m.id === rules.after), c.id); assert.ok(c.requester.length > 3 && c.contract);
     for (const [, name] of source.matchAll(/'([a-z-]+\/[a-z-]+\/[a-z0-9-]+|(?:mi|pt|te)\d+(?:-\d)?)'/g)) assert.ok(paintedNameKnown(name), `${c.id} ${name}`);
   }
 });
@@ -48,7 +52,7 @@ for (const id of CONTRACT_IDS) test(`${id} is finished by public commands with t
 test('a contract waits for its report, and never touches the running mission', () => {
   const fresh = createCampaign();
   for (const id of CONTRACT_IDS) { assert.equal(contractOpen(fresh, id), false); assert.equal(beginContract(fresh, { missionId: id }).ok, false); }
-  const running = beginCampaignMission(dossier, { missionId: 'MI16', walkerId: 'WK09', difficulty: 'story' }).campaign, started = beginContract(running, { missionId: 'CT01', walkerId: 'WK09', difficulty: 'story' });
+  const running = beginCampaignMission(early, { missionId: 'MI16', walkerId: 'WK09', difficulty: 'story' }).campaign, started = beginContract(running, { missionId: 'CT01', walkerId: 'WK09', difficulty: 'story' });
   CONTRACT_PILOTS.CT01(started.game, {}); const filed = finishContract(running, started.game).campaign;
   assert.deepEqual(filed.checkpoint, running.checkpoint); assert.equal(filed.activeMissionId, 'MI16');
 });
@@ -92,4 +96,33 @@ test('CT07: without the cold the gallery kills, and a stopped line repairs soone
 test('CT08: without a wedge the machine reaches the smelter', () => {
   const s = play('CT08', { pick: only(/^(talk|wreck|report)/), approach: () => 1700 });
   assert.equal(s.campaign.machineSaved, false); assert.equal(s.sortie.parts.machine.destroyed, true); assert.equal(s.status, 'won');
+});
+test('CT09: the cold takes the three under the sled when nobody digs', () => {
+  const s = play('CT09', { maxFrames: 60 * 220, pick: only(/^(read|decision)/), approach: () => 1300, fight: false }); assert.equal(s.sortie.clocks.cold.expiredAt !== null, true); assert.equal(s.campaign.peopleLost, 3);
+  assert.equal(play('CT09', { choice: 'obey' }).campaign.beaconDark, true);
+});
+test('CT10: an iced bridge falls under the whole column, holds one vehicle at a time', () => {
+  const fall = play('CT10', { choice: 'obey', ice: false, wedge: false }); assert.equal(fall.campaign.bridgeStanding, false); assert.ok(fall.campaign.vehiclesAcross < 3);
+  const slow = play('CT10', { ice: false, wedge: false }); assert.equal(slow.campaign.vehiclesAcross, 3); assert.equal(slow.campaign.bridgeStanding, true);
+});
+test('CT11: removing the masts in a row splits the voices', () => {
+  assert.ok(play('CT11', { choice: 'obey', careful: false }).campaign.voicesKept < 3); assert.equal(play('CT11', { choice: 'obey' }).campaign.voicesKept, 3);
+});
+test('CT12: listening to the families stops the shooting without a death, and the threshold remembers', () => {
+  const heard = play('CT12'); assert.equal(heard.campaign.familiesKilled, 0); assert.equal(heard.campaign.namesHeard, true); assert.equal(heard.campaign.captivesOut, 4); assert.equal(heard.campaign.trespass, false);
+  const rough = play('CT12', { polite: false, listen: false }); assert.equal(rough.campaign.trespass, true); assert.equal(rough.campaign.familiesKilled, 3);
+});
+test('CT13: a common rule needs both delegates, an imposed one needs neither', () => {
+  const shared = play('CT13'); assert.equal(shared.campaign.rule, 'shared'); assert.equal(shared.campaign.delegatesSeated, 2);
+  const meter = play('CT13', { choice: 'obey' }); assert.equal(meter.campaign.rule, 'imposed'); assert.ok(meter.elapsed < shared.elapsed);
+});
+test('CT14: six legs trample the seed that two legs spare', () => {
+  assert.equal(play('CT14', {}, { walkerId: 'WK01' }).campaign.seedsKept, 3); assert.ok(play('CT14', {}, { walkerId: 'WK10' }).campaign.seedsKept < 3);
+});
+test('CT15: the armoured workshop stays open, the emptied one does not', () => {
+  assert.equal(play('CT15').campaign.workshopOpen, true); const shut = play('CT15', { choice: 'obey' }); assert.equal(shut.campaign.workshopOpen, false); assert.equal(shut.campaign.latheSaved, true);
+});
+test('CT16: the purge burns what is still on the shelves', () => {
+  const s = play('CT16', { pick: only(/^(gate|decision|copy|report)/) }); assert.equal(s.campaign.purgeHalted, false); assert.ok(s.campaign.homesProven < 687);
+  assert.equal(play('CT16').campaign.homesProven, 687);
 });

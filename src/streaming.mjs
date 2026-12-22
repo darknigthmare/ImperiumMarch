@@ -74,7 +74,7 @@ export const PLANET_LOTS = Object.freeze({
 });
 /** A contract borrows a few sheets from other places. They load with it and leave with it. */
 const CONTRACT_LOTS = Object.freeze({
-  all: ['sortie-common', 'nacre-civilians', 'sprites', 'laboratory'], PL01: ['sortie-CTPL01'], PL02: ['relay'], PL03: ['route', 'chemical'], PL04: ['motions-CTPL04', 'foundry-sites'],
+  all: ['sortie-common', 'nacre-civilians', 'sprites', 'laboratory'], PL01: ['sortie-CTPL01'], PL02: ['relay'], PL03: ['route', 'chemical'], PL04: ['motions-CTPL04', 'foundry-sites'], PL06: ['sortie-CTPL06'], PL07: ['sortie-CTPL07'],
 });
 const active = new Map();
 

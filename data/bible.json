@@ -3,11 +3,11 @@
     "title": "ORDRE DE CENDRE",
     "tagline": "Chaque pas laisse une trace.",
     "codename": "ImperiumMarch",
-    "version": "0.24.0",
+    "version": "0.25.0",
     "date": "2026-12-22",
     "language": "fr-FR",
     "owner": "Darknigthmare",
-    "scope": "MI01–MI32 jouables au stade prototype ; les contrats CT01–CT08 aussi ; CT09–CT16 et les huit épreuves de châssis restent conçus. La 0.16 a établi le canon de la Continuité ; le complément de chronique 0.16.1 ajoute 63 fiches d’histoire et de lore : quatre principes de monde et de fin, quatre systèmes de journal, de calendrier, de cargaison et de résolution, trois factions, douze personnes dont l’équipage, quarante entrées de chronique, de langue, de rite, de lieu et d’archive, et le détail des quatre fins. La campagne se situe en EC 61 ; 1 177 fiches, 20 onglets de conception, 133 critères initiaux conservés, 26 critères QA de tranche à produire (QA232–QA257) et 20 critères QA MI16 à produire (QA258–QA277). Aucun statut promu, aucune fiche ni aucun ID retiré, aucune mission rendue jouable.",
+    "scope": "MI01–MI32 jouables au stade prototype ; les seize contrats aussi ; les huit épreuves de châssis restent conçus. La 0.16 a établi le canon de la Continuité ; le complément de chronique 0.16.1 ajoute 63 fiches d’histoire et de lore : quatre principes de monde et de fin, quatre systèmes de journal, de calendrier, de cargaison et de résolution, trois factions, douze personnes dont l’équipage, quarante entrées de chronique, de langue, de rite, de lieu et d’archive, et le détail des quatre fins. La campagne se situe en EC 61 ; 1 177 fiches, 20 onglets de conception, 133 critères initiaux conservés, 26 critères QA de tranche à produire (QA232–QA257) et 20 critères QA MI16 à produire (QA258–QA277). Aucun statut promu, aucune fiche ni aucun ID retiré, aucune mission rendue jouable.",
     "statusDefinitions": {
       "Conçu": "Spécifié dans la bible, sans revendication d’implémentation complète.",
       "Prototype": "Livrable partiel disponible. L’onglet Prototype et les reçus de production précisent son intégration, sa portée et les critères encore ouverts.",
@@ -17,7 +17,7 @@
     "balanceDisclaimer": "Dimensions, charges et valeurs de gameplay décrites ici sont des hypothèses à calibrer.",
     "qualityDisclaimer": "AAA est une ambition de qualité, pas une description du niveau de finition du prototype.",
     "sheetCount": 20,
-    "recordCount": 1207,
+    "recordCount": 1209,
     "release": {
       "playableCampaignMissions": [
         "MI01",
@@ -3513,7 +3513,7 @@
           "requester": "Observatoire polaire",
           "action": "Retrouver une balise thermique sans attirer les chasseurs vers les naufragés.",
           "outcome": "Survivants et historique local renforcent une preuve indépendante.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "CT10",
@@ -3522,7 +3522,7 @@
           "requester": "Caravanes de secours",
           "action": "Décharger la glace, soutenir un pont temporaire et faire passer les véhicules un à un.",
           "outcome": "Conservation du matériel d’évacuation pour MI19.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "CT11",
@@ -3531,7 +3531,7 @@
           "requester": "Leth",
           "action": "Retirer des brouilleurs ancrés autour d’une archive sans provoquer de résonance destructrice.",
           "outcome": "Restaure une mémoire locale; facilite une traduction future.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "CT12",
@@ -3540,7 +3540,7 @@
           "requester": "Hadr des Éclats",
           "action": "Extraire une patrouille impériale prisonnière sans envahir le site Khelt ni la livrer à une vengeance.",
           "outcome": "Un précédent de traitement des captifs pèse dans l’accord de coalition.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "CT13",
@@ -3549,7 +3549,7 @@
           "requester": "Jo Aster",
           "action": "Réparer une pompe que deux quartiers revendiquent; organiser la répartition avec leurs délégués.",
           "outcome": "Le contrat crée une règle de partage vérifiable, pas une jauge de générosité.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "CT14",
@@ -3558,7 +3558,7 @@
           "requester": "Coopérative du Sillon",
           "action": "Récupérer des moteurs agricoles sous couverture de drones en évitant les stocks de semences.",
           "outcome": "La récolte finance la résistance sans nouvelle réquisition forcée.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "CT15",
@@ -3567,7 +3567,7 @@
           "requester": "Anciens collègues de Tess",
           "action": "Protéger un atelier civil pendant l’évacuation de ses ouvriers et de leurs familles.",
           "outcome": "Point de réparation accessible au dernier acte; noms cités dans l’épilogue.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "CT16",
@@ -3576,7 +3576,7 @@
           "requester": "Collectif des locataires",
           "action": "Ouvrir une administration verrouillée et préserver les registres de logement contre la purge.",
           "outcome": "Empêche une expulsion collective après la bataille; contrepoint à la grande histoire politique.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "CT17",
@@ -10035,6 +10035,14 @@
           "expected": "La première partie laisse un indice suffisant pour que la perte des passagers ne paraisse pas arbitraire.",
           "priority": "P1",
           "status": "À produire"
+        },
+        {
+          "id": "QA286",
+          "area": "Réception des contrats",
+          "scenario": "Faire jouer CT09 à CT16 à trois personnes sans explication préalable.",
+          "expected": "Chacune comprend la jauge propre au contrat avant qu’elle ne lui coûte une perte.",
+          "priority": "P1",
+          "status": "À produire"
         }
       ]
     },
@@ -11442,6 +11450,15 @@
           "implemented": "Huit sorties courtes ouvertes par un rapport, sept châssis, deux choix, reçu classé une fois dans le dossier v16, tableau des contrats.",
           "limits": "Aucune reprise en cours de contrat. Durée, difficulté et plaisir de jeu non éprouvés par une personne.",
           "path": "src/contracts.mjs ; src/sorties/ct01.mjs–ct08.mjs ; docs/CONTRATS_V024.md",
+          "status": "Prototype"
+        },
+        {
+          "id": "PX144",
+          "link": "CT09 ; CT10 ; CT11 ; CT12 ; CT13 ; CT14 ; CT15 ; CT16",
+          "name": "Contrats de campagne, seconde moitié",
+          "implemented": "Huit sorties courtes sur Sereis, Ilex, Méridien et Orthe : pont chargé, résonance, règle négociée, appuis entre des semences, purge minutée.",
+          "limits": "Aucune reprise en cours de contrat. Durée, difficulté et plaisir de jeu non éprouvés par une personne.",
+          "path": "src/sorties/ct09.mjs–ct16.mjs ; docs/CONTRATS_V025.md",
           "status": "Prototype"
         }
       ]

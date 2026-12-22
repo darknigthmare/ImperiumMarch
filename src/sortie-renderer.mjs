@@ -125,6 +125,30 @@ const ART = {
     if (!drawPaintedTrainCar(c, car, train, {})) { c.fillStyle = part.destroyed ? '#2f3132' : '#5a5148'; c.fillRect(x - part.w / 2, y - part.h, part.w, part.h - 14); for (const dx of [-1, 1]) { c.beginPath(); c.arc(x + dx * (part.w / 2 - 24), y - 12, 12, 0, 7); c.fillStyle = '#23282b'; c.fill(); } }
   },
   // People counted as charges, standing behind a rail. They are part of the place, not simulated.
+  /** The ravine opens below the deck; ice, strain and collapse all come from the simulated bridge. */
+  trestle(c, s, part, x, y) {
+    const half = part.w / 2 - 20, left = x - half, right = x + half, strain = s.sortie.gauges.strain, ice = s.sortie.gauges.ice / 60, sag = part.destroyed ? 0 : strain * .07;
+    const deep = c.createLinearGradient(0, y, 0, y + 260); deep.addColorStop(0, '#5f7683'); deep.addColorStop(.35, '#2f404b'); deep.addColorStop(1, '#141d25');
+    poly(c, [[left, y - 2], [left + 34, y + 60], [left + 22, y + 150], [left + 70, y + 420], [right - 60, y + 420], [right - 26, y + 170], [right - 40, y + 70], [right, y - 2]], deep);
+    line(c, left, y - 2, left + 34, y + 60, '#c3d5dc', 4); line(c, right, y - 2, right - 40, y + 70, '#c3d5dc', 4);
+    for (const px of [x - half * .55, x, x + half * .55]) { // Two trestles and the central pier.
+      for (const dx of [-15, 15]) line(c, px + dx * .5, y + sag, px + dx * 1.5, y + 330, '#4a4338', px === x ? 13 : 8);
+      for (let k = 0; k < 4; k++) line(c, px - 14 - k * 3, y + 30 + k * 66, px + 17 + k * 3, y + 74 + k * 66, '#6b6050', 4);
+      c.fillStyle = '#7b6e5a'; c.fillRect(px - 24, y + sag - 1, 48, 12);
+    }
+    const drop = px => part.destroyed ? (1 - Math.abs(px - x) / half) * 190 : Math.sin((px - left) / (right - left) * Math.PI) * sag;
+    for (let px = left; px < right; px += 22) {
+      if (part.destroyed && Math.abs(px + 11 - x) < 70) continue;
+      const a = y + drop(px), b = y + drop(px + 21);
+      poly(c, [[px, a], [px + 20, b], [px + 20, b + 10], [px, a + 10]], Math.round((px - left) / 22) % 3 ? '#7d6f59' : '#6c604d');
+      line(c, px, a + 14, px + 22, b + 14, '#4d463a', 6); // Main beam.
+      if (Math.round((px - left) / 22) % 4 === 0) line(c, px, a, px, a - 34, '#5c5344', 4);
+      line(c, px, a - 32, px + 22, b - 32, '#8b7f69', 2);
+      const kept = (px < x ? jobDone(s, 'ice-1') : jobDone(s, 'ice-2')) ? 0 : ice; // Each half is cleared by its own job.
+      if (kept > 0 && !part.destroyed) { const long = 20 + (px * 7 % 31); poly(c, [[px, a + 17], [px + 18, b + 17], [px + 11, b + 17 + long], [px + 6, a + 17 + long * .6]], '#cfe2ea'); c.fillStyle = '#e6f0f3'; c.fillRect(px, a - 4, 22, 5); }
+    }
+    if (strain > 55 && !part.destroyed) for (const px of [x - 60, x + 44]) line(c, px, y + sag + 2, px + 14, y + sag + 14, '#1c1712', 3);
+  },
   crowd(c, s, part, x, y) {
     const { rows = 1, share } = artOf(s, part.id), here = Math.ceil(13 * rows * (share ? share(s) : 1)); // Emptied from the front as people really leave.
     for (let k = here - 1; k >= 0; k--) { const row = rows - 1 - Math.floor(k / 13), px = x - part.w / 2 + 14 + k % 13 * (part.w - 28) / 12 + row % 2 * 13, ground = y - (k % 3) * 2 - row * 9;

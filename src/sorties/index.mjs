@@ -26,9 +26,18 @@ import { CT05_RULES } from './ct05.mjs';
 import { CT06_RULES } from './ct06.mjs';
 import { CT07_RULES } from './ct07.mjs';
 import { CT08_RULES } from './ct08.mjs';
+import { CT09_RULES } from './ct09.mjs';
+import { CT10_RULES } from './ct10.mjs';
+import { CT11_RULES } from './ct11.mjs';
+import { CT12_RULES } from './ct12.mjs';
+import { CT13_RULES } from './ct13.mjs';
+import { CT14_RULES } from './ct14.mjs';
+import { CT15_RULES } from './ct15.mjs';
+import { CT16_RULES } from './ct16.mjs';
 
 const ALL = [MI15_RULES, MI16_RULES, MI17_RULES, MI18_RULES, MI19_RULES, MI20_RULES, MI21_RULES, MI22_RULES, MI23_RULES, MI24_RULES, MI25_RULES, MI26_RULES, MI27_RULES, MI28_RULES, MI29_RULES, MI30_RULES, MI31_RULES, MI32_RULES];
-const CONTRACTS = [CT01_RULES, CT02_RULES, CT03_RULES, CT04_RULES, CT05_RULES, CT06_RULES, CT07_RULES, CT08_RULES];
+const CONTRACTS = [CT01_RULES, CT02_RULES, CT03_RULES, CT04_RULES, CT05_RULES, CT06_RULES, CT07_RULES, CT08_RULES,
+  CT09_RULES, CT10_RULES, CT11_RULES, CT12_RULES, CT13_RULES, CT14_RULES, CT15_RULES, CT16_RULES];
 registerSorties([...ALL, ...CONTRACTS]);
 export const SORTIE_IDS = Object.freeze(ALL.map(rules => rules.id));
 export const CONTRACT_IDS = Object.freeze(CONTRACTS.map(rules => rules.id));

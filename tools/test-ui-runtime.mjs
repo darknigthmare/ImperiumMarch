@@ -2323,8 +2323,9 @@ for (const missionId of SORTIE_IDS) {
 }
 
 // Contracts: the board opens them from the dossier, the same handlers play them, and the running mission is untouched.
+const lateDossier = () => parseCampaign(readFileSync(resolve(root, 'tests/fixtures/campaign-v16-mi32.json'), 'utf8'));
 for (const contract of CONTRACTS) await check(`${contract.id} is read on the board, started, paused and left without touching the dossier`, async () => {
-  const dossier = sortieDossier('MI16'), h = harness(); await h.data('view', 'contracts');
+  const dossier = lateDossier(), h = harness(); await h.data('view', 'contracts');
   assert.equal(h.ids.get('view-contracts').hidden, false); assert.match(h.ids.get('contract-board').innerHTML, /0 OUVERT /);
   await importAmbulanceDossier(h, dossier); await h.data('view', 'contracts');
   const open = target => target.ids.get('contract-board').dispatch('click', { target: { closest: () => ({ disabled: false, dataset: { contract: contract.id } }) } });
@@ -2337,7 +2338,7 @@ for (const contract of CONTRACTS) await check(`${contract.id} is read on the boa
 });
 
 await check('CT06 is played to its end from the keyboard, filed once, shown on the board and in the archives, then replayed', async () => {
-  const dossier = sortieDossier('MI16'), h = harness(new Map([[CAMPAIGN_SAVE_KEY, serializeCampaign(dossier)]])), names = ['talk', 'notice', 'decision', 'letters', 'photos', 'map', 'report'];
+  const dossier = lateDossier(), h = harness(new Map([[CAMPAIGN_SAVE_KEY, serializeCampaign(dossier)]])), names = ['talk', 'notice', 'decision', 'letters', 'photos', 'map', 'report'];
   const open = target => target.ids.get('contract-board').dispatch('click', { target: { closest: () => ({ disabled: false, dataset: { contract: 'CT06' } }) } });
   await h.data('view', 'contracts'); await open(h); await h.click('launch');
   let held = null; const hold = async key => { if (held === key) return; if (held) await h.key(held, false); held = key; if (key) await h.key(key); };

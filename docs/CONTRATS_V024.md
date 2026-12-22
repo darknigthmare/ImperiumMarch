@@ -27,4 +27,4 @@ Aucune nouvelle génération. Les pièces viennent des atlas déjà présents, l
 
 ## Vérifications et limites
 
-`tests/contracts.test.mjs` joue chaque contrat avec les sept châssis et les deux choix, contrôle le reçu et refuse les dossiers falsifiés. Personne n'a encore joué ces contrats : durée réelle, difficulté, GPU réel et mobile restent à éprouver. CT09–CT16 et les épreuves CT17–CT24 restent conçus.
+`tests/contracts.test.mjs` joue chaque contrat avec les sept châssis et les deux choix, contrôle le reçu et refuse les dossiers falsifiés. Personne n'a encore joué ces contrats : durée réelle, difficulté, GPU réel et mobile restent à éprouver. CT09–CT16 : voir [CONTRATS_V025.md](CONTRATS_V025.md). Les épreuves CT17–CT24 restent conçues.
