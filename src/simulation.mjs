@@ -79,11 +79,12 @@ function enemy(s, type, x, index) {
 }
 
 function spawnEnemies(s) {
-  // Waves with overlapping roles, then a clear stretch around the first supply crate. MI missions keep
+  // Waves with overlapping roles, then a clear stretch around the first supply crate.
+  // OP01 teaches: each enemy type first comes into range alone. MI missions keep
   // their own enemyPlan, which belongs to validated saves.
   const plans = {
-    op01: [[900, 'rifle'], [1640, 'rocket'], [1440, 'rifle'], [2600, 'drone'], [2740, 'buggy'], [2960, 'rocket'], [3060, 'rifle'], [3960, 'turret'], [3840, 'rifle'], [4400, 'buggy'], [5480, 'rocket'], [5420, 'drone']],
-    op02: [[1040, 'rifle'], [1240, 'rocket'], [1560, 'buggy'], [2560, 'drone'], [2480, 'rifle'], [2760, 'rocket'], [3000, 'buggy'], [4160, 'rifle'], [4300, 'drone'], [4420, 'rocket'], [4640, 'buggy'], [5640, 'rifle'], [5820, 'rocket']],
+    op01: [[900, 'rifle'], [1440, 'rocket'], [1640, 'rifle'], [2600, 'drone'], [2860, 'buggy'], [3120, 'rocket'], [3180, 'rifle'], [3960, 'turret'], [4100, 'rifle'], [4400, 'buggy'], [5480, 'rocket'], [5420, 'drone']],
+    op02: [[1040, 'rifle'], [1400, 'rocket'], [1640, 'buggy'], [2560, 'drone'], [2480, 'rifle'], [2760, 'rocket'], [3000, 'buggy'], [4160, 'rifle'], [4300, 'drone'], [4420, 'rocket'], [4640, 'buggy'], [5640, 'rifle'], [5820, 'rocket']],
     op03: [[980, 'fauna'], [1320, 'rifle'], [1420, 'drone'], [2620, 'rocket'], [2460, 'turret'], [2760, 'rifle'], [4020, 'fauna'], [4250, 'boss'], [5480, 'rocket'], [5560, 'drone']],
   };
   return (s.mission.enemyPlan || plans[s.missionId]).map(([x, type], i) => enemy(s, type, x, i));

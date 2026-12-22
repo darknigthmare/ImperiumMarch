@@ -10,7 +10,7 @@ import { KIT, KIT_PLANETS, bakedPiece, clearLevelKit, levelKitReady } from './le
 const W = 1600, FAR = .5, FRONT = 1.3;
 const hash = n => { const x = Math.sin(n * 113.17 + 19.31) * 35758.5453; return x - Math.floor(x); };
 
-/** Beat kinds set the rhythm: dense where the player breathes, open where he fights or reads. */
+/** Beat kinds set the rhythm: dense where the player breathes, open where the player fights or reads. No enemy starts in a rest. */
 export const BEATS = Object.freeze({
   approach: { step: 400, front: true }, arena: { step: 720, front: false }, rest: { step: 290, front: true },
   reveal: { step: 560, front: false }, exit: { step: 380, front: true },
@@ -21,16 +21,16 @@ export const BEATS = Object.freeze({
  * set: large pieces behind the route. Every x is a world position.
  */
 export const LEVEL_PLANS = Object.freeze({
-  op01: { beats: [[0, 'approach'], [1250, 'arena'], [1760, 'rest'], [2420, 'arena'], [3300, 'approach'], [3780, 'arena'], [4460, 'rest'], [5450, 'exit']],
+  op01: { beats: [[0, 'approach'], [1250, 'arena'], [1760, 'rest'], [2420, 'arena'], [3300, 'approach'], [3780, 'arena'], [4460, 'rest'], [5300, 'exit']],
     far: [['pylons', 620], ['headframe', 1560], ['arch', 2240], ['pylons', 2860], ['conveyor', 3500], ['headframe', 4170], ['ruin', 4800], ['arch', 5760]],
     set: [['windwall', 560], ['ruin', 1180], ['conveyor', 2520], ['pylons', 3340], ['ruin', 4760], ['arch', 5050]] },
   op02: { beats: [[0, 'approach'], [900, 'arena'], [1750, 'rest'], [2380, 'arena'], [3250, 'reveal'], [3800, 'arena'], [4900, 'rest'], [5500, 'exit']],
     far: [['stilthouses', 520], ['nettower', 1240], ['stilthouses', 2180], ['seawall', 2860], ['lighthouse', 3440], ['hull', 4240], ['stilthouses', 4950], ['lighthouse', 6160]],
     set: [['nettower', 620], ['seawall', 1500], ['hull', 2620], ['jetty', 3120], ['seawall', 4260], ['stilthouses', 5020], ['nettower', 5780]] },
-  op03: { beats: [[0, 'approach'], [880, 'arena'], [1760, 'rest'], [2300, 'arena'], [3080, 'reveal'], [3900, 'arena'], [4900, 'rest'], [5560, 'exit']],
+  op03: { beats: [[0, 'approach'], [880, 'arena'], [1760, 'rest'], [2300, 'arena'], [3080, 'reveal'], [3900, 'arena'], [4900, 'rest'], [5400, 'exit']],
     far: [['column', 560], ['watchpost', 1300], ['dwelling', 2180], ['column', 2760], ['watchpost', 3290], ['rootarch', 4260], ['dwelling', 5000], ['column', 5980]],
     set: [['rootarch', 640], ['trunk', 1480], ['terrace', 2560], ['watchpost', 3050], ['rootarch', 4240], ['dwelling', 4900], ['trunk', 5660]] },
-  MI01: { beats: [[0, 'approach'], [700, 'reveal'], [1390, 'arena'], [2300, 'rest'], [3000, 'arena'], [4250, 'reveal'], [4800, 'exit']],
+  MI01: { beats: [[0, 'approach'], [700, 'reveal'], [1390, 'arena'], [2680, 'rest'], [3000, 'arena'], [4250, 'reveal'], [4800, 'exit']],
     far: [['conveyor', 480], ['pylons', 1200], ['arch', 1900], ['ruin', 2780], ['pylons', 3400], ['headframe', 4520], ['ruin', 5050]],
     set: [['windwall', 480], ['ruin', 1640], ['conveyor', 2080], ['pylons', 3260], ['windwall', 4050]] },
   MI02: { beats: [[0, 'approach'], [760, 'arena'], [2000, 'reveal'], [2700, 'arena'], [4300, 'reveal'], [4800, 'exit']],
@@ -39,16 +39,17 @@ export const LEVEL_PLANS = Object.freeze({
   MI03: { beats: [[0, 'approach'], [1000, 'reveal'], [1640, 'arena'], [2350, 'reveal'], [2950, 'arena'], [3560, 'reveal'], [4180, 'rest'], [4750, 'exit']],
     far: [['pylons', 480], ['pylons', 1260], ['headframe', 1900], ['arch', 2580], ['conveyor', 3180], ['headframe', 3780], ['pylons', 4400], ['arch', 4950]],
     set: [['conveyor', 640], ['arch', 1560], ['headframe', 2200], ['pylons', 2920], ['conveyor', 3440], ['headframe', 4120]] },
-  MI04: { beats: [[0, 'approach'], [820, 'reveal'], [1420, 'arena'], [2400, 'reveal'], [2900, 'rest'], [3800, 'reveal'], [4300, 'arena'], [4800, 'exit']],
+  MI04: { beats: [[0, 'approach'], [820, 'reveal'], [1420, 'arena'], [2400, 'reveal'], [2900, 'arena'], [3200, 'rest'], [3800, 'reveal'], [4300, 'arena'], [4800, 'exit']],
     far: [['headframe', 520], ['conveyor', 1180], ['pylons', 1860], ['headframe', 2700], ['ruin', 3340], ['pylons', 4060], ['arch', 5060]],
     set: [['ruin', 560], ['conveyor', 1160], ['windwall', 2080], ['ruin', 3040], ['pylons', 3780], ['windwall', 4800]] },
-  MI05: { beats: [[0, 'approach'], [900, 'reveal'], [1600, 'arena'], [2300, 'reveal'], [3000, 'arena'], [3700, 'rest'], [4400, 'exit']],
+  MI05: { beats: [[0, 'approach'], [900, 'reveal'], [1600, 'arena'], [2300, 'reveal'], [3000, 'arena'], [4080, 'rest'], [4400, 'exit']],
     far: [['stilthouses', 460], ['lighthouse', 1130], ['hull', 1840], ['nettower', 2500], ['stilthouses', 3080], ['seawall', 3720], ['lighthouse', 4640]],
     set: [['jetty', 560]] },
-  MI06: { beats: [[0, 'approach'], [700, 'reveal'], [1400, 'rest'], [1950, 'arena'], [2850, 'rest'], [3900, 'reveal'], [4400, 'exit']],
-    far: [['nettower', 480], ['stilthouses', 1220], ['stilthouses', 1700], ['seawall', 2560], ['hull', 3240], ['lighthouse', 4140], ['stilthouses', 4950]],
+  // MI06 follows two inhabited houses: no other house in sight.
+  MI06: { beats: [[0, 'approach'], [700, 'reveal'], [1400, 'rest'], [1950, 'arena'], [3000, 'rest'], [3440, 'arena'], [3900, 'reveal'], [4400, 'exit']],
+    far: [['nettower', 480], ['hull', 1220], ['nettower', 1760], ['seawall', 2560], ['hull', 3240], ['lighthouse', 4140], ['seawall', 4950]],
     set: [['nettower', 520], ['hull', 3060], ['seawall', 3800], ['jetty', 4380], ['nettower', 4820]] },
-  MI07: { beats: [[0, 'approach'], [740, 'reveal'], [1300, 'arena'], [2100, 'rest'], [2750, 'reveal'], [3350, 'arena'], [4400, 'reveal'], [5000, 'rest'], [5600, 'exit']],
+  MI07: { beats: [[0, 'approach'], [740, 'reveal'], [1300, 'arena'], [2280, 'rest'], [2750, 'reveal'], [3350, 'arena'], [4400, 'reveal'], [5000, 'rest'], [5600, 'exit']],
     far: [['stilthouses', 460], ['hull', 1060], ['seawall', 1840], ['nettower', 2480], ['stilthouses', 3060], ['seawall', 3720], ['lighthouse', 4620], ['stilthouses', 5220], ['nettower', 5960]],
     set: [['hull', 500], ['seawall', 1480], ['nettower', 2240], ['seawall', 3400], ['nettower', 4320], ['jetty', 4940], ['hull', 5680]] },
   MI08: { beats: [[0, 'approach'], [900, 'reveal'], [6300, 'exit']],
@@ -61,7 +62,7 @@ export const LEVEL_PLANS = Object.freeze({
   MI10: { beats: [[0, 'approach'], [700, 'reveal'], [2300, 'reveal'], [3100, 'arena'], [4450, 'reveal'], [5200, 'rest'], [5880, 'exit']],
     far: [['watchpost', 520], ['column', 1100], ['watchpost', 1720], ['rootarch', 2340], ['terrace', 2960], ['column', 3620], ['terrace', 4260], ['rootarch', 4960], ['terrace', 5480], ['column', 6060]],
     set: [['watchpost', 1100], ['terrace', 1700], ['trunk', 3720]] },
-  MI11: { beats: [[0, 'approach'], [600, 'reveal'], [1700, 'rest'], [2100, 'reveal'], [2800, 'reveal'], [3700, 'arena'], [4700, 'rest'], [5700, 'exit']],
+  MI11: { beats: [[0, 'approach'], [600, 'reveal'], [1700, 'rest'], [2100, 'reveal'], [2800, 'reveal'], [3700, 'arena'], [4920, 'rest'], [5700, 'exit']],
     far: [['column', 460], ['rootarch', 1120], ['column', 1600], ['terrace', 2360], ['watchpost', 2900], ['dwelling', 3520], ['rootarch', 4160], ['column', 4800], ['dwelling', 5420], ['terrace', 6080]],
     set: [['trunk', 890], ['column', 1350], ['rootarch', 4180], ['terrace', 4860], ['dwelling', 5210]] },
   MI12: { beats: [[0, 'approach'], [1250, 'reveal'], [1750, 'rest'], [2450, 'reveal'], [2950, 'rest'], [3450, 'reveal'], [4000, 'arena'], [4900, 'rest'], [5750, 'exit']],
@@ -116,6 +117,8 @@ export function levelLayout(missionId) {
     const at = settle(x, half * scale + 16, 420);
     set.push({ part, x: at, scale, flip: hash(at) > .5 }); taken.push([at - half * scale, at + half * scale]);
   }
+  // Clusters also leave the starting point of each enemy readable.
+  for (const enemy of createGame({ missionId }).enemies) taken.push([enemy.x - 70, enemy.x + 70]);
   const medium = Object.keys(kit).filter(part => kit[part][1] <= 200 && kit[part][0] <= 200);
   let previous = -1;
   plan.beats.forEach(([from, kind], index) => {
