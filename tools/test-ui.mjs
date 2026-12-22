@@ -35,7 +35,7 @@ for (const id of ['deploy', 'launch', 'pause-button', 'unpause', 'resume', 'rest
 }
 for (const key of ['difficulty', 'assist', 'shake', 'motion', 'contrast', 'volume']) assert.ok(idSet.has(key), `Missing setting ${key}`);
 for (const action of [...html.matchAll(/\bdata-action=["']([^"']+)["']/g)].map(m => m[1])) {
-  assert.ok(['stepA', 'stepB', 'interact', 'reload', 'repair'].includes(action), `Unsupported command button ${action}`);
+  assert.ok(['stepA', 'stepB', 'interact', 'reload', 'repair', 'high', 'low', 'power'].includes(action), `Unsupported command button ${action}`);
 }
 for (const hold of [...html.matchAll(/\bdata-hold=["']([^"']+)["']/g)].map(m => m[1])) {
   assert.ok(['left', 'right', 'vent', 'fire', 'secondary', 'brace', 'stepA', 'stepB'].includes(hold), `Unsupported held input ${hold}`);
