@@ -25,12 +25,14 @@ const SHEETS = Object.freeze({
   fu21: { atlas: singlePaintedAtlas('motion:fu21', new URL('../assets/production/mouvements-catalogue/biotope/fu21.webp', import.meta.url).href, 1200, 540), cell: [300, 180], columns: 4, frames: 12, fps: 15, anchor: [150, 158] },
   fu22: { atlas: singlePaintedAtlas('motion:fu22', new URL('../assets/production/mouvements-catalogue/biotope/fu22.webp', import.meta.url).href, 1200, 741), cell: [300, 247], columns: 4, frames: 12, fps: 11, anchor: [150, 225] },
   fu23: { atlas: singlePaintedAtlas('motion:fu23', new URL('../assets/production/mouvements-catalogue/biotope/fu23.webp', import.meta.url).href, 1200, 519), cell: [300, 173], columns: 4, frames: 12, fps: 17, anchor: [150, 151] },
+  wk12: { atlas: singlePaintedAtlas('motion:wk12', new URL('../assets/production/marches-catalogue/wk12.webp', import.meta.url).href, 2688, 1800), cell: [448, 360], columns: 6, frames: 12, fps: 9, anchor: [224, 334] },
 });
 const LOTS = Object.freeze({
   PL05: ['fu14', 'fu15', 'en31', 'en38', 'en39'],
   PL06: ['fu16', 'fu17', 'fu18', 'en24', 'en25', 'en27', 'en28', 'en31'],
   PL07: ['fu19', 'fu20', 'fu21', 'en29', 'en30', 'en37', 'en38', 'en39'],
   PL08: ['fu22', 'fu23', 'en34', 'en35', 'en36', 'en37', 'en38', 'en39'],
+  CTPL04: ['wk12'],
 });
 
 export const MOTIONS = Object.freeze(Object.keys(SHEETS));

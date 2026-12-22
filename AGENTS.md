@@ -344,6 +344,14 @@ Le jeu s’appelle **ORDRE DE CENDRE**. Signature : **Chaque pas laisse une trac
 - Une peau d'ennemi suit sa taille : `squad`, `gunner`, `commissar` sont des véhicules ou des groupes, pas des tireurs seuls.
 - Changer `src/content.mjs` exige `node tools/build-sentinelle-assets.mjs`, dont le manifeste suit l'empreinte du contenu.
 
+## Contrats CT01 à CT08 — 0.24
+
+- `docs/CONTRATS_V024.md` décrit la tranche. Un contrat est une déclaration du moteur commun (`contract({ after: 'MIxx', … })` dans `src/sorties/ctNN.mjs`), avec son entrée dans `src/contracts.mjs`, son `LEVEL_PLANS`, sa scène dans `src/contract-ui.mjs` et son pilote dans `tests/helpers/contract-pilots.mjs`.
+- Le dossier v16 ajoute seulement `contracts`. La première réussite est classée une fois ; un échec ne classe rien. Un contrat n'a pas de point de reprise et ne touche ni la mission en cours ni ses reprises. Son contexte lit les rapports jusqu'à `after`, jamais les suivants. Les fixtures v15 viennent de `3dbfc43`, attestées dans `docs/validation/v024-historic-v15.json`.
+- Une pièce sans `wall` ni `screen` est dans la voie : tous les tirs et les pieds la touchent. Un chargement que le joueur escorte doit porter `wall: true` ; la machine de CT08 et le troupeau de CT05 restent exposés, c'est leur règle.
+- `src/painted-cells.mjs` donne accès à toute cellule peinte par `lot/feuille/cellule`. Le lot doit être chargé : planète, ou `CONTRACT_LOTS` dans `src/streaming.mjs`. Ne pas référencer un PNG depuis un second module, le paquet autonome le dupliquerait.
+- Une personne sortie d'un piège attend que le marcheur s'écarte avant de marcher.
+
 ## Outils de développement IA
 
 Ce dépôt peut utiliser [Spec Kit](https://github.com/github/spec-kit),

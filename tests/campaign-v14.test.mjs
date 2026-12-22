@@ -57,7 +57,7 @@ test('the two v13 fixtures are immutable exports from the retained reconstructio
 
 for (const [index, label] of ['completed MI13', 'interrupted MI13 transfer'].entries()) test(`v13 migration preserves ${label} and appends only the empty workshop`, () => {
   const old = clone(history[index]), migrated = parseCampaign(rawHistory[index]), historical = stripV15(migrated);
-  assert.equal(CAMPAIGN_SAVE_VERSION, 15); assert.equal(migrated.version, 15);
+  assert.equal(CAMPAIGN_SAVE_VERSION, 16); assert.equal(migrated.version, 16);
   assert.deepEqual(migrated.world.kharon.workshop, createWorkshopDossier());
   historical.version = 13; delete historical.world.kharon.workshop;
   assert.deepEqual(historical, old); assert.deepEqual(history[index], old);

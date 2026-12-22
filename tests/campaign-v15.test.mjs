@@ -13,7 +13,7 @@ const NEW_CREW = ['ilan', 'hela', 'kader', 'milo', 'jun'];
 /** Removes exactly what v15 adds. */
 function historical(save) {
   const value = clone(save);
-  for (const key of ['ship', 'depots', 'journal', 'lastFailure']) delete value[key];
+  for (const key of ['ship', 'depots', 'journal', 'lastFailure', 'contracts']) delete value[key];
   for (const id of NEW_CREW) delete value.crew[id];
   for (const id of ['tess', 'sami']) { delete value.crew[id].alive; delete value.crew[id].state; }
   delete value.authority.defected; value.version = 14;
@@ -33,7 +33,7 @@ function playedMI15(options = {}, deployment = {}) {
 }
 
 test('the v14 fixtures are the immutable exports of the published 0.19 code', () => {
-  assert.equal(CAMPAIGN_SAVE_VERSION, 15);
+  assert.equal(CAMPAIGN_SAVE_VERSION, 16);
   sources.forEach(([name, hash], i) => { assert.equal(createHash('sha256').update(raw[i]).digest('hex'), hash, name); assert.equal(old[i].version, 14); });
   assert.equal(Object.keys(old[0].completed).length, 14); assert.equal(old[1].checkpoint.missionId, 'MI14');
   const attested = JSON.parse(readFileSync(new URL('../docs/validation/v020-historic-v14.json', import.meta.url), 'utf8'));
@@ -41,7 +41,7 @@ test('the v14 fixtures are the immutable exports of the published 0.19 code', ()
 });
 for (const [i, label] of ['a finished MI14', 'an MI14 repair in progress'].entries()) test(`v14 to v15 keeps every published value of ${label}`, () => {
   const migrated = parseCampaign(raw[i]);
-  assert.equal(migrated.version, 15); assert.deepEqual(historical(migrated), old[i]);
+  assert.equal(migrated.version, 16); assert.deepEqual(historical(migrated), old[i]);
   assert.deepEqual(migrated.ship, { places: 20, reserved: 4, cargo: [] }); assert.deepEqual(migrated.depots, { sealed: false });
   assert.deepEqual(migrated.journal, []); assert.equal(migrated.lastFailure, null); assert.equal(migrated.authority.defected, false);
   for (const id of NEW_CREW) assert.deepEqual(migrated.crew[id], { trust: 50, alive: true, state: 'indemne' });
@@ -69,7 +69,7 @@ test('the first v15 write keeps the exact v14 text as backup, and an unknown ver
   const values = new Map([[CAMPAIGN_SAVE_KEY, raw[0]]]), disk = { getItem: key => values.get(key) ?? null, setItem: (key, value) => values.set(key, value) };
   const read = readCampaign(disk); assert.equal(values.get(CAMPAIGN_SAVE_KEY), raw[0]);
   assert.equal(writeCampaign(disk, read.campaign).ok, true); assert.equal(values.get(CAMPAIGN_BACKUP_KEY), raw[0]);
-  values.set(CAMPAIGN_SAVE_KEY, JSON.stringify({ ...read.campaign, version: 16 }));
+  values.set(CAMPAIGN_SAVE_KEY, JSON.stringify({ ...read.campaign, version: 17 }));
   assert.equal(readCampaign(disk).blocked, true); assert.equal(writeCampaign(disk, read.campaign).ok, false);
 });
 test('MI15 is locked before MI14, then its report enters the dossier once', () => {

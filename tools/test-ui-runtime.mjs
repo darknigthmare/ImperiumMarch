@@ -29,6 +29,8 @@ import { stripV15 } from '../tests/helpers/strip-v15.mjs';
 import { SORTIE_PILOTS } from '../tests/helpers/sortie-pilots.mjs';
 import { SORTIE_IDS } from '../src/simulation.mjs';
 import { RELAY_COMMAND_EXCERPT } from '../src/relay-simulation.mjs';
+import { sortieJobs } from '../src/sorties/engine.mjs';
+import { CONTRACTS } from '../src/contracts.mjs';
 import { CAMPAIGN_MISSIONS, WALKERS, PLAYABLE_WALKERS, VOICE_TRANSLATION_PAIRS } from '../src/content.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -92,6 +94,7 @@ function harness(values = new Map(), { denyWrites = false } = {}) {
     close() { this.open = false; }
     append(node) { this.children.push(node); }
     remove() { nodes.delete(this); this.children.forEach(node => node.remove()); }
+    get id() { return this.attributes.id || ''; }
     async click() { if (!this.disabled) await this.dispatch('click'); }
   }
   function parse(html) {
@@ -2318,6 +2321,44 @@ for (const missionId of SORTIE_IDS) {
     assert.equal(fresh.snapshot().campaignReplay, true); fresh.frames(60); await fresh.click('pause-button'); assert.equal(JSON.stringify(fresh.snapshot().campaign), official);
   });
 }
+
+// Contracts: the board opens them from the dossier, the same handlers play them, and the running mission is untouched.
+for (const contract of CONTRACTS) await check(`${contract.id} is read on the board, started, paused and left without touching the dossier`, async () => {
+  const dossier = sortieDossier('MI16'), h = harness(); await h.data('view', 'contracts');
+  assert.equal(h.ids.get('view-contracts').hidden, false); assert.match(h.ids.get('contract-board').innerHTML, /0 OUVERT /);
+  await importAmbulanceDossier(h, dossier); await h.data('view', 'contracts');
+  const open = target => target.ids.get('contract-board').dispatch('click', { target: { closest: () => ({ disabled: false, dataset: { contract: contract.id } }) } });
+  await open(h); assert.match(h.ids.get('briefing-planet').textContent, /^CONTRAT/); assert.equal(h.ids.get('briefing-title').textContent, contract.name);
+  await h.click('launch'); h.frames(2);
+  assert.equal(h.snapshot().activeMode, 'contract'); assert.equal(h.snapshot().game.missionId, contract.id); assert.equal(h.ids.get('sortie-instrument').hidden, false);
+  await h.click('pause-button'); const before = h.snapshot().game; h.frames(60); assert.deepEqual(h.snapshot().game, before); await h.click('unpause');
+  await h.click('pause-button'); await h.click('to-menu'); assert.equal(h.ids.get('view-contracts').hidden, false);
+  assert.deepEqual(h.snapshot().campaign, parseCampaign(serializeCampaign(dossier)));
+});
+
+await check('CT06 is played to its end from the keyboard, filed once, shown on the board and in the archives, then replayed', async () => {
+  const dossier = sortieDossier('MI16'), h = harness(new Map([[CAMPAIGN_SAVE_KEY, serializeCampaign(dossier)]])), names = ['talk', 'notice', 'decision', 'letters', 'photos', 'map', 'report'];
+  const open = target => target.ids.get('contract-board').dispatch('click', { target: { closest: () => ({ disabled: false, dataset: { contract: 'CT06' } }) } });
+  await h.data('view', 'contracts'); await open(h); await h.click('launch');
+  let held = null; const hold = async key => { if (held === key) return; if (held) await h.key(held, false); held = key; if (key) await h.key(key); };
+  for (let step = 0; step < 4000; step++) {
+    const g = h.snapshot().game; if (g.status !== 'playing') break;
+    if (g.decision.active) { await hold(null); await h.data('choice', 'obey'); continue; }
+    const jobs = sortieJobs(g), job = names.map(id => jobs.find(item => item.id === id)).find(Boolean), goal = g.extraction.active ? g.extraction.x : job.x, gap = goal - g.player.x;
+    if (g.extraction.active || Math.abs(gap) > 40) await hold(gap > 0 ? 'KeyD' : 'KeyA');
+    else { await hold('Space'); if (!jobs.some(item => item.work?.working)) { await h.key('KeyE'); h.frames(2); await h.key('KeyE', false); } }
+    h.frames(6);
+  }
+  await hold(null); h.frames(2);
+  const { game, campaign, campaignWarning } = h.snapshot(); assert.equal(game.status, 'won', JSON.stringify(game.campaign)); assert.equal(campaignWarning, '');
+  const receipt = campaign.contracts.CT06; assert.equal(receipt.choice, 'obey'); assert.equal(receipt.certifiedEmpty, true);
+  assert.equal(campaign.resources.parts, dossier.resources.parts + receipt.partsGranted); assert.deepEqual(campaign.completed, parseCampaign(serializeCampaign(dossier)).completed);
+  assert.ok(h.ids.get('result-stats').innerHTML.includes('ILAN / JOURNAL DE BORD')); await h.click('result-menu');
+  assert.match(h.ids.get('contract-board').innerHTML, /1 REMPLI /); await h.data('view', 'archives'); await h.data('archive', 'records');
+  assert.match(h.ids.get('archive-content').innerHTML, /CONTRAT \/ CT06/); assert.doesNotMatch(h.ids.get('archive-content').innerHTML, /undefined|NaN|\[object/);
+  const official = JSON.stringify(h.snapshot().campaign), fresh = harness(h.values); await fresh.data('view', 'contracts'); await open(fresh); await fresh.click('launch');
+  assert.equal(fresh.snapshot().campaignReplay, true); fresh.frames(60); await fresh.click('pause-button'); await fresh.click('to-menu'); assert.equal(JSON.stringify(fresh.snapshot().campaign), official);
+});
 
 console.log(`UI STATE INTEGRATION PASSED: ${checks} flows against the actual offline application script in a modeled DOM.`);
 console.log('LIMIT: no browser, CSS layout, native focus/dialog behavior, real download, audio or physical touch validation.');

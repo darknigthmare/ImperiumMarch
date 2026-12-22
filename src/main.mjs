@@ -1,4 +1,5 @@
 import { magazineGauge } from './combat-traces.mjs';
+import { CONTRACTS } from './contracts.mjs';
 import { WALKERS, PLAYABLE_WALKERS, MISSIONS, CAMPAIGN_MISSIONS, DIFFICULTIES, VOICE_TRANSLATION_PAIRS } from './content.mjs';
 import { createGame, updateGame, commandGame } from './simulation.mjs';
 import { Renderer } from './renderer.mjs';
@@ -45,7 +46,8 @@ import { AudioEngine } from './audio.mjs';
 import { GraphicsGovernor, GRAPHICS_SETTINGS } from './atmosphere-model.mjs';
 import { streamCore, streamPlanet, streamEverything, streamingStatus } from './streaming.mjs';
 import { CONTROL_ACTIONS, normalizeBindings, bindingLabel, remapBinding, keyboardActions, GamepadInput, defaultBindings, formatControlText } from './controls.mjs';
-import { createCampaign, readCampaign, writeCampaign, beginCampaignMission, checkpointCampaign, restoreCampaignGame, finishCampaignMission, serviceCampaignWalker, repairCampaignPipe, campaignRepairCost, serializeCampaign, parseCampaign, nextCampaignMissionId } from './campaign.mjs';
+import { renderContracts } from './contract-ui.mjs';
+import { beginContract, finishContract, createCampaign, readCampaign, writeCampaign, beginCampaignMission, checkpointCampaign, restoreCampaignGame, finishCampaignMission, serviceCampaignWalker, repairCampaignPipe, campaignRepairCost, serializeCampaign, parseCampaign, nextCampaignMissionId } from './campaign.mjs';
 import { renderArenaView, illustrationLot } from './arena-ui.mjs';
 import { renderWalkerCorps } from './walker-corps-ui.mjs';
 import { corpsChassis } from './walker-corps.mjs';
@@ -588,14 +590,22 @@ $('arena-content').addEventListener('click', event => {
   if (event.target.closest('[data-arena-action="start"]')) toast('Le bracket et les récits sont livrés. Le duel 1 contre 1 reste au stade de la conception : aucune simulation de ring n’est encore branchée.');
 });
 
+function renderContractBoard() { $('contract-board').innerHTML = renderContracts(campaign, campaignBlocked); }
+$('contract-board').addEventListener('click', event => {
+  const button = event.target.closest('[data-contract]');
+  if (!button || button.disabled) return;
+  pendingMode = 'contract'; pendingCampaignId = button.dataset.contract; pendingReplay = Boolean(campaign.contracts[pendingCampaignId]); showBriefing();
+});
+
 function showView(next) {
-  if (!['campaign', 'operations', 'arena', 'hangar', 'archives', 'settings'].includes(next)) return;
+  if (!['campaign', 'contracts', 'operations', 'arena', 'hangar', 'archives', 'settings'].includes(next)) return;
   view = next;
   if (next !== 'settings' && bindingCapture) { bindingCapture = null; renderBindings(); $('binding-status').textContent = 'Modification annulée.'; }
   all('.view').forEach(el => el.hidden = el.id !== `view-${next}`);
   all('.nav-item').forEach(el => { const active = el.dataset.view === next; el.classList.toggle('active', active); if (active) el.setAttribute('aria-current', 'page'); else el.removeAttribute('aria-current'); });
   $('menu').classList.toggle('interior', !['campaign', 'operations'].includes(next));
   if (next === 'campaign') renderCampaignUI();
+  if (next === 'contracts') renderContractBoard();
   if (next === 'arena') renderArena();
   if (next === 'hangar') renderHangarUI();
   if (next === 'archives') renderArchive();
@@ -755,9 +765,9 @@ function renderArchive() {
     $('archive-content').innerHTML = `<div class="lore-grid">${[...factions].sort((a, b) => a[0].localeCompare(b[0])).map(([id, name, text]) => `<article class="lore-card"><p class="eyebrow">${id}</p><h3>${name}</h3><p>${text}</p></article>`).join('')}</div><p class="muted" style="margin-top:20px">Ces notices situent les forces de la campagne. Leurs doctrines, unités et relations complètes restent à déployer dans les missions suivantes.</p>`;
   } else {
     const finished = MISSIONS.filter(m => records[m.id]?.completed);
-    const official = Object.values(campaign.completed).map(r => {
+    const official = [...Object.values(campaign.completed), ...Object.values(campaign.contracts)].map(r => {
       const facts = campaignReceiptFacts(r).map(([label, value]) => `${escapeHTML(label)} : ${escapeHTML(value)}`).join('<br>');
-      return `<article class="record-card"><div><p class="eyebrow">CAMPAGNE / ${r.missionId} / PREMIÈRE RÉUSSITE</p><h3>${escapeHTML(r.missionName)}</h3><p>${escapeHTML(r.walkerName)} · ${timeLabel(r.elapsed)}</p></div><div><p>${facts}<br>${escapeHTML(r.decisionLabel)}</p></div></article>`;
+      return `<article class="record-card"><div><p class="eyebrow">${campaign.contracts[r.missionId] ? 'CONTRAT' : 'CAMPAGNE'} / ${r.missionId} / PREMIÈRE RÉUSSITE</p><h3>${escapeHTML(r.missionName)}</h3><p>${escapeHTML(r.walkerName)} · ${timeLabel(r.elapsed)}</p></div><div><p>${facts}<br>${escapeHTML(r.decisionLabel)}</p></div></article>`;
     }).join('');
     const simulations = finished.length ? finished.map(m => { const r = records[m.id]; return `<article class="record-card"><div><p class="eyebrow">SIMULATION / ${m.planet.toUpperCase()} / OPÉRATION ${m.number}</p><h3>${m.name}</h3><p>${escapeHTML(r.walker || 'Marcheur')} · ${timeLabel(Number(r.time) || 0)}</p></div><div><p>Preuves récupérées : ${Number(r.evidence) || 0}<br>Pertes civiles : ${Number(r.collateral) || 0}<br>Décision : ${r.choice === 'defy' ? 'Ordre contesté' : 'Ordre exécuté'}</p></div></article>`; }).join('') : '<p class="muted">Aucun rapport de simulation. Les exercices sont indépendants du dossier de campagne.</p>';
     $('archive-content').innerHTML = sortieArchive() + workshopArchive() + foundryArchive() + relayArchive() + voiceArchive() + chemicalArchive() + thyrArchive() + nacreArchive() + official + (!official && !finished.length ? '<p class="eyebrow">AUCUN RAPPORT CLASSÉ</p><h3>Votre première marche vous attend.</h3>' : '') + simulations;
@@ -806,11 +816,11 @@ function applySettings() {
 for (const key of ['difficulty', 'assist', 'shake', 'motion', 'contrast', 'volume', 'graphics']) $(key).addEventListener('input', () => { settings[key] = key === 'difficulty' || key === 'graphics' ? $(key).value : key === 'volume' ? Number($(key).value) : $(key).checked; applySettings(); saveSettings(); });
 
 function showBriefing() {
-  const m = pendingMode === 'campaign' ? CAMPAIGN_MISSIONS.find(m => m.id === pendingCampaignId) : selectedMission(), w = selectedWalker();
-  streamPlanet(m.planetId); // Reading the briefing covers most of the loading time.
-  $('briefing-planet').textContent = `${pendingMode === 'campaign' ? 'MISSION' : 'SIMULATION'} ${m.number} / ${m.planet.toUpperCase()} / ${m.biome}`;
+  const m = pendingMode === 'campaign' ? CAMPAIGN_MISSIONS.find(m => m.id === pendingCampaignId) : pendingMode === 'contract' ? CONTRACTS.find(m => m.id === pendingCampaignId) : selectedMission(), w = selectedWalker();
+  streamPlanet(m.planetId, { contract: Boolean(m.contract) }); // Reading the briefing covers most of the loading time.
+  $('briefing-planet').textContent = `${pendingMode === 'contract' ? 'CONTRAT' : pendingMode === 'campaign' ? 'MISSION' : 'SIMULATION'} ${m.number} / ${m.planet.toUpperCase()} / ${m.biome}`;
   $('briefing-title').textContent = m.name; $('briefing-quote').textContent = m.briefing;
-  $('briefing-description').textContent = m.description; $('briefing-tip').textContent = pendingMode === 'campaign' && pendingReplay ? `${controlsText(m.hint)} Relecture : votre dossier, vos ressources et vos choix conservés restent ceux de la première réussite.` : pendingMode === 'campaign' && campaign.checkpoint ? `${controlsText(m.hint)} Ce départ recommence la mission. Fermez ce briefing et choisissez « Reprendre » pour utiliser la dernière liaison.` : controlsText(m.hint);
+  $('briefing-description').textContent = m.description; $('briefing-tip').textContent = pendingMode === 'contract' && pendingReplay ? `${controlsText(m.hint)} Contrat déjà rempli : votre premier résultat reste au dossier.` : pendingMode === 'campaign' && pendingReplay ? `${controlsText(m.hint)} Relecture : votre dossier, vos ressources et vos choix conservés restent ceux de la première réussite.` : pendingMode === 'campaign' && campaign.checkpoint ? `${controlsText(m.hint)} Ce départ recommence la mission. Fermez ce briefing et choisissez « Reprendre » pour utiliser la dernière liaison.` : controlsText(m.hint);
   if (pendingMode === 'campaign' && m.id === 'MI02') {
     const vesper = campaign.world.vesper;
     $('briefing-description').textContent += ` ${vesper.servicesInterrupted ? 'Tess a laissé une équipe auprès des maisons privées d’alimentation. La conduite attend toujours ses raccords.' : vesper.pipeRepaired ? 'L’équipe de Tess a remis la conduite en service avant votre départ.' : 'La conduite du couloir quarante-deux est restée intacte.'} ${vesper.noticeFiled ? 'Sami a fait parvenir une copie de votre signalement aux Cales-Basses ; les filtres supplémentaires restent attendus.' : 'Les Cales-Basses attendent toujours une réponse. Sami veut vérifier lui-même le chargement de ce train.'}`;
@@ -874,6 +884,12 @@ function startMission() {
     campaign = started.campaign; campaignReplay = started.replay; activeMode = 'campaign';
     if (!campaignReplay) saveCampaign();
     enterMission(started.game);
+  } else if (pendingMode === 'contract') {
+    if (campaignBlocked) return;
+    const started = beginContract(campaign, { missionId: pendingCampaignId, walkerId: settings.walkerId, difficulty: settings.difficulty, assist: settings.assist });
+    if (!started.ok) { toast(started.message); return; }
+    activeMode = 'contract'; campaignReplay = started.replay;
+    enterMission(started.game);
   } else {
     activeMode = 'operations'; campaignReplay = false;
     enterMission(createGame({ walkerId: settings.walkerId, missionId: settings.missionId, difficulty: settings.difficulty, assist: settings.assist }));
@@ -882,20 +898,20 @@ function startMission() {
 function enterMission(nextGame) {
   closeDialogs(); clearInput();
   game = nextGame;
-  streamPlanet(game.planetId, { exclusive: !observed }); governor.reset(); lastDrawnAt = 0;
+  streamPlanet(game.planetId, { exclusive: !observed, contract: Boolean(game.mission.contract) }); governor.reset(); lastDrawnAt = 0;
   settings.walkerId = game.walkerId; settings.assist = game.assist; settings.difficulty = game.difficultyId;
   applySettings(); saveSettings();
   inGame = true; paused = false; lastEventId = game.elapsed > 0 ? game.eventId : 0; resultRecorded = false; hudTick = 0;
   lastObjectives = ''; radioUntil = 0; radioQueue = game.elapsed > 0 ? [{ type: 'radio', text: `Liaison rétablie. ${game.checkpointText}` }] : []; decisionCheckpointTaken = false; lastCampaignSaveAt = game.elapsed;
   $('menu').hidden = true; $('game-screen').hidden = false; $('resume').hidden = false;
   pointer.visible = false; pointer.x = game.player.x + 650; pointer.y = game.player.y + 70;
-  $('hud-planet').textContent = `${game.mission.planet.toUpperCase()} / ${activeMode === 'campaign' ? campaignReplay ? 'RELECTURE' : 'MISSION' : 'SIMULATION'} ${game.mission.number}`;
+  $('hud-planet').textContent = `${game.mission.planet.toUpperCase()} / ${activeMode === 'operations' ? 'SIMULATION' : activeMode === 'contract' ? 'CONTRAT' : campaignReplay ? 'RELECTURE' : 'MISSION'} ${game.mission.number}`;
   $('hud-title').textContent = game.mission.name; $('hud-walker').textContent = `${game.walker.designation} ${game.walker.name.toUpperCase()} / ${game.walker.legs} APPUIS`;
   $('hud-weapon').textContent = game.walker.weapon.toUpperCase();
   $('intro-location').textContent = game.mission.intro; $('intro-title').textContent = game.mission.name;
-  $('restart').textContent = activeMode === 'campaign' ? 'Recommencer la mission' : 'Recommencer l’opération';
+  $('restart').textContent = activeMode === 'campaign' ? 'Recommencer la mission' : activeMode === 'contract' ? 'Recommencer le contrat' : 'Recommencer l’opération';
   aimMode = 'pointer'; padAim.x = 1; padAim.y = 0;
-  audio.setScene({ planetId: game.mission.planetId, missionId: game.missionId, mood: PERSISTENT_SORTIES.includes(game.missionId) ? 'crew' : game.missionId === 'op03' ? 'fracture' : 'imperial' });
+  audio.setScene({ planetId: game.mission.planetId, missionId: game.missionId, mood: activeMode === 'contract' || PERSISTENT_SORTIES.includes(game.missionId) ? 'crew' : game.missionId === 'op03' ? 'fracture' : 'imperial' });
   audio.setPaused(false); audio.update(game);
   $('game-canvas').focus({ preventScroll: true }); audio.unlock(); updateHUD();
 }
@@ -914,13 +930,13 @@ function returnToMenu() {
   captureCampaign();
   closeDialogs(); clearInput(); paused = true; inGame = false; audio.setPaused(true);
   $('menu').hidden = false; $('game-screen').hidden = true;
-  $('resume').hidden = activeMode !== 'operations' || !game || game.status !== 'playing'; renderMissionCards(); renderCampaignUI(); showView(activeMode === 'campaign' ? 'campaign' : 'operations');
+  $('resume').hidden = activeMode === 'campaign' || !game || game.status !== 'playing'; renderMissionCards(); renderCampaignUI(); showView({ campaign: 'campaign', contract: 'contracts' }[activeMode] || 'operations');
 }
 $('pause-button').addEventListener('click', pauseMission); $('unpause').addEventListener('click', resumeMission);
 $('resume').addEventListener('click', resumeMission); $('restart').addEventListener('click', () => { settings.walkerId = game.walkerId; if (activeMode === 'operations') settings.missionId = game.missionId; else pendingCampaignId = game.missionId; pendingMode = activeMode; pendingReplay = campaignReplay; startMission(); });
 $('to-menu').addEventListener('click', returnToMenu); $('result-menu').addEventListener('click', returnToMenu);
-$('replay').addEventListener('click', () => { settings.walkerId = game.walkerId; if (activeMode === 'operations') settings.missionId = game.missionId; else pendingCampaignId = game.missionId; pendingMode = activeMode; pendingReplay = activeMode === 'campaign' && Boolean(campaign.completed[game.missionId]); startMission(); });
-$('next-operation').addEventListener('click', () => { if (activeMode === 'campaign') { returnToMenu(); showView('hangar'); return; } const index = MISSIONS.findIndex(m => m.id === game.missionId); settings.missionId = MISSIONS[(index + 1) % MISSIONS.length].id; saveSettings(); pendingMode = 'operations'; returnToMenu(); showBriefing(); });
+$('replay').addEventListener('click', () => { settings.walkerId = game.walkerId; if (activeMode === 'operations') settings.missionId = game.missionId; else pendingCampaignId = game.missionId; pendingMode = activeMode; pendingReplay = activeMode === 'campaign' ? Boolean(campaign.completed[game.missionId]) : activeMode === 'contract' && Boolean(campaign.contracts[game.missionId]); startMission(); });
+$('next-operation').addEventListener('click', () => { if (activeMode !== 'operations') { returnToMenu(); showView('hangar'); return; } const index = MISSIONS.findIndex(m => m.id === game.missionId); settings.missionId = MISSIONS[(index + 1) % MISSIONS.length].id; saveSettings(); pendingMode = 'operations'; returnToMenu(); showBriefing(); });
 $('pause-dialog').addEventListener('cancel', event => { event.preventDefault(); resumeMission(); });
 $('decision-dialog').addEventListener('cancel', event => event.preventDefault());
 $('result-dialog').addEventListener('cancel', event => { event.preventDefault(); returnToMenu(); });
@@ -941,7 +957,7 @@ function showResult() {
   $('result-eyebrow').textContent = `${game.mission.planet.toUpperCase()} / RAPPORT DE MISSION`;
   $('result-title').textContent = won ? 'La marche laisse une trace.' : 'Liaison perdue.';
   $('result-outcome').textContent = game.outcome;
-  const campaignMission = activeMode === 'campaign';
+  const contractRun = activeMode === 'contract', campaignMission = activeMode === 'campaign' || contractRun;
   const railMission = game.missionId === 'MI02';
   const networkMission = game.missionId === 'MI03';
   const industrialMission = game.missionId === 'MI04';
@@ -1019,10 +1035,10 @@ function showResult() {
   $('result-stats').innerHTML = stats.map(([label, value]) => `<div class="result-stat"><small>${label}</small><strong>${value}</strong></div>`).join('') + `<div class="result-stat wide"><small>DÉCISION CONSIGNÉE</small><strong>${decisionText}</strong></div>`;
   $('next-operation').hidden = !won;
   $('next-operation').innerHTML = campaignMission ? 'RETOUR À L’ATELIER <span>→</span>' : 'OPÉRATION SUIVANTE <span>→</span>';
-  $('replay').textContent = campaignMission ? won ? 'Rejouer sans modifier le dossier' : 'Recommencer la mission' : 'Rejouer l’opération';
+  $('replay').textContent = campaignMission ? won ? 'Rejouer sans modifier le dossier' : contractRun ? 'Recommencer le contrat' : 'Recommencer la mission' : 'Rejouer l’opération';
   if (won && campaignMission) {
-    const result = finishCampaignMission(campaign, game, { replay: campaignReplay });
-    if (result.ok) { campaign = result.campaign; if (result.applied) { selectedCampaignId = nextCampaignMissionId(campaign) || game.missionId; saveCampaign(); } }
+    const result = contractRun ? finishContract(campaign, game) : finishCampaignMission(campaign, game, { replay: campaignReplay });
+    if (result.ok) { campaign = result.campaign; if (result.applied) { if (!contractRun) selectedCampaignId = nextCampaignMissionId(campaign) || game.missionId; saveCampaign(); } }
     if (campaignReplay) $('result-outcome').textContent += ' Relecture terminée. Votre dossier de campagne conserve la première réussite.';
     else if (!result.ok) $('result-outcome').textContent += ` Le rapport n’a pas été classé : ${result.message}`;
     const receipt = result.receipt;

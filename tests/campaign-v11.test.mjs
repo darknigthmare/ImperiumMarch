@@ -49,7 +49,7 @@ function editReceipt(save, edit) {
 }
 
 test('v11 adds only an empty voice dossier to both exact published prepared v10 exports', () => {
-  assert.equal(CAMPAIGN_SAVE_VERSION, 15);
+  assert.equal(CAMPAIGN_SAVE_VERSION, 16);
   assert.equal(fixtureBytes.length, 414403);
   assert.equal(hash(fixtureBytes), 'a917920f3e0469d00f31e00f1a242fc183e5d0ebc4f3b4db59066fa63668aa73');
   assert.equal(history.provenance.sourceRevision, 'c7f3273a60824ff4e968ea36ab956c6a41710df0');

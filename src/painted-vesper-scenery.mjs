@@ -163,3 +163,6 @@ export function drawPaintedVesperBrace(ctx, { part = 'brace', x1, y1, x2, y2, th
 
 /** Decoded sheet for the level kit, which cuts its structures from the same painted materials. */
 export const paintedVesperSceneryImage = key => images.get(key) || null;
+
+/** One authored cell, with its decoded sheet, for scenes that stand it on the ground themselves. */
+export const cellOfVesperScenery = (atlas, name) => { const image = images.get(atlas), cell = PAINTED_VESPER_SCENERY_LAYOUT[atlas]?.frames[name]; return cell ? { image, source: cell.source } : null; };

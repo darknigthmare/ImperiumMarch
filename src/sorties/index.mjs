@@ -18,7 +18,17 @@ import { MI29_RULES } from './mi29.mjs';
 import { MI30_RULES } from './mi30.mjs';
 import { MI31_RULES } from './mi31.mjs';
 import { MI32_RULES } from './mi32.mjs';
+import { CT01_RULES } from './ct01.mjs';
+import { CT02_RULES } from './ct02.mjs';
+import { CT03_RULES } from './ct03.mjs';
+import { CT04_RULES } from './ct04.mjs';
+import { CT05_RULES } from './ct05.mjs';
+import { CT06_RULES } from './ct06.mjs';
+import { CT07_RULES } from './ct07.mjs';
+import { CT08_RULES } from './ct08.mjs';
 
 const ALL = [MI15_RULES, MI16_RULES, MI17_RULES, MI18_RULES, MI19_RULES, MI20_RULES, MI21_RULES, MI22_RULES, MI23_RULES, MI24_RULES, MI25_RULES, MI26_RULES, MI27_RULES, MI28_RULES, MI29_RULES, MI30_RULES, MI31_RULES, MI32_RULES];
-registerSorties(ALL);
+const CONTRACTS = [CT01_RULES, CT02_RULES, CT03_RULES, CT04_RULES, CT05_RULES, CT06_RULES, CT07_RULES, CT08_RULES];
+registerSorties([...ALL, ...CONTRACTS]);
 export const SORTIE_IDS = Object.freeze(ALL.map(rules => rules.id));
+export const CONTRACT_IDS = Object.freeze(CONTRACTS.map(rules => rules.id));

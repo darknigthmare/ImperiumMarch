@@ -114,6 +114,22 @@ export const LEVEL_PLANS = Object.freeze({
     far: [['arch', 460], ['checkpoint', 1160], ['stairs', 3080], ['arch', 3800], ['vault', 4460], ['conduit', 5520]], set: [] },
   MI32: { beats: [[0, 'approach'], [700, 'rest'], [1240, 'reveal'], [1900, 'arena'], [2200, 'reveal'], [3700, 'reveal'], [5240, 'arena'], [5760, 'exit']],
     far: [['conduit', 460], ['arch', 1140], ['vault', 2420], ['ministry', 3640], ['stairs', 5080], ['arch', 5760]], set: [] },
+  CT01: { beats: [[0, 'approach'], [700, 'rest'], [1420, 'reveal'], [2420, 'arena'], [3420, 'exit']],
+    far: [['headframe', 460], ['pylons', 1120], ['conveyor', 2560], ['arch', 3060], ['headframe', 3800]], set: [] },
+  CT02: { beats: [[0, 'approach'], [740, 'reveal'], [2240, 'arena'], [3440, 'exit']],
+    far: [['pylons', 460], ['headframe', 1080], ['conveyor', 1760], ['pylons', 2420], ['arch', 3700]], set: [] },
+  CT03: { beats: [[0, 'approach'], [900, 'reveal'], [1700, 'arena'], [3080, 'approach'], [3300, 'reveal'], [3660, 'exit']],
+    far: [['seawall', 460], ['lighthouse', 1240], ['nettower', 1660], ['hull', 2640], ['seawall', 3080], ['lighthouse', 3860]], set: [] },
+  CT04: { beats: [[0, 'approach'], [1100, 'reveal'], [2660, 'arena'], [3080, 'reveal'], [3560, 'exit']],
+    far: [['nettower', 460], ['seawall', 1140], ['lighthouse', 1660], ['hull', 2800], ['nettower', 3700]], set: [] },
+  CT05: { beats: [[0, 'approach'], [640, 'reveal'], [1700, 'arena'], [2300, 'approach'], [2800, 'arena'], [3460, 'exit']],
+    far: [['column', 460], ['rootarch', 1440], ['column', 2040], ['watchpost', 2680], ['column', 3780]], set: [] },
+  CT06: { beats: [[0, 'approach'], [800, 'reveal'], [1500, 'reveal'], [2640, 'arena'], [3380, 'exit']],
+    far: [['column', 460], ['rootarch', 1160], ['column', 2640], ['watchpost', 3180]], set: [] },
+  CT07: { beats: [[0, 'arena'], [800, 'reveal'], [2760, 'arena'], [3280, 'exit']],
+    far: [['columns', 460], ['furnace', 1160], ['columns', 2900], ['furnace', 3420]], set: [] },
+  CT08: { beats: [[0, 'approach'], [720, 'rest'], [1180, 'reveal'], [2700, 'arena'], [3640, 'exit']],
+    far: [['columns', 460], ['furnace', 1060], ['columns', 1700], ['furnace', 2500], ['columns', 3180], ['furnace', 3840]], set: [] },
 });
 
 const IGNORED = new Set(['player', 'walker', 'mission', 'enemies', 'convoy', 'decision', 'events', 'projectiles', 'particles', 'objectives']);

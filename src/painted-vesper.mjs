@@ -121,3 +121,6 @@ export function drawPaintedVesperGroundStrip(ctx,{part,from,to,groundAt,offset=0
   } catch {images.delete(frame.atlas);statuses.set(frame.atlas,{state:'failed'});return false;}
   finally {ctx.restore();}
 }
+
+/** One authored cell, with its decoded sheet, for scenes that stand it on the ground themselves. */
+export const cellOfVesper = (atlas, name) => { const image = images.get(atlas), cell = PAINTED_VESPER_LAYOUT[atlas]?.frames[name]; return cell ? { image, source: cell.source } : null; };

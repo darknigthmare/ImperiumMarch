@@ -11,7 +11,12 @@ const keysMatch = (value, template) => value !== null && typeof value === 'objec
 const date = (value, until, label) => need(value === null || Number.isFinite(value) && value >= 0 && value <= until + 1e-9, `date ${label}`);
 
 /** Reports never change once written, so a context can be recomputed at any later date. */
-export const sortieContextFor = (campaign, missionId) => sortieRules(missionId).context({ completed: campaign.completed });
+export function sortieContextFor(campaign, missionId) {
+  const rules = sortieRules(missionId), completed = {};
+  // A contract reads the reports up to the one that opened it, never what the player finished later.
+  for (const [id, report] of Object.entries(campaign.completed)) if (!rules.after || id <= rules.after) completed[id] = report;
+  return rules.context({ completed });
+}
 
 /** `view` is either a live mission or a report rebuilt as one. */
 function validateScene(view, template, finished) {

@@ -16,8 +16,9 @@ import { createFoundryMission, foundrySurface, foundrySolids, refreshFoundryFact
 export { foundryContext, foundryDecisionBody, foundryReceiptRoster, foundryDerivedFacts } from './foundry-simulation.mjs';
 import { createWorkshopMission, workshopSurface, workshopSolids, refreshWorkshopFacts, workshopInteraction, interactWorkshopMission, chooseWorkshopMission, workshopFootfall, hitWorkshopPart, updateWorkshopMission, workshopObjectives } from './workshop-simulation.mjs';
 import { sortieRules, createSortie, sortieForces, sortieForcePresent, sortieStoodDown, sortieSurface, sortieSolids, sortieTargets, sortieShotHits, refreshSortieFacts, sortieInteraction, interactSortie, chooseSortie, sortieFootfall, hitSortiePart, updateSortie, sortieObjectives } from './sorties/engine.mjs';
-import { SORTIE_IDS as REGISTERED_SORTIES } from './sorties/index.mjs';
+import { SORTIE_IDS as REGISTERED_SORTIES, CONTRACT_IDS as REGISTERED_CONTRACTS } from './sorties/index.mjs';
 export const SORTIE_IDS = REGISTERED_SORTIES;
+export const CONTRACT_IDS = REGISTERED_CONTRACTS;
 export { workshopContext, workshopDecisionBody, workshopReceiptRoster, workshopDerivedFacts } from './workshop-simulation.mjs';
 
 const relayRuntime = { terrainAt, emit, finish };

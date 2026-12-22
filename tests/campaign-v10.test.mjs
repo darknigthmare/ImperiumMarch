@@ -54,7 +54,7 @@ function editReceipt(save, edit) {
 }
 
 test('v9 migration preserves both native exports and adds only empty chemical and voice dossiers', () => {
-  assert.equal(CAMPAIGN_SAVE_VERSION, 15);
+  assert.equal(CAMPAIGN_SAVE_VERSION, 16);
   assert.equal(fixtureBytes.length, 246853);
   assert.equal(hash(fixtureBytes), 'd5f6f49a02e8fb40f5bf830c7fcb40c5e2677dff3e2b0e0dbb7ea1a48ce42084');
   assert.equal(history.provenance.sourceRevision, '4846d0270b2976877f9b202848bfde6d2127fb1d');

@@ -42,8 +42,8 @@ La 0.16.1 satisfait la **conception narrative** de ce périmètre, pas sa produc
 
 | Domaine | Conçu | Livré | Manque |
 | --- | ---: | ---: | --- |
-| Missions de campagne | 32 | 20 | 12 missions MI21–MI32 (dialogues, niveaux, états, réceptions) |
-| Contrats de campagne | 16 | 0 | `CT01`–`CT16` : accès, fenêtres, conséquences |
+| Missions de campagne | 32 | 32 (prototype) | réception humaine, équilibrage, voix |
+| Contrats de campagne | 16 | 8 | `CT09`–`CT16` : accès, conséquences ; CT01–CT08 au stade prototype |
 | Épreuves de châssis | 8 | 0 | `CT17`–`CT24` ; sept châssis `WK13`, `WK15`–`WK20` sans marche ni tir |
 | Châssis | 12 (`WK01`–`WK12`) + `WK14` | 6 jouables peints + `WK14` vectoriel | aptitudes de tunnel, secours, amphibie, franchissement |
 | Armes | 18 familles | 1 famille déclinée (`AR01`) | recul, dispersion, munitions spéciales, composants |

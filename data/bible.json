@@ -3,11 +3,11 @@
     "title": "ORDRE DE CENDRE",
     "tagline": "Chaque pas laisse une trace.",
     "codename": "ImperiumMarch",
-    "version": "0.23.0",
+    "version": "0.24.0",
     "date": "2026-12-22",
     "language": "fr-FR",
     "owner": "Darknigthmare",
-    "scope": "MI01–MI32 jouables au stade prototype ; les seize contrats de campagne et les huit épreuves de châssis restent conçus. La 0.16 a établi le canon de la Continuité ; le complément de chronique 0.16.1 ajoute 63 fiches d’histoire et de lore : quatre principes de monde et de fin, quatre systèmes de journal, de calendrier, de cargaison et de résolution, trois factions, douze personnes dont l’équipage, quarante entrées de chronique, de langue, de rite, de lieu et d’archive, et le détail des quatre fins. La campagne se situe en EC 61 ; 1 177 fiches, 20 onglets de conception, 133 critères initiaux conservés, 26 critères QA de tranche à produire (QA232–QA257) et 20 critères QA MI16 à produire (QA258–QA277). Aucun statut promu, aucune fiche ni aucun ID retiré, aucune mission rendue jouable.",
+    "scope": "MI01–MI32 jouables au stade prototype ; les contrats CT01–CT08 aussi ; CT09–CT16 et les huit épreuves de châssis restent conçus. La 0.16 a établi le canon de la Continuité ; le complément de chronique 0.16.1 ajoute 63 fiches d’histoire et de lore : quatre principes de monde et de fin, quatre systèmes de journal, de calendrier, de cargaison et de résolution, trois factions, douze personnes dont l’équipage, quarante entrées de chronique, de langue, de rite, de lieu et d’archive, et le détail des quatre fins. La campagne se situe en EC 61 ; 1 177 fiches, 20 onglets de conception, 133 critères initiaux conservés, 26 critères QA de tranche à produire (QA232–QA257) et 20 critères QA MI16 à produire (QA258–QA277). Aucun statut promu, aucune fiche ni aucun ID retiré, aucune mission rendue jouable.",
     "statusDefinitions": {
       "Conçu": "Spécifié dans la bible, sans revendication d’implémentation complète.",
       "Prototype": "Livrable partiel disponible. L’onglet Prototype et les reçus de production précisent son intégration, sa portée et les critères encore ouverts.",
@@ -17,7 +17,7 @@
     "balanceDisclaimer": "Dimensions, charges et valeurs de gameplay décrites ici sont des hypothèses à calibrer.",
     "qualityDisclaimer": "AAA est une ambition de qualité, pas une description du niveau de finition du prototype.",
     "sheetCount": 20,
-    "recordCount": 1204,
+    "recordCount": 1207,
     "release": {
       "playableCampaignMissions": [
         "MI01",
@@ -3441,7 +3441,7 @@
           "requester": "Coopérative des mineurs",
           "action": "Extraire un compresseur d’une galerie effondrée avec treuil et appuis larges, puis l’escorter.",
           "outcome": "Réduit les pertes d’un quartier; atelier de semelles accessible.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "CT02",
@@ -3450,7 +3450,7 @@
           "requester": "Sami Pell",
           "action": "Retrouver un wagon de filtres retiré du manifeste et décider où livrer sa réserve limitée.",
           "outcome": "Un quartier respire mieux; deux demandes concurrentes restent documentées.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "CT03",
@@ -3459,7 +3459,7 @@
           "requester": "Mara Eren",
           "action": "Réparer une balise de brume sur une digue sous feu de patins pirates.",
           "outcome": "Un itinéraire d’évacuation devient praticable de nuit.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "CT04",
@@ -3468,7 +3468,7 @@
           "requester": "Vann Ostre",
           "action": "Récupérer une épave où se trouvent moteur convoité et passagers cachés; le poids interdit de tout remorquer.",
           "outcome": "Le choix et la négociation changent les tarifs et la confiance du capitaine.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "CT05",
@@ -3477,7 +3477,7 @@
           "requester": "Gardienne de verger",
           "action": "Couper les détecteurs d’une route et éloigner les prédateurs sans disperser le troupeau migrateur.",
           "outcome": "Une récolte subsiste; route vivante ouverte à la résistance.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "CT06",
@@ -3486,7 +3486,7 @@
           "requester": "Famille déplacée",
           "action": "Récupérer des archives personnelles dans une maison condamnée avant sa démolition.",
           "outcome": "Des noms réapparaissent dans les refuges; récompense relationnelle et carte d’un passage.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "CT07",
@@ -3495,7 +3495,7 @@
           "requester": "Équipe du refroidisseur",
           "action": "Brancher une unité mobile au réseau d’un atelier; tenir jusqu’à réparation d’une vanne.",
           "outcome": "Ouvriers sauvés et échangeur réparé; arrêt volontaire de production signalé.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "CT08",
@@ -3504,7 +3504,7 @@
           "requester": "Apprentie mécanicienne",
           "action": "Immobiliser un marcheur industriel volé en préservant son bloc moteur.",
           "outcome": "Tess peut convertir l’épave en matériel de secours.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "CT09",
@@ -10019,6 +10019,22 @@
           "expected": "Chacune reconnaît ses propres faits dans les épilogues et n’en trouve aucun qui les contredise.",
           "priority": "P1",
           "status": "À produire"
+        },
+        {
+          "id": "QA284",
+          "area": "Réception des contrats",
+          "scenario": "Faire jouer CT01 à CT08 à trois personnes sans explication préalable.",
+          "expected": "Chacune comprend la demande, repère le choix et sait dire après coup ce que l’autre choix aurait coûté.",
+          "priority": "P1",
+          "status": "À produire"
+        },
+        {
+          "id": "QA285",
+          "area": "Réception des contrats",
+          "scenario": "Jouer CT04 sans écouter la coque, puis une seconde fois en l’écoutant.",
+          "expected": "La première partie laisse un indice suffisant pour que la perte des passagers ne paraisse pas arbitraire.",
+          "priority": "P1",
+          "status": "À produire"
         }
       ]
     },
@@ -11417,6 +11433,15 @@
           "implemented": "Lecture déterministe des trente-deux rapports, quatre familles, sept lieux par fin avec version tenue ou perdue, coût et noms perdus au retour de mission.",
           "limits": "Épilogues écrits, non joués. Réception humaine ouverte.",
           "path": "src/sorties/endings.mjs ; docs/FINS_V023.md",
+          "status": "Prototype"
+        },
+        {
+          "id": "PX143",
+          "link": "CT01 ; CT02 ; CT03 ; CT04 ; CT05 ; CT06 ; CT07 ; CT08",
+          "name": "Contrats de campagne",
+          "implemented": "Huit sorties courtes ouvertes par un rapport, sept châssis, deux choix, reçu classé une fois dans le dossier v16, tableau des contrats.",
+          "limits": "Aucune reprise en cours de contrat. Durée, difficulté et plaisir de jeu non éprouvés par une personne.",
+          "path": "src/contracts.mjs ; src/sorties/ct01.mjs–ct08.mjs ; docs/CONTRATS_V024.md",
           "status": "Prototype"
         }
       ]

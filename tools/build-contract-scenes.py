@@ -393,7 +393,7 @@ def main():
     items = [{'id': uid, 'title': r['title'], 'planet': r['planet'], 'file': f'{uid.lower()}.webp', 'size': [W, H], 'sha256': hashlib.sha256((o.out / f'{uid.lower()}.webp').read_bytes()).hexdigest(),
               'sources': json.loads((o.out / 'parts' / f'{uid}.json').read_text())} for uid, r in rows.items()]
     (o.out / 'manifest.json').write_text(json.dumps({'schema': 1, 'title': 'Scènes clés des contrats CT01–CT24', 'tool': 'tools/build-contract-scenes.py',
-        'note': 'Compositions réalisées avec les images peintes du projet. Ce sont des visuels de conception, pas des captures : aucun contrat n’est jouable.', 'items': items}, ensure_ascii=False, indent=1) + '\n')
+        'note': 'Compositions réalisées avec les images peintes du projet. Ce sont des visuels de conception, pas des captures.', 'items': items}, ensure_ascii=False, indent=1) + '\n')
     for f in (o.out / 'parts').iterdir(): f.unlink()
     (o.out / 'parts').rmdir()
 

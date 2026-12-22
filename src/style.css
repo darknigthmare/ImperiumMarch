@@ -186,3 +186,21 @@
 @media(max-width:1100px){.corps-heading{grid-template-columns:1fr;gap:14px}.corps-layout{grid-template-columns:1fr}.corps-list{grid-template-columns:1fr 1fr}.corps-dossier h4{font-size:38px}}
 @media(max-width:760px){.corps-heading h3{font-size:31px}.corps-heading h3 em{font-size:19px}.corps-list{grid-template-columns:1fr}.corps-dossier{padding:18px}.corps-dossier h4{font-size:32px}.corps-stats{grid-template-columns:1fr 1fr}.corps-fields,.corps-traits{grid-template-columns:1fr}.corps-status{flex-direction:column;gap:8px}}
 .campaign-ending{border-bottom:1px solid var(--line);margin-bottom:26px;padding-bottom:24px}.campaign-ending h3{font-size:clamp(28px,4vw,44px);font-weight:400;margin:6px 0 24px}.campaign-ending ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px 32px}.campaign-ending li strong{font:500 14px var(--body);color:var(--copper)}.campaign-ending li p,.ending-cost{font:15px var(--body);line-height:1.7;color:#d3d3c2;margin:8px 0 0}.ending-names{font:14px var(--body);line-height:1.7;color:#b9bdaa;margin:20px 0 0;max-width:80ch}.ending-names strong{display:block;color:var(--paper);font-weight:500}.ending-cost{border-left:2px solid var(--copper);padding-left:16px;margin-top:28px;max-width:70ch}
+
+/* Contract board: the scene carries the card, the state line says whether it can be read. */
+.contracts-view{padding-bottom:34px}
+.contract-count{font:10px var(--mono);letter-spacing:1.4px;color:var(--copper);margin:0 0 16px}
+.contract-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:18px}
+.contract-card{display:flex;flex-direction:column;border:1px solid var(--line);background:#142124dd;min-width:0}
+.contract-card.open{border-color:#c9a47d88}
+.contract-card img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.contract-card.locked img{filter:grayscale(1) brightness(.45)}
+.contract-body{flex:1;padding:18px 20px 6px}
+.contract-body h3{font:400 22px/1.2 var(--display);margin:8px 0 4px}
+.contract-body p{font-size:12px;line-height:1.75;color:#b6c0b5;margin:10px 0 0}
+.contract-body .contract-state{text-transform:uppercase;font:9px/1.6 var(--mono);letter-spacing:1px;color:#9eb5a9;margin:0}
+.contract-body .contract-requester{font:italic 13px var(--body);color:#d3b892;margin:0}
+.contract-body .contract-line{border-left:2px solid var(--copper);padding-left:12px;color:#d6d0bf}
+.contract-card.locked h3,.contract-card.locked p{color:#8b988f}
+.contract-card>button{margin:14px 20px 20px;min-height:42px}
+@media(max-width:760px){.menu-header nav{gap:14px;overflow-x:auto;scrollbar-width:none}.menu-header .nav-item{flex:0 0 auto}}

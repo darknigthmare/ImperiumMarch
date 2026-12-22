@@ -42,7 +42,7 @@ function editReceipt(save, edit) {
 }
 
 test('reconstruction migrates the two exact public native v11 exports without rewriting a historical fact', () => {
-  assert.equal(CAMPAIGN_SAVE_VERSION, 15);
+  assert.equal(CAMPAIGN_SAVE_VERSION, 16);
   assert.equal(fixtureBytes.length, 443100);
   assert.equal(hash(fixtureBytes), '0b050e807af98718e70c957c712d24abe556d6d130d08a70b7eb534ebf03d52d');
   assert.equal(history.provenance.sourceRevision, '0f77235f7545f33b1a4f298b81a44ee2122d46dc');

@@ -8,6 +8,7 @@ import { drawWorkshopAsset } from './workshop-assets.mjs';
 import { drawPaintedNacreCivilian } from './painted-nacre-civilians.mjs';
 import { drawPaintedLaboratory } from './painted-laboratory.mjs';
 import { drawPaintedSortie } from './painted-sorties.mjs';
+import { drawPaintedName } from './painted-cells.mjs';
 import { drawPaintedMotion } from './painted-motions.mjs';
 import { drawPaintedTrainCar } from './painted-transport.mjs';
 import { bakedPiece, levelKitReady } from './level-kit.mjs';
@@ -103,7 +104,20 @@ const ART = {
     if (!standing(s, part)) return;
     if (part.destroyed) { rubble(c, x, y, part.w); return; }
     const name = list[finished ? list.length - 1 : jobBusy(s, rule.job) ? Math.min(1, list.length - 1) : 0];
-    if (!drawPaintedSortie(c, name, x, y, rule.drawH || part.h)) { c.fillStyle = '#5b5f58'; c.fillRect(x - part.w / 2, y - part.h, part.w, part.h); c.strokeStyle = '#1b2225'; c.lineWidth = 2; c.strokeRect(x - part.w / 2, y - part.h, part.w, part.h); }
+    if (rule.rail) { line(c, x - part.w * .7, y - 1, x + part.w * .7, y - 1, '#6f6a5f', 4); for (let k = -3; k <= 3; k++) line(c, x + k * part.w * .2, y, x + k * part.w * .2, y + 7, '#4a4038', 7); }
+    const facing = rule.facing || (part.goalX !== null && part.goalX < part.x ? -1 : 1);
+    if (!drawPaintedName(c, name, x, y, rule.drawH || part.h, { facing })) { c.fillStyle = '#5b5f58'; c.fillRect(x - part.w / 2, y - part.h, part.w, part.h); c.strokeStyle = '#1b2225'; c.lineWidth = 2; c.strokeRect(x - part.w / 2, y - part.h, part.w, part.h); }
+  },
+  cooler(c, s, part, x, y) {
+    const state = part.destroyed ? 'destroyed' : jobDone(s, 'link') ? 'online' : jobBusy(s, 'link') ? 'repairing' : 'isolated';
+    drawWorkshopAsset(c, { part: 'cooler', state, x, y, width: part.w * 1.15, height: part.h * 1.18, progress: s.sortie.jobs.link?.progress || 0 });
+  },
+  // Two chained sleepers thrown under a foot. Nothing stands on the road before the job is done.
+  wedge(c, s, part, x, y) {
+    if (part.destroyed) { rubble(c, x, y, part.w); return; }
+    if (!jobDone(s, part.id.replace('stop', 'wedge'))) { c.setLineDash([9, 7]); line(c, x - part.w / 2, y - 2, x + part.w / 2, y - 2, INK.amber, 3); c.setLineDash([]); return; }
+    poly(c, [[x - 44, y], [x + 40, y], [x + 40, y - 34], [x + 18, y - 36]], '#6b5038'); poly(c, [[x - 44, y], [x + 18, y - 36], [x + 12, y - 28], [x - 34, y]], '#8d6c4b');
+    for (let k = 0; k < 4; k++) line(c, x - 18 + k * 15, y - 2, x - 2 + k * 11, y - 24 - k * 3, '#4b3728', 1.4); line(c, x + 30, y - 35, x + 30, y, '#2f3436', 5);
   },
   // Rolling stock: the wheels turn with the real distance.
   car(c, s, part, x, y) {
@@ -271,7 +285,7 @@ export function drawSortieLabels(renderer, s) {
     label(c, artOf(s, part.id).label, part.x, part.y - part.h / 2 - 16, 10, part.destroyed ? INK.lost : INK.edge, 250);
   }
   for (const p of Object.values(s.sortie.people)) if (['here', 'walking'].includes(p.state) && renderer.visible(p.x, 60))
-    label(c, `${p.id.startsWith('c-') ? p.id.slice(2) : (sortieRules(s.missionId).people(s.campaign.context).find(item => item.id === p.id)?.name || '').replace(/^(Père|Sœur) /, '').split(' ')[0].toLocaleUpperCase('fr-FR')}${p.destroyed ? ' · MORT' : ''}`, p.x, p.y - p.h / 2 - 12, 10, p.destroyed ? INK.lost : p.state === 'walking' ? INK.mint : INK.amber, 78);
+    label(c, `${p.id.startsWith('c-') ? p.id.slice(2) : (sortieRules(s.missionId).people(s.campaign.context).find(item => item.id === p.id)?.name || '').replace(/^(Père|Sœur) /, '').split(/,? /)[0].toLocaleUpperCase('fr-FR')}${p.destroyed ? ' · MORT' : ''}`, p.x, p.y - p.h / 2 - 12, 10, p.destroyed ? INK.lost : p.state === 'walking' ? INK.mint : INK.amber, 78);
   if (busy && s.status === 'playing' && !s.decision.active) {
     const x = Math.max(renderer.cameraX + 190, Math.min(renderer.cameraX + W - 190, busy.x)), top = s.player.y - s.player.height / 2 - 78;
     c.fillStyle = '#18232be8'; c.fillRect(x - 176, top - 17, 352, busy.work?.working ? 40 : 26); line(c, x - 176, top - 17, x + 176, top - 17, INK.amber, 1); line(c, x, top + (busy.work?.working ? 23 : 9), x, s.player.y - s.player.height / 2, '#e1b37055', 1);

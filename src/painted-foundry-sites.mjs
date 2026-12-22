@@ -125,3 +125,6 @@ export function drawPaintedFoundrySteamOutlet(ctx, { state = 'rest', x=0, y=0 } 
   try { return withContext(ctx, () => { ctx.imageSmoothingEnabled=true; ctx.translate(x,y+2); drawFrame(ctx,image,frame); return true; }); }
   catch { return false; }
 }
+
+/** One authored cell, with its decoded sheet, for scenes that stand it on the ground themselves. */
+export const cellOfFoundrySites = (atlas, name) => { const image = images.get(atlas), cell = PAINTED_FOUNDRY_SITES_LAYOUT[atlas]?.frames[name]; return cell ? { image, source: cell.source } : null; };

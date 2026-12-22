@@ -2,7 +2,7 @@
  "schema": 1,
  "title": "Scènes clés des contrats CT01–CT24",
  "tool": "tools/build-contract-scenes.py",
- "note": "Compositions réalisées avec les images peintes du projet. Ce sont des visuels de conception, pas des captures : aucun contrat n’est jouable.",
+ "note": "Compositions réalisées avec les images peintes du projet. Ce sont des visuels de conception, pas des captures.",
  "items": [
   {
    "id": "CT01",

@@ -139,3 +139,6 @@ export function drawPaintedIndustrialCarrier(ctx,carrier,{reducedMotion=false}={
   drawPaintedTransportFrame(ctx,'carrier',name,{x:carrier.x,y:carrier.y,scaleX:carrier.w/frame.nominal[0],scaleY:1});
   return true;
 }
+
+/** One authored cell, with its decoded sheet, for scenes that stand it on the ground themselves. */
+export const cellOfTransport = (atlas, name) => { const image = images.get(atlas), cell = PAINTED_TRANSPORT_LAYOUT[atlas]?.frames[name]; return cell ? { image, source: cell.source } : null; };

@@ -18,6 +18,7 @@
       <a class="brand" href="#campaign" aria-label="Accueil, Ordre de Cendre"><img src="assets/emblem.svg" alt=""><span>EMPIRE D’ORTHE<small>VII<sup>e</sup> CORPS EXPÉDITIONNAIRE</small></span></a>
       <nav aria-label="Navigation principale">
         <button class="nav-item active" data-view="campaign">Campagne</button>
+        <button class="nav-item" data-view="contracts">Contrats</button>
         <button class="nav-item" data-view="operations">Simulations</button>
         <button class="nav-item" data-view="arena">Affrontements</button>
         <button class="nav-item" data-view="hangar">Hangar</button>
@@ -51,6 +52,12 @@
       <button class="text-button" id="campaign-open-workshop" hidden>Rejoindre l’équipage au hangar →</button>
       <div class="campaign-file-actions"><div><p class="small-caps">DOSSIER DE VOL</p><p id="campaign-save-status" class="muted" role="status">La progression est conservée sur cet appareil.</p></div><div class="campaign-file-buttons"><button id="campaign-export" class="text-button">Exporter le dossier</button><button id="campaign-import" class="text-button">Importer un dossier</button><button id="campaign-new" class="text-button">Nouveau dossier</button></div></div>
       <input id="campaign-file" type="file" accept="application/json,.json" hidden>
+    </section>
+
+    <section id="view-contracts" class="view contracts-view" aria-label="Contrats" hidden>
+      <div class="view-heading"><p class="eyebrow">DEMANDES REÇUES / HORS AFFECTATION</p><h2>Contrats.<br><em>Personne ne vous y oblige.</em></h2></div>
+      <p class="arena-lede">Des sorties courtes, demandées par ceux qui habitent là. Chacune s’ouvre avec un rapport de campagne. La première réussite est classée et payée en lots d’atelier ; un échec ne coûte rien au dossier.</p>
+      <div id="contract-board"></div>
     </section>
 
     <section id="view-operations" class="view operations-view" aria-label="Simulations indépendantes" hidden>
@@ -110,7 +117,7 @@
         <div class="controls-panel"><h3>Vos commandes</h3><p class="muted">Cliquez sur une touche pour la modifier. Échap reste disponible pour la pause. Les touches indiquent leur position physique ; Q et A couvrent les claviers AZERTY et QWERTY par défaut.</p><div id="binding-list" class="binding-list"></div><p id="binding-status" class="binding-status" role="status" aria-live="polite"></p><button id="bindings-reset" class="secondary-button" type="button">Rétablir les touches</button><p id="manual-help" class="muted">En marche manuelle, alternez J et L.</p><h3>Souris et manette</h3><div class="controls-grid"><kbd>Souris</kbd><span>Viser · clic gauche : canon · clic droit : roquette</span><kbd>Stick gauche</kbd><span>Marcher</span><kbd>Stick droit</kbd><span>Orienter la tourelle</span><kbd>RT / R2</kbd><span>Canon · RB / R1 : roquette</span><kbd>LT / L2</kbd><span>Ancrage · LB / L1 : purge</span><kbd>A / ✕</kbd><span>Interagir · X / □ : recharger · Y / △ : réparer</span><kbd>↑ / ↓</kbd><span>Appuis A / B en marche manuelle</span><kbd>Start / Options</kbd><span>Pause / reprise</span></div><p id="gamepad-status" class="muted" role="status" aria-live="polite">Aucune manette standard détectée.</p><p class="muted">La manette commande la mission. Utilisez le clavier ou la souris dans les menus et pour les décisions.</p></div>
       </div>
     </section>
-    <footer class="menu-footer"><span>IMPERIUM MARCH <i>/</i> VERSION 0.23.0</span><span id="local-status"><span class="status-dot"></span> POSTE PRÊT</span><span>CHAQUE PAS LAISSE UNE TRACE.</span></footer>
+    <footer class="menu-footer"><span>IMPERIUM MARCH <i>/</i> VERSION 0.24.0</span><span id="local-status"><span class="status-dot"></span> POSTE PRÊT</span><span>CHAQUE PAS LAISSE UNE TRACE.</span></footer>
   </main>
 
   <section id="game-screen" hidden aria-label="Mission en cours">

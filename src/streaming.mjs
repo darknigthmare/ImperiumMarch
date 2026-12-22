@@ -72,6 +72,10 @@ export const PLANET_LOTS = Object.freeze({
   PL04: ['kharon-scenery', 'foundry-sites', 'foundry-steam', 'transport', 'sprites', 'nacre-civilians', 'laboratory', 'sortie-common', 'sortie-PL04'],
   ...Object.fromEntries(FAR_PLANETS.map(id => [id, [`far-${id}`, `sortie-${id}`, `motions-${id}`, 'sortie-common', 'nacre-civilians', 'sprites', 'laboratory', ...(id === 'PL05' ? ['cerbere'] : id === 'PL07' ? ['transport'] : [])]])),
 });
+/** A contract borrows a few sheets from other places. They load with it and leave with it. */
+const CONTRACT_LOTS = Object.freeze({
+  all: ['sortie-common', 'nacre-civilians', 'sprites', 'laboratory'], PL01: ['sortie-CTPL01'], PL02: ['relay'], PL03: ['route', 'chemical'], PL04: ['motions-CTPL04', 'foundry-sites'],
+});
 const active = new Map();
 
 /** Decoding before a lot is declared ready moves the cost out of the first drawn frame. */
@@ -92,8 +96,8 @@ const start = (name, loadImage) => {
 export function streamCore({ loadImage = decodedImage } = {}) { return Promise.all(CORE.map(load => load({ loadImage }))); }
 
 /** exclusive releases the atlases that only other planets use; prefetching keeps them. */
-export function streamPlanet(planetId, { exclusive = false, loadImage = decodedImage } = {}) {
-  const wanted = PLANET_LOTS[planetId];
+export function streamPlanet(planetId, { contract = false, exclusive = false, loadImage = decodedImage } = {}) {
+  const planet = PLANET_LOTS[planetId], wanted = planet && contract ? [...new Set([...planet, ...CONTRACT_LOTS.all, ...(CONTRACT_LOTS[planetId] || [])])] : planet;
   if (!wanted) return Promise.resolve([]);
   if (exclusive) for (const name of [...active.keys()]) {
     const release = LOTS[name][1];
@@ -102,5 +106,5 @@ export function streamPlanet(planetId, { exclusive = false, loadImage = decodedI
   }
   return Promise.all(wanted.map(name => start(name, loadImage)));
 }
-export function streamEverything(options) { return Promise.all(Object.keys(PLANET_LOTS).map(planetId => streamPlanet(planetId, options))); }
+export function streamEverything(options) { return Promise.all(Object.keys(PLANET_LOTS).map(planetId => streamPlanet(planetId, { ...options, contract: true }))); }
 export const streamingStatus = () => [...active.keys()].sort();

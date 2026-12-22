@@ -111,3 +111,6 @@ export function drawPaintedNacreEquipment(ctx, part, entity) {
   ctx.save(); ctx.imageSmoothingEnabled = true; ctx.translate(entity.x, entity.y); ctx.scale(entity.w / nominal[0], entity.h / nominal[1]);
   drawFrame(ctx, 'equipment', frame); ctx.restore(); return true;
 }
+
+/** One authored cell, with its decoded sheet, for scenes that stand it on the ground themselves. */
+export const cellOfNacre = (atlas, name) => { const image = images.get(atlas), cell = PAINTED_NACRE_LAYOUT[atlas]?.frames[name]; return cell ? { image, source: cell.source } : null; };

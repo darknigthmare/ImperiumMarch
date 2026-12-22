@@ -26,6 +26,8 @@ export function mission(rules) {
     },
   };
 }
+/** A contract is a short sortie opened by one report (`after`). Its briefing is the text of its card. */
+export const contract = rules => mission({ order: null, ...rules });
 const people = (rules, r) => rules.people(r.sortieContext).filter(p => !p.crew).map(p => {
   const seen = r.roster.people[p.id]; return [p.name, seen.destroyed ? SITUATION.lost : rules.situations?.[seen.state] || SITUATION[seen.state]];
 });
