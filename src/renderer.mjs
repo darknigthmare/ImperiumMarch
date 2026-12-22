@@ -32,6 +32,7 @@ import { drawPaintedFieldProp } from './painted-field-props.mjs';
 import { drawPaintedVesperIndustryPart, drawPaintedVesperIndustryMaintenance } from './painted-vesper-industry.mjs';
 import { drawPaintedMuzzleFlash, drawPaintedVentPuff } from './painted-walker-fx.mjs';
 import { SceneAtmosphere } from './scene-atmosphere.mjs';
+import { drawAirTraces, drawGroundTraces, gunRecoil } from './combat-traces.mjs';
 import { drawPaintedNacreSitePart, drawPaintedNacreSiteGate, drawPaintedNacreSiteGateControl,
   drawPaintedNacreSitePump, drawPaintedNacreSiteValve, drawPaintedNacreSiteLatch, drawPaintedNacreSiteWinch,
   drawPaintedNacreSiteDeck, drawPaintedNacreSiteDepartureRamp, nacreSiteDamageState } from './painted-nacre-sites.mjs';
@@ -114,12 +115,13 @@ function drawLeg(c, p, walker, f, back) {
 }
 
 export function drawWalker(c, p, walker, t, options = {}) {
+  const recoil = options.traces ? gunRecoil(p, walker, options) : 0;
   c.save();
   for (const f of p.feet.filter(f => f.side === 'back')) drawLeg(c, p, walker, f, true);
   drawWalkerPart(c, { walkerId: walker.id, part: 'hull', x: p.x, y: p.y, width: p.width, height: p.height,
     facing: p.facing || 1, state: p.hull / p.maxHull < .45 ? 'damaged' : p.braced ? 'braced' : 'normal' });
   for (const f of p.feet.filter(f => f.side !== 'back')) drawLeg(c, p, walker, f, false);
-  drawWalkerPart(c, { walkerId: walker.id, part: 'turret', x: p.x + 9, y: p.y + 8, rotation: p.aimAngle || 0 });
+  drawWalkerPart(c, { walkerId: walker.id, part: 'turret', x: p.x + 9 - Math.cos(p.aimAngle || 0) * recoil, y: p.y + 8 - Math.sin(p.aimAngle || 0) * recoil, rotation: p.aimAngle || 0 });
   if (p.fireCooldown > .1 && !options.hangar) {
     const barrel = walker.legs === 4 ? 105 : walker.legs === 6 ? 94 : 85;
     c.save(); c.translate(p.x + 9, p.y + 8); c.rotate(p.aimAngle || 0);
@@ -194,6 +196,7 @@ export class Renderer {
     enterWorld();
     if (options.graphics) drawLevelSet(this.ctx, s, this.cameraX);
     this.drawTerrain(s, t);
+    if (options.graphics) drawGroundTraces(this.ctx, s, this.cameraX, W);
     if (s.campaign) this.drawCampaignLandmarks(s, t);
     if (s.channel) this.drawChannel(s, t);
     if (s.dike) this.drawDike(s, t);
@@ -216,7 +219,8 @@ export class Renderer {
     if (s.train) this.drawTrain(s, t);
     for (const e of visibleEnemies) if (e.kind !== 'air' && e.id !== 'workshop-security-1') this.drawEnemy(e, s, t);
     this.drawShadow(s.player.x, s.player.groundY, s.walker.width * 0.75, 15);
-    drawWalker(c, s.player, s.walker, t, { reducedMotion: this.combatReducedMotion });
+    drawWalker(c, s.player, s.walker, t, { reducedMotion: this.combatReducedMotion, traces: Boolean(options.graphics) });
+    if (options.graphics) drawAirTraces(this.ctx, s, { reducedMotion: this.combatReducedMotion });
     this.drawRadiator(s, t);
     if (s.dike) { this.drawDikeControls(s, t); this.drawDikePeople(s, t); }
     if (s.ambulance) { this.drawAmbulanceVehicle(s, t); this.drawAmbulancePeople(s, t); }

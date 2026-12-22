@@ -1,0 +1,1254 @@
+{
+ "schema": 1,
+ "title": "Actions des unités EN01–EN40",
+ "frameSize": [
+  640,
+  448
+ ],
+ "groundY": 427,
+ "tool": "tools/build-unit-actions.py",
+ "source": "../catalogue-peint/manifest.json",
+ "note": "derived : pose obtenue par déformation et découpe du sujet peint du catalogue, sans nouvelle peinture. painted : pose peinte historique, inchangée. Aucune pose ne crée un comportement jouable.",
+ "units": [
+  {
+   "id": "EN01",
+   "name": "Fusilier de garnison",
+   "faction": "FA01",
+   "states": [
+    {
+     "file": "sprites/en01-01.png",
+     "label": "Pose 1",
+     "origin": "painted",
+     "sha256": "04400978f272dfb2e89025b9eceab03938f6162452f4e4f9da0668aa07592f32"
+    },
+    {
+     "file": "sprites/en01-02.png",
+     "label": "Pose 2",
+     "origin": "painted",
+     "sha256": "561de8c3d9fd0f5a62a1db3a0344642662fc95c2564f8bbb2759435becfdb88c"
+    },
+    {
+     "file": "sprites/en01-03.png",
+     "label": "Pose 3",
+     "origin": "painted",
+     "sha256": "8e1f0ec20ad07754380fad464d40a2ad46a6c170a0aabcb1dc0cd01116810f24"
+    },
+    {
+     "file": "sprites/en01-04.png",
+     "label": "Pose 4",
+     "origin": "painted",
+     "sha256": "2aad9ae98a0990b35ce917a0d0fa99d5b7566ee714586e281039beceb1533847"
+    }
+   ]
+  },
+  {
+   "id": "EN02",
+   "name": "Équipe lance-roquettes",
+   "faction": "FA01",
+   "states": [
+    {
+     "file": "sprites/en02-01.png",
+     "label": "Tube replié, observateur en veille",
+     "origin": "derived",
+     "sha256": "dbcedf552b9db4f384fa5cf177bc4bd919058aa523d701bc034c245f3894e214"
+    },
+    {
+     "file": "sprites/en02-02.png",
+     "label": "Laser au sol, patte repérée",
+     "origin": "derived",
+     "sha256": "144d94c9127567a9c5924c479a247b9a9ef21951d33c1c31ad496c827b6f781b"
+    },
+    {
+     "file": "sprites/en02-03.png",
+     "label": "Départ de la roquette",
+     "origin": "derived",
+     "sha256": "5abf65d00e93d0458e1d9b66b85449ba2f494becad9c40950ea6cb2f8a434bb1"
+    },
+    {
+     "file": "sprites/en02-04.png",
+     "label": "Repli sous la ligne de vue",
+     "origin": "derived",
+     "sha256": "51bb66b07f5b9b9b5c13212b704179c0cc9bf73ffee981dcdd5683f2eb9db9c6"
+    }
+   ]
+  },
+  {
+   "id": "EN03",
+   "name": "Sapeur magnétique",
+   "faction": "FA01",
+   "states": [
+    {
+     "file": "sprites/en03-01.png",
+     "label": "Approche accroupie, charge en veille",
+     "origin": "derived",
+     "sha256": "fb353bc514fc269922017b996922f656b72b2ce13d7a0a20a176adfab560ff51"
+    },
+    {
+     "file": "sprites/en03-02.png",
+     "label": "Pose de la charge",
+     "origin": "derived",
+     "sha256": "fa7063f471915b61249afb2f2687032e5af12ce4c2a15a1a338377be4cbb8aae"
+    },
+    {
+     "file": "sprites/en03-03.png",
+     "label": "Armement, clignotement rapide",
+     "origin": "derived",
+     "sha256": "40b723290f63e149ca5010c5d5a5b26943960926069d8992a062097823d667dd"
+    },
+    {
+     "file": "sprites/en03-04.png",
+     "label": "Dernière vérification, corps en retrait",
+     "origin": "derived",
+     "sha256": "a9750c63e5f46928a8723d2254341a1c0f2d7bf2fc7c0ba7373bd6f3c4f0f534"
+    }
+   ]
+  },
+  {
+   "id": "EN04",
+   "name": "Observateur d’artillerie",
+   "faction": "FA01",
+   "states": [
+    {
+     "file": "sprites/en04-01.png",
+     "label": "Observation, bras baissé",
+     "origin": "derived",
+     "sha256": "00d0163b3e3052225cb7aeabd30f9764d35279f87e619be1c4be49be21847891"
+    },
+    {
+     "file": "sprites/en04-02.png",
+     "label": "Désignation, faisceau vertical",
+     "origin": "derived",
+     "sha256": "8d1982261173a57d10f4ea3a9df35aece3fdab8fb672c54076dd88e86613922d"
+    },
+    {
+     "file": "sprites/en04-03.png",
+     "label": "Tir demandé, posture basse",
+     "origin": "derived",
+     "sha256": "2bacc77220b2fada256fba8253665a5ad3961140ce1f88d1674e0bda87216690"
+    },
+    {
+     "file": "sprites/en04-04.png",
+     "label": "Changement de poste",
+     "origin": "derived",
+     "sha256": "41d368858aa8e02ecdfb00d2270b1b69763ab2045d2910fc80ac7ecd3a95bdae"
+    }
+   ]
+  },
+  {
+   "id": "EN05",
+   "name": "Grenadier de tranchée",
+   "faction": "FA01",
+   "states": [
+    {
+     "file": "sprites/en05-01.png",
+     "label": "Attente en tranchée",
+     "origin": "derived",
+     "sha256": "3e3ec939113bdfcfc7b704e8b7e988a1de476287e824b00b535f652cd72f0e10"
+    },
+    {
+     "file": "sprites/en05-02.png",
+     "label": "Minuterie lancée, arc annoncé",
+     "origin": "derived",
+     "sha256": "86e565869fcbbb8a16fea7787bb71bc39763d2c042a347ffe1a6825245c6d5f0"
+    },
+    {
+     "file": "sprites/en05-03.png",
+     "label": "Lancer",
+     "origin": "derived",
+     "sha256": "8c4d1ce4801dbd1792e6cfb380ab3ee3ecddc91744d7d634b642456e7f0f60b6"
+    },
+    {
+     "file": "sprites/en05-04.png",
+     "label": "Recul bas après le lancer",
+     "origin": "derived",
+     "sha256": "878eff7392fc3ca6e4651e030d9f1e6cc30ff6cf0a441d96247e16d0d5b1c25d"
+    }
+   ]
+  },
+  {
+   "id": "EN06",
+   "name": "Médecin de section",
+   "faction": "FA01",
+   "states": [
+    {
+     "file": "sprites/en06-01.png",
+     "label": "Pose 1",
+     "origin": "painted",
+     "sha256": "66c3696d061d39d8a2fdcdbd4c7a4a7e785467413d69e82ad81b02367cdce84e"
+    },
+    {
+     "file": "sprites/en06-02.png",
+     "label": "Pose 2",
+     "origin": "painted",
+     "sha256": "3f05b86b2cdb232eebfa2ae78f8873986050e5ce965e7ee1f1e37f3446287689"
+    },
+    {
+     "file": "sprites/en06-03.png",
+     "label": "Pose 3",
+     "origin": "painted",
+     "sha256": "5c64cb3ab67050954b6ed6d97c9f54e8543bb150ed311e661f2e69fde4ecb546"
+    },
+    {
+     "file": "sprites/en06-04.png",
+     "label": "Pose 4",
+     "origin": "painted",
+     "sha256": "3e9badd9ff50caf027f69ac00ba630cc3d58236220a230527bbb4d607f3e1002"
+    }
+   ]
+  },
+  {
+   "id": "EN07",
+   "name": "Tireur de la Cohorte",
+   "faction": "FA09",
+   "states": [
+    {
+     "file": "sprites/en07-01.png",
+     "label": "Affût, canon abaissé",
+     "origin": "derived",
+     "sha256": "8eb5be7346c145d81c8ab1267ae19d9510c58beb715b358d841ceac66861694f"
+    },
+    {
+     "file": "sprites/en07-02.png",
+     "label": "Reflet de lunette, corps immobile",
+     "origin": "derived",
+     "sha256": "5437b5ead826a06dc935d6139434ba58281d8a93f08fb1f020e69ca843935451"
+    },
+    {
+     "file": "sprites/en07-03.png",
+     "label": "Tir sur le radiateur ouvert",
+     "origin": "derived",
+     "sha256": "19012cd5cb7612c6990aef0a44685ce10a2dccd0b9808168e1fd16c6fd4ee5dc"
+    },
+    {
+     "file": "sprites/en07-04.png",
+     "label": "Changement de position",
+     "origin": "derived",
+     "sha256": "57dfcb96db5ba4adee1c72f6d4d1404daf0daaaf30a931ac3df4d6324b318a84"
+    }
+   ]
+  },
+  {
+   "id": "EN08",
+   "name": "Chasseur d’appuis",
+   "faction": "FA09",
+   "states": [
+    {
+     "file": "sprites/en08-01.png",
+     "label": "Écoute de la cadence",
+     "origin": "derived",
+     "sha256": "30ef16f54d2836cdcda1f75c6229e6846fcd4e7aadbf964b667efff543aaff95"
+    },
+    {
+     "file": "sprites/en08-02.png",
+     "label": "Premier appui marqué",
+     "origin": "derived",
+     "sha256": "a00dda4da4fa03d4a7929dbf74d39dea0a30625d3f675d69388f2b9776794c04"
+    },
+    {
+     "file": "sprites/en08-03.png",
+     "label": "Ordre de salve",
+     "origin": "derived",
+     "sha256": "741f8ef5acd98eed0bd361957af0659b68b0f799af4c9eb83ab9e7ba2c39ccef"
+    },
+    {
+     "file": "sprites/en08-04.png",
+     "label": "Rupture du contact",
+     "origin": "derived",
+     "sha256": "33da71d85ded48d0fb2835585c6118f090e035e615cd10ef30b96db3459891c5"
+    }
+   ]
+  },
+  {
+   "id": "EN09",
+   "name": "Garde à pavois",
+   "faction": "FA09",
+   "states": [
+    {
+     "file": "sprites/en09-01.png",
+     "label": "Marche en tandem",
+     "origin": "derived",
+     "sha256": "5e6cce3fc7c068773e0e985437f4143c1ab7e3f4ef6865ed0eb18b5aab819e83"
+    },
+    {
+     "file": "sprites/en09-02.png",
+     "label": "Pavois planté",
+     "origin": "derived",
+     "sha256": "a127995a046593edd31a6da40bdf1fb820146e35c1473dc059f618c86b88aac7"
+    },
+    {
+     "file": "sprites/en09-03.png",
+     "label": "Choc encaissé",
+     "origin": "derived",
+     "sha256": "2dabec997b8451a7b76ebb4d8919e4e216e6283a36fcb47d5f3d54ccfbc36370"
+    },
+    {
+     "file": "sprites/en09-04.png",
+     "label": "Rotation vers le flanc",
+     "origin": "derived",
+     "sha256": "5d97c0ae50bdf9e0076dc7110752f6148be899388d6dfe0a2d15c1f2c297ad07"
+    }
+   ]
+  },
+  {
+   "id": "EN10",
+   "name": "Drone Lynx",
+   "faction": "FA02",
+   "states": [
+    {
+     "file": "sprites/en10-01.png",
+     "label": "Pose 1",
+     "origin": "painted",
+     "sha256": "e7dbe4cf618bd2fc56f699036a21f60acf7c5058362833acce4dc1abca8670a9"
+    },
+    {
+     "file": "sprites/en10-02.png",
+     "label": "Pose 2",
+     "origin": "painted",
+     "sha256": "6b0948413eed25ef0c2e2b142bea490b9b2e85ee3701ae0484f112bb26e55dbb"
+    },
+    {
+     "file": "sprites/en10-03.png",
+     "label": "Pose 3",
+     "origin": "painted",
+     "sha256": "fa5ff07f5cd852f3cb63ba1318f64b01706e3e7b6f48d44feaf42446ee7d3e6e"
+    },
+    {
+     "file": "sprites/en10-04.png",
+     "label": "Pose 4",
+     "origin": "painted",
+     "sha256": "36d1498a01e119e6663edd0e77abf9a0d45c20cb0d7aaa838e8830688ce76020"
+    }
+   ]
+  },
+  {
+   "id": "EN11",
+   "name": "Drone de soudure détourné",
+   "faction": "FA02",
+   "states": [
+    {
+     "file": "sprites/en11-01.png",
+     "label": "Approche, bras replié",
+     "origin": "derived",
+     "sha256": "316fa5a2a84e308484947c8b2707f6c8c254d72e8e6e56f186bdcd1222d3b0d8"
+    },
+    {
+     "file": "sprites/en11-02.png",
+     "label": "Bras rouge annoncé",
+     "origin": "derived",
+     "sha256": "ee655356040d1e09e068487f46d14660d3b0a44466f1a72b02e6f0a6b2bb13b4"
+    },
+    {
+     "file": "sprites/en11-03.png",
+     "label": "Soudure au contact",
+     "origin": "derived",
+     "sha256": "ba501233f9d7218836b382d5c7f4f4c1f252fb514525ba10c6a8f791ba04147e"
+    },
+    {
+     "file": "sprites/en11-04.png",
+     "label": "Décrochage après secousse",
+     "origin": "derived",
+     "sha256": "decc2c83e8401ac920611addac59257f823bd049b9cf45da21c23743d281de91"
+    }
+   ]
+  },
+  {
+   "id": "EN12",
+   "name": "Technicien de sécurité",
+   "faction": "FA02",
+   "states": [
+    {
+     "file": "sprites/en12-01.png",
+     "label": "Approche du relais",
+     "origin": "derived",
+     "sha256": "51895f14d11e177193c2d2f6febfa3bb42fe4fbf357c2409ae8bff3d02059e6b"
+    },
+    {
+     "file": "sprites/en12-02.png",
+     "label": "Diagnostic du circuit",
+     "origin": "derived",
+     "sha256": "71c79c74d6797559203b18569fdb09e2ec9e0eb95beaac59aeed311b714afd70"
+    },
+    {
+     "file": "sprites/en12-03.png",
+     "label": "Raccordement sous tension",
+     "origin": "derived",
+     "sha256": "15d028dbad02fbc802a4da9be814d58224cdead499e0ed412e4b7ed30427c313"
+    },
+    {
+     "file": "sprites/en12-04.png",
+     "label": "Terminal levé, travail suspendu",
+     "origin": "derived",
+     "sha256": "701df5c706b9a24e8aa0c19a5f4bc567811e165914f26364fd5a82b0c929843e"
+    }
+   ]
+  },
+  {
+   "id": "EN13",
+   "name": "Tourelle sentinelle",
+   "faction": "FA02",
+   "states": [
+    {
+     "file": "sprites/en13-01.png",
+     "label": "Balayage bas",
+     "origin": "derived",
+     "sha256": "e712dd3f03a9cfe651783932c67cff2d07609550f284f9c20810c668bbb6b04e"
+    },
+    {
+     "file": "sprites/en13-02.png",
+     "label": "Acquisition, ligne verrouillée",
+     "origin": "derived",
+     "sha256": "bf358736935c61d092eb6fb0fbd1363ccaa759a799d8a3f88af527dc091f048f"
+    },
+    {
+     "file": "sprites/en13-03.png",
+     "label": "Rafale",
+     "origin": "derived",
+     "sha256": "e62f0f6f2ba4b583780e6ad3644919dd23fbbe454d73e600373964fe72487d77"
+    },
+    {
+     "file": "sprites/en13-04.png",
+     "label": "Bloc électrique coupé",
+     "origin": "derived",
+     "sha256": "6a93fab80c33c829af823fb3574734bc977ffd8da791ca675e584746fe666859"
+    }
+   ]
+  },
+  {
+   "id": "EN14",
+   "name": "Brouilleur Orison",
+   "faction": "FA02",
+   "states": [
+    {
+     "file": "sprites/en14-01.png",
+     "label": "Pose 1",
+     "origin": "painted",
+     "sha256": "8e83973127f70372c017d9f24f871452cad9c599b6e88b8d45fb69dde8ddb4dd"
+    },
+    {
+     "file": "sprites/en14-02.png",
+     "label": "Pose 2",
+     "origin": "painted",
+     "sha256": "74771b7bdf6dc3fc0a4552d5a12f07698faa97abc14d94425a29a2c28bce4cdb"
+    },
+    {
+     "file": "sprites/en14-03.png",
+     "label": "Pose 3",
+     "origin": "painted",
+     "sha256": "060f7bb2b39177490dddcf5aa16b285517a5c69ef2db70a7ecf0adc8c07cee79"
+    },
+    {
+     "file": "sprites/en14-04.png",
+     "label": "Pose 4",
+     "origin": "painted",
+     "sha256": "c3fbcd1a06f5088aa580fd1cf3b270ece95594006779e4716634076707ec2919"
+    }
+   ]
+  },
+  {
+   "id": "EN15",
+   "name": "Chien mécanique de ronde",
+   "faction": "FA02",
+   "states": [
+    {
+     "file": "sprites/en15-01.png",
+     "label": "Pose 1",
+     "origin": "painted",
+     "sha256": "030feb0db8993eb3c4dbdd03d9198a1aa274d32a51b7ee4e1cb5955d275daf3d"
+    },
+    {
+     "file": "sprites/en15-02.png",
+     "label": "Pose 2",
+     "origin": "painted",
+     "sha256": "b0ea59b213470dd6fdc6ebce7fed5a2e5f4db3fcb3e0a62b71fc9a6de6d4cf41"
+    },
+    {
+     "file": "sprites/en15-03.png",
+     "label": "Course sous le canon",
+     "origin": "derived",
+     "sha256": "b8a4834b70dc93c1638b85f9e2b95a03e0452d3451aad9498b36ccf645980218"
+    },
+    {
+     "file": "sprites/en15-04.png",
+     "label": "Marquage transmis",
+     "origin": "derived",
+     "sha256": "020e7290c660f9cb07312b4a2151709c3bd81cc0698703da9e558c5478f02ea2"
+    }
+   ]
+  },
+  {
+   "id": "EN16",
+   "name": "Mine téléguidée",
+   "faction": "FA02",
+   "states": [
+    {
+     "file": "sprites/en16-01.png",
+     "label": "Pose 1",
+     "origin": "painted",
+     "sha256": "ffad382f813d2a155f9b6950f2eda652608f81417475c0d525d3f4752bfd6473"
+    },
+    {
+     "file": "sprites/en16-02.png",
+     "label": "Pose 2",
+     "origin": "painted",
+     "sha256": "63a4e272731097db3637c79e1ac619141c4f82ce5697a8a51c62393e2ded7b79"
+    },
+    {
+     "file": "sprites/en16-03.png",
+     "label": "Pose 3",
+     "origin": "painted",
+     "sha256": "4849850a7bc4ba083f96d151b45600367e0d9205f7b3deeecc330a6410bc37fe"
+    },
+    {
+     "file": "sprites/en16-04.png",
+     "label": "Pose 4",
+     "origin": "painted",
+     "sha256": "974476dba22f752ee4352e35b99bd0d0ec89137045ad8a513898bc40f476dc6a"
+    }
+   ]
+  },
+  {
+   "id": "EN17",
+   "name": "Harponneur des Brisants",
+   "faction": "FA04",
+   "states": [
+    {
+     "file": "sprites/en17-01.png",
+     "label": "Pose 1",
+     "origin": "painted",
+     "sha256": "681737ea816d7d4b18dd51991ba9409147d19624451cde1a3747160e2521b7bf"
+    },
+    {
+     "file": "sprites/en17-02.png",
+     "label": "Pose 2",
+     "origin": "painted",
+     "sha256": "acd85c7aeeb888262a18238cccd87fa0d4e6478b7420406d93558b46f53a9e22"
+    },
+    {
+     "file": "sprites/en17-03.png",
+     "label": "Pose 3",
+     "origin": "painted",
+     "sha256": "6366fee750da7fe5abbd7e474f4c463bc3a1dc815d8c37c5396543479c92e14d"
+    },
+    {
+     "file": "sprites/en17-04.png",
+     "label": "Pose 4",
+     "origin": "painted",
+     "sha256": "4e7d7ddd917775606ed605b789d80c1b252c1702410f3de0199861f2637635fd"
+    }
+   ]
+  },
+  {
+   "id": "EN18",
+   "name": "Abordeur à grappin",
+   "faction": "FA04",
+   "states": [
+    {
+     "file": "sprites/en18-01.png",
+     "label": "Pose 1",
+     "origin": "painted",
+     "sha256": "e79a680135025f78ab4a51c999bababde1fcbc86329930d25c3e580848d62c95"
+    },
+    {
+     "file": "sprites/en18-02.png",
+     "label": "Pose 2",
+     "origin": "painted",
+     "sha256": "c6c82f947311dc8f7f0a8f4a5eb040983acd3dcb9d75c2104258f3a836b33adf"
+    },
+    {
+     "file": "sprites/en18-03.png",
+     "label": "Pose 3",
+     "origin": "painted",
+     "sha256": "2650b8c3385754f51d0790c5fbef7852f32d8acbaddab46f1b31aefc7c5480de"
+    },
+    {
+     "file": "sprites/en18-04.png",
+     "label": "Pose 4",
+     "origin": "painted",
+     "sha256": "c7b58a3ce563489ad2a125d0b82e85c7464c83d1219c54d37e4e0c763aeeff84"
+    }
+   ]
+  },
+  {
+   "id": "EN19",
+   "name": "Tireur de quai",
+   "faction": "FA04",
+   "states": [
+    {
+     "file": "sprites/en19-01.png",
+     "label": "Pose 1",
+     "origin": "painted",
+     "sha256": "396e5de20db465055f9e7eae8b80428b970ed12c290880350752e47df9293d94"
+    },
+    {
+     "file": "sprites/en19-02.png",
+     "label": "Pose 2",
+     "origin": "painted",
+     "sha256": "31b4fc8960f12f1bfc2407424bdf80f387d3b9a79932b0d18e958626a9c1d244"
+    },
+    {
+     "file": "sprites/en19-03.png",
+     "label": "Pose 3",
+     "origin": "painted",
+     "sha256": "9ff8859da8a747d52788830e2c8d18da69d3e2776c900da1a48241cc6a45387f"
+    },
+    {
+     "file": "sprites/en19-04.png",
+     "label": "Pose 4",
+     "origin": "painted",
+     "sha256": "d50476d4cb486cf8a5b81fc2ef65fce90dc8ceb82650062af9bdf41c73c6f152"
+    }
+   ]
+  },
+  {
+   "id": "EN20",
+   "name": "Détonateur pirate",
+   "faction": "FA04",
+   "states": [
+    {
+     "file": "sprites/en20-01.png",
+     "label": "Pose 1",
+     "origin": "painted",
+     "sha256": "c4653521efbdaca8fded099d0646d3f3b87b77e8bbc78ccb6ce27697c53ef1de"
+    },
+    {
+     "file": "sprites/en20-02.png",
+     "label": "Pose 2",
+     "origin": "painted",
+     "sha256": "4b352225cc719ae8284d7116d49eeffd5a1291253ade777159ba24bd12eceb86"
+    },
+    {
+     "file": "sprites/en20-03.png",
+     "label": "Pose 3",
+     "origin": "painted",
+     "sha256": "59230bbeaaa5452479957450a1fab83e76a18db9d3d670dca76547ecf4d4ab6c"
+    },
+    {
+     "file": "sprites/en20-04.png",
+     "label": "Pose 4",
+     "origin": "painted",
+     "sha256": "8f7ef2fe6ebe939d65e09a5a5cac6d0e7ab7f8d743e32d7ccef38621da921167"
+    }
+   ]
+  },
+  {
+   "id": "EN21",
+   "name": "Guetteur des Rives",
+   "faction": "FA03",
+   "states": [
+    {
+     "file": "sprites/en21-01.png",
+     "label": "Pose 1",
+     "origin": "painted",
+     "sha256": "f491a127c771d9770ebdafdeaacbfa40c3d6feb5fd008bce710242f529b95652"
+    },
+    {
+     "file": "sprites/en21-02.png",
+     "label": "Pose 2",
+     "origin": "painted",
+     "sha256": "2889057ebaad33ba1966e3f2d48a692cce7bcc282ffec8d445dbfd18206b8240"
+    },
+    {
+     "file": "sprites/en21-03.png",
+     "label": "Pose 3",
+     "origin": "painted",
+     "sha256": "8e52ee13de304fc02d594861e3b47ded35b21063c580d24e68175d0717ea60b2"
+    },
+    {
+     "file": "sprites/en21-04.png",
+     "label": "Pose 4",
+     "origin": "painted",
+     "sha256": "aa6674783fdc5be56c072200113be780e3a1a44d260ff4174c87526c2142a011"
+    }
+   ]
+  },
+  {
+   "id": "EN22",
+   "name": "Saboteur des Rives",
+   "faction": "FA03",
+   "states": [
+    {
+     "file": "sprites/en22-01.png",
+     "label": "Approche de la réserve",
+     "origin": "derived",
+     "sha256": "4e37d41694c9b3b0a58db50f0b78eecc0ae45691b2685b761e03af62189fbbd7"
+    },
+    {
+     "file": "sprites/en22-02.png",
+     "label": "Charge marquée à la craie",
+     "origin": "derived",
+     "sha256": "2235e2504662243995bd5c19130d58e23f7aec3d38f7fcd368d01e3620f38dfd"
+    },
+    {
+     "file": "sprites/en22-03.png",
+     "label": "Mèche raccordée, compte engagé",
+     "origin": "derived",
+     "sha256": "72475eb51cca4e29db4a03666419ab2563ec4527ff64a06536cd6ce8cf3bcc30"
+    },
+    {
+     "file": "sprites/en22-04.png",
+     "label": "Retrait le long du câble",
+     "origin": "derived",
+     "sha256": "b6bf8f136f33e0bcff91f9d0a5499aacdfe0d045d4f942964db8f35f134f38d9"
+    }
+   ]
+  },
+  {
+   "id": "EN23",
+   "name": "Franc-tireur du Talus",
+   "faction": "FA03",
+   "states": [
+    {
+     "file": "sprites/en23-01.png",
+     "label": "Pose 1",
+     "origin": "painted",
+     "sha256": "8f844575e4981b1638f3196428e8221d079734e6c774a473a56c47269b5bbba3"
+    },
+    {
+     "file": "sprites/en23-02.png",
+     "label": "Pose 2",
+     "origin": "painted",
+     "sha256": "abf67bad500ea5fc71b03ea0750fe7d292ebf7ceebb10001e5c70e69b7c3d6c3"
+    },
+    {
+     "file": "sprites/en23-03.png",
+     "label": "Pose 3",
+     "origin": "painted",
+     "sha256": "b23af831dbcdfd0793fd5bad0fa19c52e3362874ca9b4d44f0e7395ff0ece4a0"
+    },
+    {
+     "file": "sprites/en23-04.png",
+     "label": "Pose 4",
+     "origin": "painted",
+     "sha256": "2c226519cfe2a46a6ab51fb9cf47b338bf4e7db10e1d6057487a3d4e90f0dcb2"
+    }
+   ]
+  },
+  {
+   "id": "EN24",
+   "name": "Radical de la Rupture",
+   "faction": "FA03",
+   "states": [
+    {
+     "file": "sprites/en24-01.png",
+     "label": "Refus de l’accord",
+     "origin": "derived",
+     "sha256": "6236e33b503f5b4185daec4325bb1ea7bf812ec857b7e6ea565ed09e4c80f287"
+    },
+    {
+     "file": "sprites/en24-02.png",
+     "label": "Avertissement, torche levée",
+     "origin": "derived",
+     "sha256": "6231078c94f88c3286fbd17d9524c3ec910835fe58beea68d5a434f12aa2a1a2"
+    },
+    {
+     "file": "sprites/en24-03.png",
+     "label": "Attaque",
+     "origin": "derived",
+     "sha256": "2e9ad7392b99b2fe17e26c354bd2d19881d2439efee0fce12eed4b10269f0ad6"
+    },
+    {
+     "file": "sprites/en24-04.png",
+     "label": "Fuite après l’attaque",
+     "origin": "derived",
+     "sha256": "58ad725bd5e4aa265a27642540ee487e05bc7a9952f50d2cc06a6ebc11607d64"
+    }
+   ]
+  },
+  {
+   "id": "EN25",
+   "name": "Veilleur Khelt",
+   "faction": "FA05",
+   "states": [
+    {
+     "file": "sprites/en25-01.png",
+     "label": "Pose 1",
+     "origin": "painted",
+     "sha256": "fef8c81db3b4e4b76bd3ce3cafbf4a5a7dc8faaebaa9e92f9e85af6813b6f2d7"
+    },
+    {
+     "file": "sprites/en25-02.png",
+     "label": "Pose 2",
+     "origin": "painted",
+     "sha256": "34b3753e27069d777f2f0e51d3f6be3c81827afbfd8fcd39761da2c5dd08b999"
+    },
+    {
+     "file": "sprites/en25-03.png",
+     "label": "Pose 3",
+     "origin": "painted",
+     "sha256": "138c767f924c087442039904ec4dab08bc3403f44a4c15ef74c1bab37c7ff0ea"
+    },
+    {
+     "file": "sprites/en25-04.png",
+     "label": "Pose 4",
+     "origin": "painted",
+     "sha256": "36a7c6f0442835dcb2ae5043a0ad1ba2eac8829c80e1d32c8be2bc121b93f567"
+    }
+   ]
+  },
+  {
+   "id": "EN26",
+   "name": "Lanceur de résonance",
+   "faction": "FA05",
+   "states": [
+    {
+     "file": "sprites/en26-01.png",
+     "label": "Pose 1",
+     "origin": "painted",
+     "sha256": "94c903b02b257cd61b4ae959c54c881503df8180fe8ef16a55124fa9cfd9475a"
+    },
+    {
+     "file": "sprites/en26-02.png",
+     "label": "Pose 2",
+     "origin": "painted",
+     "sha256": "fcf968c33476ee1ff44841a080a9fe76ee0ac62365edb3d619ba0bdc6000c438"
+    },
+    {
+     "file": "sprites/en26-03.png",
+     "label": "Pose 3",
+     "origin": "painted",
+     "sha256": "b770c2b9aab08b3fc46f927d02b5fb6a10f3c69d05890a2735358af6c704399e"
+    },
+    {
+     "file": "sprites/en26-04.png",
+     "label": "Pose 4",
+     "origin": "painted",
+     "sha256": "a8db137d6dd18287c200b95a5202b5ec320627c2ba142854e08f4fe56116e76d"
+    }
+   ]
+  },
+  {
+   "id": "EN27",
+   "name": "Éclaireur de verre",
+   "faction": "FA05",
+   "states": [
+    {
+     "file": "sprites/en27-01.png",
+     "label": "Pose 1",
+     "origin": "painted",
+     "sha256": "79f92d443abe913e660c2493d922e4bec7ae474443928dd76aa7c3bdc46570b2"
+    },
+    {
+     "file": "sprites/en27-02.png",
+     "label": "Pose 2",
+     "origin": "painted",
+     "sha256": "d96c4f38f008cbfb82ab0d28c56976d175be1b57fb20efb1addd6e11e472b409"
+    },
+    {
+     "file": "sprites/en27-03.png",
+     "label": "Pose 3",
+     "origin": "painted",
+     "sha256": "6086404e9dc0346255a74e9e33b06067a75d9611ae3b09279ee0458887416352"
+    },
+    {
+     "file": "sprites/en27-04.png",
+     "label": "Pose 4",
+     "origin": "painted",
+     "sha256": "22a49a674b1c040d6b3d2a5ddea9aafc9268024924f27ad27cfc817af0c47beb"
+    }
+   ]
+  },
+  {
+   "id": "EN28",
+   "name": "Porte-voile Khelt",
+   "faction": "FA05",
+   "states": [
+    {
+     "file": "sprites/en28-01.png",
+     "label": "Pose 1",
+     "origin": "painted",
+     "sha256": "a84c6412c218bec99491bdad149191ed2af5b5c134a0692f4cdaf0df9173e899"
+    },
+    {
+     "file": "sprites/en28-02.png",
+     "label": "Pose 2",
+     "origin": "painted",
+     "sha256": "ffca6b5ec701c14cd72f6b3824aa007f785670ece5e74436f800de1704a002be"
+    },
+    {
+     "file": "sprites/en28-03.png",
+     "label": "Pose 3",
+     "origin": "painted",
+     "sha256": "bc04dad60c9d40585a6b21a1687b44ba2678c78c388ec2e394a592882ea588cd"
+    },
+    {
+     "file": "sprites/en28-04.png",
+     "label": "Pose 4",
+     "origin": "painted",
+     "sha256": "6c2e8d2b29e343d3201ce3c84009722b67560c6dd0b67b8a0977c64524d39a73"
+    }
+   ]
+  },
+  {
+   "id": "EN29",
+   "name": "Milicien du Sillon",
+   "faction": "FA06",
+   "states": [
+    {
+     "file": "sprites/en29-01.png",
+     "label": "Garde devant la pompe",
+     "origin": "derived",
+     "sha256": "3c35ee59e423580251b66b608cfe5ff86088f831096cb749d65cda9a3f6b87a0"
+    },
+    {
+     "file": "sprites/en29-02.png",
+     "label": "Sommation",
+     "origin": "derived",
+     "sha256": "49636e696c735c6eeacc18623047d48ec6118c55dde5c182d9dbf119d5cc9a41"
+    },
+    {
+     "file": "sprites/en29-03.png",
+     "label": "Tir de défense",
+     "origin": "derived",
+     "sha256": "9800cf2f40bfd2c4eff698a7382a15922e2ce988268f0ccfbfdea4fc06ff00b2"
+    },
+    {
+     "file": "sprites/en29-04.png",
+     "label": "Retour au quartier",
+     "origin": "derived",
+     "sha256": "1efe313a35a8265dc6eb063862d16bcf83bd701fb4a9cb888b5c88b409c69db9"
+    }
+   ]
+  },
+  {
+   "id": "EN30",
+   "name": "Équipe faucheuse",
+   "faction": "FA06",
+   "states": [
+    {
+     "file": "sprites/en30-01.png",
+     "label": "Barrage de la route",
+     "origin": "derived",
+     "sha256": "7b1259c224677291bccc5022126ab43284db92de14b4f42040131f1fc3090b51"
+    },
+    {
+     "file": "sprites/en30-02.png",
+     "label": "Lames en rotation lente",
+     "origin": "derived",
+     "sha256": "80cbf7ab636f5c17f149ba7e611df21b955e55f4b161cfec2f64b9672dfa1160"
+    },
+    {
+     "file": "sprites/en30-03.png",
+     "label": "Fauchage",
+     "origin": "derived",
+     "sha256": "8381c7813cd348b90500bf487a1351643c12407252b3ac4a23c7718bca4bc0f8"
+    },
+    {
+     "file": "sprites/en30-04.png",
+     "label": "Engin immobilisé, moteur préservé",
+     "origin": "derived",
+     "sha256": "c9c6f5588a9b7b42e5dfd45d1b4e7fb26c31055f9d0244d9e6347d254e285681"
+    }
+   ]
+  },
+  {
+   "id": "EN31",
+   "name": "Agent de purge",
+   "faction": "FA07",
+   "states": [
+    {
+     "file": "sprites/en31-01.png",
+     "label": "Pose 1",
+     "origin": "painted",
+     "sha256": "b114ce2a60e1065b18c510d41ac1134b152861dfe49464ef272e144c4137dd96"
+    },
+    {
+     "file": "sprites/en31-02.png",
+     "label": "Pose 2",
+     "origin": "painted",
+     "sha256": "15a6ba92d155b28deddc966a17225541a2e2f210947939e74d84f802e9b2f1ec"
+    },
+    {
+     "file": "sprites/en31-03.png",
+     "label": "Pose 3",
+     "origin": "painted",
+     "sha256": "edef5b17a6cf44485fb6f76f24fb51b72a794861555ffba07d6d851cdddaf3d1"
+    },
+    {
+     "file": "sprites/en31-04.png",
+     "label": "Pose 4",
+     "origin": "painted",
+     "sha256": "17acaa737cea2cbe17914515a44154230b935d0ab51527f01974b6418b93279e"
+    }
+   ]
+  },
+  {
+   "id": "EN32",
+   "name": "Escouade sans insigne",
+   "faction": "FA07",
+   "states": [
+    {
+     "file": "sprites/en32-01.png",
+     "label": "Pose 1",
+     "origin": "painted",
+     "sha256": "aeac134e8a2f2130493f775052d7434040e3d4c51bf418de797e869a8abdaab9"
+    },
+    {
+     "file": "sprites/en32-02.png",
+     "label": "Pose 2",
+     "origin": "painted",
+     "sha256": "e4b84dfbc44af29301b810728b66dee7fad18821690fc68392003b5d8a168601"
+    },
+    {
+     "file": "sprites/en32-03.png",
+     "label": "Pose 3",
+     "origin": "painted",
+     "sha256": "0ca030bc89cbee3e34747fd45792d51e4418d7f69d5b24ee99963609006543ab"
+    },
+    {
+     "file": "sprites/en32-04.png",
+     "label": "Pose 4",
+     "origin": "painted",
+     "sha256": "724c19e8d79c961e4336f6232606fe1dff9e155336ce4cc050504e0e1a23c8c1"
+    }
+   ]
+  },
+  {
+   "id": "EN33",
+   "name": "Contrôleur de loyauté",
+   "faction": "FA07",
+   "states": [
+    {
+     "file": "sprites/en33-01.png",
+     "label": "Pose 1",
+     "origin": "painted",
+     "sha256": "bbab4b914bf2bba9005f2c41a93aa736315abba032379f67486bcda9c88544c7"
+    },
+    {
+     "file": "sprites/en33-02.png",
+     "label": "Pose 2",
+     "origin": "painted",
+     "sha256": "f9564861b42a1af1e4f146cd7d11b7eff8730f5575b23c20309a42b63b69d6a5"
+    },
+    {
+     "file": "sprites/en33-03.png",
+     "label": "Pose 3",
+     "origin": "painted",
+     "sha256": "55c41b6e78421d86103c85ce13f661df3dd901c0338163fa70921146e947c160"
+    },
+    {
+     "file": "sprites/en33-04.png",
+     "label": "Pose 4",
+     "origin": "painted",
+     "sha256": "2eeffa08d3d81f5bb31a27a029fced063077132c22ea7fac852550a59f2aba44"
+    }
+   ]
+  },
+  {
+   "id": "EN34",
+   "name": "Canonnier de terrasse",
+   "faction": "FA01",
+   "states": [
+    {
+     "file": "sprites/en34-01.png",
+     "label": "Pose 1",
+     "origin": "painted",
+     "sha256": "8361104f1dd466d811cd2c70d441d6518999981b45289e2161bdec3f7588879a"
+    },
+    {
+     "file": "sprites/en34-02.png",
+     "label": "Pose 2",
+     "origin": "painted",
+     "sha256": "da63e4f60c3fa6a8dce21daa450ed5558f772e11b48b8e62dfac6bac51ddd938"
+    },
+    {
+     "file": "sprites/en34-03.png",
+     "label": "Pose 3",
+     "origin": "painted",
+     "sha256": "69b6a38290463b46a776c0fd7aa047c7d85b013bd96ac3fb4fd2a941f0a72fd6"
+    },
+    {
+     "file": "sprites/en34-04.png",
+     "label": "Pose 4",
+     "origin": "painted",
+     "sha256": "62fb2aa788e61ca7317306bfdd6f500bc3a0701f3f87ee91c59764d510af0cd7"
+    }
+   ]
+  },
+  {
+   "id": "EN35",
+   "name": "Essaim de reconnaissance",
+   "faction": "FA02",
+   "states": [
+    {
+     "file": "sprites/en35-01.png",
+     "label": "Pose 1",
+     "origin": "painted",
+     "sha256": "2cb51311893c52f2c7380396bff065e060e444103e925ac145669c05ef25442e"
+    },
+    {
+     "file": "sprites/en35-02.png",
+     "label": "Pose 2",
+     "origin": "painted",
+     "sha256": "96ae3555ee336e10fac8bc1bf52ada32c8794ea4334a09d6ffd0d5cd5fccfb3d"
+    },
+    {
+     "file": "sprites/en35-03.png",
+     "label": "Pose 3",
+     "origin": "painted",
+     "sha256": "f01ef6a2289505f22c0e8050fb5d595147e9c34c15b1684d6d025ed4d11535b0"
+    },
+    {
+     "file": "sprites/en35-04.png",
+     "label": "Pose 4",
+     "origin": "painted",
+     "sha256": "f6b75e494a31b39e77e4ccc4c082b0d59882b6ddd426da4824df681ecee859f2"
+    }
+   ]
+  },
+  {
+   "id": "EN36",
+   "name": "Porte-charge de la Cohorte",
+   "faction": "FA09",
+   "states": [
+    {
+     "file": "sprites/en36-01.png",
+     "label": "Pose 1",
+     "origin": "painted",
+     "sha256": "667e3db76a1af707d9af68edf3e007b0a3876e7730d76845e425d5d13346ceb4"
+    },
+    {
+     "file": "sprites/en36-02.png",
+     "label": "Pose 2",
+     "origin": "painted",
+     "sha256": "b3ef7d0222afac8927a7420540fc86c5c93c67d7140273d6dfa70b1b7aa6bc26"
+    },
+    {
+     "file": "sprites/en36-03.png",
+     "label": "Pose 3",
+     "origin": "painted",
+     "sha256": "2e388822cb640a00582953d544d50708299be50fb141785b5a1ba03973e8ec97"
+    },
+    {
+     "file": "sprites/en36-04.png",
+     "label": "Pose 4",
+     "origin": "painted",
+     "sha256": "f2910c07fef713624e8a4561696473a076d036b6c04ad81efe4eb89538e1e00b"
+    }
+   ]
+  },
+  {
+   "id": "EN37",
+   "name": "Commissaire des Poids",
+   "faction": "FA01",
+   "states": [
+    {
+     "file": "sprites/en37-01.png",
+     "label": "Pose 1",
+     "origin": "painted",
+     "sha256": "3de15366dd16f6ec9074f56e0151726b575b6a680a51f16e90308f17657c0f8f"
+    },
+    {
+     "file": "sprites/en37-02.png",
+     "label": "Pose 2",
+     "origin": "painted",
+     "sha256": "3a268cece9b605f738d1137254c251cc771300a206c098ac8976debb83c5ee99"
+    },
+    {
+     "file": "sprites/en37-03.png",
+     "label": "Pose 3",
+     "origin": "painted",
+     "sha256": "ac98507136e304cc8644a070c74e3cda00cb76c281e9555ed18d90cd51ac2cf6"
+    },
+    {
+     "file": "sprites/en37-04.png",
+     "label": "Pose 4",
+     "origin": "painted",
+     "sha256": "d35e99e11b0284422e77b523a906e8176f451ded50290137d38b91a818b38f30"
+    }
+   ]
+  },
+  {
+   "id": "EN38",
+   "name": "Escouade de reclassement",
+   "faction": "FA01",
+   "states": [
+    {
+     "file": "sprites/en38-01.png",
+     "label": "Cordon posé",
+     "origin": "derived",
+     "sha256": "1de18a0e1cec8eb73bbdfd62250942c5bb5f583526e51f43a7aecf090026e0e7"
+    },
+    {
+     "file": "sprites/en38-02.png",
+     "label": "Appel des numéros",
+     "origin": "derived",
+     "sha256": "263db17bdbb5c50f3132586d66efe569a1f9adf548d6271cf7ad2ebc452c9576"
+    },
+    {
+     "file": "sprites/en38-03.png",
+     "label": "Tri de la file, phares allumés",
+     "origin": "derived",
+     "sha256": "59cc7f168005236fd2a5c2b32fa2e2bd794509c16c10e663052b74222188c59d"
+    },
+    {
+     "file": "sprites/en38-04.png",
+     "label": "Moteur lancé, cordon maintenu",
+     "origin": "derived",
+     "sha256": "a3c5c5923ebe846c41a8cc7f6210e1de90c59fdd56f9bb9222ee373f0a404e42"
+    }
+   ]
+  },
+  {
+   "id": "EN39",
+   "name": "Chien de conduite",
+   "faction": "FA01",
+   "states": [
+    {
+     "file": "sprites/en39-01.png",
+     "label": "Pose 1",
+     "origin": "painted",
+     "sha256": "df3b8869ef62f62d6cce9a710bedbfd1d6db51a92d9ec3d4808d2c52868ec7f7"
+    },
+    {
+     "file": "sprites/en39-02.png",
+     "label": "Pose 2",
+     "origin": "painted",
+     "sha256": "cb2e78bf671af9a97d9aee50698d054f1865d3a3e96abd704e6c6ead14576a9b"
+    },
+    {
+     "file": "sprites/en39-03.png",
+     "label": "Pose 3",
+     "origin": "painted",
+     "sha256": "81a4320af31edcbe8b2255247633d207788f21ac02e8febb96934bc97774c05e"
+    },
+    {
+     "file": "sprites/en39-04.png",
+     "label": "Pose 4",
+     "origin": "painted",
+     "sha256": "416415147e6d2b7e1c750c52dc129b84b54861f9f294c69b1ecedb8d6466c3bd"
+    }
+   ]
+  },
+  {
+   "id": "EN40",
+   "name": "Automate de tri",
+   "faction": "FA02",
+   "states": [
+    {
+     "file": "sprites/en40-01.png",
+     "label": "Pose 1",
+     "origin": "painted",
+     "sha256": "3cfd9f921ddfcef8c2947532f17e2e42861cb6ef44af2ad3897cfc0f019b8f04"
+    },
+    {
+     "file": "sprites/en40-02.png",
+     "label": "Pose 2",
+     "origin": "painted",
+     "sha256": "25dbe770bdb1fc98126d1e5d80c35aa784d2c349f46a20b177a018f3d90cface"
+    },
+    {
+     "file": "sprites/en40-03.png",
+     "label": "Pose 3",
+     "origin": "painted",
+     "sha256": "6c07264db8bb75e1847c04e1f36bc79c3795f38c356bd4c0243d1c1b4aef0a34"
+    },
+    {
+     "file": "sprites/en40-04.png",
+     "label": "Pose 4",
+     "origin": "painted",
+     "sha256": "da9b84b8604922044a90c6cf37b6f7b0301853396a64223b7e0f80738cd36ab6"
+    }
+   ]
+  }
+ ]
+}

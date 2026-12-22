@@ -1,3 +1,4 @@
+import { magazineGauge } from './combat-traces.mjs';
 import { WALKERS, PLAYABLE_WALKERS, MISSIONS, CAMPAIGN_MISSIONS, DIFFICULTIES, VOICE_TRANSLATION_PAIRS } from './content.mjs';
 import { createGame, updateGame, commandGame } from './simulation.mjs';
 import { Renderer } from './renderer.mjs';
@@ -1110,6 +1111,10 @@ function updateHUD() {
   $('radiator-repair').disabled = radiator.repairing || radiator.health >= radiator.maxHealth || radiator.repairKits === 0 || !repairReady;
   $('ammo-value').textContent = p.reloadTime > 0 ? '··' : p.ammo.toString().padStart(2, '0');
   $('ammo-total').textContent = `/ ${p.maxAmmo}`;
+  const magazine = magazineGauge(p, game.walker.legs);
+  $('ammo-bar').style.width = `${Math.round(magazine.share * 1000) / 10}%`;
+  $('ammo-meter').classList.toggle('reloading', magazine.reloading);
+  $('ammo-meter').classList.toggle('low', !magazine.reloading && magazine.share <= .25);
   $('ammo-reserve').textContent = p.reserveAmmo === 0 ? 'RÉSERVE ÉPUISÉE · REJOIGNEZ UN DÉPÔT' : `RÉSERVE ${p.reserveAmmo} / ${p.maxReserveAmmo}`;
   $('ammo-reserve').classList.toggle('ammo-warning', p.reserveAmmo <= p.maxAmmo);
   $('rocket-value').textContent = p.reloadTime > 0 ? `RECHARGEMENT ${p.reloadTime.toFixed(1)} s` : `ROQUETTES  ${p.rockets.toString().padStart(2, '0')} / ${p.maxRockets}`;

@@ -55,3 +55,5 @@
 .atelier-instrument.mission-warning{border-left-color:#e79f7b}.workshop-dossiers .dossier-detail{border-color:#bd925f80;background:#302a20c7}
 .chapter-card[data-chapter="MI14"]{border-top:2px solid #c89a66}.high-contrast .atelier-instrument p{color:#fff}
 @media(max-width:760px){.atelier-instrument{padding:5px 7px;margin-top:6px;font-size:7px;max-width:260px}.atelier-instrument p{margin:3px 0}}
+
+.ammo-panel .meter.magazine{height:7px;margin:4px 0 7px auto;background:#b3baa41f;-webkit-mask:repeating-linear-gradient(90deg,#000 0 4px,transparent 4px 6px);mask:repeating-linear-gradient(90deg,#000 0 4px,transparent 4px 6px)}.meter.magazine i{margin-left:auto;background:#e3c98d;transition:none}.meter.magazine.low i{background:#f0a37c}.meter.magazine.reloading{height:3px;-webkit-mask:none;mask:none}.meter.magazine.reloading i{margin-left:0;background:#8ec8ba}

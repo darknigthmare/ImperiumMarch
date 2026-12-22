@@ -298,6 +298,15 @@ Le jeu s’appelle **ORDRE DE CENDRE**. Signature : **Chaque pas laisse une trac
 - Aucun ennemi ne commence dans un temps `rest`. OP01 présente chaque type d'ennemi seul avant de le combiner. Les tests vérifient ces deux règles et la marche des sept châssis jusqu'à chaque sortie.
 - Les vagues de OP01–OP03 vivent dans `spawnEnemies`. Les `enemyPlan` de MI01–MI14 appartiennent à la définition validée des sauvegardes : les modifier invalide les checkpoints.
 
+## Compléments de la bible — 0.19
+
+- `docs/COMPLEMENTS_BIBLE_V019.md` décrit la tranche et ce qui reste ouvert. Les visuels sont dérivés des images peintes du projet, sans génération payante : `tools/build-unit-actions.py`, `tools/build-contract-scenes.py`, `tools/build-bible-remainders.py`, puis `tools/build-complements-gallery.py`.
+- Ces visuels sont de conception. Une scène de contrat n'est pas une capture et ne rend aucun contrat jouable ; une pose `derived` n'est pas une nouvelle peinture. Aucun n'est chargé par le jeu et ils ne comptent pas dans les 95 atlas / 700 cellules.
+- `src/combat-traces.mjs` lit les événements et projectiles simulés et garde son historique hors sauvegarde. Il ne dessine que si `render` reçoit `graphics`, borne ses listes et ne marque que le sol nu, jamais un pont, une racine ou un wagon. Le recul glisse le canon le long de son axe : le pivot, la bouche simulée et le flash ne bougent pas. La réduction des mouvements retire recul, douilles et ricochets.
+- La barre du magasin affiche des cartouches chargées ; pendant le rechargement elle affiche le temps écoulé, jamais des cartouches non transférées.
+- Le classeur se met à jour avec `python3 tools/build-bible-openpyxl.py` (openpyxl), qui remplace l'exigence de `@oai/artifact-tool` signalée en 0.16. Lancer `--check` après chaque changement de `data/bible.json`.
+- Aucun statut n'est promu. Le dossier reste v14.
+
 ## Outils de développement IA
 
 Ce dépôt peut utiliser [Spec Kit](https://github.com/github/spec-kit),

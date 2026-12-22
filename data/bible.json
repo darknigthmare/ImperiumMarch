@@ -49,7 +49,8 @@
         "WK05",
         "WK06",
         "WK09",
-        "WK10"
+        "WK10",
+        "WK14"
       ],
       "playableWalkerNames": [
         "Vigie",
@@ -57,7 +58,8 @@
         "Bastion",
         "Arpenteur",
         "Pèlerin",
-        "Cloporte"
+        "Cloporte",
+        "Sentinelle"
       ]
     },
     "productionBaseline": {
@@ -6273,7 +6275,7 @@
           "id": "AS09",
           "category": "Animation",
           "deliverable": "Recul et rechargement",
-          "spec": "Recul par point d’arme, évacuation des douilles, trappes et manipulation des grosses munitions. Réception partielle 0.15.11 : quatre phases peintes du noyau de flash primaire, raccordées au pivot et à la bouche des six châssis jouables. Le halo procédural, l’enveloppe et la fenêtre de présence existante sont conservés, dont 20 ms pour Caracal. La réduction des mouvements fixe la première phase. Recul, douilles, trappes, rechargements finaux et réception humaine restent ouverts ; statut À produire inchangé.",
+          "spec": "Recul par point d’arme, évacuation des douilles, trappes et manipulation des grosses munitions. Réception partielle 0.15.11 : quatre phases peintes du noyau de flash primaire, raccordées au pivot et à la bouche des six châssis jouables. Le halo procédural, l’enveloppe et la fenêtre de présence existante sont conservés, dont 20 ms pour Caracal. La réduction des mouvements fixe la première phase. Recul, douilles, trappes, rechargements finaux et réception humaine restent ouverts ; statut À produire inchangé. Réception partielle 0.19 : recul du canon le long de son axe pour les sept châssis, douilles éjectées qui retombent au sol. Trappes et manipulation des grosses munitions restent ouvertes ; statut inchangé.",
           "acceptance": "Origine du tir, position du chargeur et retour en batterie cohérents.",
           "priority": "P1",
           "status": "À produire"
@@ -6282,7 +6284,7 @@
           "id": "AS10",
           "category": "Personnages",
           "deliverable": "Équipage et portraits",
-          "spec": "Quatorze personnages récurrents avec expressions sobres et tenues fonctionnelles.",
+          "spec": "Quatorze personnages récurrents avec expressions sobres et tenues fonctionnelles. Réception partielle 0.19 : quatre expressions (neutre, tension, apaisement, peine) et leurs miniatures pour les quatorze personnages, dérivées des portraits peints. Aucune n’est affichée en jeu ; relecture artistique humaine ouverte.",
           "acceptance": "Visages distincts, mêmes détails entre portrait, scène et miniature.",
           "priority": "P1",
           "status": "À produire"
@@ -6291,7 +6293,7 @@
           "id": "AS11",
           "category": "Infanterie",
           "deliverable": "Escouades impériales",
-          "spec": "Silhouettes par rôle, déplacement, couverture, tir, blessure, reddition et évacuation. Réception partielle 0.15.2 : fusilier, tireur de précision et lancier génériques, chacun sur douze cellules peintes dont huit de marche, avec arme séparée. Aucun insigne ni variante impériale complète. Les tenues de faction, actions et cycles finaux restent à produire.",
+          "spec": "Silhouettes par rôle, déplacement, couverture, tir, blessure, reddition et évacuation. Réception partielle 0.15.2 : fusilier, tireur de précision et lancier génériques, chacun sur douze cellules peintes dont huit de marche, avec arme séparée. Aucun insigne ni variante impériale complète. Les tenues de faction, actions et cycles finaux restent à produire. Réception partielle 0.19 : la série actions-unites couvre EN01–EN40 à quatre poses, dont soixante-deux nouvelles dérivées des sprites peints. Elles ne sont pas reliées au jeu ; cycles finaux ouverts.",
           "acceptance": "Les rôles sont reconnaissables sans lecture du nom.",
           "priority": "P0",
           "status": "À produire"
@@ -6300,7 +6302,7 @@
           "id": "AS12",
           "category": "Infanterie",
           "deliverable": "Rebelles et pirates",
-          "spec": "Variété de protections et outils; différences de doctrine visibles sans uniformiser tous les civils. Réception partielle 0.15.2 : trois rôles combattants génériques et une tenue civile peinte, sans logo de faction. Les variantes rebelles et pirates, leur provenance, leur doctrine visuelle et les cycles finaux restent à produire.",
+          "spec": "Variété de protections et outils; différences de doctrine visibles sans uniformiser tous les civils. Réception partielle 0.15.2 : trois rôles combattants génériques et une tenue civile peinte, sans logo de faction. Les variantes rebelles et pirates, leur provenance, leur doctrine visuelle et les cycles finaux restent à produire. Réception partielle 0.19 : les unités rebelles et pirates du catalogue possèdent quatre poses d’action, hors jeu ; cycles finaux et doctrine en mouvement ouverts.",
           "acceptance": "Cohérence d’équipement avec provenance et biome.",
           "priority": "P1",
           "status": "À produire"
@@ -6327,7 +6329,7 @@
           "id": "AS15",
           "category": "Véhicules",
           "deliverable": "Parc complet",
-          "spec": "Dix-huit véhicules, variantes civiles et militaires documentées séparément.",
+          "spec": "Dix-huit véhicules, variantes civiles et militaires documentées séparément. Réception partielle 0.19 : VE01, VE02, VE07 et VE17 sont réunis sous leur identifiant avec leurs états peints ; les dix-huit fiches ont un visuel. Hitbox et intégration du parc complet restent ouvertes.",
           "acceptance": "Pas de réutilisation d’une même hitbox pour des profils incompatibles.",
           "priority": "P1",
           "status": "À produire"
@@ -6390,7 +6392,7 @@
           "id": "AS22",
           "category": "FX",
           "deliverable": "Combat et destruction",
-          "spec": "Impacts selon matériau, ricochets, poussière, flammes, fumées, débris et traces de pieds. Les douze cellules de fumée/poussière 0.15.10 restent acquises. Réception partielle 0.15.11 : douze cellules pour les étincelles et petites particules de détonation, quatre phases de flash primaire et six de purge. Les textures restent dans les segments, cercles et noyau historiques ; le halo reste procédural. Émissions, positions, alpha, durées et chaleur conservées, avec mouvement réduit et repli vectoriel. Aucun impact par matériau, flash de dégâts ou effet ennemi nouveau. Ricochets, flammes, débris, traces persistantes et réception humaine restent ouverts ; statut À produire inchangé.",
+          "spec": "Impacts selon matériau, ricochets, poussière, flammes, fumées, débris et traces de pieds. Les douze cellules de fumée/poussière 0.15.10 restent acquises. Réception partielle 0.15.11 : douze cellules pour les étincelles et petites particules de détonation, quatre phases de flash primaire et six de purge. Les textures restent dans les segments, cercles et noyau historiques ; le halo reste procédural. Émissions, positions, alpha, durées et chaleur conservées, avec mouvement réduit et repli vectoriel. Aucun impact par matériau, flash de dégâts ou effet ennemi nouveau. Ricochets, flammes, débris, traces persistantes et réception humaine restent ouverts ; statut À produire inchangé. Réception partielle 0.19 : empreintes de pas, impacts de balles et cratères sur le sol nu, ricochets sur les blindages. Présentation bornée, hors sauvegarde. Impacts propres à chaque matériau, flammes et débris restent ouverts.",
           "acceptance": "Priorité à la lecture des menaces; budget de particules et réduction possibles.",
           "priority": "P0",
           "status": "À produire"
@@ -6489,7 +6491,7 @@
           "id": "AS33",
           "category": "Interface",
           "deliverable": "Habillage final magasin et réserve",
-          "spec": "Finition typographique et animée des quantités déjà présentes dans le HUD : magasin, réserve, chargement partiel et caisse collectée.",
+          "spec": "Finition typographique et animée des quantités déjà présentes dans le HUD : magasin, réserve, chargement partiel et caisse collectée. Réception partielle 0.19 : barre de cartouches du magasin, alerte sous un quart et durée de rechargement distincte des quantités. Caisse collectée et essai humain de lisibilité restent ouverts.",
           "acceptance": "Lecture au clavier et à faible contraste; aucune animation ne suggère des cartouches créées.",
           "priority": "P1",
           "status": "À produire"
