@@ -289,6 +289,14 @@ Le jeu s’appelle **ORDRE DE CENDRE**. Signature : **Chaque pas laisse une trac
 - La réduction des mouvements fige nuages et brume et retire précipitations et éclairs ; les repères renforcés réduisent de moitié l'ombrage et la brume.
 - Contrôles : `tests/atmosphere.test.mjs`, puis les contrôles de construction et d'interface. Les performances sur un GPU réel restent à mesurer ; Chromium sans GPU ne les établit pas.
 
+## Level design et décor — 0.18
+
+- `docs/LEVEL_DESIGN_V018.md` décrit les plans. `src/level-design.mjs` porte un plan écrit par mission ; une nouvelle mission jouable exige son entrée `LEVEL_PLANS`, sinon `tests/level-design.test.mjs` échoue.
+- Le décor est une présentation : ni collision, ni population, ni champ de sauvegarde. Il s'écarte de `playableIntervals`. Une pièce sans place sûre se retire du plan ; ne pas réduire les marges pour la forcer.
+- `src/level-kit.mjs` découpe ses structures dans les matières peintes de chaque planète. Ne pas les compter comme des cellules peintes ni comme des assets AS reçus.
+- Ne pas ajouter de faux bâtiment sur une route où le joueur doit identifier un bâtiment (MI03, MI07) ou compter des habitats (MI09, MI10), ni de caisse ou console décorative : elles se liraient comme des objets de mission.
+- Les vagues de OP01–OP03 vivent dans `spawnEnemies`. Les `enemyPlan` de MI01–MI14 appartiennent à la définition validée des sauvegardes : les modifier invalide les checkpoints.
+
 ## Outils de développement IA
 
 Ce dépôt peut utiliser [Spec Kit](https://github.com/github/spec-kit),

@@ -16,7 +16,7 @@ Le jeu est une vue latérale peinte en Canvas 2D. Cette tranche transpose les te
 
 ## Qualité graphique
 
-`Classique` conserve le rendu précédent. `Basse` ajoute la météo 2D. `Moyenne`, `Haute` et `Ultra` ajoutent nuages et lumière. `Automatique` part de Haute et descend si la majorité des images dépasse 24 ms ; il ne remonte pas pendant la mission.
+`Classique` conserve le rendu précédent, sans ciel volumétrique ni lumière (le décor de niveau de la 0.18 s'y affiche). `Basse` ajoute la météo 2D. `Moyenne`, `Haute` et `Ultra` ajoutent nuages et lumière. `Automatique` part de Haute et descend si la majorité des images dépasse 24 ms ; il ne remonte pas pendant la mission.
 
 ## Mesures
 

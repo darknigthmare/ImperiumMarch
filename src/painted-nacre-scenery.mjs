@@ -123,3 +123,6 @@ export function drawPaintedNacreTerrain(ctx, { from, to, groundAt, bottom = 930 
   finally { ctx.restore(); }
 }
 
+
+/** Decoded sheet for the level kit, which cuts its structures from the same painted materials. */
+export const paintedNacreSceneryImage = key => images.get(key) || null;

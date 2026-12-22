@@ -160,3 +160,6 @@ export function drawPaintedVesperBrace(ctx, { part = 'brace', x1, y1, x2, y2, th
   } catch { fail('viaduct'); return false; }
   finally { ctx.restore(); }
 }
+
+/** Decoded sheet for the level kit, which cuts its structures from the same painted materials. */
+export const paintedVesperSceneryImage = key => images.get(key) || null;

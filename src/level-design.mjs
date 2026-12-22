@@ -1,0 +1,196 @@
+/**
+ * Level plans: authored beats, landmarks and set dressing for every playable mission.
+ * Reads an untouched copy of the mission to keep every playable object clear. No collision,
+ * no population, no saved field: the simulation never knows that a piece exists.
+ */
+import { ALL_MISSIONS } from './content.mjs';
+import { createGame, terrainAt } from './simulation.mjs';
+import { KIT, KIT_PLANETS, bakedPiece, clearLevelKit, levelKitReady } from './level-kit.mjs';
+
+const W = 1600, FAR = .5, FRONT = 1.3;
+const hash = n => { const x = Math.sin(n * 113.17 + 19.31) * 35758.5453; return x - Math.floor(x); };
+
+/** Beat kinds set the rhythm: dense where the player breathes, open where he fights or reads. */
+export const BEATS = Object.freeze({
+  approach: { step: 400, front: true }, arena: { step: 720, front: false }, rest: { step: 290, front: true },
+  reveal: { step: 560, front: false }, exit: { step: 380, front: true },
+});
+
+/**
+ * beats: [start, kind]. far: landmarks seen before their place is reached, aligned on it at screen centre.
+ * set: large pieces behind the route. Every x is a world position.
+ */
+export const LEVEL_PLANS = Object.freeze({
+  op01: { beats: [[0, 'approach'], [1250, 'arena'], [1760, 'rest'], [2420, 'arena'], [3300, 'approach'], [3780, 'arena'], [4460, 'rest'], [5450, 'exit']],
+    far: [['pylons', 620], ['headframe', 1560], ['arch', 2240], ['pylons', 2860], ['conveyor', 3500], ['headframe', 4170], ['ruin', 4800], ['arch', 5760]],
+    set: [['windwall', 560], ['ruin', 1180], ['conveyor', 2520], ['pylons', 3340], ['ruin', 4760], ['arch', 5050]] },
+  op02: { beats: [[0, 'approach'], [900, 'arena'], [1750, 'rest'], [2380, 'arena'], [3250, 'reveal'], [3800, 'arena'], [4900, 'rest'], [5500, 'exit']],
+    far: [['stilthouses', 520], ['nettower', 1240], ['stilthouses', 2180], ['seawall', 2860], ['lighthouse', 3440], ['hull', 4240], ['stilthouses', 4950], ['lighthouse', 6160]],
+    set: [['nettower', 620], ['seawall', 1500], ['hull', 2620], ['jetty', 3120], ['seawall', 4260], ['stilthouses', 5020], ['nettower', 5780]] },
+  op03: { beats: [[0, 'approach'], [880, 'arena'], [1760, 'rest'], [2300, 'arena'], [3080, 'reveal'], [3900, 'arena'], [4900, 'rest'], [5560, 'exit']],
+    far: [['column', 560], ['watchpost', 1300], ['dwelling', 2180], ['column', 2760], ['watchpost', 3290], ['rootarch', 4260], ['dwelling', 5000], ['column', 5980]],
+    set: [['rootarch', 640], ['trunk', 1480], ['terrace', 2560], ['watchpost', 3050], ['rootarch', 4240], ['dwelling', 4900], ['trunk', 5660]] },
+  MI01: { beats: [[0, 'approach'], [700, 'reveal'], [1390, 'arena'], [2300, 'rest'], [3000, 'arena'], [4250, 'reveal'], [4800, 'exit']],
+    far: [['conveyor', 480], ['pylons', 1200], ['arch', 1900], ['ruin', 2780], ['pylons', 3400], ['headframe', 4520], ['ruin', 5050]],
+    set: [['windwall', 480], ['ruin', 1640], ['conveyor', 2080], ['pylons', 3260], ['windwall', 4050]] },
+  MI02: { beats: [[0, 'approach'], [760, 'arena'], [2000, 'reveal'], [2700, 'arena'], [4300, 'reveal'], [4800, 'exit']],
+    far: [['arch', 420], ['headframe', 1020], ['conveyor', 1700], ['pylons', 2400], ['arch', 3080], ['headframe', 3800], ['pylons', 4560], ['conveyor', 5150]], set: [] },
+  // MI03 asks which building is which: no other building stands on this route.
+  MI03: { beats: [[0, 'approach'], [1000, 'reveal'], [1640, 'arena'], [2350, 'reveal'], [2950, 'arena'], [3560, 'reveal'], [4180, 'rest'], [4750, 'exit']],
+    far: [['pylons', 480], ['pylons', 1260], ['headframe', 1900], ['arch', 2580], ['conveyor', 3180], ['headframe', 3780], ['pylons', 4400], ['arch', 4950]],
+    set: [['conveyor', 640], ['arch', 1560], ['headframe', 2200], ['pylons', 2920], ['conveyor', 3440], ['headframe', 4120]] },
+  MI04: { beats: [[0, 'approach'], [820, 'reveal'], [1420, 'arena'], [2400, 'reveal'], [2900, 'rest'], [3800, 'reveal'], [4300, 'arena'], [4800, 'exit']],
+    far: [['headframe', 520], ['conveyor', 1180], ['pylons', 1860], ['headframe', 2700], ['ruin', 3340], ['pylons', 4060], ['arch', 5060]],
+    set: [['ruin', 560], ['conveyor', 1160], ['windwall', 2080], ['ruin', 3040], ['pylons', 3780], ['windwall', 4800]] },
+  MI05: { beats: [[0, 'approach'], [900, 'reveal'], [1600, 'arena'], [2300, 'reveal'], [3000, 'arena'], [3700, 'rest'], [4400, 'exit']],
+    far: [['stilthouses', 460], ['lighthouse', 1130], ['hull', 1840], ['nettower', 2500], ['stilthouses', 3080], ['seawall', 3720], ['lighthouse', 4640]],
+    set: [['jetty', 560]] },
+  MI06: { beats: [[0, 'approach'], [700, 'reveal'], [1400, 'rest'], [1950, 'arena'], [2850, 'rest'], [3900, 'reveal'], [4400, 'exit']],
+    far: [['nettower', 480], ['stilthouses', 1220], ['stilthouses', 1700], ['seawall', 2560], ['hull', 3240], ['lighthouse', 4140], ['stilthouses', 4950]],
+    set: [['nettower', 520], ['hull', 3060], ['seawall', 3800], ['jetty', 4380], ['nettower', 4820]] },
+  MI07: { beats: [[0, 'approach'], [740, 'reveal'], [1300, 'arena'], [2100, 'rest'], [2750, 'reveal'], [3350, 'arena'], [4400, 'reveal'], [5000, 'rest'], [5600, 'exit']],
+    far: [['stilthouses', 460], ['hull', 1060], ['seawall', 1840], ['nettower', 2480], ['stilthouses', 3060], ['seawall', 3720], ['lighthouse', 4620], ['stilthouses', 5220], ['nettower', 5960]],
+    set: [['hull', 500], ['seawall', 1480], ['nettower', 2240], ['seawall', 3400], ['nettower', 4320], ['jetty', 4940], ['hull', 5680]] },
+  MI08: { beats: [[0, 'approach'], [900, 'reveal'], [6300, 'exit']],
+    far: [['nettower', 460], ['seawall', 1160], ['stilthouses', 1700], ['stilthouses', 2320], ['hull', 3060], ['lighthouse', 3700], ['nettower', 4240], ['seawall', 4780], ['hull', 5400], ['lighthouse', 6120]],
+    set: [['jetty', 520]] },
+  // MI09 and MI10 count their dwellings: the scenery adds none.
+  MI09: { beats: [[0, 'approach'], [900, 'reveal'], [1600, 'rest'], [2150, 'reveal'], [3300, 'reveal'], [4000, 'arena'], [5280, 'rest'], [5900, 'exit']],
+    far: [['terrace', 480], ['column', 1260], ['terrace', 1980], ['watchpost', 2420], ['rootarch', 3060], ['column', 3580], ['terrace', 4260], ['column', 4900], ['watchpost', 5660]],
+    set: [['trunk', 4240], ['terrace', 4720], ['rootarch', 5160]] },
+  MI10: { beats: [[0, 'approach'], [700, 'reveal'], [2300, 'reveal'], [3100, 'arena'], [4450, 'reveal'], [5200, 'rest'], [5880, 'exit']],
+    far: [['watchpost', 520], ['column', 1100], ['watchpost', 1720], ['rootarch', 2340], ['terrace', 2960], ['column', 3620], ['terrace', 4260], ['rootarch', 4960], ['terrace', 5480], ['column', 6060]],
+    set: [['watchpost', 1100], ['terrace', 1700], ['trunk', 3720]] },
+  MI11: { beats: [[0, 'approach'], [600, 'reveal'], [1700, 'rest'], [2100, 'reveal'], [2800, 'reveal'], [3700, 'arena'], [4700, 'rest'], [5700, 'exit']],
+    far: [['column', 460], ['rootarch', 1120], ['column', 1600], ['terrace', 2360], ['watchpost', 2900], ['dwelling', 3520], ['rootarch', 4160], ['column', 4800], ['dwelling', 5420], ['terrace', 6080]],
+    set: [['trunk', 890], ['column', 1350], ['rootarch', 4180], ['terrace', 4860], ['dwelling', 5210]] },
+  MI12: { beats: [[0, 'approach'], [1250, 'reveal'], [1750, 'rest'], [2450, 'reveal'], [2950, 'rest'], [3450, 'reveal'], [4000, 'arena'], [4900, 'rest'], [5750, 'exit']],
+    far: [['column', 560], ['watchpost', 1480], ['rootarch', 2060], ['watchpost', 2690], ['dwelling', 3200], ['watchpost', 3750], ['column', 4400], ['terrace', 5050], ['rootarch', 5980]],
+    set: [['rootarch', 1000], ['terrace', 2240], ['dwelling', 3000], ['trunk', 4600], ['rootarch', 5140], ['column', 5560]] },
+  MI13: { beats: [[0, 'approach'], [860, 'reveal'], [1700, 'reveal'], [2500, 'arena'], [3300, 'reveal'], [4120, 'arena'], [5000, 'reveal'], [6100, 'exit']],
+    far: [['columns', 520], ['furnace', 1780], ['columns', 2900], ['furnace', 3710], ['kiln', 4600], ['hoppers', 5560], ['columns', 6780]],
+    set: [['columns', 640], ['kiln', 2960], ['columns', 4240], ['pipebridge', 6500]] },
+  MI14: { beats: [[0, 'approach'], [860, 'reveal'], [1600, 'rest'], [2450, 'arena'], [3400, 'reveal'], [4200, 'reveal'], [5050, 'rest'], [5750, 'exit']],
+    far: [['columns', 460], ['kiln', 1240], ['furnace', 2140], ['columns', 3150], ['furnace', 3940], ['hoppers', 4760], ['columns', 5980]],
+    set: [['kiln', 1090], ['columns', 2700]] },
+});
+
+const IGNORED = new Set(['player', 'walker', 'mission', 'enemies', 'convoy', 'decision', 'events', 'projectiles', 'particles', 'objectives']);
+/** Intervals that belong to the mission: objects, supports, interaction points and the exit. */
+export function playableIntervals(missionId) {
+  const game = createGame({ missionId }), mission = game.mission, out = [], add = (from, to) => out.push([from, to]);
+  if (game.train) return [[0, mission.length]]; // The viaduct has no ground beside its deck.
+  if (mission.departure) add(mission.departure.intakeX - 90, mission.departure.refugeX + 200); // Open water.
+  const visit = (value, depth) => {
+    if (!value || typeof value !== 'object' || depth > 6) return;
+    if (Array.isArray(value)) { value.forEach(item => visit(item, depth + 1)); return; }
+    if (value.x > 0) { const half = Math.max(30, (value.w || 0) / 2); add(value.x - half, value.x + half); }
+    for (const [key, item] of Object.entries(value)) {
+      if (depth === 0 && IGNORED.has(key)) continue;
+      if (typeof item !== 'number') { visit(item, depth + 1); continue; }
+      const pair = /^from$/.test(key) ? value.to : /From$/.test(key) ? value[key.replace(/From$/, 'To')] : /^start$/.test(key) ? value.end : undefined;
+      if (Number.isFinite(pair) && pair > item && pair <= mission.length) add(item, pair);
+      else if (/X$/.test(key) && !/target|anchor|spawn|decision|exit/i.test(key) && item > 0 && item <= mission.length) add(item - 30, item + 30);
+    }
+  };
+  visit(game, 0);
+  visit(Object.fromEntries(Object.entries(mission).filter(([key]) => !['enemyPlan', 'ambushTriggerX'].includes(key))), 1);
+  add(200, 400); // Arrival: the first screen shows the walker and its feet without competition.
+  add(mission.extractionX - 110, mission.extractionX + 110);
+  return out.sort((a, b) => a[0] - b[0]);
+}
+
+const layouts = new Map();
+export function levelLayout(missionId) {
+  if (layouts.has(missionId)) return layouts.get(missionId);
+  const plan = LEVEL_PLANS[missionId], mission = ALL_MISSIONS.find(item => item.id === missionId);
+  if (!plan || !mission) return null;
+  const planetId = mission.planetId, kit = KIT[planetId], small = KIT_PLANETS[planetId].small, taken = playableIntervals(missionId);
+  const free = (x, half) => x - half > 20 && x + half < mission.length - 20 && taken.every(([from, to]) => x + half <= from || x - half >= to);
+  /** Nearest clear place around the authored one, so a moved objective never ends behind a wall. */
+  const settle = (x, half, reach) => { for (let d = 0; d <= reach; d += 10) for (const at of [x - d, x + d]) if (free(at, half)) return at; return null; };
+  const set = [], clusters = [], front = [], missed = [];
+  for (const [part, x] of plan.set) {
+    const half = kit[part][0] / 2, scale = [1, .86, .74].find(k => settle(x, half * k + 16, 420) !== null);
+    if (!scale) { missed.push([part, x]); continue; }
+    const at = settle(x, half * scale + 16, 420);
+    set.push({ part, x: at, scale, flip: hash(at) > .5 }); taken.push([at - half * scale, at + half * scale]);
+  }
+  const medium = Object.keys(kit).filter(part => kit[part][1] <= 200 && kit[part][0] <= 200);
+  let previous = -1;
+  plan.beats.forEach(([from, kind], index) => {
+    const to = plan.beats[index + 1]?.[0] ?? mission.length, { step, front: hasFront } = BEATS[kind];
+    for (let x = from + step * .5, n = 0; x < to; x += step * (.75 + hash(x) * .5), n++) {
+      let pick = Math.floor(hash(x * 3 + index) * medium.length); if (pick === previous) pick = (pick + 1) % medium.length;
+      const part = medium[pick], scale = .8 + hash(x * 7) * .3, half = kit[part][0] * scale / 2, at = settle(x, half + 16, step * .4);
+      if (at === null || at < from || at > to) continue;
+      previous = pick; taken.push([at - half, at + half]);
+      // Large, medium, small: one mass, then smaller pieces trailing away on one side only.
+      const side = hash(x * 11) > .5 ? 1 : -1, trail = [];
+      for (let k = 0; k < 4; k++) {
+        const width = 62 - k * 11, tx = at + side * (half + 10 + k * 40 + hash(x + k) * 14);
+        if (free(tx, width / 2)) trail.push({ part: small[Math.floor(hash(x * 5 + k) * small.length)], x: tx, width });
+      }
+      clusters.push({ part, x: at, scale, flip: side < 0, trail });
+    }
+    if (hasFront) for (let x = from + 260; x < to - 120; x += 760 + hash(x) * 340) front.push({ part: medium[Math.floor(hash(x * 17) * medium.length)], x, scale: 1.5 + hash(x * 2) * .5, flip: hash(x * 19) > .5 });
+  });
+  const layout = { planetId, plan, far: plan.far.map(([part, x], i) => ({ part, x, scale: .74 + hash(x + i) * .16, flip: hash(x * 23) > .5 })), set, clusters, front, missed };
+  layouts.set(missionId, layout);
+  return layout;
+}
+
+let bakedPlanet = null;
+function ready(s) {
+  if (!levelKitReady(s.planetId)) return null;
+  if (bakedPlanet !== s.planetId) { clearLevelKit(); bakedPlanet = s.planetId; }
+  return levelLayout(s.missionId);
+}
+function place(c, planetId, item, x, y, options) {
+  const piece = bakedPiece(planetId, item.part, options), w = piece.width * item.scale, h = piece.height * item.scale;
+  if (x + w / 2 < 0 || x - w / 2 > W) return;
+  c.save(); c.translate(x, y); if (item.flip) c.scale(-1, 1);
+  c.drawImage(piece.canvas, -w / 2, -h, w, h); c.restore();
+}
+
+/** Middle distance. A landmark stands over its objective when the objective reaches screen centre. */
+export function drawLevelFar(c, s, cameraX) {
+  const layout = ready(s); if (!layout) return;
+  for (const item of layout.far) {
+    const x = W / 2 + (item.x - cameraX - W / 2) * FAR, y = 655;
+    if (s.planetId === 'PL02') { // Its reflection fades into the estuary.
+      const piece = bakedPiece('PL02', item.part, { haze: .5 }), w = piece.width * item.scale;
+      if (x + w / 2 > 0 && x - w / 2 < W) { c.save(); c.globalAlpha = .2; c.translate(x, y - 1); c.scale(item.flip ? -1 : 1, -.16); c.drawImage(piece.canvas, -w / 2, -piece.height * item.scale, w, piece.height * item.scale); c.restore(); }
+    }
+    place(c, s.planetId, item, x, y, { haze: .5 });
+  }
+}
+
+/** Behind the route, under the ground line. The caller has already moved into world space. */
+export function drawLevelSet(c, s, cameraX) {
+  const layout = ready(s); if (!layout) return;
+  const draw = (item, haze) => {
+    const half = KIT[s.planetId][item.part][0] * item.scale / 2;
+    if (item.x + half < cameraX - 60 || item.x - half > cameraX + W + 60) return;
+    // The lowest ground under the piece: its base is buried on the high side and never floats.
+    let y = 0; for (let k = -2; k <= 2; k++) y = Math.max(y, terrainAt(item.x + half * k / 2, s.planetId));
+    c.save(); c.translate(cameraX, 0); place(c, s.planetId, item, item.x - cameraX, y + 3, { haze }); c.restore();
+  };
+  for (const item of layout.set) draw(item, .36); // Air keeps infantry and consoles readable in front.
+  for (const item of layout.clusters) {
+    draw(item, .2);
+    for (const bit of item.trail) if (bit.x > cameraX - 60 && bit.x < cameraX + W + 60) {
+      const frame = KIT_PLANETS[s.planetId].layout.props.frames[bit.part];
+      KIT_PLANETS[s.planetId].prop(c, { part: bit.part, x: bit.x, y: terrainAt(bit.x, s.planetId) + 4, scale: bit.width / frame.size[0] });
+    }
+  }
+}
+
+/** Dark shapes below the ground line. They never rise above y 745, so no foot or danger is hidden. */
+export function drawLevelFront(c, s, cameraX) {
+  const layout = ready(s); if (!layout) return;
+  for (const item of layout.front) {
+    const x = W / 2 + (item.x - cameraX - W / 2) * FRONT, height = KIT[s.planetId][item.part][1] * item.scale;
+    place(c, s.planetId, item, x, Math.max(912, 748 + height), { silhouette: true });
+  }
+}

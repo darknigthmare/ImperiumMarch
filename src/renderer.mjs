@@ -23,6 +23,7 @@ import { drawPaintedNacrePerson } from './painted-nacre-people.mjs';
 import { drawPaintedNacreCivilian } from './painted-nacre-civilians.mjs';
 import { drawPaintedNacreTerrain, drawPaintedNacreSceneryPart, nacreGroundProp } from './painted-nacre-scenery.mjs';
 import { drawPaintedThyrTerrain, drawPaintedThyrSceneryPart, thyrGroundProp } from './painted-thyr-scenery.mjs';
+import { drawLevelFar, drawLevelSet, drawLevelFront } from './level-design.mjs';
 import { drawPaintedKharonTerrain, drawPaintedKharonSceneryPart, kharonGroundProp } from './painted-kharon-scenery.mjs';
 import { drawPaintedParticle, drawPaintedSmokePuff } from './painted-particles.mjs';
 import { drawPaintedProjectile } from './painted-projectiles.mjs';
@@ -180,6 +181,8 @@ export class Renderer {
     air?.begin(s, options);
     this.drawBackground(s, t);
     air?.drawFar();
+    // The game always passes a graphics setting; reception tools without one keep the historical framing.
+    if (options.graphics) drawLevelFar(c, s, this.cameraX);
     const shake = options.shake !== false && !options.reducedMotion && s.cameraShake > 0.01;
     const enterWorld = () => {
       this.ctx.save();
@@ -189,6 +192,7 @@ export class Renderer {
     // With light enabled, solid matter is drawn on its own layer: its alpha is the occluder.
     if (air?.lit) { this.screen = c; c = this.ctx = air.sceneLayer(); }
     enterWorld();
+    if (options.graphics) drawLevelSet(this.ctx, s, this.cameraX);
     this.drawTerrain(s, t);
     if (s.campaign) this.drawCampaignLandmarks(s, t);
     if (s.channel) this.drawChannel(s, t);
@@ -231,6 +235,7 @@ export class Renderer {
       if (this.screen) { c = this.ctx = this.screen; this.screen = null; }
       air.composite(); enterWorld();
     }
+    if (options.graphics) { c.save(); c.translate(this.cameraX, 0); drawLevelFront(c, s, this.cameraX); c.restore(); }
     if (s.train) this.drawTrainLabels(s);
     if (s.network) this.drawNetworkLabels(s);
     if (s.industrial) this.drawIndustrialLabels(s);
