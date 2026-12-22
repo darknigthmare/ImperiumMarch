@@ -100,6 +100,7 @@ function validateLoadout(value, template) {
   number(l.charge, 0, 1, 'charge d’arme'); number(l.tiles, 0, t.tiles, 'tuiles de blindage');
   number(l.pulseAt, 0, now + 60, 'condensateur'); number(l.jamUntil, 0, now + 6, 'émission'); number(l.stillSince, 0, now, 'écoute');
   if (l.refusedAt !== null) number(l.refusedAt, 0, now, 'refus d’arme');
+  if (t.salvaged) requireValue(Array.isArray(l.salvaged) && new Set(l.salvaged).size === l.salvaged.length && l.salvaged.every(id => value.enemies.some(enemy => enemy.id === id && enemy.dead)), 'épave démontée inconnue');
   requireValue(l.clouds.length <= 3 && l.holds.length <= 12, 'effets d’arme excessifs');
   for (const cloud of l.clouds) { requireValue(isObject(cloud), 'fumée'); for (const key of ['x', 'y', 'r', 'from']) number(cloud[key], -20000, 20000, 'fumée'); number(cloud.until, 0, now + 10, 'fumée'); }
   for (const hold of l.holds) { requireValue(isObject(hold) && ['arc', 'cable'].includes(hold.kind) && value.enemies.some(enemy => enemy.id === hold.id), 'prise inconnue'); number(hold.until, 0, now + 5, 'prise'); }

@@ -195,5 +195,33 @@ export const EXERCISES = Object.freeze([
     sites: [{ id: 'mur-1', kind: 'wall', x: 1780, w: 80, h: 70, hp: 260 }, { id: 'emetteur', kind: 'emitter', x: 2920, w: 52, h: 110, hp: 220, label: 'ÉMETTEUR' }],
     soil: { slope: true, patches: [{ kind: 'steel', zone: [3080, 3340] }], pulses: [{ site: 'emetteur', range: 640, drain: 70, period: 6.5, first: 6 }] },
     goals: [{ id: 'plates', units: ['turret'], label: 'Faire taire les trois plaques' }] }),
+  ground('25', 'Semé', 'PL03', 'Thyr', 'CHEMIN DES PIERRES', 'Les mains', '#a9c58a', ['#20302a', '#4f6b52', '#a8b98a'], {
+    difficulty: 'REGARDER LA TERRE', description: 'Trois champs de mines, un détonateur tenu à la main, et cinq personnes qui attendent derrière vous.',
+    briefing: '« Arrête-toi. Écoute. Si ça ne sonne pas, regarde quand même la terre. » — Tess Ardan',
+    hint: 'À l’arrêt, une seconde, le métal répond. Le bois se voit : la terre est retournée. E relève une mine. Coupez le détonateur avant les fils.' }, {
+    units: [{ type: 'rifle', x: 2080 }, { type: 'drone', x: 2420 }, { type: 'rifle', x: 3760 }],
+    sites: [{ id: 'pierre-1', kind: 'stone', x: 820, w: 40, h: 60, hp: 0, work: 2, prompt: 'Lire la pierre', label: 'PIERRE' }, { id: 'pierre-2', kind: 'stone', x: 2290, w: 40, h: 60, hp: 0, work: 2, prompt: 'Lire la pierre', label: 'PIERRE' }, { id: 'detonateur', kind: 'box', x: 3480, w: 44, h: 44, hp: 90, label: 'DÉTONATEUR' }],
+    people: [{ x: 1060, to: 3560, n: 5, role: 'lane' }],
+    field: { lane: [1240, 3240], box: 'detonateur', mines: [['metal', 1290], ['wood', 1500], ['metal', 1680], ['wood', 2560], ['metal', 2660], ['wired', 3020], ['wired', 3150]],
+      stones: [{ id: 'pierre-1', zone: [1430, 1570], sure: 85, text: '« Ici le bois dort. »' }, { id: 'pierre-2', zone: [2440, 2700], sure: 60, text: '« Deux qui dorment », ou « deux qui attendent ».' }] },
+    goals: [{ id: 'lane', lane: true, label: 'Ouvrir le couloir' }, { id: 'walk', units: [], role: 'lane', label: 'Faire passer les cinq personnes' }] }),
+  ground('26', 'Par le toit', 'PL08', 'Orthe', 'QUARTIER DES CITERNES', 'Les mains', '#c9b59a', ['#2d2f38', '#6c6470', '#b7a794'], {
+    difficulty: 'FAIRE LE CALME', description: 'Sept personnes sur deux toits, trois blessés dans la rue. Personne ne descend tant qu’on tire.',
+    briefing: '« D’abord le silence. Après les gens. » — Aline Serrat',
+    hint: 'L’escalier de secours se redresse à l’arrêt. Le câble va plus vite, mais vous cloue sur place. Les blessés marchent près de la coque, lentement.' }, {
+    units: [{ type: 'rifle', x: 1180 }, { type: 'drone', x: 1660 }, { type: 'drone', x: 2520 }, { type: 'rifle', x: 2840 }, { type: 'drone', x: 3560 }],
+    sites: [{ id: 'escalier-1', kind: 'stairs', x: 1530, w: 60, h: 60, hp: 0, work: 6, prompt: 'Redresser l’escalier', label: 'ESCALIER' }, { id: 'escalier-2', kind: 'stairs', x: 2670, w: 60, h: 60, hp: 0, work: 6, prompt: 'Redresser l’escalier', label: 'ESCALIER' }, { id: 'mur-1', kind: 'wall', x: 3090, w: 80, h: 58, hp: 400 }],
+    people: [{ x: 1400, n: 4, role: 'roof', roof: 'toit-1' }, { x: 2540, n: 3, role: 'roof', roof: 'toit-2' }, { x: 3180, to: 3400, n: 3, gap: 30, role: 'wounded' }],
+    field: { roofs: [{ id: 'toit-1', x: 1400, w: 210, h: 236, stairs: 'escalier-1', to: 1640 }, { id: 'toit-2', x: 2540, w: 190, h: 200, stairs: 'escalier-2', to: 2780 }] },
+    goals: [{ id: 'roofs', units: [], role: 'roof', label: 'Faire descendre les deux toits' }, { id: 'wounded', units: [], role: 'wounded', label: 'Mettre les blessés à l’abri' }] }),
+  ground('27', 'Ce qu’on ramène', 'PL07', 'Méridien', 'GARE DE TRI', 'Les mains', '#d9b86a', ['#3b3a35', '#8a7c5c', '#d5bd84'], {
+    difficulty: 'GARDER LA PREUVE', description: 'Trois classeurs à copier, une épave en travers, un brouilleur. Une copie à bord encaisse les mêmes coups que vous.',
+    briefing: '« Une preuve, c’est du papier. Le papier, ça brûle. » — Nima Sol',
+    hint: 'Un choc fort voile la dernière copie : protégez la coque après chaque copie. L’épave se tire au treuil ou se casse. Le relais n’émet pas sous brouillage.' }, {
+    units: [{ type: 'turret', x: 1420 }, { type: 'rocket', x: 2060 }, { type: 'EN14', x: 2620 }, { type: 'rifle', x: 3300 }, { type: 'drone', x: 3560, after: 'relay' }, { type: 'drone', x: 3720, after: 'relay' }],
+    sites: [{ id: 'classeur-1', kind: 'papers', x: 860, w: 60, h: 60, hp: 0, work: 2.5, prompt: 'Copier le classeur', label: 'CLASSEUR 1' }, { id: 'classeur-2', kind: 'papers', x: 1780, w: 60, h: 60, hp: 0, work: 2.5, prompt: 'Copier le classeur', label: 'CLASSEUR 2' }, { id: 'epave', kind: 'wreck', x: 2330, w: 150, h: 96, hp: 620, work: 9, prompt: 'Tirer l’épave', label: 'ÉPAVE' }, { id: 'classeur-3', kind: 'papers', x: 3060, w: 60, h: 60, hp: 0, work: 2.5, prompt: 'Copier le classeur', label: 'CLASSEUR 3' }],
+    gates: [{ id: 'epave', kind: 'hurdle', name: 'l’épave', detour: 'La tirer au treuil, ou la casser.', stop: 'Tess : « Ça ne s’enjambe pas. Tire-la, ou mets-la en morceaux. »', x: 2330, w: 150, clear: 400, site: 'epave' }],
+    field: { papers: ['classeur-1', 'classeur-2', 'classeur-3'] },
+    goals: [{ id: 'papers', papers: true, label: 'Copier les trois classeurs' }] }),
 ]);
 export const EXERCISE_IDS = EXERCISES.map(item => item.id);

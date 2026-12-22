@@ -8,7 +8,7 @@ import { sightFactor, smoked, unitHeld, platesOf, hitPlate, addCloud, hookEnemy,
 import { ADVERSARIES } from './adversaries.mjs';
 import { VEHICLES } from './vehicles.mjs';
 import { partOnLine } from './vehicle-simulation.mjs';
-import { targetLife, hitLife, createEngagement, dressUnit, unitPresent, sightBlocked, engagementPeople, hitSite, hitDevice, shotNoise, struckUnit, unitDown, outOfFire, shieldsOf, solidSites, strideFactor, gunLocked, aimSpread, enemyShotLanded, engagementFootfall, updateAdversary, updateEngagement, engagementInteraction, interactEngagement, engagementObjectives, engagementOutcome, hitRig, breakPart, targetRigs, screensOf } from './engagement-simulation.mjs';
+import { landProbe, targetLife, hitLife, createEngagement, dressUnit, unitPresent, sightBlocked, engagementPeople, hitSite, hitDevice, shotNoise, struckUnit, unitDown, outOfFire, shieldsOf, solidSites, strideFactor, gunLocked, aimSpread, enemyShotLanded, engagementFootfall, updateAdversary, updateEngagement, engagementInteraction, interactEngagement, engagementObjectives, engagementOutcome, hitRig, breakPart, targetRigs, screensOf } from './engagement-simulation.mjs';
 import { createChemicalMission, chemicalSurface, chemicalSolids, refreshChemicalFacts, chemicalInteraction,
   interactChemicalMission, chooseChemicalMission, chemicalFootfall, hitChemicalPart, updateChemicalMission,
   chemicalObjectives } from './chemical-simulation.mjs';
@@ -36,7 +36,7 @@ const sortieRuntime = { terrainAt, emit, finish, damagePlayer };
 const chemicalRuntime = { terrainAt, emit };
 const voiceRuntime = { terrainAt, emit };
 const armsRuntime = { random, emit, particles, ground: groundUnder, present: enemyPresent, rocket: s => fire(s, true), shoot: launch };
-const engagementRuntime = { random, emit, particles, ground: groundUnder, held: unitHeld, hitEnemy, hitPerson: hitCivilian, hurt: damagePlayer, hitSite: (s, site, damage) => hitSite(s, site, damage, engagementRuntime),
+const engagementRuntime = { present: enemyPresent, random, emit, particles, ground: groundUnder, held: unitHeld, hitEnemy, hitPerson: hitCivilian, hurt: damagePlayer, hitSite: (s, site, damage) => hitSite(s, site, damage, engagementRuntime),
   shot: (s, shot) => s.projectiles.push({ id: `enemy-shot-${++s.entityId}`, prevX: shot.x, prevY: shot.y, team: 'enemy', type: 'bullet', radius: 2, trail: [], ...shot }) };
 /** Ground units the microphone places outside the picture. */
 export const listenGround = s => heardUnits(s, enemyPresent);
@@ -141,7 +141,7 @@ export function createGame(options = {}) {
       height: walker.bodyHeight || (walker.legs === 2 ? 70 : 62), groundY: terrainAt(startX, mission.planetId),
       facing: 1, aimAngle: 0, hull: walker.hull, maxHull: walker.hull, armor: walker.armor,
       heat: 0, energy: 100, stability: 100, ammo: walker.ammo, maxAmmo: walker.ammo,
-      reserveAmmo: walker.ammo * 8, maxReserveAmmo: walker.ammo * 8,
+      reserveAmmo: walker.ammo * (walker.racks || 8), maxReserveAmmo: walker.ammo * (walker.racks || 8),
       radiator: { health: 100, maxHealth: 100, repairKits: 2, maxRepairKits: 2, repairProgress: 0, repairing: false },
       rockets: walker.rockets, maxRockets: walker.rockets, reloadTime: 0,
       venting: false, braced: false, overheated: false, speed: 0, feet,
@@ -532,7 +532,7 @@ function step(s, group) {
   }
   if (s.engagement) {
     const gate = gateAhead(s, direction, stride);
-    if (gate) { if (!(s.notified[gate.id] > s.elapsed - 6)) { s.notified[gate.id] = s.elapsed; emit(s, 'radio', gate.kind === 'lintel' ? 'Tess : « Trop haut. Baisse-toi, ou lève le portique au treuil. »' : 'Tess : « Le muret touche le ventre. Monte sur les jambes, ou casse-le. »'); } return false; }
+    if (gate) { if (!(s.notified[gate.id] > s.elapsed - 6)) { s.notified[gate.id] = s.elapsed; emit(s, 'radio', gate.stop || (gate.kind === 'lintel' ? 'Tess : « Trop haut. Baisse-toi, ou lève le portique au treuil. »' : 'Tess : « Le muret touche le ventre. Monte sur les jambes, ou casse-le. »')); } return false; }
   }
   for (const f of feet) {
     f.fromX = f.x; f.fromY = f.y;
@@ -1638,6 +1638,7 @@ function updateProjectiles(s, dt) {
       if (shot.bounces > 0) { shot.bounces--; shot.y = groundUnder(s, shot.x) - 3; shot.vy = -Math.abs(shot.vy) * .5; shot.vx *= .62; continue; }
       shot.life = 0;
       if (shot.kind === 'smoke') addCloud(s, shot.x, shot.y, armsRuntime);
+      else if (shot.kind === 'probe') landProbe(s, shot.x, engagementRuntime);
       else if (shot.kind === 'grenade') enemyShotLanded(s, shot, false, engagementRuntime);
       else if (shot.type === 'rocket') explosion(s, shot);
       else particles(s, shot.x, shot.y, 'dust', 3);

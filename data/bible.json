@@ -3,7 +3,7 @@
     "title": "ORDRE DE CENDRE",
     "tagline": "Chaque pas laisse une trace.",
     "codename": "ImperiumMarch",
-    "version": "0.32.0",
+    "version": "0.33.0",
     "date": "2026-12-22",
     "language": "fr-FR",
     "owner": "Darknigthmare",
@@ -17,7 +17,7 @@
     "balanceDisclaimer": "Dimensions, charges et valeurs de gameplay décrites ici sont des hypothèses à calibrer.",
     "qualityDisclaimer": "AAA est une ambition de qualité, pas une description du niveau de finition du prototype.",
     "sheetCount": 20,
-    "recordCount": 1224,
+    "recordCount": 1260,
     "release": {
       "playableCampaignMissions": [
         "MI01",
@@ -2282,7 +2282,7 @@
           "effect": "Déclenche une mine identifiée à distance courte avec un projectile sacrifiable.",
           "tradeoff": "Munitions rares; ne révèle pas automatiquement toutes les mines.",
           "counter": "Mines inertes non métalliques ou détonateur manuel.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "AR18",
@@ -2291,7 +2291,7 @@
           "effect": "Stabilise une nacelle et évacue du personnel depuis un toit accessible.",
           "tradeoff": "Immobilise l’outil; aucune protection tant que la trajectoire n’est pas sécurisée.",
           "counter": "Harcèlement de la zone de chargement.",
-          "status": "Conçu"
+          "status": "Prototype"
         }
       ]
     },
@@ -2424,7 +2424,7 @@
           "benefit": "Conserve horodatage et signature des données collectées.",
           "cost": "Une destruction du module peut perdre les copies non transmises.",
           "source": "Réseau de Nima Sol",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "MD11",
@@ -2442,7 +2442,7 @@
           "benefit": "Croise gestes, spectres et lexique Khelt établi avec un interprète.",
           "cost": "Traduction incertaine affichée; ne lit pas les pensées.",
           "source": "Leth des Accords",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "MD13",
@@ -2451,7 +2451,7 @@
           "benefit": "Transporte des personnes évacuées avec stabilisation.",
           "cost": "Remplace un râtelier de munitions et exige zone de chargement sûre.",
           "source": "Médecins de Nacre",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "MD14",
@@ -2460,7 +2460,7 @@
           "benefit": "Tire une épave ou maintient un passage endommagé.",
           "cost": "Poids et traction peuvent déséquilibrer le porteur.",
           "source": "Flotte des Brisants",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "MD15",
@@ -2469,7 +2469,7 @@
           "benefit": "Récupère éléments mécaniques précis sur une épave sécurisée.",
           "cost": "Temps d’exposition; ne crée pas n’importe quel matériau.",
           "source": "Ateliers libres de Méridien",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "MD16",
@@ -2478,7 +2478,7 @@
           "benefit": "Transmet preuves ou couvre une évacuation hors portée du vaisseau.",
           "cost": "Émet en continu et attire les unités de guerre électronique.",
           "source": "Ligue des Rives",
-          "status": "Conçu"
+          "status": "Prototype"
         }
       ]
     },
@@ -10245,6 +10245,30 @@
           "expected": "Aucun déclenchement involontaire en visant ; les boutons restent atteignables au pouce.",
           "priority": "P1",
           "status": "À produire"
+        },
+        {
+          "id": "QA297",
+          "area": "Lecture du sol miné",
+          "scenario": "Faire jouer la simulation 25 à cinq personnes sans l’indice.",
+          "expected": "Quatre s’arrêtent devant la terre retournée avant d’y poser le pied.",
+          "priority": "P1",
+          "status": "À produire"
+        },
+        {
+          "id": "QA298",
+          "area": "Évacuation",
+          "scenario": "Faire jouer la simulation 26 à cinq personnes, avec et sans lance-câble.",
+          "expected": "Elles comprennent pourquoi personne ne descend tant qu’on tire, et ce que coûte le câble.",
+          "priority": "P1",
+          "status": "À produire"
+        },
+        {
+          "id": "QA299",
+          "area": "Preuves à bord",
+          "scenario": "Faire jouer la simulation 27 à cinq personnes.",
+          "expected": "Elles relient la copie perdue au choc reçu et savent où la reprendre.",
+          "priority": "P1",
+          "status": "À produire"
         }
       ]
     },
@@ -11877,6 +11901,60 @@
           "implemented": "Le hangar donne la plage de hauteur et la charge par appui ; la fiche du terrain dit ce qui passe pour le châssis choisi.",
           "limits": "Les textes de rôle des châssis restent vérifiés par leurs épreuves, pas ligne à ligne.",
           "path": "src/exercise-ui.mjs",
+          "status": "Prototype"
+        },
+        {
+          "id": "PX169",
+          "link": "AR17",
+          "name": "Mines et déminage",
+          "implemented": "Trois sortes de mines : le métal s’entend à l’arrêt, le bois se voit seulement, la mine filée dépend d’un détonateur. Relevage à l’arrêt, ou Sonde Défriche sur une mine déjà trouvée.",
+          "limits": "Une simulation (EX25). Aucune mine dans la campagne.",
+          "path": "src/field-simulation.mjs",
+          "status": "Prototype"
+        },
+        {
+          "id": "PX170",
+          "link": "AR18",
+          "name": "Descente de toit",
+          "implemented": "Escalier redressé ou câble. Une personne à la fois ; le câble immobilise la machine et se refuse sous le feu.",
+          "limits": "Une simulation (EX26), deux toits.",
+          "path": "src/field-simulation.mjs",
+          "status": "Prototype"
+        },
+        {
+          "id": "PX171",
+          "link": "MD13",
+          "name": "Blessés et nacelle",
+          "implemented": "Trois blessés marchent près de la coque ou montent dans la nacelle, quatre places, contre deux magasins de réserve.",
+          "limits": "Les blessés gardent une image de personne debout. EX26 seulement.",
+          "path": "src/field-simulation.mjs",
+          "status": "Prototype"
+        },
+        {
+          "id": "PX172",
+          "link": "MD10",
+          "name": "Copies à bord",
+          "implemented": "Un choc fort voile la dernière copie ; l’archiveur la protège jusqu’à 35 % de coque ; le relais l’envoie, bruyamment, hors brouillage.",
+          "limits": "EX27 seulement. Les preuves de la campagne gardent leurs propres règles.",
+          "path": "src/field-simulation.mjs",
+          "status": "Prototype"
+        },
+        {
+          "id": "PX173",
+          "link": "MD12",
+          "name": "Lecture des pierres",
+          "implemented": "La machine donne une zone et un degré de certitude, jamais la position exacte.",
+          "limits": "Deux pierres dans EX25. Les échanges avec Leth ne changent pas.",
+          "path": "src/field-simulation.mjs",
+          "status": "Prototype"
+        },
+        {
+          "id": "PX174",
+          "link": "MD14",
+          "name": "Épave et reprise",
+          "implemented": "Le treuil double tire une épave deux fois et demie plus vite, ancré. Le recycleur prend une pièce par machine abattue, dans toutes les missions.",
+          "limits": "Le treuil ne sert que là où un travail de traction existe.",
+          "path": "src/field-simulation.mjs",
           "status": "Prototype"
         }
       ]

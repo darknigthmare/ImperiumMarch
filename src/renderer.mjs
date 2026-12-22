@@ -1,6 +1,7 @@
 import { drawEngagementRigs, drawVehicleGround, drawEngagementSites, drawEngagementPeople, drawAdversary, drawAdversaryTell, drawEngagementFront, drawEngagementLabels, drawEngagementHud } from './engagement-renderer.mjs';
 import { unitPresent } from './engagement-simulation.mjs';
 import { drawSoil, drawSoilFront, drawSoilLabels } from './soil-renderer.mjs';
+import { drawField, drawFieldFront, drawFieldLabels } from './field-renderer.mjs';
 import { lookAhead } from './machine-simulation.mjs';
 import { drawNature, drawNatureFront, drawNatureLabels } from './biotope-renderer.mjs';
 import { drawMountedArm, drawArmsWorld, drawArmsSmoke, drawArmShot, drawArmsHud } from './arms-renderer.mjs';
@@ -246,7 +247,7 @@ export class Renderer {
     if (s.foundry) drawFoundrySite(this, s, t);
     if (s.workshop) drawWorkshopSite(this, s, t);
     if (s.sortie) drawSortieSite(this, s, t);
-    if (s.engagement) { drawSoil(this, s, t); drawVehicleGround(this, s); drawEngagementSites(this, s, t); drawNature(this, s, t); drawEngagementRigs(this, s, t); drawEngagementPeople(this, s, t); }
+    if (s.engagement) { drawSoil(this, s, t); drawField(this, s); drawVehicleGround(this, s); drawEngagementSites(this, s, t); drawNature(this, s, t); drawEngagementRigs(this, s, t); drawEngagementPeople(this, s, t); }
     for (const r of s.relays) if (this.visible(r.x, 150)) this.drawRelay(r, s);
     if (!s.train && !s.industrial && !s.dike && !s.ambulance && !s.departure && !s.livingRoute && !s.chemical && !s.voice && !s.relay && !s.foundry && !s.workshop && !s.sortie && !s.engagement) this.drawEvidence(s, t);
     this.drawExtraction(s, t);
@@ -277,7 +278,7 @@ export class Renderer {
     this.drawParticles(s);
     if (s.loadout) drawArmsSmoke(this, s, t);
     if (s.sortie) drawTrialFront(this, s, t);
-    if (s.engagement) { drawSoilFront(this, s); drawNatureFront(this, s, t); drawEngagementFront(this, s, t); }
+    if (s.engagement) { drawSoilFront(this, s); drawFieldFront(this, s); drawNatureFront(this, s, t); drawEngagementFront(this, s, t); }
     if (!tilt && s.missionId !== 'CT19') this.drawForeground(s, t); // No fern grows under an arch.
     if (air) {
       c.restore();
@@ -297,7 +298,7 @@ export class Renderer {
     if (s.voice) drawVoiceLabels(this, s);
     if (s.relay) drawRelayLabels(this, s);
     if (s.workshop) drawWorkshopLabels(this, s);
-    if (s.engagement) { drawSoilLabels(this, s); drawEngagementLabels(this, s); drawNatureLabels(this, s); }
+    if (s.engagement) { drawSoilLabels(this, s); drawFieldLabels(this, s); drawEngagementLabels(this, s); drawNatureLabels(this, s); }
     if (s.sortie && !tilt) { drawSortieLabels(this, s); drawTrialLabels(this, s); }
     c.restore();
     if (tilt) drawTrialLabels(this, s, (x, y) => this.toScreen(x, y));

@@ -129,6 +129,9 @@ const LOTS = Object.freeze({
   EX22: [],
   EX23: [],
   EX24: [],
+  EX25: [],
+  EX26: [],
+  EX27: ['en14'],
 });
 
 export const MOTIONS = Object.freeze(Object.keys(SHEETS));

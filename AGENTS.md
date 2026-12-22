@@ -413,6 +413,15 @@ Le jeu s’appelle **ORDRE DE CENDRE**. Signature : **Chaque pas laisse une trac
 - L'usure d'un plancher vient d'une pose de pied réelle, jamais du temps passé dessus.
 - Une nouvelle commande va dans `LATER` de `src/controls.mjs`, pour ne pas effacer les touches déjà choisies.
 
+## Outils de terrain — 0.33
+
+- `docs/TERRAIN_V033.md` décrit la tranche. `src/field-simulation.mjs` porte mines, toits, blessés et copies dans `s.engagement.field` ; `src/field-renderer.mjs` les dessine et n'écrit rien.
+- Le bois ne s'entend jamais : il se voit. Une aide donne une zone et un degré de certitude, pas une position exacte.
+- Une pièce qui ne sert que dans une simulation le dit (`grounds`) et l'atelier l'affiche. Retirer ce champ quand une mission exerce la pièce.
+- Chaque terrain se termine avec un châssis nu ; un équipement change la manière, pas la possibilité.
+- `loadout.salvaged` n'existe qu'avec MD15.
+- L'édition autonome range chaque image dans son propre bloc `asset-N`, hors du programme. Lire ce fichier par `readOffline` (`tools/offline-html.mjs`), jamais par une recherche de `data:image` dans le script.
+
 ## Outils de développement IA
 
 Ce dépôt peut utiliser [Spec Kit](https://github.com/github/spec-kit),

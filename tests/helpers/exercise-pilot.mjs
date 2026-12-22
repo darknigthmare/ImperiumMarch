@@ -4,13 +4,14 @@ import { unitPresent, unitOver } from '../../src/engagement-simulation.mjs';
 import { partOpen, partBox } from '../../src/vehicle-simulation.mjs';
 import { crossing } from '../../src/soil-simulation.mjs';
 import { postureFor } from '../../src/machine-simulation.mjs';
+import { fieldReach } from '../../src/field-simulation.mjs';
 import { groundUnder } from '../../src/simulation.mjs';
 const notes = new WeakMap();
 /** The part worth shooting now, or nothing while none is within reach. */
 function aimPart(e, p) { const skip = e.type === 'VE13' ? ['transmission'] : []; return e.parts.filter(part => partOpen(e, part) && !skip.includes(part.id) && (!part.rear || (e.x - p.x) * e.facing > 0)).map(part => partBox(e, part))[0]; }
 const DEFAULTS = { talk: true, spare: ['EN06', 'EN25', 'EN26', 'EN27', 'EN28', 'EN29', 'EN37', 'EN38', 'EN39', 'EN40', 'EN31', 'EN20', 'EN12'] };
 /** A winch or a set of props is only used by the machine that needs it. */
-function needed(s, site) { const gate = s.engagement.gates.find(item => item.site === site.id), deck = s.engagement.soil?.decks.find(item => item.prop === site.id); return gate ? postureFor(s.walker, gate) === null : deck ? ['prop', 'both'].includes(crossing(s.walker, deck)) : true; }
+function needed(s, site) { const gate = s.engagement.gates.find(item => item.site === site.id), deck = s.engagement.soil?.decks.find(item => item.prop === site.id); return site.kind === 'stairs' ? s.loadout?.arm !== 'AR18' : gate ? postureFor(s.walker, gate) === null : deck ? ['prop', 'both'].includes(crossing(s.walker, deck)) : true; }
 export function pilotExercise(s, options = {}) {
   const o = { ...DEFAULTS, ...options }, dt = 1 / 60;
   while (s.status === 'playing' && s.elapsed < (o.limit || 420)) {
@@ -42,6 +43,15 @@ export function pilotExercise(s, options = {}) {
       const wait = here.some(a => ['FU02', 'FU05', 'FU14'].includes(a.type) && !['done'].includes(a.mode) && a.x > p.x - 150) || here.some(a => !n.notes[a.type]) && !(ice && n.stillFor > 2.2);
       if (ice && n.stillFor > 2.2) note.go = s.elapsed + .8; const steam = n.hazards.some(item => item.kind === 'steam' && Math.abs(item.x - p.x) < 260 && Math.abs(item.x - p.x) > 90 && item.x > p.x && item.state !== 'idle');
       if ((wait || steam || g.people.some(person => person.alive && !person.safe && person.state === 'walking' && person.x > p.x - 60 && person.x < p.x + 340)) && !(note.go > s.elapsed)) input.move = 0; if (n.creatures.some(a => a.mode === 'rise' && Math.abs(a.x - p.x) < 150)) input.move = 1;
+    }
+    if (g.field) { // Stops to listen in the lane, lifts what it knows, waits for the people it came for.
+      const f = g.field, reach = fieldReach(s), known = f.mines.find(mine => mine.known && !mine.end && mine.x > p.x - reach && mine.x < p.x + reach - 12), wire = f.mines.some(mine => mine.kind === 'wired' && !mine.end) && g.sites.find(item => item.id === f.box && !item.destroyed);
+      if (f.lane && f.mines.some(mine => !mine.end) && p.x > f.lane[0] - 460 && p.x < f.lane[1] + 100 && !note.wait) { if (note.listen === undefined || Math.abs(p.x - note.listen) > 190) { note.listen = p.x; note.pause = s.elapsed + 2.6; } if (s.elapsed < note.pause) input.move = 0; }
+      if (known) { input.move = 0; if (!g.job && f.still > .2) commandGame(s, 'interact'); }
+      if (wire && !target && wire.x - p.x < 660) { input.aimX = wire.x; input.aimY = groundUnder(s, wire.x) - 22; input.fire = !p.overheated && p.heat < 82; input.move = 0; }
+      const roof = f.roofs.find(item => p.x > item.x - 60 && g.people.some(person => person.roof === item.id && person.alive && ['roof', 'descending'].includes(person.state))); if (roof && g.sites.find(item => item.id === roof.stairs)?.done || f.line) input.move = 0;
+      if (s.loadout?.arm === 'AR18' && !target && f.roofs.some(item => Math.abs(item.x - p.x) < 400 && g.people.some(person => person.roof === item.id && person.alive && ['roof', 'descending'].includes(person.state)))) { const item = f.roofs.find(other => Math.abs(other.x - p.x) < 400 && g.people.some(person => person.roof === other.id && person.alive && ['roof', 'descending'].includes(person.state))); input.move = 0; if (!f.line) { input.aimX = item.x; input.aimY = p.y - 60; input.secondary = true; } }
+      const hurt = g.people.filter(person => person.role === 'wounded' && person.alive && !person.safe); if (hurt.length && !target && hurt.some(person => Math.abs(person.x - p.x) < (s.walker.nacelle ? 150 : 240))) input.move = 0;
     }
     if (g.gates.length || g.soil) { // Reads the same announcement as the hangar, sets the posture, opens or shores what it must.
       const gate = g.gates.find(item => !item.open && item.x + item.w / 2 + p.width / 2 + 20 > p.x), deck = g.soil?.decks.find(item => !item.broken && item.zone[1] + p.width / 2 > p.x), how = deck && crossing(s.walker, deck);

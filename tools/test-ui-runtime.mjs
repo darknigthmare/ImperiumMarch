@@ -7,6 +7,7 @@
  */
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import { readOffline } from './offline-html.mjs';
 import { Script, createContext } from 'node:vm';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -34,7 +35,7 @@ import { CONTRACTS } from '../src/contracts.mjs';
 import { CAMPAIGN_MISSIONS, WALKERS, PLAYABLE_WALKERS, VOICE_TRANSLATION_PAIRS } from '../src/content.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const source = readFileSync(resolve(root, 'dist/Ordre_de_Cendre.html'), 'utf8');
+const source = readOffline(resolve(root, 'dist/Ordre_de_Cendre.html')).page;
 const script = source.match(/<script>\s*([\s\S]*?)<\/script>/)[1];
 const markup = source.replace(/<style>[\s\S]*?<\/style>|<script>[\s\S]*?<\/script>/g, '');
 const compiled = new Script(script, { filename: 'Ordre_de_Cendre.delivered.js' });
@@ -217,6 +218,11 @@ await check('a machine ground announces what this chassis can pass, and the post
   const h = harness(); await h.data('view', 'hangar'); assert.match(h.ids.get('rig-strength').textContent, /Hauteur réglable de \d+ à \d+/); await h.data('view', 'operations'); await h.data('mission', 'EX22');
   assert.match(h.ids.get('exercise-cards').innerHTML, /3 PASSAGES/); assert.match(h.ids.get('exercise-sheet').innerHTML, /Passe en posture basse/); await h.click('deploy'); await h.click('launch'); h.frames(10);
   assert.equal(h.snapshot().game.trim, undefined); assert.equal(h.ids.get('trim-status').hidden, true); await h.key('ArrowDown'); h.frames(120); assert.equal(h.snapshot().game.trim.level, -1); assert.match(h.ids.get('trim-status').textContent, /POSTURE BASSE/); await h.key('KeyC'); h.frames(30); assert.match(h.ids.get('trim-status').textContent, /JAMBES/);
+});
+
+await check('the field grounds say what they hold, and start with a bare chassis', async () => {
+  const h = harness(); await h.data('view', 'operations'); await h.data('mission', 'EX25'); assert.match(h.ids.get('exercise-cards').innerHTML, /7 MINES/); assert.match(h.ids.get('exercise-sheet').innerHTML, /détonateur/);
+  await h.data('mission', 'EX27'); assert.match(h.ids.get('exercise-sheet').innerHTML, /treuil/); await h.click('deploy'); await h.click('launch'); h.frames(30); const game = h.snapshot().game; assert.equal(game.engagement.field.papers.length, 3); assert.equal(game.status, 'playing');
 });
 
 await check('decision, debrief, pipe repair and replay leave one official dossier', async () => {

@@ -1,5 +1,6 @@
 /** Read-only build inspection: reconcile every delivered media byte with source provenance.
  * Writes a report under assets/production; does not build, copy, edit or publish the game. */
+import { readOffline } from './offline-html.mjs';
 import { readFileSync,writeFileSync,readdirSync,existsSync,statSync } from 'node:fs';
 import { resolve,dirname,relative,extname } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -82,8 +83,8 @@ for(const ref of sourceRefs){const entry=registry.get(ref.file);if(entry){entry.
 const sourceAssets=files('assets').filter(isMedia),unknownSourceAssets=sourceAssets.filter(file=>!registry.has(file));
 const sourceHashes=new Map();for(const entry of registry.values()){if(!sourceHashes.has(entry.sha256))sourceHashes.set(entry.sha256,[]);sourceHashes.get(entry.sha256).push(entry.file);}
 
-const offlinePath='dist/Ordre_de_Cendre.html',offlineExists=existsSync(resolve(root,offlinePath)),offlineBytes=offlineExists?read(offlinePath):null,offlineText=offlineBytes?.toString()||'',inline=[];
-for(const [i,match]of [...offlineText.matchAll(/data:([^;,\s'"<>]+);base64,([A-Za-z0-9+/]+={0,2})/g)].entries()){const bytes=Buffer.from(match[2],'base64'),sha256=hash(bytes),sources=sourceHashes.get(sha256)||[];inline.push({index:i,mime:match[1],bytes:bytes.length,sha256,sourceFiles:sources,registered:sources.length>0});}
+const offlinePath='dist/Ordre_de_Cendre.html',offlineExists=existsSync(resolve(root,offlinePath)),offlineBytes=offlineExists?read(offlinePath):null,offlineParts=offlineExists?readOffline(resolve(root,offlinePath)):{page:'',assets:new Map()},offlineText=offlineParts.page,inline=[];
+for(const [i,match]of [offlineText,...[...offlineParts.assets.values()].map(a=>a.url)].flatMap(text=>[...text.matchAll(/data:([^;,\s'"<>]+);base64,([A-Za-z0-9+/]+={0,2})/g)]).entries()){const bytes=Buffer.from(match[2],'base64'),sha256=hash(bytes),sources=sourceHashes.get(sha256)||[];inline.push({index:i,mime:match[1],bytes:bytes.length,sha256,sourceFiles:sources,registered:sources.length>0});}
 const actualModules=[...offlineText.matchAll(/__modules\["([^"]+)"\] = /g)].map(m=>m[1]),missingModules=sourceModules.filter(file=>!actualModules.includes(file));
 const webMedia=files('web-dist').filter(isMedia).map(file=>{const source=file.replace(/^web-dist\//,''),bytes=read(file),entry=registry.get(source);return{file,source,bytes:bytes.length,sha256:hash(bytes),registered:!!entry,sourceHashMatches:!!entry&&hash(bytes)===entry.sha256};});
 const webIndexPath='web-dist/index.html',webIndex=existsSync(resolve(root,webIndexPath))?read(webIndexPath):null;

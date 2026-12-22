@@ -211,6 +211,12 @@ export const LEVEL_PLANS = Object.freeze({
     far: [['seawall', 460], ['nettower', 1140], ['hull', 1840], ['lighthouse', 2560], ['seawall', 3240], ['nettower', 3960]], set: [] },
   EX24: { beats: [[0, 'approach'], [1000, 'arena'], [1700, 'reveal'], [2100, 'arena'], [4040, 'exit']],
     far: [['ministry', 460], ['arch', 1140], ['vault', 1840], ['conduit', 2560], ['ministry', 3240], ['arch', 3960]], set: [] },
+  EX25: { beats: [[0, 'approach'], [1000, 'reveal'], [1950, 'arena'], [2880, 'reveal'], [3560, 'arena'], [4040, 'exit']],
+    far: [['column', 460], ['watchpost', 1140], ['column', 1840], ['rootarch', 2560], ['watchpost', 3240], ['column', 3960]], set: [] },
+  EX26: { beats: [[0, 'approach'], [1050, 'arena'], [1950, 'reveal'], [2400, 'arena'], [3100, 'reveal'], [4040, 'exit']],
+    far: [['ministry', 460], ['conduit', 1140], ['arch', 1960], ['vault', 3240], ['ministry', 3960]], set: [] },
+  EX27: { beats: [[0, 'approach'], [1150, 'arena'], [2250, 'reveal'], [2500, 'arena'], [4040, 'exit']],
+    far: [['barn', 460], ['silo', 1140], ['levee', 1840], ['barn', 2560], ['silo', 3240], ['orchard', 3960]], set: [] },
 });
 
 const IGNORED = new Set(['player', 'walker', 'mission', 'enemies', 'convoy', 'decision', 'events', 'projectiles', 'particles', 'objectives']);

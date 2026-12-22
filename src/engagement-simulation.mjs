@@ -6,6 +6,7 @@ import { ADVERSARIES } from './adversaries.mjs';
 import { VEHICLES } from './vehicles.mjs';
 import { vehicleRules, makeParts } from './vehicle-simulation.mjs';
 import { createSoil, updateSoil, soilFootfall, soilGoal, soilReport } from './soil-simulation.mjs';
+import { createField, fieldRules, fieldGoal, fieldReport, FIELD } from './field-simulation.mjs';
 import { createNature, updateNature, natureFootfall, natureGoal, natureReport, loudNoise, livingTargets, livingScreens, hitCreature } from './biotope-simulation.mjs';
 
 const sign = (value, fallback = 1) => value > 0 ? 1 : value < 0 ? -1 : fallback;
@@ -20,7 +21,7 @@ export function createEngagement(s, api) {
     sites: rule.sites.map(site => ({ ...site, y: api.ground(s, site.x) - site.h / 2, maxHp: site.hp, destroyed: false, done: null })),
     people: (rule.people || []).flatMap((group, g) => Array.from({ length: group.n }, (_, i) => {
       const x = group.x + (group.gap || 24) * (group.role === 'aboard' ? (i - (group.n - 1) / 2) : i);
-      return { id: `personne-${g + 1}-${i + 1}`, role: group.role, ...(group.deck && { deck: group.deck }), x, y: api.ground(s, x) - 17, w: 18, h: 34, hp: 50, alive: true, safe: false, fleeing: false,
+      return { id: `personne-${g + 1}-${i + 1}`, role: group.role, ...(group.deck && { deck: group.deck }), ...(group.roof && { roof: group.roof, up: 0 }), x, y: api.ground(s, x) - 17, w: 18, h: 34, hp: 50, alive: true, safe: false, fleeing: false,
         state: group.role === 'aboard' ? 'aboard' : group.deck ? 'below' : 'waiting', goalX: group.to ? group.to + i * 24 : x, when: group.when || 0 };
     })),
     rigs: [], devices: [], zones: [], clouds: [], casualties: [], alerts: {}, job: null, count: 0, noiseAt: -99, noiseX: 0, evacuated: 0, executed: 0,
@@ -29,6 +30,7 @@ export function createEngagement(s, api) {
   s.engagement.gates = (rule.gates || []).map(gate => ({ ...gate, open: false }));
   s.engagement.soil = rule.soil ? createSoil(rule.soil) : null;
   s.engagement.nature = rule.nature ? createNature(s, rule.nature, api) : null;
+  s.engagement.field = rule.field ? createField(s, rule.field, api) : null;
   s.engagement.rigs = (rule.rigs || []).map((rig, i) => VEHICLE.createRig(s, rig, i, api));
 }
 /** Fields that only the training grounds give to a unit. */
@@ -72,7 +74,7 @@ function boom(s, x, y, r, damage, api) {
   for (const a of livingTargets(s, true)) if (share(a.x, a.y, a.w)) hitCreature(s, a, damage * share(a.x, a.y, a.w), api, false);
   for (const person of g.people) if (exposed(person) && share(person.x, person.y, 18)) api.hitPerson(s, person, damage * share(person.x, person.y, 18));
 }
-const exposed = person => person.alive && !person.safe && !['aboard', 'loaded', 'lifted', 'gone', 'below'].includes(person.state);
+const exposed = person => person.alive && !person.safe && !['aboard', 'loaded', 'lifted', 'gone', 'below', 'roof'].includes(person.state);
 export const engagementPeople = s => s.engagement.people.filter(exposed);
 function free(s, test) { for (const person of s.engagement.people) if (person.alive && !person.safe && test(person)) { person.state = 'walking'; person.goalX = person.x < s.player.x ? person.x - 620 : person.x + 620; } }
 
@@ -80,7 +82,7 @@ export function hitSite(s, site, damage, api) {
   if (site.destroyed || !site.hp) return;
   site.hp = Math.max(0, site.hp - damage); if (site.hp > 0) return;
   site.destroyed = true; api.particles(s, site.x, site.y, 'smoke', 14); api.emit(s, 'explosion', '', site.x, site.y);
-  const lost = { bridge: 'La passerelle est coupée.', stock: 'Le stock a sauté.', granary: 'Le grenier brûle. Il nourrissait les deux camps.', home: 'C’était une maison. Il y avait de la lumière.', archive: 'Il ne reste rien à lire.', pump: 'La pompe ne tournera plus.', barge: 'La barge coule.', track: 'La piste s’est tue.', debris: 'Voie dégagée.' }[site.kind];
+  const lost = { bridge: 'La passerelle est coupée.', stock: 'Le stock a sauté.', granary: 'Le grenier brûle. Il nourrissait les deux camps.', home: 'C’était une maison. Il y avait de la lumière.', archive: 'Il ne reste rien à lire.', pump: 'La pompe ne tournera plus.', box: 'Détonateur coupé. Les fils ne mènent plus nulle part.', wreck: 'L’épave est en morceaux. On passe.', papers: 'Le classeur a brûlé.', barge: 'La barge coule.', track: 'La piste s’est tue.', debris: 'Voie dégagée.' }[site.kind];
   if (lost) api.emit(s, 'radio', lost);
   if (site.kind === 'home') s.stats.collateral += 2;
   if (site.kind === 'barge') for (const person of s.engagement.people) if (person.state === 'aboard' && person.alive) { person.state = 'waiting'; api.hitPerson(s, person, 99); }
@@ -129,7 +131,7 @@ function openSorter(s, api) { free(s, person => person.role === 'sort' && person
 export const outOfFire = (s, e) => Boolean(s.engagement) && (e.mode === 'surrendered' || e.mode === 'calm' && e.type !== 'EN34' || e.mode === 'confiscated');
 /** A bearer's plate, on the side he faces. */
 export const shieldsOf = s => s.engagement ? s.enemies.filter(e => e.type === 'EN09' && !e.dead && !OVER.has(e.mode)).map(e => ({ x: e.x + e.facing * 21, y: e.y - 2, w: 12, h: 58, bearer: e })) : [];
-export const solidSites = s => s.engagement.sites.filter(site => !site.destroyed && !site.hidden && !['roof', 'bridge', 'track', 'pad', 'den', 'gauge', 'prop', 'winch'].includes(site.kind));
+export const solidSites = s => s.engagement.sites.filter(site => !site.destroyed && !site.hidden && !['roof', 'bridge', 'track', 'pad', 'den', 'gauge', 'prop', 'winch', 'stairs', 'stone', 'papers'].includes(site.kind));
 export function strideFactor(s) { return s.engagement?.effects.tether ? .45 : s.engagement?.effects.haul ? .6 : 1; }
 export const gunLocked = s => Boolean(s.engagement) && s.engagement.effects.locked > s.elapsed;
 export const aimSpread = s => s.engagement && s.engagement.effects.dazzled > s.elapsed ? .16 : 0;
@@ -144,7 +146,7 @@ export function enemyShotLanded(s, shot, onWalker, api) {
 }
 
 export function engagementFootfall(s, foot, api) {
-  const g = s.engagement; soilFootfall(s, foot, api);
+  const g = s.engagement; soilFootfall(s, foot, api); if (g.field) FIELD_RULES.footfall(s, foot, api);
   for (const item of [...g.devices]) if (near(item.x, foot.x, item.kind === 'charge' ? 34 : 22) && item.kind !== 'grenade') { g.devices = g.devices.filter(other => other !== item); if (item.kind === 'charge') boom(s, item.x, item.y, item.r, item.damage, api); else { g.devices.push(item); hitDevice(s, item, 99, api); } }
   for (const e of s.enemies) if (e.type === 'EN16' && !e.dead && near(e.x, foot.x, 42)) { e.dead = true; s.stats.kills++; boom(s, e.x, e.y, 84, e.damage, api); }
   for (const e of s.enemies) if (e.type === 'VE09' && !e.dead && near(e.x, foot.x, 24)) api.hitEnemy(s, e, 99, true);
@@ -403,6 +405,8 @@ const BRAINS = {
   },
 };
 export const ADVERSARY_BRAINS = Object.freeze(Object.keys(BRAINS));
+const FIELD_RULES = fieldRules({ boom });
+export const landProbe = FIELD_RULES.probe;
 const VEHICLE = vehicleRules({ walk, aim, rest, shoot, leave, surrender, device, boom, living, exposed, siteOf });
 Object.assign(BRAINS, VEHICLE.BRAINS);
 export const hitRig = VEHICLE.hitRig;
@@ -456,24 +460,28 @@ export function updateEngagement(s, dt, api) {
     const gap = person.goalX - person.x; if (Math.abs(gap) > 3) person.x += sign(gap) * Math.min(Math.abs(gap), 34 * dt); else if (person.state === 'walking') person.safe = true;
     person.y = api.ground(s, person.x) - 17; if (person.state === 'walking' && !person.safe && !person.rig && Math.abs(person.x - p.x) > 900) person.safe = true;
   }
+  if (g.field) FIELD_RULES.update(s, dt, api);
   const job = g.job; if (job) {
-    const at = job.kind === 'unit' ? s.enemies.find(e => e.id === job.id) : siteOf(s, job.id);
+    const at = job.kind === 'unit' ? s.enemies.find(e => e.id === job.id) : job.kind === 'mine' ? FIELD_RULES.target(s, job.id) : siteOf(s, job.id);
     if (!at || at.destroyed || at.dead || !near(at.x, p.x, job.reach) || Math.abs(p.speed) > LIMITS.still) { g.job = null; api.emit(s, 'radio', 'Interrompu.'); }
     else { job.progress = Math.min(1, job.progress + dt / job.time); if (job.progress >= 1) { g.job = null; complete(s, at, job.kind, api); } }
   }
   for (const gate of g.gates) { const site = siteOf(s, gate.site); gate.open = Boolean(site?.done || site?.destroyed); }
 }
-const COMPLETED = { winch: 'Le portique est levé. Passez comme vous voulez.', prop: 'Étais serrés. Ça porte le double.', gauge: 'Plancher sondé.', parley: 'Guetteur : « Vous n’avez pas tiré. Alors je n’ai rien vu. »', marker: 'La borne répond, plus bas. Vous pouvez passer.', pump: 'Milicien : « Elle tourne. Alors passez. »', circuit: 'Circuit isolé. Il peut lever la main, il ne tient plus rien.', bracelets: 'Les bracelets sont muets.', lever: 'Aiguillage bloqué.', valve: 'Vanne fermée. L’eau va s’éclaircir.', conduit: 'Conduite fermée. Il redescend.', cooler: 'Le bac se remplit. Elles descendent vers le froid.', leak: 'Courant coupé. L’eau s’éteint.', generator: 'Générateur arrêté. Quelqu’un viendra demander pourquoi.' };
+const COMPLETED = { stairs: 'L’escalier est debout. Ils descendent un par un.', wreck: 'L’épave est sortie de la voie.', papers: 'Copie à bord. L’original reste où il est.', winch: 'Le portique est levé. Passez comme vous voulez.', prop: 'Étais serrés. Ça porte le double.', gauge: 'Plancher sondé.', parley: 'Guetteur : « Vous n’avez pas tiré. Alors je n’ai rien vu. »', marker: 'La borne répond, plus bas. Vous pouvez passer.', pump: 'Milicien : « Elle tourne. Alors passez. »', circuit: 'Circuit isolé. Il peut lever la main, il ne tient plus rien.', bracelets: 'Les bracelets sont muets.', lever: 'Aiguillage bloqué.', valve: 'Vanne fermée. L’eau va s’éclaircir.', conduit: 'Conduite fermée. Il redescend.', cooler: 'Le bac se remplit. Elles descendent vers le froid.', leak: 'Courant coupé. L’eau s’éteint.', generator: 'Générateur arrêté. Quelqu’un viendra demander pourquoi.' };
 function complete(s, at, kind, api) {
+  const g = s.engagement;
   if (kind === 'unit') { at.mode = 'confiscated'; free(s, person => person.role === 'read'); for (const person of s.engagement.people) if (person.state === 'revoked' && person.alive) { person.state = 'walking'; person.goalX = person.x - 620; } api.emit(s, 'objective', 'Registre saisi. Les numéros n’appellent plus personne.'); return; }
-  at.done = s.elapsed; api.emit(s, 'objective', COMPLETED[at.kind]);
+  if (kind === 'mine') return FIELD_RULES.lifted(s, at, api);
+  at.done = s.elapsed; if (at.kind !== 'stone') api.emit(s, 'objective', COMPLETED[at.kind]); if (g.field) FIELD_RULES.worked(s, at, api);
 }
 function workNearby(s) {
   const g = s.engagement, p = s.player, clerk = s.enemies.find(e => e.type === 'EN37' && !unitOver(s, e) && near(e.x, p.x, 170));
   if (clerk) return { kind: 'unit', id: clerk.id, time: 2.5, reach: 190, prompt: 'Prendre le registre' };
+  const mine = g.field && FIELD_RULES.work(s); if (mine) return mine;
   const site = g.sites.filter(item => item.work && !item.done && !item.destroyed && !item.hidden && near(item.x, p.x, LIMITS.work)).sort((a, b) => Math.abs(a.x - p.x) - Math.abs(b.x - p.x))[0];
   if (!site || site.kind === 'parley' && (g.alerts.signal !== undefined || s.stats.shots > 0)) return null;
-  return { kind: 'site', id: site.id, time: site.work, reach: LIMITS.work + 20, prompt: site.prompt };
+  return { kind: 'site', id: site.id, time: s.walker.winch && ['winch', 'prop', 'wreck'].includes(site.kind) ? Math.round(site.work * FIELD.winch * 10) / 10 : site.work, reach: LIMITS.work + 20, prompt: site.prompt };
 }
 export function engagementInteraction(s) {
   const g = s.engagement, fx = g.effects;
@@ -494,6 +502,7 @@ export function engagementObjectives(s) {
   const goals = s.mission.engagement.goals.map(goal => {
     if (goal.life || goal.notes) return natureGoal(s, goal);
     if (goal.gate || goal.deck) return soilGoal(s, goal);
+    if (goal.lane || goal.papers) return fieldGoal(s, goal);
     const site = goal.site && siteOf(s, goal.site), units = s.enemies.filter(e => goal.units.includes(e.type)), lost = site?.destroyed;
     const rig = goal.rig && s.engagement.rigs.find(item => item.type === goal.rig); if (rig) { const wrecked = rig.destroyed || rig.over, done = wrecked || rig.safe; return { id: goal.id, label: wrecked ? `${goal.label} : perdu` : goal.label, current: done ? 1 : 0, target: 1, complete: done, lost: Boolean(wrecked) }; }
     if (goal.role) { const crew = s.engagement.people.filter(person => person.role === goal.role), out = crew.length > 0 && crew.every(person => !person.alive || person.safe), dead = crew.filter(person => !person.alive).length; return { id: goal.id, label: dead ? `${goal.label} : ${dead} mort${dead > 1 ? 's' : ''}` : goal.label, current: out ? 1 : 0, target: 1, complete: out, lost: dead > 0 }; }
@@ -509,13 +518,15 @@ const ENDINGS = { surrendered: 'rendu', left: 'parti', calm: 'apaisé', immobili
 export function engagementReport(s) {
   const g = s.engagement, units = s.enemies.filter(e => unitPresent(s, e) || hidden(e) || e.dead || e.mode === 'left').map(e => ({ type: e.type, name: unitName(e), end: e.dead ? 'neutralisé' : ENDINGS[e.mode] || 'laissé derrière' }));
   return { units, down: units.filter(u => u.end === 'neutralisé').length, spared: units.filter(u => ['rendu', 'parti', 'apaisé', 'immobilisé', 'désarmé'].includes(u.end)).length, people: g.people.length,
-    lost: g.people.filter(person => !person.alive || person.state === 'gone').length, sites: g.sites.filter(site => site.destroyed && !['wall', 'feed', 'lever', 'debris', 'rock', 'leak', 'generator', 'valve', 'cooler', 'conduit', 'winch', 'prop', 'gauge', 'emitter'].includes(site.kind)).map(site => site.label || site.id), nature: natureReport(s), soil: soilReport(s), evacuated: g.evacuated, executed: g.executed, docs: g.sites.find(site => site.docs !== undefined)?.docs ?? null,
+    lost: g.people.filter(person => !person.alive || person.state === 'gone').length, sites: g.sites.filter(site => site.destroyed && !['wall', 'feed', 'lever', 'debris', 'rock', 'leak', 'generator', 'valve', 'cooler', 'conduit', 'winch', 'prop', 'gauge', 'emitter', 'box', 'wreck'].includes(site.kind)).map(site => site.label || site.id), nature: natureReport(s), soil: soilReport(s), field: fieldReport(s), evacuated: g.evacuated, executed: g.executed, docs: g.sites.find(site => site.docs !== undefined)?.docs ?? null,
     rigs: g.rigs.map(rig => ({ type: rig.type, name: rig.name, end: rig.destroyed ? 'perdu' : rig.safe ? 'arrivé' : 'laissé derrière', load: rig.load && rig.safe ? rig.load : 0, of: rig.load, unit: rig.unit })), sowing: s.enemies.some(e => e.type === 'VE13') ? g.alerts.harvest === undefined : null };
 }
 export function engagementOutcome(s) {
   const r = engagementReport(s), bits = r.nature && !r.units.length ? [] : [`${r.down} adversaire${r.down > 1 ? 's' : ''} neutralisé${r.down > 1 ? 's' : ''}, ${r.spared} qui ${r.spared > 1 ? 'ont' : 'a'} cessé sans mourir.`];
   if (r.nature) { bits.unshift(`${r.nature.seen} espèce${r.nature.seen > 1 ? 's' : ''} relevée${r.nature.seen > 1 ? 's' : ''} sur ${r.nature.species}.`); if (r.nature.harmed) bits.push(`${r.nature.harmed} ${r.nature.harmed > 1 ? 'bêtes perdues' : 'bête perdue'}.`); }
   if (r.soil) for (const deck of r.soil.decks) bits.push(`${deck.name.replace(/^./, c => c.toUpperCase())} ${deck.broken ? 's’est effondré.' : `tient encore, usé à ${deck.fatigue} %.`}`);
+  if (r.field?.mines) bits.push(`${r.field.lifted} mine${r.field.lifted > 1 ? 's' : ''} retirée${r.field.lifted > 1 ? 's' : ''} sur ${r.field.mines}${r.field.blown ? `, ${r.field.blown} sautée${r.field.blown > 1 ? 's' : ''} sous vous` : ''}.`);
+  if (r.field?.papers) bits.push(`${r.field.kept} copie${r.field.kept > 1 ? 's' : ''} sur ${r.field.papers}${r.field.sent ? `, dont ${r.field.sent} déjà transmise${r.field.sent > 1 ? 's' : ''}` : ''}.`);
   if (r.people) bits.push(r.lost ? `${r.lost} personne${r.lost > 1 ? 's' : ''} perdue${r.lost > 1 ? 's' : ''} sur ${r.people}.` : `Les ${r.people} personnes sont vivantes.`);
   for (const rig of r.rigs) bits.push(`${rig.name} : ${rig.end}.`); if (r.sowing === false) bits.push('Le Sillon ne sèmera pas cette saison.');
   if (r.sites.length) bits.push(`Perdu : ${r.sites.join(', ').toLowerCase()}.`); if (r.executed) bits.push(`${r.executed} homme${r.executed > 1 ? 's' : ''} touché${r.executed > 1 ? 's' : ''} après reddition.`); if (r.docs !== null) bits.push(`${r.docs} dossier${r.docs > 1 ? 's' : ''} sur 6 à lire.`);

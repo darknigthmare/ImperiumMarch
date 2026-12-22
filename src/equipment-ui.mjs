@@ -15,7 +15,7 @@ export function renderEquipment({ walker, kit, tab, open, missionName }) {
   const cards = listFor(tab).map(item => {
     const locked = item.unlock && !open(item.unlock), over = !locked && massOf(withPart(kit, tab, item.id)) > limit, on = item.id === now;
     const state = locked ? `APRÈS ${item.unlock} · ${missionName(item.unlock)}` : over ? 'TROP LOURD POUR CE CHÂSSIS' : on ? 'MONTÉ' : '';
-    return `<button class="kit-part ${on ? 'active' : ''}" ${locked || over ? 'disabled' : `data-kit-part="${item.id}"`} aria-pressed="${on}"><span class="kit-part-head"><strong>${item.name}</strong><i>${item.mass ? `${item.mass} pt${item.mass > 1 ? 's' : ''}` : ''}</i></span><span>${item.effect}</span>${item.cost ? `<span class="kit-cost">${item.cost}</span>` : ''}${item.stock ? `<small>${item.stock} ${item.unit}</small>` : ''}${state ? `<small class="kit-state">${state}</small>` : ''}</button>`;
+    return `<button class="kit-part ${on ? 'active' : ''}" ${locked || over ? 'disabled' : `data-kit-part="${item.id}"`} aria-pressed="${on}"><span class="kit-part-head"><strong>${item.name}</strong><i>${item.mass ? `${item.mass} pt${item.mass > 1 ? 's' : ''}` : ''}</i></span><span>${item.effect}</span>${item.cost ? `<span class="kit-cost">${item.cost}</span>` : ''}${item.stock ? `<small>${item.stock} ${item.unit}</small>` : ''}${item.grounds ? `<small>SERT AUX SIMULATIONS ${item.grounds} · PAS ENCORE EN MISSION</small>` : ''}${state ? `<small class="kit-state">${state}</small>` : ''}</button>`;
   }).join('');
   return `<div class="kit-heading"><div><p class="eyebrow">ATELIER / PIÈCES MONTÉES SUR ${walker.name.toUpperCase()}</p><h3>Ce que la machine accepte de porter.</h3></div><p class="kit-mass"><b>${mass} / ${limit}</b> points de masse<span class="meter"><i style="width:${Math.min(100, mass / limit * 100)}%"></i></span></p></div><div class="kit-tabs" role="group" aria-label="Emplacements">${tabs}</div><div class="kit-parts">${cards}</div>`;
 }
@@ -31,6 +31,9 @@ export function kitStatus(s, heard) {
   if (s.walker.tiles) lines.push(l.tiles > 0 ? `TUILES ${Math.ceil(l.tiles)}` : 'TUILES PERDUES');
   if (s.walker.pulse) lines.push(s.elapsed >= l.pulseAt ? 'CONDENSATEUR PRÊT' : `CONDENSATEUR ${Math.ceil(l.pulseAt - s.elapsed)} s`);
   if (s.walker.listening) lines.push(s.elapsed - l.stillSince < 1.5 ? 'MICRO : IMMOBILISEZ-VOUS' : heard ? `MICRO : ${heard} AU SOL` : 'MICRO : RIEN');
+  if (s.walker.nacelle && s.engagement?.field) lines.push(`NACELLE ${s.engagement.field.carried} / 4`);
+  if (s.walker.salvage) lines.push(`PIÈCES REPRISES ${l.salvaged.length}`);
+  if (s.walker.archive && s.engagement?.field?.papers.length) lines.push(s.engagement.field.sealedLost ? 'ARCHIVEUR BRÛLÉ' : 'ARCHIVEUR SCELLÉ');
   if (armOf(l.arm)?.energy) lines.push(`ÉNERGIE ${Math.round(s.player.energy)}`);
   if (l.jamUntil > s.elapsed) lines.push(`BROUILLAGE ${Math.ceil(l.jamUntil - s.elapsed)} s`);
   if (l.plate) lines.push(`PLAQUE ${Math.round(l.plate.hp / l.plate.maxHp * 100)} %`);

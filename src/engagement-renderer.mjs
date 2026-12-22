@@ -18,6 +18,7 @@ function rubble(c, x, y, w) { for (let i = 0; i < 9; i++) { const k = Math.sin(i
 
 // Intact cell, width drawn (0: use the height), height drawn, worked cell.
 const LOOKS = {
+  box: ['relay/consoles/post-working', 0, 50], papers: ['relay/consoles/post-idle', 0, 60],
   winch: ['nacre-sites/hydraulics/control-normal', 0, 74], prop: ['foundry-sites/cranes/idle', 90, 0], gauge: ['route/terminals/marker-local', 0, 62], emitter: ['relay/relay-mast/live', 0, 170],
   feed: ['mi18-batteries-1', 0, 54], bridge: ['pl07-6', 170, 0], roof: ['foundry-sites/cranes/idle', 320, 0], circuit: ['relay/consoles/post-working', 0, 58, 'relay/consoles/post-idle'], barge: ['nacre/veille-aval/waiting', 230, 0],
   parley: ['vesper/machinery/radio-available', 0, 56, 'vesper/machinery/radio-contacted'], stock: ['transport/cargo/sealed', 112, 0], home: ['vesper/housing/active', 150, 0], granary: ['pl07-5', 0, 140],
@@ -25,7 +26,7 @@ const LOOKS = {
 };
 const RUBBLE = 'vesper-scenery/props/slate-rubble';
 const DRAWN = {
-  wall: (c, site, y) => wall(c, site, y),
+  wall: (c, site, y) => wall(c, site, y), stone() {}, stairs() {}, wreck() {},
   rock(c, site, y) { if (!drawPaintedNacreSceneryPart(c, { part: 'shore-rock', x: site.x, y: y + 5, height: site.h * 1.18, width: site.w * 1.35 })) rubble(c, site.x, y, site.w); },
   debris(c, site, y) { for (const [dx, k, face] of [[-.24, .8, -1], [.26, .74, 1], [.02, 1.18, 1]]) if (!drawPaintedName(c, RUBBLE, site.x + dx * site.w, y + 4, site.h * k, { facing: face })) rubble(c, site.x, y, site.w); line(c, site.x + site.w * .3, y - 6, site.x - site.w * .04, y - site.h * 1.15, '#2a2f2e', 8); line(c, site.x + site.w * .3, y - 7, site.x - site.w * .04, y - site.h * 1.15 - 1, '#77654a', 4); },
   track(c, site, y) { c.fillStyle = '#26353a'; c.fillRect(site.x - site.w / 2 - 6, y - 5, site.w + 12, 7); for (let i = 0; i < 6; i++) { const x = site.x + (i - 2.5) * site.w / 6; c.fillStyle = '#a9ded5'; c.beginPath(); c.moveTo(x - 4, y - 4); c.lineTo(x, y - 15 - (i % 2) * 5); c.lineTo(x + 4, y - 4); c.closePath(); c.fill(); } },
@@ -70,10 +71,16 @@ export function drawEngagementSites(view, s, t) {
   for (const item of g.casualties) if (!item.by && !item.done && view.visible(item.x, 80)) { const y = groundUnder(s, item.x); c.fillStyle = '#20282a'; c.beginPath(); c.ellipse(item.x, y - 5, 19, 5, 0, 0, 7); c.fill(); c.fillStyle = '#5c6353'; c.beginPath(); c.ellipse(item.x - 3, y - 7, 13, 4, 0, 0, 7); c.fill(); }
 }
 
+const actors = new WeakMap();
+/** The painted residents ask for a home and a phase the training people do not have; this stand-in carries them. */
+function actorOf(person) {
+  if (!actors.has(person)) actors.set(person, { id: person.id, role: 'resident', homeId: 'exercise' });
+  return Object.assign(actors.get(person), { x: person.x, y: person.y, h: 36, alive: person.alive, phase: ['roof', 'waiting'].includes(person.state) ? 'waiting' : 'moving' });
+}
 export function drawEngagementPeople(view, s, t) {
   const c = view.ctx;
   for (const person of s.engagement.people) { if (!view.visible(person.x, 90) || ['aboard', 'loaded', 'lifted', 'gone', 'below'].includes(person.state) || person.safe && Math.abs(person.x - person.goalX) > 4) continue;
-    if (!drawPaintedNacreCivilian(c, person, { role: 'resident', time: t, reducedMotion: view.combatReducedMotion, allowLost: true, groundY: groundUnder(s, person.x), shadow: (...args) => view.drawShadow(...args) }) && person.alive) view.drawHuman(person, t, true, ''); }
+    if (!drawPaintedNacreCivilian(c, actorOf(person), { role: 'resident', time: t, reducedMotion: view.combatReducedMotion, allowLost: true, groundY: groundUnder(s, person.x) - (person.up || 0), shadow: (...args) => person.up ? undefined : view.drawShadow(...args) }) && person.alive) view.drawHuman(person, t, true, ''); }
 }
 /** Frame of a part within reach, with what is left of it. A broken part smokes and says nothing more. */
 function drawParts(view, s, e) {

@@ -8,7 +8,7 @@ function jagged(x1, y1, x2, y2, time, still) {
   return Array.from({ length: 8 }, (_, i) => { const t = i / 7, k = i && i < 7 ? Math.sin(i * 12.9 + (still ? 0 : Math.floor(time * 24)) * 7.3) * 16 : 0; return [x1 + (x2 - x1) * t, y1 + (y2 - y1) * t + k]; });
 }
 // Barrels, length, calibre and housing of each mount, in world units.
-const MOUNTS = { AR02: [2, 44, 4, 26], AR03: [1, 84, 13, 40], AR04: [2, 96, 5, 34], AR05: [3, 30, 7, 30], AR06: [1, 46, 6, 34, 'coil'], AR07: [3, 24, 11, 24], AR08: [2, 62, 15, 30], AR09: [1, 48, 20, 34], AR10: [1, 58, 9, 24, 'blade'], AR11: [1, 122, 19, 52], AR12: [1, 38, 14, 32], AR13: [0, 0, 0, 30, 'dish'], AR14: [1, 66, 7, 34, 'hook'], AR15: [1, 40, 18, 36, 'lens'], AR16: [0, 0, 0, 34, 'plate'] };
+const MOUNTS = { AR02: [2, 44, 4, 26], AR03: [1, 84, 13, 40], AR04: [2, 96, 5, 34], AR05: [3, 30, 7, 30], AR06: [1, 46, 6, 34, 'coil'], AR07: [3, 24, 11, 24], AR08: [2, 62, 15, 30], AR09: [1, 48, 20, 34], AR10: [1, 58, 9, 24, 'blade'], AR11: [1, 122, 19, 52], AR12: [1, 38, 14, 32], AR13: [0, 0, 0, 30, 'dish'], AR17: [1, 40, 12, 28], AR18: [1, 60, 8, 34, 'hook'], AR14: [1, 66, 7, 34, 'hook'], AR15: [1, 40, 18, 36, 'lens'], AR16: [0, 0, 0, 34, 'plate'] };
 /** The support weapon on its rear bracket. It follows the same aim as the main gun and never replaces its muzzle. */
 export function drawMountedArm(c, p, arm) {
   const mount = MOUNTS[arm]; if (!mount) return;
@@ -75,7 +75,7 @@ export function drawArmShot(c, shot) {
   if (shot.kind === 'rail') { stroke(c, [[x - ux * 260, y - uy * 260], [x, y]], '#bfe4e633', 9); stroke(c, [[x - ux * 170, y - uy * 170], [x, y]], '#effcf8', 2.5); return true; }
   if (shot.kind === 'blade') { c.strokeStyle = '#e9dfc0'; c.lineWidth = 5; c.beginPath(); c.arc(x - ux * 26, y - uy * 26, 30, Math.atan2(uy, ux) - .9, Math.atan2(uy, ux) + .9); c.stroke(); return true; }
   if (shot.kind === 'harpoon') { stroke(c, [[x - ux * 34, y - uy * 34], [x, y]], '#d5cfb4', 5); stroke(c, [[x - ux * 10 - uy * 8, y - uy * 10 + ux * 8], [x, y], [x - ux * 10 + uy * 8, y - uy * 10 - ux * 8]], '#d5cfb4', 3); return true; }
-  if (['shell', 'smoke', 'torpedo'].includes(shot.kind)) { const long = shot.kind === 'torpedo' ? 26 : 9 + shot.radius; stroke(c, [[x - ux * long, y - uy * long], [x, y]], '#1c2424', shot.radius * 2 + 4); stroke(c, [[x - ux * long, y - uy * long], [x, y]], shot.kind === 'smoke' ? '#9aa39b' : '#c4a26c', shot.radius * 2); return shot.kind !== 'torpedo'; }
+  if (['shell', 'smoke', 'torpedo', 'probe'].includes(shot.kind)) { const long = shot.kind === 'torpedo' ? 26 : 9 + shot.radius; stroke(c, [[x - ux * long, y - uy * long], [x, y]], '#1c2424', shot.radius * 2 + 4); stroke(c, [[x - ux * long, y - uy * long], [x, y]], ['smoke', 'probe'].includes(shot.kind) ? '#9aa39b' : '#c4a26c', shot.radius * 2); return shot.kind !== 'torpedo'; }
   return false;
 }
 const side = value => value < 0 ? -1 : 1;

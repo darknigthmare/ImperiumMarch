@@ -22,7 +22,7 @@ test('every part names a filed report, a slot, a gain and a cost, and fits at le
     assert.ok(ids.includes(item.unlock) && item.mass > 0 && item.effect && item.cost, item.id);
     assert.ok(PLAYABLE_WALKERS.some(w => item.mass <= carryLimit(w)), item.id);
   }
-  assert.ok(MODULES.every(item => SLOTS[item.slot])); assert.equal(new Set([...ARMS, ...MODULES].map(i => i.id)).size, 25);
+  assert.ok(MODULES.every(item => SLOTS[item.slot])); assert.equal(new Set([...ARMS, ...MODULES].map(i => i.id)).size, 33);
 });
 
 test('a bare chassis is the historical one, and a kit is canonical: one part per slot, unknown parts dropped', () => {

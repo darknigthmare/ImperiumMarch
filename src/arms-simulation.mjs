@@ -1,6 +1,7 @@
 /** Support weapons and active modules. Same clock, same projectiles and same collisions as the rest of the game. */
 import { armOf } from './equipment.mjs';
 import { noticedAt } from './machine-simulation.mjs';
+import { throwLine, salvage } from './field-simulation.mjs';
 
 const GRAVITY = 620, MUZZLE = legs => legs === 4 ? 112 : legs === 6 ? 101 : 92;
 const HOLD = 4, STUN = 5, JAM = 6, JAM_RANGE = 620, ARC_RANGE = 360, SMOKE_LIFE = 10, SMOKE_RADIUS = 190, PLATE_LIFE = 14, PLATE_HP = 420, CABLE = 720;
@@ -79,6 +80,8 @@ const FIRE = {
   AR14: (s, m, api) => api.shot({ ...m.ray(980, 0), type: 'bullet', kind: 'harpoon', damage: 18, radius: 4, life: .62 }),
   AR15: (s, m, api) => api.shot({ ...m.ray(4000, 0), type: 'bullet', kind: 'beam', damage: 10, radius: 3, life: .2 }),
   AR16: (s, m, api) => { const side = Math.cos(m.angle) < 0 ? -1 : 1, x = s.player.x + side * (s.player.width / 2 + 95); s.loadout.plate = { x, y: api.ground(s, x) - 85, w: 22, h: 170, hp: PLATE_HP, maxHp: PLATE_HP, until: s.elapsed + PLATE_LIFE }; },
+  AR17: (s, m, api) => { const x = m.aimX(160, 640); api.shot({ x: m.x, y: m.y, ...lob(m.x, m.y, x, api.ground(s, x), .9), type: 'bullet', kind: 'probe', damage: 12, radius: 4 }); },
+  AR18: (s, m, api) => throwLine(s, Math.cos(m.angle) < 0 ? -1 : 1, api),
 };
 
 export function updateArms(s, dt, trigger, api) {
@@ -93,6 +96,7 @@ export function updateArms(s, dt, trigger, api) {
     return true;
   });
   if (p.move || Math.abs(p.speed) > 3 || p.feet.some(foot => !foot.contact) || p.fireCooldown > 0) l.stillSince = s.elapsed;
+  if (l.salvaged) salvage(s, api);
   if (!arm) { if (trigger) api.rocket(s); return; }
   if (!trigger) { l.charge = 0; l.held = false; return; }
   const refuse = text => { if (l.refusedAt === null || s.elapsed - l.refusedAt > 2.5) { l.refusedAt = s.elapsed; api.emit(s, 'radio', text); } l.charge = 0; };
