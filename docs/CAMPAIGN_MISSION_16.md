@@ -27,4 +27,4 @@ Trois unités arrivent par l'ouest et avancent vers la rampe. Au bout de 60 s su
 - Le poids est exprimé en places seulement, sans masse séparée.
 - Les huit personnes nommées remplacent le tirage de candidats ; ceux de MI15 s'y ajoutent s'ils étaient à bord.
 - Sera et Hela ne peuvent pas mourir dans cette mission.
-- Les critères QA258–QA277 gardent leur statut : `tests/mi16-sortie.test.mjs` en couvre une partie, aucun essai humain n'a eu lieu.
+- Depuis la 0.48, QA263, QA264, QA265, QA268, QA269, QA270, QA273 et QA277 décrivent la mission publiée ; `tests/bible-acceptance.test.mjs` les exécute. Aucun essai humain n'a eu lieu.

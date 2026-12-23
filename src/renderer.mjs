@@ -220,7 +220,7 @@ export class Renderer {
 
   render(s, options = {}) {
     this.prepare(W, H);
-    this.combatReducedMotion = Boolean(options.reducedMotion); this.softFlash = Boolean(options.softFlash);
+    this.combatReducedMotion = Boolean(options.reducedMotion); this.softFlash = Boolean(options.softFlash); this.routeTop = Boolean(options.routeTop);
     let c = this.ctx;
     const targetCamera = clamp(s.player.x - W * 0.33 + ((s.walker.mast || 0) + lookAhead(s)) * s.player.facing, 0, s.mission.length - W + 100);
     const shot = options.shot; // A scene places the camera itself and leaves out the walker and the instruments.
@@ -2246,8 +2246,9 @@ export class Renderer {
       c.strokeStyle = '#b5664c66'; c.lineWidth = 4; c.strokeRect(3, 3, W - 6, H - 6);
     }
     // Tactical route: one restrained line, objectives and vehicle retain their real world positions.
-    const bx = 600, by = 853, bw = 400, toX = (v) => bx + clamp(v / s.mission.length, 0, 1) * bw;
-    line(c, bx, by, bx + bw, by, '#8da29740', 2);
+    const bx = 600, by = this.routeTop ? 50 : 853, bw = 400, toX = (v) => bx + clamp(v / s.mission.length, 0, 1) * bw;
+    if (this.routeTop) { c.fillStyle = '#0c1719c4'; c.beginPath(); c.roundRect(bx - 26, by - 26, bw + 104, 44, 6); c.fill(); }
+    line(c, bx, by, bx + bw, by, this.routeTop ? '#a9bcb0b0' : '#8da29740', 2);
     for (const r of s.relays) circle(c, toX(r.x), by, 3, r.destroyed ? '#607d72' : '#c59464');
     if (s.campaign && s.mission.passage) {
       circle(c, toX(s.mission.passage.stationX), by, 4, s.campaign.passageSecured ? '#91bea8' : '#d4ae73');
@@ -2345,8 +2346,10 @@ export class Renderer {
     if (s.sortie) drawSortieMarkers(c, s, toX, by);
     const px = toX(s.player.x); poly(c, [[px, by - 8], [px + 5, by - 15], [px - 5, by - 15]], '#e2c893');
     const exitX = toX(s.extraction.x); line(c, exitX, by - 7, exitX, by + 7, s.extraction.active ? '#c6dfb1' : '#657b73', 2);
+    const done = `${Math.min(100, Math.round(s.player.x / s.mission.length * 100))} %`;
+    if (this.routeTop) { label(c, done, bx + bw + 66, by + 5, 14, '#dfe6d3', 'right'); return; }
     label(c, 'ROUTE OPÉRATIONNELLE', bx, by + 24, 9, '#899b92');
-    label(c, `${Math.min(100, Math.round(s.player.x / s.mission.length * 100))} %`, bx + bw, by + 24, 10, '#a9b8a4', 'right');
+    label(c, done, bx + bw, by + 24, 10, '#a9b8a4', 'right');
   }
 
   drawReticle(pointer, s) {

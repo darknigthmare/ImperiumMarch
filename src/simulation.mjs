@@ -1012,7 +1012,7 @@ function destroyEnemy(s, e) {
   emit(s, 'explosion', e.type === 'boss' ? s.sortie ? 'Marcheur adverse immobilisé.' : 'Cerbère neutralisé.' : '', e.x, e.y);
 }
 
-function enemyPresent(s, e) {
+export function enemyPresent(s, e) {
   // The controller has a fixed save slot before arrival, not a physical target.
   if (e.id.startsWith('seizure-drone-') && !s.ambulance?.raidTriggered) return false;
   if (e.id.startsWith('aval-control-drone-') && !s.departure?.alert.triggered) return false;

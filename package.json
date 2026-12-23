@@ -1,6 +1,6 @@
 {
   "name": "imperium-march",
-  "version": "0.47.0",
+  "version": "0.48.0",
   "private": true,
   "description": "Ordre de Cendre — prototype jouable de combat de marcheurs 2D et bible de conception.",
   "type": "module",
@@ -15,6 +15,7 @@
     "check:reception-browser": "node tools/test-browser-reception.mjs",
     "check:all-chassis": "node tools/test-all-chassis.mjs",
     "check:load": "node tools/measure-load.mjs",
+    "check:sound": "node tools/measure-sound.mjs",
     "check:text": "node tools/audit-text.mjs",
     "check:ui": "node tools/test-ui.mjs",
     "check:ui-runtime": "node tools/test-ui-runtime.mjs",

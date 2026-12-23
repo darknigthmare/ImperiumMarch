@@ -516,6 +516,14 @@ Le jeu s’appelle **ORDRE DE CENDRE**. Signature : **Chaque pas laisse une trac
 - Aucun `ctx.filter` sur le canvas du jeu pour une pièce dessinée à chaque image : il coûtait plus que toute la scène. Passer par `shadedSprite`.
 - `npm run check:load` mesure le moment le plus chargé de chaque mission, seul sur la machine.
 
+## Bassin, son et écran — 0.48
+
+- `docs/BASSIN_V048.md` décrit la tranche. `src/basin-map.mjs` dessine la carte et compte les rapports ; il n’ouvre rien. Les 32 cartes `[data-chapter]` restent dans la page, cachées hors du monde choisi : un essai navigateur choisit le monde avant la mission.
+- `src/soundscape.mjs` place les sons et mêle quatre voix de musique. La tension ne compte que les unités déjà arrivées (`enemyPresent`) : la musique ne doit jamais annoncer un ennemi caché. Sans les nœuds audio modernes, `AudioEngine` seul joue comme avant.
+- Une réponse d’écho se calcule à la fréquence de la machine (`context.sampleRate`), sinon le navigateur la refuse.
+- La musique s’écrit note par note entre deux images. Après un changement de son : `npm run check:sound`.
+- La route est en haut de l’écran de jeu (`routeTop`) ; les outils de réception gardent l’ancien cadre.
+
 ## Outils de développement IA
 
 Ce dépôt peut utiliser [Spec Kit](https://github.com/github/spec-kit),

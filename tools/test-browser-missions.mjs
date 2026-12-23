@@ -41,6 +41,7 @@ async function play(browser, id) {
   page.setDefaultTimeout(60000);
   page.on('pageerror', e => log.errors.push(e.message)); page.on('console', m => { if (m.type() === 'error') log.errors.push(m.text().slice(0, 200)); });
   page.on('request', r => { if (!/^(data|blob):/.test(r.url()) && !r.url().startsWith(`http://127.0.0.1:${port}/`)) log.errors.push(`requête extérieure ${r.url()}`); });
+  const openChapter = async mission => { await page.locator(`[data-world="${CAMPAIGN_MISSIONS.find(m => m.id === mission).planetId}"]`).click(); await click(`[data-chapter="${mission}"]`); };
   const shot = name => page.screenshot({ path: resolve(out, `${id.toLowerCase()}-${name}.png`) }), click = async selector => { log.gestures.clicks++; await page.locator(selector).click(); };
   const game = () => page.evaluate(() => window.__IMPERIUM_TEST__.snapshot().game), dossier = () => page.evaluate(() => window.__IMPERIUM_TEST__.snapshot().campaign), adopt = (s, now) => { for (const key of Object.keys(s)) if (!(key in now)) delete s[key]; return Object.assign(s, now); };
   const down = new Set(), hold = async (action, on) => { if (on === down.has(action)) return; on ? down.add(action) : down.delete(action); log.gestures.keys += on; await page.keyboard[on ? 'down' : 'up'](KEYS[action]); };
@@ -81,7 +82,7 @@ async function play(browser, id) {
     let original = run.text ?? await readFile(resolve(root, 'tests/fixtures', `${run.fixture}.json`), 'utf8'); const wrapped = JSON.parse(original); if (!wrapped.format) original = JSON.stringify(wrapped.completed); // The oldest evidence files hold two dossiers.
     await importFile(`${run.fixture}.json`, original); reports = Object.keys((await dossier()).completed).length; log.checks.push(`Dossier ${JSON.parse(original).version ? `v${JSON.parse(original).version} ` : ''}importé par le sélecteur de fichier : ${reports} rapports conservés`);
   } else log.checks.push('Dossier neuf, sans import');
-  await click(`[data-chapter="${id}"]`); await click('#campaign-deploy'); await shot('briefing'); await click('#launch'); await page.waitForFunction(id => window.__IMPERIUM_TEST__.snapshot().game?.missionId === id, id); box = await page.locator('#game-canvas').boundingBox();
+  await openChapter(id); await click('#campaign-deploy'); await shot('briefing'); await click('#launch'); await page.waitForFunction(id => window.__IMPERIUM_TEST__.snapshot().game?.missionId === id, id); box = await page.locator('#game-canvas').boundingBox();
   let state; try { state = await pilot(await game(), { choice: run.choice }); } catch (error) {
     await shot('echec'); const page_ = await page.evaluate(() => { const { game, paused, inGame, view } = window.__IMPERIUM_TEST__.snapshot(); return { elapsed: game?.elapsed, status: game?.status, decision: game?.decision, paused, inGame, view, open: [...document.querySelectorAll('dialog[open]')].map(d => d.id), focus: document.activeElement?.id }; });
     console.error(id, JSON.stringify(page_), log.errors, JSON.stringify(log.checks)); throw error;
@@ -91,7 +92,7 @@ async function play(browser, id) {
   await page.locator('#result-dialog').waitFor({ state: 'visible' }); await shot('bilan'); await click('#result-menu'); const after = await dossier(); assert.equal(after.completed[id].choice, run.choice); assert.equal(Object.keys(after.completed).length, reports + 1);
   const file = await exportFile(); parseCampaign(file); await importFile('retour.json', file); assert.deepEqual(await dossier(), after); log.checks.push('Rapport classé, dossier exporté, réimporté et identique'); for (const other of Object.values(RUNS)) if (other.before === id) other.text = file;
   if (run.next) { // Opened by the report, or played again: the filed dossier stays as it is.
-    await click(`[data-chapter="${run.next}"]`); await click('#campaign-deploy'); await click('#launch'); await page.waitForFunction(id => { const { game } = window.__IMPERIUM_TEST__.snapshot(); return game?.missionId === id && game.elapsed > 2; }, run.next);
+    await openChapter(run.next); await click('#campaign-deploy'); await click('#launch'); await page.waitForFunction(id => { const { game } = window.__IMPERIUM_TEST__.snapshot(); return game?.missionId === id && game.elapsed > 2; }, run.next);
     await page.keyboard.press('Escape'); await click('#to-menu'); const later = await dossier(); assert.deepEqual(later.completed, after.completed); if (run.next === id) assert.deepEqual(later, after);
     log.checks.push(run.next === id ? 'Mission relue puis quittée : dossier inchangé' : `${run.next} ouverte par ce rapport et lancée ; rapport de ${id} inchangé`);
   }

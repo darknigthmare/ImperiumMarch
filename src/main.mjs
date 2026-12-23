@@ -17,6 +17,7 @@ import { workshopSummary } from './workshop-renderer.mjs';
 import { SORTIE_IDS } from './sorties/index.mjs';
 import { CROSSED, LOST, namesOf } from './sorties/kit.mjs';
 import { factsOf, renderFacts } from './facts.mjs';
+import { BasinMap, MAP, basinState, worldDates } from './basin-map.mjs';
 import { CODEX_GROUPS, FACES, renderCodex } from './codex.mjs';
 import { moodOf, speakerOf } from './radio-voice.mjs';
 import { renderPowers, renderWorlds } from './powers.mjs';
@@ -51,7 +52,8 @@ import { paintedParticleImpactsStatus } from './painted-particle-impacts.mjs';
 import { paintedVesperIndustryStatus } from './painted-vesper-industry.mjs';
 import { paintedWalkerFxStatus } from './painted-walker-fx.mjs';
 import { paintedVesperSceneryStatus } from './painted-vesper-scenery.mjs';
-import { AudioEngine, soundCaption } from './audio.mjs';
+import { soundCaption } from './audio.mjs';
+import { SoundStage } from './soundscape.mjs';
 import { GraphicsGovernor, GRAPHICS_SETTINGS } from './atmosphere-model.mjs';
 import { streamCore, streamPlanet, streamEverything, streamingStatus } from './streaming.mjs';
 import { CONTROL_ACTIONS, normalizeBindings, bindingLabel, remapBinding, keyboardActions, GamepadInput, defaultBindings, formatControlText, Latch, LATCH_MODES, PACES } from './controls.mjs';
@@ -59,7 +61,7 @@ import { EXERCISES } from './exercises.mjs';
 import { createScenePlayer } from './sequence-ui.mjs';
 import { SCENE_MISSIONS, lossScene, scoutCamera, sequenceFor } from './sequence.mjs';
 import { renderExerciseCards, renderAdversarySheet, exerciseStats, exerciseSummary, trimStatus, machineLine } from './exercise-ui.mjs';
-import { openVoyage, buyStore, salvage, takeAdvance, settleDebt, entrust } from './voyage.mjs';
+import { openVoyage, contractStanding, buyStore, salvage, takeAdvance, settleDebt, entrust } from './voyage.mjs';
 import { renderRoad, roadBriefing } from './voyage-ui.mjs';
 import { renderContracts } from './contract-ui.mjs';
 import { chassisOpen, beginContract, finishContract, createCampaign, readCampaign, writeCampaign, beginCampaignMission, checkpointCampaign, restoreCampaignGame, finishCampaignMission, serviceCampaignWalker, patchCampaignWalker, repairCampaignPipe, campaignRepairCost, serializeCampaign, parseCampaign, nextCampaignMissionId } from './campaign.mjs';
@@ -70,7 +72,7 @@ import { corpsChassis } from './walker-corps.mjs';
 const $ = id => document.getElementById(id);
 const all = selector => [...document.querySelectorAll(selector)];
 const clamp = (n, a, b) => Math.max(a, Math.min(b, n));
-const defaults = { difficulty: 'normal', assist: true, shake: true, motion: matchMedia('(prefers-reduced-motion: reduce)').matches, contrast: false, softFlash: false, soundText: false, latch: 'hold', pace: 'full', volume: 55, graphics: 'auto', walkerId: 'WK01', missionId: 'op01' };
+const defaults = { difficulty: 'normal', assist: true, shake: true, motion: matchMedia('(prefers-reduced-motion: reduce)').matches, contrast: false, softFlash: false, soundText: false, latch: 'hold', pace: 'full', hints: 'auto', volume: 55, music: 80, graphics: 'auto', walkerId: 'WK01', missionId: 'op01' };
 function load(key, fallback) { try { const v = JSON.parse(localStorage.getItem(key)); return v && typeof v === 'object' && !Array.isArray(v) ? v : fallback; } catch { return fallback; } }
 const saved = load('imperium.settings.v1', {});
 const settings = { ...defaults, bindings: normalizeBindings(saved.bindings) };
@@ -78,8 +80,9 @@ for (const key of ['assist', 'shake', 'motion', 'contrast', 'softFlash', 'soundT
 if (Object.hasOwn(DIFFICULTIES, saved.difficulty)) settings.difficulty = saved.difficulty;
 if (LATCH_MODES.includes(saved.latch)) settings.latch = saved.latch;
 if (Object.hasOwn(PACES, saved.pace)) settings.pace = saved.pace;
+if (['auto', 'always'].includes(saved.hints)) settings.hints = saved.hints;
 if (GRAPHICS_SETTINGS.includes(saved.graphics)) settings.graphics = saved.graphics;
-if (Number.isFinite(saved.volume)) settings.volume = clamp(saved.volume, 0, 100);
+for (const key of ['volume', 'music']) if (Number.isFinite(saved[key])) settings[key] = clamp(saved[key], 0, 100);
 if (PLAYABLE_WALKERS.some(w => w.id === saved.walkerId)) settings.walkerId = saved.walkerId;
 const SIMULATIONS = [...MISSIONS, ...EXERCISES];
 if (SIMULATIONS.some(m => m.id === saved.missionId)) settings.missionId = saved.missionId;
@@ -89,7 +92,7 @@ let storageAvailable = true;
 function persist(key, value) { try { localStorage.setItem(key, JSON.stringify(value)); } catch { storageAvailable = false; $('local-status').textContent = 'PRÉFÉRENCES POUR CETTE SESSION'; } }
 function saveSettings() { persist('imperium.settings.v1', settings); }
 const escapeHTML = value => String(value).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const audio = new AudioEngine();
+const audio = new SoundStage();
 const renderer = new Renderer($('game-canvas'));
 const hangarRenderer = new Renderer($('hangar-canvas'));
 // The observation hook keeps every atlas so its suites can compare all lots at once.
@@ -379,6 +382,21 @@ function campaignReceiptFacts(receipt) {
   ];
   return [['FILTRES', receipt.filtersDeliveredCount], ['CONDUITE', receipt.pipeIntact ? 'Préservée' : campaign.world.vesper.pipeRepaired ? 'Réparée au retour' : 'À réparer'], ['CALES-BASSES', receipt.noticeFiled ? 'Signalement joint' : 'Hors du bordereau'], ['PERTES CIVILES', receipt.collateral]];
 }
+let movedAt = 0, shownWorld = null, centredWorld = null, basinWorlds = [];
+const basin = new BasinMap($('basin-map')), WORLD_STATES = { closed: 'Aucun ordre encore', here: 'Ordre en attente', filed: 'Tous les rapports classés', open: 'Rapports partiels' };
+/** Choosing a world shows its orders; it only changes the chosen mission when one is available there. */
+function renderBasin(nextId) {
+  shownWorld ||= CAMPAIGN_MISSIONS.find(m => m.id === selectedCampaignId).planetId; basinWorlds = basinState(campaign, nextId);
+  const world = basinWorlds.find(w => w.id === shownWorld), focused = document.activeElement?.dataset?.world, calls = CONTRACTS.filter(c => c.planetId === world.id && contractStanding(campaign, c.id).state === 'open').length;
+  $('basin-worlds').innerHTML = basinWorlds.map(w => `<button class="basin-button ${w.state}" data-world="${w.id}" aria-pressed="${w.id === shownWorld}" aria-label="${escapeHTML(w.name)} : ${WORLD_STATES[w.state].toLowerCase()}, ${w.filed} sur ${w.total}" style="left:${(w.x / MAP.width * 100).toFixed(2)}%;top:${(w.y / MAP.height * 100).toFixed(2)}%;width:${(w.r * 2.5 / MAP.width * 100).toFixed(2)}%"><span>${escapeHTML(w.name)}</span></button>`).join('');
+  $('basin-world').innerHTML = `<strong>${escapeHTML(world.name)}</strong> ${WORLD_STATES[world.state]} · ${world.filed} / ${world.total} · ${escapeHTML(worldDates(world))}${calls ? ` · ${calls} contrat${calls > 1 ? 's' : ''} ouvert${calls > 1 ? 's' : ''}` : ''}`;
+  all('[data-world]').forEach(el => el.addEventListener('click', () => {
+    shownWorld = el.dataset.world; const there = CAMPAIGN_MISSIONS.filter(m => m.planetId === shownWorld), open = there.find(m => m.id === nextId) || there.find(m => campaign.completed[m.id]); if (open) selectedCampaignId = open.id; renderCampaignUI();
+  }));
+  if (focused) document.querySelector(`[data-world="${focused}"]`)?.focus({ preventScroll: true });
+}
+/** On a narrow screen the map slides to the chosen world, once it can be measured. */
+function centreBasin() { const strip = $('basin-scroll'); if (shownWorld === centredWorld || !strip.clientWidth) return; centredWorld = shownWorld; strip.scrollLeft = basinWorlds.find(w => w.id === shownWorld).x / MAP.width * strip.scrollWidth - strip.clientWidth / 2; }
 function renderCampaignUI() {
   const nextId = nextCampaignMissionId(campaign);
   if (!campaign.completed[selectedCampaignId] && selectedCampaignId !== nextId) selectedCampaignId = nextId || CAMPAIGN_MISSIONS.at(-1).id;
@@ -440,12 +458,13 @@ function renderCampaignUI() {
   }
   const lastSortie = SORTIE_IDS.filter(id => campaign.completed[id]).at(-1);
   if (lastSortie) $('campaign-transition-text').textContent = sortieRules(lastSortie).ui.transition(campaign.completed[lastSortie]);
+  renderBasin(nextId);
   $('campaign-mission-list').innerHTML = CAMPAIGN_MISSIONS.map((m, index) => {
     const done = Boolean(campaign.completed[m.id]), active = campaign.activeMissionId === m.id;
     const available = done || m.id === nextId;
-    return `<button class="chapter-card ${m.id === selectedCampaignId ? 'active' : ''} ${done ? 'completed' : ''}" data-chapter="${m.id}" aria-pressed="${m.id === selectedCampaignId}" ${available && !campaignBlocked ? '' : 'disabled'}><span class="chapter-number">${done ? '✓' : m.number}</span><span><small>${escapeHTML(m.planet.toUpperCase())} · ${done ? 'RAPPORT CLASSÉ · RELECTURE' : active ? 'SORTIE EN COURS' : available ? 'ORDRE DISPONIBLE' : `APRÈS LE RAPPORT ${CAMPAIGN_MISSIONS[index - 1]?.number || '01'}`}</small><strong>${escapeHTML(m.name)}</strong></span><span aria-hidden="true">${available ? '↗' : '—'}</span></button>`;
+    return `<button class="chapter-card ${m.id === selectedCampaignId ? 'active' : ''} ${done ? 'completed' : ''}" data-chapter="${m.id}" ${m.planetId === shownWorld ? '' : 'hidden'} aria-pressed="${m.id === selectedCampaignId}" ${available && !campaignBlocked ? '' : 'disabled'}><span class="chapter-number">${done ? '✓' : m.number}</span><span><small>${escapeHTML(m.planet.toUpperCase())} · ${done ? 'RAPPORT CLASSÉ · RELECTURE' : active ? 'SORTIE EN COURS' : available ? 'ORDRE DISPONIBLE' : `APRÈS LE RAPPORT ${CAMPAIGN_MISSIONS[index - 1]?.number || '01'}`}</small><strong>${escapeHTML(m.name)}</strong></span><span aria-hidden="true">${available ? '↗' : '—'}</span></button>`;
   }).join('');
-  all('[data-chapter]').forEach(el => el.addEventListener('click', () => { selectedCampaignId = el.dataset.chapter; renderCampaignUI(); }));
+  all('[data-chapter]').forEach(el => el.addEventListener('click', () => { selectedCampaignId = el.dataset.chapter; shownWorld = null; renderCampaignUI(); }));
   const w = selectedWalker();
   $('campaign-assigned-walker').textContent = `${w.designation} ${w.name.toUpperCase()}`;
   $('campaign-debrief').hidden = !receipt;
@@ -851,18 +870,18 @@ $('bindings-reset').addEventListener('click', () => { bindingCapture = null; set
 function applySettings() {
   $('difficulty').value = settings.difficulty;
   for (const key of ['assist', 'shake', 'motion', 'contrast', 'softFlash', 'soundText']) $(key).checked = settings[key];
-  $('volume').value = settings.volume;
-  for (const key of ['graphics', 'latch', 'pace']) $(key).value = settings[key];
+  for (const key of ['volume', 'music']) $(key).value = settings[key];
+  for (const key of ['graphics', 'latch', 'pace', 'hints']) $(key).value = settings[key];
   latch.reset();
   document.body.classList.toggle('reduced-motion', settings.motion);
   document.body.classList.toggle('high-contrast', settings.contrast);
   document.body.classList.toggle('manual-gait', !settings.assist);
-  audio.setVolume(settings.volume / 100);
+  audio.setVolume(settings.volume / 100); audio.setMusic(settings.music / 100);
   renderBindings();
   if (game?.status === 'playing') commandGame(game, 'assist', settings.assist);
 }
-const LISTS = ['difficulty', 'graphics', 'latch', 'pace'];
-for (const key of [...LISTS, 'assist', 'shake', 'motion', 'contrast', 'softFlash', 'soundText', 'volume']) $(key).addEventListener('input', () => { settings[key] = LISTS.includes(key) ? $(key).value : key === 'volume' ? Number($(key).value) : $(key).checked; applySettings(); saveSettings(); });
+const LISTS = ['difficulty', 'graphics', 'latch', 'pace', 'hints'];
+for (const key of [...LISTS, 'assist', 'shake', 'motion', 'contrast', 'softFlash', 'soundText', 'volume', 'music']) $(key).addEventListener('input', () => { settings[key] = LISTS.includes(key) ? $(key).value : ['volume', 'music'].includes(key) ? Number($(key).value) : $(key).checked; applySettings(); saveSettings(); });
 
 function showBriefing() {
   const m = pendingMode === 'campaign' ? CAMPAIGN_MISSIONS.find(m => m.id === pendingCampaignId) : pendingMode === 'contract' ? CONTRACTS.find(m => m.id === pendingCampaignId) : selectedMission(), w = PLAYABLE_WALKERS.find(item => item.id === m.walkerId) || selectedWalker();
@@ -1441,17 +1460,21 @@ function frame(now) {
         const failedSortie = PERSISTENT_SORTIES.includes(game.missionId) && game.status === 'lost' && campaign.checkpoint?.status !== 'lost';
         if (fuelChanged || failedSortie || (game.status === 'playing' && game.elapsed - lastCampaignSaveAt >= 8)) captureCampaign();
       }
-      renderer.render(game, { shake: settings.shake && !settings.motion, reducedMotion: settings.motion, highContrast: settings.contrast, softFlash: settings.softFlash, tideInstrument: false, departureInstrument: false, foundryInstrument: false, workshopInstrument: false, sortieInstrument: false, interactionPrompt: false, pointer, graphics: graphicsTier(now) });
+      renderer.render(game, { shake: settings.shake && !settings.motion, reducedMotion: settings.motion, highContrast: settings.contrast, softFlash: settings.softFlash, tideInstrument: false, departureInstrument: false, foundryInstrument: false, workshopInstrument: false, sortieInstrument: false, interactionPrompt: false, routeTop: true, pointer, graphics: graphicsTier(now) });
       if (!paused) { audio.update(game); events(); }
       syncThermalHUD();
       hudTick += dt; if (hudTick > .1) { updateHUD(); hudTick = 0; }
       $('mission-intro').classList.toggle('visible', game.elapsed > .4 && game.elapsed < 4.6);
+      // The reminder of the keys leaves once the walker is under way, and comes back when it stands still.
+      if (Math.abs(game.player.vx) > 4 || game.elapsed < movedAt) movedAt = game.elapsed;
+      $('keyboard-hints').classList.toggle('quiet', settings.hints === 'auto' && game.elapsed > 40 && game.elapsed - movedAt < 10);
       if (game.decision.active) showDecision();
       if (game.status !== 'playing') showResult();
     } else if (scout && $('briefing-dialog').open) {
       scout.time += dt; renderer.render(scout.state, { reducedMotion: settings.motion, graphics: graphicsTier(now), shot: { x: scoutCamera(scout.state, scout.time, settings.motion) } });
       const view = $('briefing-view'); view.getContext('2d').drawImage(renderer.canvas, 0, 0, view.width, view.height);
-    } else if (view === 'hangar') hangarRenderer.renderHangar(selectedWalker(), settings.motion ? 0 : now / 1000, selectedKit());
+    } else if (view === 'campaign') { centreBasin(); basin.frame(dt, basinWorlds, { shown: shownWorld, still: settings.motion }); }
+    else if (view === 'hangar') hangarRenderer.renderHangar(selectedWalker(), settings.motion ? 0 : now / 1000, selectedKit());
   } catch (error) {
     console.error('Rendering stopped safely:', error); paused = true; audio.setPaused(true);
     if (inGame && !document.querySelector('dialog[open]')) { $('pause-dialog').showModal(); toast('La liaison a rencontré une erreur. Vous pouvez revenir au pont.'); }

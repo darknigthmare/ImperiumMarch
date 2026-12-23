@@ -141,3 +141,24 @@ test('QA07: a shell leaves the barrel, left or right, low or high, and never pas
     assert.ok(target.hp < life, `${side} ${posture} ${gap} : la cible n’a rien reçu`); assert.ok(!s.projectiles.some(q => q.team === 'player' && Math.sign(q.x - target.x) === side && Math.abs(q.x - target.x) > target.w), 'obus passé au travers');
   }
 });
+test('QA268 QA270: every step left out is named at the console, and the report names what is missing', () => {
+  const asked = skip => { const s = quay({ skip, maxFrames: 14000 }); let said = ''; for (let i = 0; i < 90; i++) updateGame(s, 1 / 60, {}); for (let x = 4500; x < 4900; x += 20) { s.player.x = x; said += ` ${sortieInteraction(s)}`; } return said; };
+  assert.match(asked(/^accord/), /Hela/); assert.match(asked(/^clause-1/), /Clause 1|personne/i);
+  const second = quay({ skip: /^listen-2/ }).campaign, copy = quay({ skip: /^column/ }).campaign, crate = quay({ skip: /^load-po04/ }).campaign;
+  assert.deepEqual([second.listenings, second.columnCopied], [1, true]); assert.deepEqual([copy.listenings, copy.columnCopied], [2, false]); assert.ok(crate.proofsLeft.includes('po04') && crate.columnCopied && crate.listenings === 2);
+});
+test('QA269: PO04 brings no other proof, and MI15’s case is there only when MI15 kept it', () => {
+  const none = { proofs: { pt01: false, pt02: false, pt03: false, te01: false, pt04: false }, guests: [] }, s = quay({}, { campaignContext: none }); assert.equal(s.campaign.po04Certified, true);
+  assert.equal(s.sortie.jobs['load-pt04'].completedAt, null); assert.deepEqual([...s.campaign.proofsBoarded, ...s.campaign.proofsLeft], ['po04']); assert.ok(!('te02' in s.sortie.loads));
+});
+test('QA273: a dead crew member is written once, and no replay brings anyone back or kills anyone', () => {
+  const start = campaignBefore('MI16'), { campaign, game } = beginCampaignMission(start, { missionId: 'MI16', walkerId: 'WK09', difficulty: 'story', seed: 9 });
+  pilotMI16(game, { stopAt: g => g.decision.resolved }); for (const id of ['jun', 'kader', 'milo']) { Object.assign(game.sortie.people[id], { hp: 0, destroyed: true, destroyedAt: game.elapsed }); game.stats.collateral++; }
+  pilotMI16(game, {}); assert.equal(game.status, 'won'); const first = finishCampaignMission(campaign, game).campaign;
+  for (const id of ['jun', 'kader', 'milo']) { assert.deepEqual([first.crew[id].alive, first.completed.MI16.crewStates[id]], [false, 'mort']); } assert.ok(first.crew.hela.alive && first.crew.ilan.alive); assert.equal(first.completed.MI16.peopleLost, 3);
+  const again = playInCampaign(parseCampaign(serializeCampaign(first)), 'MI16', {}).campaign; assert.deepEqual(again.crew, first.crew); assert.deepEqual(again.completed.MI16, first.completed.MI16);
+});
+test('QA277: a proof left on the quay stays left, stays named, and closes no later mission', () => {
+  const first = playInCampaign(campaignBefore('MI16'), 'MI16', { pilot: { load: /^load-po04/ } }).campaign, r = first.completed.MI16; assert.ok(r.proofsLeft.length > 0);
+  for (const id of r.proofsLeft) assert.ok(!first.ship.cargo.some(e => e.ref === id)); const { game } = beginCampaignMission(first, { missionId: 'MI17', walkerId: 'WK09', difficulty: 'story', seed: 4 }); assert.equal(game.missionId, 'MI17'); assert.ok(seatsUsed(first.ship.cargo) <= 16);
+});

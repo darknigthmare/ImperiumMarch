@@ -3,7 +3,7 @@
     "title": "ORDRE DE CENDRE",
     "tagline": "Chaque pas laisse une trace.",
     "codename": "ImperiumMarch",
-    "version": "0.47.0",
+    "version": "0.48.0",
     "date": "2026-12-23",
     "language": "fr-FR",
     "owner": "Darknigthmare",
@@ -17,7 +17,7 @@
     "balanceDisclaimer": "Dimensions, charges et valeurs de gameplay décrites ici sont des hypothèses à calibrer.",
     "qualityDisclaimer": "AAA est une ambition de qualité, pas une description du niveau de finition du prototype.",
     "sheetCount": 20,
-    "recordCount": 1312,
+    "recordCount": 1315,
     "release": {
       "playableCampaignMissions": [
         "MI01",
@@ -9977,26 +9977,26 @@
         {
           "id": "QA263",
           "area": "Arrimage interrompu",
-          "scenario": "Charger avec Kader mort ou hors de service, endommager une caisse de preuve, puis partir avec une coque inférieure à 50.",
-          "expected": "La caisse est cargoSecured:false et n’arrive pas si la coque est sous 50 ; une preuve endommagée reste présente mais non certifiée ; le reçu distingue proofsBoarded et proofsArrived.",
+          "scenario": "Charger après la mort de Kader, laisser la charge de brèche ouvrir la coque, puis partir sans la réparer.",
+          "expected": "Les caisses sont montées sans être arrimées. Sous 50 % de coque, elles sont perdues : le rapport distingue proofsBoarded et proofsArrived. Avec Kader vivant ou une coque tenue, elles arrivent. Fiche corrigée en 0.48 d’après la mission publiée, à la demande du propriétaire du projet. Reçu : tests/bible-acceptance.test.mjs.",
           "priority": "P1",
-          "status": "À produire"
+          "status": "Vérifié"
         },
         {
           "id": "QA264",
           "area": "Rapport bloquant",
-          "scenario": "Fermer la rampe sans transmettre le rapport, puis tenter de décoller et de reprendre la sortie.",
-          "expected": "L’extraction est refusée ; la sortie est perdue sans reçu ni dotation ; le checkpoint de début reste disponible et la reprise ne crédite rien.",
+          "scenario": "Tenter de fermer la rampe sans transmettre les trois clauses.",
+          "expected": "La rampe refuse de se fermer et la sortie ne peut pas s’achever : ni rapport, ni dotation, ni rupture. Le point de reprise reste exact. Fiche corrigée en 0.48 d’après la mission publiée, à la demande du propriétaire du projet. Reçu : tests/bible-acceptance.test.mjs.",
           "priority": "P0",
-          "status": "À produire"
+          "status": "Vérifié"
         },
         {
           "id": "QA265",
           "area": "Rapport bloquant",
-          "scenario": "Transmettre un rapport dont une clause est vide, puis tenter obey et defy.",
-          "expected": "Un rapport incomplet interdit obey et autorise defy si une preuve est à bord ; le reçu marque reportFiled, les trois clauses et le libellé retenu.",
+          "scenario": "Omettre une clause, puis chercher à répondre au vaisseau de commandement.",
+          "expected": "Les clauses se dictent dans l’ordre et la réponse exige les trois, pour obéir comme pour refuser. Le rapport garde clausesFiled et la réponse retenue. Fiche corrigée en 0.48 d’après la mission publiée, à la demande du propriétaire du projet. Reçu : tests/bible-acceptance.test.mjs.",
           "priority": "P0",
-          "status": "À produire"
+          "status": "Vérifié"
         },
         {
           "id": "QA266",
@@ -10017,26 +10017,26 @@
         {
           "id": "QA268",
           "area": "PO04 conditionnelle",
-          "scenario": "Omettre une écoute, puis omettre la copie du bordereau, puis omettre la clause 3, en conservant les deux autres actes.",
-          "expected": "Chaque omission produit un constat motivé et aucune PO04 ; le dossier nomme l’acte manquant sans le reconstituer.",
+          "scenario": "Omettre la seconde écoute, puis la copie du bordereau, puis l’arrimage de la caisse, puis la clause 3.",
+          "expected": "Aucune omission ne certifie PO04. Le rapport nomme l’acte manquant par listenings, columnCopied, proofsLeft et clausesFiled, sans le reconstituer. Fiche corrigée en 0.48 d’après la mission publiée, à la demande du propriétaire du projet. Reçu : tests/bible-acceptance.test.mjs.",
           "priority": "P0",
-          "status": "À produire"
+          "status": "Vérifié"
         },
         {
           "id": "QA269",
           "area": "PO04 conditionnelle",
-          "scenario": "Comparer un dossier avec PO04 et un dossier sans, puis chercher PT04 et TE02 dans les deux.",
-          "expected": "PO04 ne crée ni PT04 ni TE02 et n’établit pas la chaîne PALINODE complète ; aucun dossier MI16 ne contient une preuve de MI15.",
+          "scenario": "Partir avec PO04 sans avoir gardé la moindre preuve, puis avec celles des missions précédentes.",
+          "expected": "PO04 ne crée aucune autre preuve. La caisse de MI15 n’est au dépôt que si MI15 l’a conservée, et aucune chaîne PALINODE n’est annoncée. Fiche corrigée en 0.48 d’après la mission publiée, à la demande du propriétaire du projet. Reçu : tests/bible-acceptance.test.mjs.",
           "priority": "P1",
-          "status": "À produire"
+          "status": "Vérifié"
         },
         {
           "id": "QA270",
           "area": "Défection MI16",
-          "scenario": "Tenter defy sans rapport, sans preuve à bord, sans accord de Hela, puis avec une navette sous les seuils de départ.",
-          "expected": "Chaque refus porte son motif — no-report, no-proof, no-accord, shuttle-down ; aucun de ces états ne produit defected.",
+          "scenario": "Tenter de partir sans compte, sans accord de Hela, sans personne ni preuve à bord, puis avec une navette détruite.",
+          "expected": "L’étape manquante est nommée au poste. Avec une soute vide, la première clause ne s’ouvre pas. La perte de la navette met fin à la sortie. Aucun de ces états ne produit defected. Une coque abîmée vole encore. Fiche corrigée en 0.48 d’après la mission publiée, à la demande du propriétaire du projet. Reçu : tests/bible-acceptance.test.mjs.",
           "priority": "P0",
-          "status": "À produire"
+          "status": "Vérifié"
         },
         {
           "id": "QA271",
@@ -10057,10 +10057,10 @@
         {
           "id": "QA273",
           "area": "Défection MI16",
-          "scenario": "Faire mourir Kader, Milo, Jun et Ilan, gagner la sortie, puis rejouer et relire la mission.",
-          "expected": "Chaque mort est écrite une fois dans crew.*.alive et au reçu ; une relecture ne ressuscite personne et n’ajoute aucun mort ; Hela et Sera ne meurent jamais.",
+          "scenario": "Faire mourir Kader, Milo et Jun, gagner la sortie, puis rejouer et relire la mission.",
+          "expected": "Chaque mort est écrite une fois, dans l’équipage et au rapport. Une relecture ne ressuscite personne et n’ajoute aucun mort. Hela et Sera ne peuvent pas mourir dans cette mission. Fiche corrigée en 0.48 d’après la mission publiée, à la demande du propriétaire du projet. Reçu : tests/bible-acceptance.test.mjs.",
           "priority": "P1",
-          "status": "À produire"
+          "status": "Vérifié"
         },
         {
           "id": "QA274",
@@ -10089,10 +10089,10 @@
         {
           "id": "QA277",
           "area": "Persistance cargaison MI16",
-          "scenario": "Depuis un dossier MI16 gagné, lancer une mission qui exige une preuve absente ou plus de places que libres.",
-          "expected": "Le briefing refuse avec hold-insufficient et nomme le prérequis ou le manque de places ; aucune preuve requise n’est ignorée ni jetée en silence ; une preuve left ou damaged reste lisible sans être restaurée.",
+          "scenario": "Depuis un dossier MI16 gagné avec des preuves laissées sur le quai, lancer la mission suivante.",
+          "expected": "La preuve laissée reste nommée au rapport et absente de la cale. Elle ne ferme aucune mission : la suite compose avec ce qui manque. La cale ne dépasse jamais seize places. Fiche corrigée en 0.48 d’après la mission publiée, à la demande du propriétaire du projet. Reçu : tests/bible-acceptance.test.mjs.",
           "priority": "P1",
-          "status": "À produire"
+          "status": "Vérifié"
         },
         {
           "id": "QA278",
@@ -12411,6 +12411,33 @@
           "implemented": "Instant le plus chargé de chaque mission chronométré ; jambes du fond assombries une seule fois.",
           "limits": "Sans carte graphique : image hors budget. Aucun appareil de joueur mesuré.",
           "path": "tools/measure-load.mjs",
+          "status": "Prototype"
+        },
+        {
+          "id": "PX215",
+          "link": "SY141",
+          "name": "Carte du bassin",
+          "implemented": "Huit globes calculés sur l’anneau de la Ligne, à l’échelle des jours ; rapports, dates et contrats par monde.",
+          "limits": "Présentation seule : les rapports ouvrent les missions.",
+          "path": "src/basin-map.mjs",
+          "status": "Prototype"
+        },
+        {
+          "id": "PX216",
+          "link": "AS27",
+          "name": "Scène sonore",
+          "implemented": "Côté, distance, écho par monde, moteur, météo, musique à quatre voix selon la tension.",
+          "limits": "Mesurée dans Chromium, jamais écoutée par une personne.",
+          "path": "src/soundscape.mjs",
+          "status": "Prototype"
+        },
+        {
+          "id": "PX217",
+          "link": "AS42",
+          "name": "Écran de jeu dégagé",
+          "implemented": "Titre, route et rappel des touches ne se recouvrent plus.",
+          "limits": "Appareils réels non essayés.",
+          "path": "src/ui.css",
           "status": "Prototype"
         }
       ]

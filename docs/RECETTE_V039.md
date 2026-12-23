@@ -27,5 +27,5 @@ Aucun nombre, aucune durée, aucun identifiant ne change. Le dossier reste v16.
 - QA246, QA247 : la vue avant choix et la limite de deux berceaux n’ont pas d’essai propre.
 - QA252 : l’écran de fin garde un tableau de faits chiffrés au-dessus des conditions.
 - QA254, QA256, QA257 : les familles sont atteintes, mais les personnes sauvées ne sont pas nommées dans FI04 et le départ depuis un dossier v14 n’est pas joué vers les quatre fins.
-- QA263, QA264, QA265, QA268, QA269, QA273, QA277 : la mission publiée suit une règle voisine, avec d’autres noms ou un autre refus. Le jeu ne sera pas réécrit pour coller au mot ; la fiche reste ouverte.
+- QA263, QA264, QA265, QA268, QA269, QA273, QA277 : la mission publiée suit une règle voisine, avec d’autres noms ou un autre refus. Le jeu ne sera pas réécrit pour coller au mot ; la fiche reste ouverte. **Depuis la 0.48, ces fiches et QA270 décrivent la mission publiée et sont reçues.**
 - Tous les essais humains, navigateur, manette, téléphone et carte graphique.
