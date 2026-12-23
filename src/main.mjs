@@ -1113,7 +1113,8 @@ function showResult() {
     records[game.missionId] = { completed: true, walker: game.walker.name, time: game.elapsed, evidence: game.stats.evidence, collateral: game.stats.collateral, choice: game.decision.choice, kills: game.stats.kills };
     persist('imperium.records.v1', records);
   }
-  scenes.play(campaignReplay ? [] : sequenceFor(filed, campaign), () => { if (!$('result-dialog').open) $('result-dialog').showModal(); });
+  const open = () => $('result-dialog').showModal();
+  if (filed && !campaignReplay) scenes.play(sequenceFor(filed, campaign), open); else open();
 }
 
 let lastObjectives = '';
