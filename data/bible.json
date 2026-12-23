@@ -12433,7 +12433,7 @@
         },
         {
           "id": "PX217",
-          "link": "AS42",
+          "link": "AS23",
           "name": "Écran de jeu dégagé",
           "implemented": "Titre, route et rappel des touches ne se recouvrent plus.",
           "limits": "Appareils réels non essayés.",
@@ -12442,7 +12442,7 @@
         },
         {
           "id": "PX218",
-          "link": "AS42",
+          "link": "AS01",
           "name": "Écran titre animé",
           "implemented": "Fumée, feux, poussière, braises et balises posés sur la peinture d’origine.",
           "limits": "Présentation seule ; image fixe avec la réduction des mouvements.",
@@ -12451,7 +12451,7 @@
         },
         {
           "id": "PX219",
-          "link": "AS25",
+          "link": "AS22",
           "name": "Confirmation des impacts",
           "implemented": "Marque au viseur pour un tir qui touche ; bord éclairé du côté de l’impact reçu.",
           "limits": "Ressenti non jugé par une personne.",
@@ -12460,7 +12460,7 @@
         },
         {
           "id": "PX220",
-          "link": "SY01",
+          "link": "QA23",
           "name": "Netteté adaptative",
           "implemented": "La taille du décor suit la fluidité réelle, avec un plancher lisible et un réglage pour la garder entière.",
           "limits": "95 % des images sous 47 ms sans carte graphique, au lieu de 33 ; carte réelle non mesurée.",
