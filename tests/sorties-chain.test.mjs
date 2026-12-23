@@ -34,3 +34,11 @@ test('QA257 QA256: from the historic dossier, one road leads to each of the four
   }
   assert.equal(Object.values(seen).flat().length, 28);
 });
+test('QA254: every proof, but services down, the net of Orthe cut and one alliance left, is the truth under the rubble (ruins)', () => {
+  const how = { MI17: { board: /^board-n1190/, drop: /^never/ }, MI22: { choice: 'obey' }, MI23: { terms: false }, MI26: { pump: false }, MI27: { choice: 'obey' }, MI28: { levers: [] }, MI29: { choice: 'obey' }, MI32: { stop: /^cut/ } };
+  let campaign = campaignBefore(SORTIE_IDS[0]); for (const id of SORTIE_IDS) { const { choice = 'defy', ...pilot } = how[id] || {}, run = playInCampaign(campaign, id, { choice, pilot }); assert.equal(run.applied, true, id); campaign = run.campaign; }
+  const receipt = campaign.completed.MI32, { axes } = receipt, { services } = receipt.sortieContext; assert.equal(receipt.ending, 'FI02'); assert.equal(axes.triangulated, true); assert.ok(axes.technical >= 4 && axes.political === 4 && axes.testimonial === 3); assert.equal(axes.network, false); assert.equal(axes.alliances, 1); assert.deepEqual([services.sereis, services.meridien], [false, false]);
+  const { title, cost, places, account } = sortieRules('MI32').ui.closing(receipt), said = place => places.find(p => p.place === place).text; assert.equal(title, 'La vérité sous les décombres'); assert.match(cost, /Tout est prouvé/);
+  assert.match(said('Observatoire de Sereis'), /est seul/); assert.match(said('Plaine du Sillon'), /s’est allongée/); assert.match(said('Orthe'), /plus de réseau/); assert.ok(account.missing.some(row => /Orthe sont coupés/.test(row)) && account.missing.some(row => /Une seule alliance/.test(row)));
+  assert.doesNotMatch(JSON.stringify({ cost, places, account }), /récompense|bravo|félicit|médaille|score|\d+ *points/i);
+});

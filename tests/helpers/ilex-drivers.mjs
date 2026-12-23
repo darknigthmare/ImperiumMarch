@@ -9,10 +9,10 @@ export const pilotMI21 = (s, { beacons = true, cut = true, careful = true, ...op
   approach: () => 4760, hold: g => careful && g.sortie.gauges.hum > 72, fight: !cut, ...options });
 export const pilotMI22 = (s, { board = /^board-(tava|oru|mei)/, copy = /^copy-[12]/, ...options } = {}) => pilotSortie(s, {
   pick: jobs => first(jobs, [/^decision/, /^widow/, /^restitution/, board, copy, /^jam/, /^order/, /^report/]), approach: () => 3700, patient: false, hunt: 900, ...options });
-export const pilotMI23 = (s, { look = true, camera = false, guard = true, ...options } = {}) => pilotSortie(s, {
+export const pilotMI23 = (s, { look = true, camera = false, guard = true, terms = true, ...options } = {}) => pilotSortie(s, {
   pick(jobs) {
     if (walkers(s).length) return null;
-    return first(jobs, [/^decision/, /^verdict/, ...(guard ? [/^guard/] : []), ...(camera ? [/^camera/] : []), /^hadr/, ...(look ? [/^look-2/, /^defuse/] : []), /^league/, /^autonomy/, /^return/, /^report/]);
+    return first(jobs, [/^decision/, /^verdict/, ...(guard ? [/^guard/] : []), ...(camera ? [/^camera/] : []), /^hadr/, ...(look ? [/^look-2/, /^defuse/] : []), /^league/, /^autonomy/, ...(terms ? [/^return/] : []), /^report/]);
   },
   approach: g => { const on = walkers(g)[0]; return on ? on.x + (on.goalX > on.x ? -390 : 390) : g.sortie.people.hadr.state === 'here' ? 4080 : 2900; }, hunt: 700, settle: 90, ...options });
 export const pilotMI24 = (s, { boost = true, witnesses = true, relays = /^open-relay-[123]/, ...options } = {}) => pilotSortie(s, {

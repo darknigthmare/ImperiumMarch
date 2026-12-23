@@ -3,7 +3,7 @@
     "title": "ORDRE DE CENDRE",
     "tagline": "Chaque pas laisse une trace.",
     "codename": "ImperiumMarch",
-    "version": "0.45.0",
+    "version": "0.46.0",
     "date": "2026-12-23",
     "language": "fr-FR",
     "owner": "Darknigthmare",
@@ -17,7 +17,7 @@
     "balanceDisclaimer": "Dimensions, charges et valeurs de gameplay décrites ici sont des hypothèses à calibrer.",
     "qualityDisclaimer": "AAA est une ambition de qualité, pas une description du niveau de finition du prototype.",
     "sheetCount": 20,
-    "recordCount": 1309,
+    "recordCount": 1310,
     "release": {
       "playableCampaignMissions": [
         "MI01",
@@ -7575,9 +7575,9 @@
           "workstream": "Secours visibles",
           "deliverable": "Mise en scène finale des trajets déjà simulés, gestes d’accueil à l’abri, animations de secours et travail détaillé des techniciens. Les poses peintes 0.15.8 couvrent les techniciens et le personnel sanitaire. 0.15.9 ajoute deux apparences pour les dix résidents de la digue, avec marche et pertes existantes. Gestes détaillés et réception humaine restent ouverts.",
           "depends": "AS52; AS53; NA56",
-          "acceptance": "La foule visible et le compte sauvegardé correspondent. Un habitant évacué n’est pas dessiné dans la maison ensuite détruite.",
+          "acceptance": "La foule visible et le compte sauvegardé correspondent. Un habitant évacué n’est pas dessiné dans la maison ensuite détruite. Relu en 0.46 : gestes des techniciens et porte de l’abri animés (docs/DIGUE_V046.md). Réception humaine ouverte.",
           "priority": "P1",
-          "status": "À produire"
+          "status": "Prototype"
         },
         {
           "id": "PR72",
@@ -7602,9 +7602,9 @@
           "workstream": "Finition hydraulique",
           "deliverable": "Art, mouvement, son et feedback de pression cohérents sur le panneau, les conduites et les maisons.",
           "depends": "AS48; AS52–AS54; PR46",
-          "acceptance": "Les ruptures sont annoncées et localisées. Aucun fluide général ou modèle de résistance de quai déclaré livré par les seuls états locaux.",
+          "acceptance": "Les ruptures sont annoncées et localisées. Aucun fluide général ou modèle de résistance de quai déclaré livré par les seuls états locaux. Relu en 0.46 : cadran, fuites, fissures, nappe et conduites animés (docs/DIGUE_V046.md). Réception humaine ouverte.",
           "priority": "P1",
-          "status": "À produire"
+          "status": "Prototype"
         },
         {
           "id": "PR75",
@@ -7994,9 +7994,9 @@
           "id": "QA15",
           "area": "Défaite",
           "scenario": "Subir une destruction au milieu de chaque objectif.",
-          "expected": "Défaite claire, arrêt de simulation, possibilité de recommencer proprement.",
+          "expected": "Défaite claire, arrêt de simulation, possibilité de recommencer proprement. Reçu en 0.46 : tests/defeat-matrix.test.mjs, trente-deux missions et trois opérations. Défaut trouvé et corrigé : une caisse réparait une machine détruite.",
           "priority": "P0",
-          "status": "À produire"
+          "status": "Vérifié"
         },
         {
           "id": "QA16",
@@ -8090,9 +8090,9 @@
           "id": "QA27",
           "area": "Niveau final",
           "scenario": "Finir chaque mission avec tous les châssis autorisés.",
-          "expected": "Pas d’impasse de franchissement; chemin alternatif quand le gabarit est grand.",
+          "expected": "Pas d’impasse de franchissement; chemin alternatif quand le gabarit est grand. Reçu en 0.46 : npm run check:all-chassis, 640 sorties en difficulté Récit (docs/validation/v046-all-chassis/). Impasse du Mégalithe dans MI09 trouvée et corrigée. Pilote automatique, sans personne.",
           "priority": "P1",
-          "status": "À produire"
+          "status": "Vérifié"
         },
         {
           "id": "QA28",
@@ -9890,9 +9890,9 @@
           "id": "QA252",
           "area": "Résolution SY143",
           "scenario": "Examiner l’écran de fin et le reçu de résolution d’une partie quelconque.",
-          "expected": "Aucun total, aucune barre, aucune note ; le reçu liste seulement les conditions remplies et manquantes.",
+          "expected": "Aucun total, aucune barre, aucune note ; le reçu liste seulement les conditions remplies et manquantes. Reçu en 0.46 : parcours MI32 du DOM modélisé (tools/test-ui-runtime.mjs) : titre, coût, conditions tenues et manquantes seulement.",
           "priority": "P1",
-          "status": "À produire"
+          "status": "Vérifié"
         },
         {
           "id": "QA253",
@@ -9906,9 +9906,9 @@
           "id": "QA254",
           "area": "Atteignabilité des fins",
           "scenario": "Parcourir avec preuves complètes mais réseaux d’eau, d’air ou de soins détruits et alliances rompues.",
-          "expected": "FI02 est sélectionnée ; ses épilogues montrent la vérité et les services perdus, sans récompense morale.",
+          "expected": "FI02 est sélectionnée ; ses épilogues montrent la vérité et les services perdus, sans récompense morale. Reçu en 0.46 : tests/sorties-chain.test.mjs, campagne jouée par commandes publiques avec services perdus, réseau d’Orthe coupé et une alliance.",
           "priority": "P0",
-          "status": "À produire"
+          "status": "Vérifié"
         },
         {
           "id": "QA255",
@@ -12384,6 +12384,15 @@
           "implemented": "MI11 à MI14 jouées par touches, souris et fichiers ; une décision ne se signe plus avec la touche d’ancrage.",
           "limits": "Sans personne, sans carte graphique, son mesuré et non écouté.",
           "path": "tools/test-browser-missions.mjs",
+          "status": "Prototype"
+        },
+        {
+          "id": "PX212",
+          "link": "PR74",
+          "name": "Digue animée, défaite et fin",
+          "implemented": "Pression lisible sur le panneau, gestes des techniciens, écran de fin sans compte, défaite essayée sous chaque objectif.",
+          "limits": "Pas de simulation de fluide ; aucune réception humaine.",
+          "path": "src/dike-motion.mjs",
           "status": "Prototype"
         }
       ]

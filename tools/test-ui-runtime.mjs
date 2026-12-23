@@ -31,7 +31,7 @@ import { stripV15 } from '../tests/helpers/strip-v15.mjs';
 import { SORTIE_PILOTS } from '../tests/helpers/sortie-pilots.mjs';
 import { SORTIE_IDS } from '../src/simulation.mjs';
 import { RELAY_COMMAND_EXCERPT } from '../src/relay-simulation.mjs';
-import { sortieJobs } from '../src/sorties/engine.mjs';
+import { sortieJobs, sortieRules } from '../src/sorties/engine.mjs';
 import { CONTRACTS } from '../src/contracts.mjs';
 import { CAMPAIGN_MISSIONS, WALKERS, PLAYABLE_WALKERS, VOICE_TRANSLATION_PAIRS } from '../src/content.mjs';
 
@@ -2408,6 +2408,7 @@ for (const missionId of SORTIE_IDS) {
     assert.equal(h.snapshot().campaignWarning, ''); assert.equal(receipt.choice, choice); assert.equal(finished.resources.parts, before.campaign.resources.parts + receipt.partsGranted);
     for (const [id, old] of Object.entries(before.campaign.completed)) assert.deepEqual(finished.completed[id], old);
     assert.ok(h.ids.get('result-stats').innerHTML.includes('ILAN / JOURNAL DE BORD'));
+    if (missionId === 'MI32') { const shown = h.ids.get('result-stats').innerHTML, sheet = sortieRules('MI32').ui.closing(receipt); assert.equal(h.ids.get('result-title').textContent, sheet.title); for (const row of [...sheet.account.held, ...sheet.account.missing]) assert.ok(shown.includes(row.replaceAll("'", '&#39;')), row); assert.doesNotMatch(shown, /CIBLES|DURÉE|PERTES CIVILES|\d+ *(\/|%)/); await h.data('chapter', 'MI32'); assert.doesNotMatch(h.ids.get('campaign-debrief').innerHTML, /debrief-facts|\d+ %|\d+ \/ \d/); }
     await h.click('result-menu'); assert.equal(h.ids.get('campaign-progress').textContent, `${number} / ${CAMPAIGN_MISSIONS.length} RAPPORTS CLASSÉS`);
     await h.data('view', 'archives'); await h.data('archive', 'records'); assert.ok(h.ids.get('archive-content').innerHTML.includes(`aria-label="${mission.name}"`));
     assert.doesNotMatch(h.ids.get('archive-content').innerHTML, /undefined|NaN|\[object/);

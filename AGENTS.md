@@ -504,6 +504,12 @@ Le jeu s’appelle **ORDRE DE CENDRE**. Signature : **Chaque pas laisse une trac
 - Une feuille qui s’ouvre pendant le jeu met le focus sur son titre, jamais sur une réponse.
 - `docs/CONVOIS_V045.md` : `src/rail-motion.mjs` et `src/care-motion.mjs` animent le train de MI02 et l’ambulance de MI07. Présentation seule, historique hors sauvegarde ; une reprise retrouve les choses en place.
 
+## Digue, défaite et fin — 0.46
+
+- `docs/DIGUE_V046.md` décrit la tranche. `src/dike-motion.mjs` anime la pression, l’eau et les gestes de MI06 ; présentation seule.
+- `tests/defeat-matrix.test.mjs` détruit le marcheur sous chaque objectif. Une machine détruite ne ramasse ni ne répare plus rien.
+- Après un changement de gabarit, de terrain ou de mission : `npm run check:all-chassis` (640 sorties, dix minutes ; `--only MI09,WK11` pour une seule).
+
 ## Outils de développement IA
 
 Ce dépôt peut utiliser [Spec Kit](https://github.com/github/spec-kit),

@@ -453,11 +453,12 @@ function renderCampaignUI() {
   if (receipt) {
     const facts = campaignReceiptFacts(receipt), closing = sortieRules(receipt.missionId)?.ui.closing?.(receipt);
     const names = closing ? namesOf(campaign.completed, SORTIE_IDS, LOST) : [], crossed = closing ? namesOf(campaign.completed, SORTIE_IDS, CROSSED) : [];
-    const ending = closing ? `<div class="campaign-ending"><p class="eyebrow">CE QUI RESTE</p><h3>${escapeHTML(closing.title)}</h3><ol>${closing.places.map(({ place, text }) => `<li><strong>${escapeHTML(place)}</strong><p>${escapeHTML(text)}</p></li>`).join('')}</ol>${[['Ce qui a tenu', closing.account.held], ['Ce qui a manqué', closing.account.missing]].filter(([, items]) => items.length).map(([title, items]) => `<h4>${title}</h4><ul class="ending-account">${items.map(item => `<li>${escapeHTML(item)}</li>`).join('')}</ul>`).join('')}<p class="ending-cost">${escapeHTML(closing.cost)}</p><p class="ending-names"><strong>Ceux qui ont traversé</strong> ${escapeHTML(crossed.length ? `${crossed.join(' ; ')}.` : 'personne au dossier.')}</p><p class="ending-names"><strong>Noms perdus depuis la rupture</strong> ${escapeHTML(names.length ? `${names.join(' ; ')}.` : 'aucun au dossier.')}</p></div>` : '';
-    $('campaign-debrief').innerHTML = `${ending}<div class="debrief-heading"><p class="eyebrow">${receipt.missionId} / RAPPORT CONSERVÉ</p><h3>${escapeHTML(receipt.missionName)}</h3></div><div class="debrief-facts">${facts.map(([name, value]) => `<span>${name}<strong>${escapeHTML(value)}</strong></span>`).join('')}</div><div class="crew-lines"><blockquote><span>TESS ARDAN</span>${escapeHTML(receipt.tessLine)}</blockquote><blockquote><span>SAMI PELL</span>${escapeHTML(receipt.samiLine)}</blockquote></div>`;
+    const ending = closing ? `<div class="campaign-ending"><p class="eyebrow">CE QUI RESTE</p><h3>${escapeHTML(closing.title)}</h3><ol>${closing.places.map(({ place, text }) => `<li><strong>${escapeHTML(place)}</strong><p>${escapeHTML(text)}</p></li>`).join('')}</ol>${endingAccountHTML(closing.account)}<p class="ending-cost">${escapeHTML(closing.cost)}</p><p class="ending-names"><strong>Ceux qui ont traversé</strong> ${escapeHTML(crossed.length ? `${crossed.join(' ; ')}.` : 'personne au dossier.')}</p><p class="ending-names"><strong>Noms perdus depuis la rupture</strong> ${escapeHTML(names.length ? `${names.join(' ; ')}.` : 'aucun au dossier.')}</p></div>` : '';
+    $('campaign-debrief').innerHTML = `${ending}<div class="debrief-heading"><p class="eyebrow">${receipt.missionId} / RAPPORT CONSERVÉ</p><h3>${escapeHTML(receipt.missionName)}</h3></div>${closing ? '' : `<div class="debrief-facts">${facts.map(([name, value]) => `<span>${name}<strong>${escapeHTML(value)}</strong></span>`).join('')}</div>`}<div class="crew-lines"><blockquote><span>TESS ARDAN</span>${escapeHTML(receipt.tessLine)}</blockquote><blockquote><span>SAMI PELL</span>${escapeHTML(receipt.samiLine)}</blockquote></div>`;
   }
   renderCampaignStatus();
 }
+const endingAccountHTML = account => [['Ce qui a tenu', account.held], ['Ce qui a manqué', account.missing]].filter(([, items]) => items.length).map(([title, items]) => `<h4>${title}</h4><ul class="ending-account">${items.map(item => `<li>${escapeHTML(item)}</li>`).join('')}</ul>`).join('');
 /** What is really aboard, seat by seat. The save already refuses a hold that the reports do not explain. */
 function renderManifest() {
   $('ship-road').innerHTML = renderRoad(campaign, selectedWalker(), campaignBlocked);
@@ -1099,6 +1100,9 @@ function showResult() {
   } else decisionText = game.decision.choice === 'defy' ? 'Ordre contesté — une preuve est passée de l’autre côté.' : game.decision.choice === 'obey' ? 'Ordre exécuté — le rapport officiel fait foi.' : 'Aucune décision transmise.';
   if (game.engagement?.overlay) stats.push(...groundsStats(groundsReceipt(game)));
   $('result-stats').innerHTML = stats.map(([label, value]) => `<div class="result-stat"><small>${label}</small><strong>${value}</strong></div>`).join('') + `<div class="result-stat wide"><small>${game.mission.exercise ? 'CE QU’ILS SONT DEVENUS' : 'DÉCISION CONSIGNÉE'}</small><strong>${decisionText}</strong></div>`;
+  // The end of the campaign is not scored: only what held and what was missing.
+  const closing = won && game.sortie ? sortieRules(game.missionId).ui.closing?.({ ...game.campaign, sortieContext: game.campaign.context }) : null;
+  if (closing) { $('result-title').textContent = closing.title; $('result-outcome').textContent = closing.cost; $('result-stats').innerHTML = endingAccountHTML(closing.account); }
   $('next-operation').hidden = !won;
   $('next-operation').innerHTML = campaignMission ? 'RETOUR À L’ATELIER <span>→</span>' : 'OPÉRATION SUIVANTE <span>→</span>';
   $('replay').textContent = campaignMission ? won ? 'Rejouer sans modifier le dossier' : contractRun ? 'Recommencer le contrat' : 'Recommencer la mission' : 'Rejouer l’opération';

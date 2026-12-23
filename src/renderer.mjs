@@ -30,6 +30,7 @@ import { drawPaintedVesperPart, drawPaintedVesperWinch, drawPaintedVesperTurbine
 import { drawPaintedVesperTerrain, drawPaintedVesperDeck, drawPaintedVesperBrace, drawPaintedVesperSceneryPart, vesperGroundProp } from './painted-vesper-scenery.mjs';
 import { drawPaintedTrainCar, trainCouplerPose } from './painted-transport.mjs';
 import { careMotion, drawCareLights, drawCareStep, stepLift } from './care-motion.mjs';
+import { dikeMotion, drawBasinSurface, drawPanelLoad, drawPipeFlow, drawShelterDoor, drawWorkGesture } from './dike-motion.mjs';
 import { cablePoints, derailPose, drawRailEffects, railMotion, railStroke } from './rail-motion.mjs';
 import { drawPaintedNacreBoat, drawPaintedNacreAmbulance, drawPaintedNacreEquipment } from './painted-nacre.mjs';
 import { drawPaintedNacrePerson } from './painted-nacre-people.mjs';
@@ -254,7 +255,8 @@ export class Renderer {
     if (options.graphics) drawGroundTraces(this.ctx, s, this.cameraX, W);
     if (s.campaign) this.drawCampaignLandmarks(s, t);
     if (s.channel) this.drawChannel(s, t);
-    if (s.dike) this.drawDike(s, t);
+    const dike = s.dike && options.graphics ? dikeMotion(s, options) : null;
+    if (s.dike) this.drawDike(s, t, dike);
     if (s.ambulance) this.drawAmbulanceSite(s, t);
     if (s.departure) this.drawDepartureSite(s, t);
     if (s.livingRoute) drawLivingRouteSite(this, s, t);
@@ -280,7 +282,7 @@ export class Renderer {
     if (s.loadout && !shot) drawMountedArm(c, s.player, s.loadout.arm);
     if (options.graphics) drawAirTraces(this.ctx, s, { reducedMotion: this.combatReducedMotion });
     if (!shot) this.drawRadiator(s, t);
-    if (s.dike) { this.drawDikeControls(s, t); this.drawDikePeople(s, t); }
+    if (s.dike) { this.drawDikeControls(s, t); if (dike) { drawPipeFlow(c, s, dike); if (this.visible(s.dike.panel.x, 300)) drawPanelLoad(c, s, dike); } this.drawDikePeople(s, t, dike); }
     if (s.ambulance) { const care = options.graphics ? careMotion(s, options) : null; this.drawAmbulanceVehicle(s, t, care); if (care) { drawCareStep(c, s, care); drawCareLights(c, s, care); } this.drawAmbulancePeople(s, t, care); }
     if (s.departure) { this.drawDepartureBoats(s, t); this.drawDeparturePeople(s, t); }
     if (s.livingRoute) drawLivingRouteActors(this, s, t);
@@ -820,7 +822,7 @@ export class Renderer {
     }
   }
 
-  drawDike(s, t) {
+  drawDike(s, t, motion = null) {
     const c = this.ctx, site = s.dike, facts = s.campaign, settings = s.mission.dike;
     const mint = '#aad8c2', ochre = '#e7c48c';
     const shelterX = settings.shelterX, shelterGround = terrainAt(shelterX, s.planetId);
@@ -833,6 +835,7 @@ export class Renderer {
       line(c, shelterX - 24, shelterGround - 74, shelterX - 24, shelterGround, mint, 3);
       c.fillStyle = mint; c.fillRect(shelterX + 36, shelterGround - 86, 8, 24); c.fillRect(shelterX + 28, shelterGround - 78, 24, 8);
       }
+      if (motion) drawShelterDoor(c, shelterX, shelterGround, motion);
       label(c, 'ABRI DU QUAI OUEST', shelterX, shelterGround - 138, 11, '#c5e1ce', 'center');
       label(c, `${facts.residentsSafe} / ${facts.residentsTotal} ARRIVÉS`, shelterX, shelterGround - 122, 10, mint, 'center');
       label(c, 'MARA · RADIO', shelterX - 47, shelterGround - 18, 7, '#b3cabc', 'center');
@@ -875,6 +878,7 @@ export class Renderer {
       line(c, house.x - half - 11, markY - 6, house.x - half - 11, markY + 6, '#eef0d8', 2);
       c.fillStyle = '#33748399'; c.fillRect(house.x - half - 8, waterY, house.w + 16, Math.max(0, ground - waterY));
       line(c, house.x - half - 8, waterY, house.x + half + 8, waterY, '#aad9d2bb', 2);
+      if (motion) drawBasinSurface(c, s, house, motion);
       for (let x = house.x - half + 5; x < house.x + half; x += 39) line(c, x, waterY + 6, x + 19, waterY + 6, '#b4ded54d', 1);
       // The service lane remains on its actual terrain contact line in front of the basin.
       line(c, house.x - half - 18, ground + 2, house.x + half + 18, ground + 2, '#c8c9ab', 5);
@@ -903,7 +907,7 @@ export class Renderer {
       const supportGround = terrainAt(panel.supportX, s.planetId);
       label(c, 'ZONE D’APPUI', panel.supportX, supportGround + 35, 10, panel.supported ? mint : '#cabb8d', 'center');
       const paintedPanel = drawPaintedNacreSitePart(c, { part: 'panel', state: nacreSiteDamageState(panel),
-        x: panel.x, y: panel.y, width: panel.w, height: panel.h });
+        x: panel.x + (motion?.shake || 0), y: panel.y, width: panel.w, height: panel.h });
       if (!paintedPanel) {
       if (!panel.destroyed) {
         const half = panel.w / 2, top = panel.y - panel.h / 2;
@@ -991,7 +995,7 @@ export class Renderer {
     }
   }
 
-  drawDikePeople(s, t) {
+  drawDikePeople(s, t, motion = null) {
     // People keep their simulated positions but draw in the service lane, in front of walker legs.
     for (const person of [...s.dike.residents, ...s.dike.technicians]) {
       if (!this.visible(person.x, 60) || person.safe || person.phase === 'home') continue;
@@ -1004,7 +1008,7 @@ export class Renderer {
         circle(this.ctx, person.x + 12, groundY - 5, 4, '#a69678');
         continue;
       }
-      this.drawDikePerson(person, t, technician, s.elapsed);
+      this.drawDikePerson(person, t, technician, s.elapsed); if (motion && technician) drawWorkGesture(this.ctx, s, person, motion);
     }
   }
 

@@ -536,7 +536,7 @@ function step(s, group) {
   const feet = p.feet.filter(f => f.group === group);
   const integrity = feet.reduce((sum, f) => sum + f.health / 100, 0) / feet.length;
   const stride = s.walker.stride * strideOf(s) * strideFactor(s) * (0.65 + integrity * 0.35) * (s.channel ? gripped(s, channelSurfaceAt(s, p.x).traction) : 1);
-  if (s.livingRoute && direction > 0 && p.x + stride / 2 >= s.mission.livingRoute.canopyFrom && p.x < s.mission.livingRoute.canopyTo && s.walker.height + p.height / 2 > s.livingRoute.approach.clearance) {
+  if (s.livingRoute && !s.livingRoute.approach.prepared && direction > 0 && p.x + stride / 2 >= s.mission.livingRoute.canopyFrom && p.x < s.mission.livingRoute.canopyTo && s.walker.height + p.height / 2 > s.livingRoute.approach.clearance) {
     if (!s.notified.thyrHeight) { s.notified.thyrHeight = true; emit(s, 'radio', 'Tess : « Notre coque ne passe pas sous cette branche. Reviens au repère et prépare le contournement avec E, ancré. »'); }
     return false;
   }
@@ -3602,7 +3602,7 @@ function updateWorld(s, dt) {
     }
   }
   for (const item of s.pickups) {
-    if (!item.collected && Math.abs(p.x - item.x) < 80 && (p.hull < p.maxHull - 10 || p.rockets < p.maxRockets - (s.loadout?.arm ? 0 : 1) || p.reserveAmmo < p.maxReserveAmmo)) {
+    if (!item.collected && p.hull > 0 && Math.abs(p.x - item.x) < 80 && (p.hull < p.maxHull - 10 || p.rockets < p.maxRockets - (s.loadout?.arm ? 0 : 1) || p.reserveAmmo < p.maxReserveAmmo)) {
       item.collected = true;
       p.hull = Math.min(p.maxHull, p.hull + 155 * s.difficulty.repair);
       p.rockets = Math.min(p.maxRockets, p.rockets + (s.loadout?.arm ? Math.ceil(p.maxRockets / 4) : 2));
