@@ -2398,6 +2398,11 @@ for (const missionId of SORTIE_IDS) {
     await h.click('pause-button'); assert.match(h.ids.get('pause-facts-list').innerHTML, /PT01/); const before = h.snapshot().game; h.frames(60); assert.deepEqual(h.snapshot().game, before);
     const fresh = harness(h.values); await fresh.click('campaign-resume'); assert.deepEqual(fresh.snapshot().game, before); assert.equal(fresh.snapshot().campaignWarning, '');
   });
+  if (['MI16', 'MI17'].includes(missionId)) await check(`${missionId} counts the seats asked for, taken and missing before the answer`, async () => {
+    const h = harness(new Map([[CAMPAIGN_SAVE_KEY, serializeCampaign(sortiePoint(missionId, 'defy', s => s.decision.active))]])); await h.click('campaign-resume'); h.frames(3);
+    assert.equal(h.ids.get('decision-dialog').open, true); const said = h.ids.get('decision-body').textContent.match(/Places : (\d+) prises sur (\d+), (\d+) demandées(?: ; il en manque (\d+))?\.$/), g = h.snapshot().game; assert.ok(said, h.ids.get('decision-body').textContent.slice(-160));
+    assert.deepEqual([Number(said[1]), Number(said[2])], [g.campaign.slotsUsed, g.campaign.slotsTotal]); assert.ok(Number(said[3]) >= Number(said[1])); assert.equal(Number(said[4] || 0), Math.max(0, Number(said[3]) - Number(said[2])));
+  });
   for (const choice of ['obey', 'defy']) await check(`${missionId} ${choice} extracts, files one report and shows it in the hangar and archives`, async () => {
     const h = harness(new Map([[CAMPAIGN_SAVE_KEY, serializeCampaign(sortiePoint(missionId, choice, s => s.campaign.reportTransmitted && s.extraction.active && Math.abs(s.player.x - s.extraction.x) >= s.extraction.radius))]]));
     await h.click('campaign-resume'); const before = h.snapshot(); await h.key('KeyD');

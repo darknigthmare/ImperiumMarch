@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { CAMPAIGN_MISSIONS } from '../src/content.mjs';
 import { parseCampaign, serializeCampaign, createCampaign } from '../src/campaign.mjs';
-import { factsOf, renderFacts, FACT_KINDS } from '../src/facts.mjs';
+import { askCrew, factsOf, renderFacts, FACT_KINDS } from '../src/facts.mjs';
 import { MONTHS, LINKS, dayOf, formatDay, missionDay, missionDate, missionTransit, transitDays } from '../src/calendar.mjs';
 
 const load = name => parseCampaign(readFileSync(new URL(`./fixtures/${name}`, import.meta.url), 'utf8'));
@@ -72,4 +72,14 @@ test('the ring counts 84 days and a longer way passes through Orthe', () => {
   assert.equal(transitDays('PL01', 'PL08'), 11); assert.equal(transitDays('PL06', 'PL07'), 16); assert.equal(transitDays('PL02', 'PL01'), 9);
   assert.throws(() => transitDays('PL01', 'PL09'), RangeError);
   assert.equal(CAMPAIGN_MISSIONS.reduce((n, item) => n + missionTransit(item.id, CAMPAIGN_MISSIONS), 0), 81);
+});
+
+test('QA240: only someone who was there cites a fact, with its source; the others say so, and learning it later changes nothing', () => {
+  const facts = factsOf(full), early = facts.find(fact => fact.title.startsWith('PT01')), late = facts.find(fact => fact.report === 'MI24'), ask = (fact, id, campaign = full) => askCrew(campaign, fact).find(item => item.id === id);
+  for (const id of ['tess', 'sami', 'ilan']) assert.ok(ask(early, id).witness && ask(early, id).text.includes(early.text) && ask(early, id).text.includes(early.source));
+  for (const id of ['jun', 'milo', 'kader', 'hela']) { if (!ask(early, id)) { assert.equal(full.crew[id].alive, false); continue; } assert.equal(ask(early, id).witness, false); assert.ok(!ask(early, id).text.includes(early.text) && !ask(early, id).text.includes(early.source)); assert.equal(ask(late, id).witness, true); }
+  const before = { ...full, completed: Object.fromEntries(Object.entries(full.completed).filter(([id]) => id < 'MI05')) }; assert.deepEqual(askCrew(before, early).map(item => item.id), ['tess', 'sami', 'ilan'], 'nobody not yet met is asked');
+  const mourning = { ...full, crew: { ...full.crew, jun: { ...full.crew.jun, alive: false } } }; assert.equal(ask(late, 'jun', mourning), undefined);
+  for (const fact of facts) for (const item of askCrew(full, fact)) assert.doesNotMatch(item.text, /undefined|null/);
+  const html = renderFacts(full); assert.match(html, /Demander à l’équipage/); assert.match(html, /class="absent"/);
 });

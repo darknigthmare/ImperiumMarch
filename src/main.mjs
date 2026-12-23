@@ -21,7 +21,7 @@ import { CODEX_GROUPS, FACES, renderCodex } from './codex.mjs';
 import { moodOf, speakerOf } from './radio-voice.mjs';
 import { renderPowers, renderWorlds } from './powers.mjs';
 import { missionDate, missionTransit } from './calendar.mjs';
-import { sortieRules, sortieSummary } from './sorties/engine.mjs';
+import { sortieRules, sortieSummary, sortieCapacity, sortieSlots, seatsAsked, REFUSALS } from './sorties/engine.mjs';
 import { paintedSpriteStatus } from './painted-sprites.mjs';
 import { paintedCombatStatus } from './painted-combat.mjs';
 import { paintedHangarStatus } from './painted-hangar.mjs';
@@ -251,7 +251,7 @@ function renderCampaignStatus() {
   $('campaign-save-status').classList.toggle('save-warning', Boolean(campaignWarning || campaignBlocked));
 }
 function campaignReceiptFacts(receipt) {
-  if (sortieRules(receipt.missionId)) return sortieRules(receipt.missionId).ui.facts(receipt);
+  if (sortieRules(receipt.missionId)) { const refused = (receipt.roster.refusals || []).filter(item => item.why !== 'order'); return [...sortieRules(receipt.missionId).ui.facts(receipt), ...(refused.length ? [['REFUS À BORD', [...new Set(refused.map(item => REFUSALS[item.why]))].join(' · ')]] : [])]; }
   if (receipt.missionId === 'MI14') return [
     ['CONDUITE', receipt.plan === 'hold' ? 'Maintenir l’arrêt' : 'Ordonner la reprise'],
     ['OUVRIERS', `${receipt.workersAlive} vivants · ${receipt.workersSheltered} à la galerie · ${receipt.workersLost} perdus`],
@@ -1004,11 +1004,17 @@ $('pause-dialog').addEventListener('cancel', event => { event.preventDefault(); 
 $('decision-dialog').addEventListener('cancel', event => event.preventDefault());
 $('result-dialog').addEventListener('cancel', event => { event.preventDefault(); returnToMenu(); });
 
+/** Announced against real, before the answer: a hold is never discovered full afterwards. */
+function holdAccount(state) {
+  const total = state.sortie ? sortieCapacity(state) : 0; if (!total) return '';
+  const used = sortieSlots(state), asked = seatsAsked(state), missing = asked - Math.max(total, used);
+  return ` Places : ${used} prises sur ${total}, ${asked} demandées${missing > 0 ? ` ; il en manque ${missing}` : ''}.`;
+}
 function showDecision() {
   if ($('decision-dialog').open || !game?.decision.active) return;
   if (!decisionCheckpointTaken) { captureCampaign(true); decisionCheckpointTaken = true; }
   clearInput(); audio.setPaused(true);
-  $('decision-title').textContent = game.decision.title; $('decision-body').textContent = game.decision.body;
+  $('decision-title').textContent = game.decision.title; $('decision-body').textContent = game.decision.body + holdAccount(game);
   $('decision-options').innerHTML = game.decision.options.map((o, i) => `<button class="decision-choice" data-choice="${o.id}"><span>0${i + 1}</span><strong>${escapeHTML(o.label)}</strong></button>`).join('');
   // The sheet can open under a hand that is anchoring or firing: the title takes the focus, and a press of the first instant is not an answer.
   const openedAt = lastTime;

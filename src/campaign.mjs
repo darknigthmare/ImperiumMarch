@@ -121,7 +121,9 @@ function validateGame(value, finished = false) {
   const template = clone(createGame({ missionId: value.missionId, walkerId: walker.id, difficulty: value.difficultyId, seed: value.seed, assist: value.assist,
     campaignContext: value.campaign?.context, kit: value.loadout, trim: value.trim !== undefined, grounds: value.engagement !== undefined, season: value.season, stores: value.stores }));
   requireValue(template.missionId === value.missionId, 'mission indisponible dans cette version');
-  matchesShape(value, template, 'mission');
+  // Refusals are written after the first one; the scene validator checks them.
+  const { refusals, ...scene } = value.sortie || {};
+  matchesShape(refusals ? { ...value, sortie: scene } : value, template, 'mission');
   if (template.engagement) validateGrounds(value, template);
   requireValue(value.planetId === template.planetId, 'planète incohérente');
   requireValue(missionDefinitionKey(value.mission) === missionDefinitionKey(template.mission), 'définition de mission incompatible');

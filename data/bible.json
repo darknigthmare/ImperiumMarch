@@ -3,7 +3,7 @@
     "title": "ORDRE DE CENDRE",
     "tagline": "Chaque pas laisse une trace.",
     "codename": "ImperiumMarch",
-    "version": "0.46.0",
+    "version": "0.47.0",
     "date": "2026-12-23",
     "language": "fr-FR",
     "owner": "Darknigthmare",
@@ -17,7 +17,7 @@
     "balanceDisclaimer": "Dimensions, charges et valeurs de gameplay décrites ici sont des hypothèses à calibrer.",
     "qualityDisclaimer": "AAA est une ambition de qualité, pas une description du niveau de finition du prototype.",
     "sheetCount": 20,
-    "recordCount": 1310,
+    "recordCount": 1312,
     "release": {
       "playableCampaignMissions": [
         "MI01",
@@ -7260,9 +7260,9 @@
           "workstream": "Validation navigateur 0.3",
           "deliverable": "Parcours réel MI01 vers MI02, reprise en poursuite, rapports, relecture et import v1 dans le navigateur de livraison.",
           "depends": "PR33; PR34; PR32",
-          "acceptance": "Environnement, commandes, dimensions et résultats réellement observés consignés. Les tests Node et DOM ne sont pas comptés comme validation navigateur.",
+          "acceptance": "Environnement, commandes, dimensions et résultats réellement observés consignés. Les tests Node et DOM ne sont pas comptés comme validation navigateur. Reçu en 0.47 : MI01 depuis un dossier neuf puis MI02 depuis un dossier v1 importé, clavier et souris dans Chromium, poursuite interrompue et reprise, rapports, relecture (docs/validation/v047-browser/). Sans personne ni carte graphique.",
           "priority": "P0",
-          "status": "À produire"
+          "status": "Vérifié"
         },
         {
           "id": "PR37",
@@ -8034,9 +8034,9 @@
           "id": "QA20",
           "area": "Affichage",
           "scenario": "Vérifier écran large, petite fenêtre et zoom de texte.",
-          "expected": "Contrôles non tronqués, boutons atteignables, indicateurs lisibles et canvas proportionnel. Réception partielle 0.10 : fenêtre Chrome 1363 × 1023, HUD à 100 %, briefing défilé à 125 %, décision à 125/150 % avec choix réel et bilan défilé à 150 %. Les tentatives de réduction native n’ont pas changé la géométrie mesurée; véritable petite fenêtre non établie. Preuve : docs/validation/native-v10/browser-reception.json. Les précontrôles réalisés sur un autre onglet ne reçoivent pas ce critère. QA20 reste ouverte. Réception partielle 0.43 : Chromium à 1440, zoom 150 et 200 %, téléphone debout et couché émulés, sans texte coupé ni superposé (docs/LISIBILITE_V043.md). Matériel réel non essayé.",
+          "expected": "Contrôles non tronqués, boutons atteignables, indicateurs lisibles et canvas proportionnel. Réception partielle 0.10 : fenêtre Chrome 1363 × 1023, HUD à 100 %, briefing défilé à 125 %, décision à 125/150 % avec choix réel et bilan défilé à 150 %. Les tentatives de réduction native n’ont pas changé la géométrie mesurée; véritable petite fenêtre non établie. Preuve : docs/validation/native-v10/browser-reception.json. Les précontrôles réalisés sur un autre onglet ne reçoivent pas ce critère. QA20 reste ouverte. Réception partielle 0.43 : Chromium à 1440, zoom 150 et 200 %, téléphone debout et couché émulés, sans texte coupé ni superposé (docs/LISIBILITE_V043.md). Matériel réel non essayé. Reçu en 0.47 : npm run check:text à sept tailles, de 2560 × 1080 à 390 × 844 et zoom 150/200 % : ni texte coupé, ni commande hors d’atteinte, image proportionnelle (docs/CHARGE_V047.md). Chromium sans écran ; appareils réels non essayés.",
           "priority": "P0",
-          "status": "À produire"
+          "status": "Vérifié"
         },
         {
           "id": "QA21",
@@ -8058,9 +8058,9 @@
           "id": "QA23",
           "area": "Performance",
           "scenario": "Mesurer séquence chargée avec nombre maximal attendu d’entités.",
-          "expected": "Budget cible défini avec matériel et résolution; résultat mesuré, pas une estimation présentée comme test.",
+          "expected": "Budget cible défini avec matériel et résolution; résultat mesuré, pas une estimation présentée comme test. Reçu en 0.47 : npm run check:load, docs/validation/v047-load/report.json. Conteneur à quatre cœurs sans carte graphique, 1600 × 900 : règles dans le budget (2 ms), image Sobre hors du budget de 33 ms (63 à 112 ms). Un appareil de joueur reste à mesurer.",
           "priority": "P1",
-          "status": "À produire"
+          "status": "Vérifié"
         },
         {
           "id": "QA24",
@@ -9794,9 +9794,9 @@
           "id": "QA240",
           "area": "Journal des faits SY140",
           "scenario": "Provoquer un dialogue de preuve avec un personnage qui n’a pas vu le fait, puis avec un personnage qui l’a vu.",
-          "expected": "Le premier ne cite pas le fait ; le second le cite avec sa source. Le journal n’accorde aucune connaissance rétroactive.",
+          "expected": "Le premier ne cite pas le fait ; le second le cite avec sa source. Le journal n’accorde aucune connaissance rétroactive. Reçu en 0.47 : tests/facts.test.mjs et docs/CALE_V047.md : question posée depuis le journal ; un absent ne cite ni le fait ni sa source.",
           "priority": "P0",
-          "status": "À produire"
+          "status": "Vérifié"
         },
         {
           "id": "QA241",
@@ -9826,9 +9826,9 @@
           "id": "QA244",
           "area": "Cargaison SY142",
           "scenario": "Tenter d’embarquer une caisse ou une personne par dialogue, par reprise ou par relecture.",
-          "expected": "Aucune place n’est créée hors chargement réel ; un refus est inscrit et ne rend rien.",
+          "expected": "Aucune place n’est créée hors chargement réel ; un refus est inscrit et ne rend rien. Reçu en 0.47 : tests/hold-refusals.test.mjs, refus datés dans la sortie et le rapport ; ni la reprise ni la relecture ne créent de place.",
           "priority": "P0",
-          "status": "À produire"
+          "status": "Vérifié"
         },
         {
           "id": "QA245",
@@ -9842,9 +9842,9 @@
           "id": "QA246",
           "area": "Cargaison SY142",
           "scenario": "Afficher le compte avant les choix de MI16 et de MI17, puis après chargement.",
-          "expected": "Le joueur voit places, caisses et personnes avant de choisir ; l’écart entre annoncé et réel est signalé.",
+          "expected": "Le joueur voit places, caisses et personnes avant de choisir ; l’écart entre annoncé et réel est signalé. Reçu en 0.47 : feuille de décision et compte de Kader : places prises, demandées et manquantes (docs/CALE_V047.md), avant et après chargement, dans le DOM modélisé.",
           "priority": "P1",
-          "status": "À produire"
+          "status": "Vérifié"
         },
         {
           "id": "QA247",
@@ -9954,17 +9954,17 @@
           "id": "QA260",
           "area": "Capacité MI16",
           "scenario": "Tenter un dépassement par caisse, par personne et par brancard, puis libérer une place et recharger.",
-          "expected": "Chaque refus porte son motif — capacité, réservé ou déjà chargé ; aucun objet n’est rogné ni remplacé en silence ; une place libérée autorise exactement le coût libéré.",
+          "expected": "Chaque refus porte son motif — capacité, réservé ou déjà chargé ; aucun objet n’est rogné ni remplacé en silence ; une place libérée autorise exactement le coût libéré. Reçu en 0.47 : tests/hold-refusals.test.mjs : capacité, réservé, déjà à bord, étape manquante. Une place se libère ici par une perte en chemin ; aucune dépose volontaire dans MI16.",
           "priority": "P0",
-          "status": "À produire"
+          "status": "Vérifié"
         },
         {
           "id": "QA261",
           "area": "Capacité MI16",
           "scenario": "Tenter de débarquer l’eau ou le carburant, puis de créer une place par dialogue, reprise, relecture et rechargement.",
-          "expected": "Les 4 places réservées restent indisponibles ; aucune place n’est créée hors chargement réel ; le total reste 16 après reprise et relecture.",
+          "expected": "Les 4 places réservées restent indisponibles ; aucune place n’est créée hors chargement réel ; le total reste 16 après reprise et relecture. Reçu en 0.47 : tests/hold-refusals.test.mjs : le réservoir refuse et l’inscrit, la capacité reste de seize après reprise.",
           "priority": "P1",
-          "status": "À produire"
+          "status": "Vérifié"
         },
         {
           "id": "QA262",
@@ -12393,6 +12393,24 @@
           "implemented": "Pression lisible sur le panneau, gestes des techniciens, écran de fin sans compte, défaite essayée sous chaque objectif.",
           "limits": "Pas de simulation de fluide ; aucune réception humaine.",
           "path": "src/dike-motion.mjs",
+          "status": "Prototype"
+        },
+        {
+          "id": "PX213",
+          "link": "SY142",
+          "name": "Refus motivés de la cale",
+          "implemented": "Plus de place, étape manquante, déjà à bord ou réservé : dit à l’écran, inscrit une fois, gardé au rapport.",
+          "limits": "Deux berceaux et cale de pièces séparée non simulés.",
+          "path": "src/sorties/engine.mjs",
+          "status": "Prototype"
+        },
+        {
+          "id": "PX214",
+          "link": "QA23",
+          "name": "Mesure de charge",
+          "implemented": "Instant le plus chargé de chaque mission chronométré ; jambes du fond assombries une seule fois.",
+          "limits": "Sans carte graphique : image hors budget. Aucun appareil de joueur mesuré.",
+          "path": "tools/measure-load.mjs",
           "status": "Prototype"
         }
       ]

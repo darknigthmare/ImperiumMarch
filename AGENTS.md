@@ -510,6 +510,12 @@ Le jeu s’appelle **ORDRE DE CENDRE**. Signature : **Chaque pas laisse une trac
 - `tests/defeat-matrix.test.mjs` détruit le marcheur sous chaque objectif. Une machine détruite ne ramasse ni ne répare plus rien.
 - Après un changement de gabarit, de terrain ou de mission : `npm run check:all-chassis` (640 sorties, dix minutes ; `--only MI09,WK11` pour une seule).
 
+## Cale et charge — 0.47
+
+- `docs/CALE_V047.md` et `docs/CHARGE_V047.md` décrivent la tranche. `sortieRefusal` donne la raison d’un refus ; `scene.refusals` n’existe qu’après le premier. Une nouvelle action qui prend des places déclare `seats`, une étape préalable se déclare par `needs`.
+- Aucun `ctx.filter` sur le canvas du jeu pour une pièce dessinée à chaque image : il coûtait plus que toute la scène. Passer par `shadedSprite`.
+- `npm run check:load` mesure le moment le plus chargé de chaque mission, seul sur la machine.
+
 ## Outils de développement IA
 
 Ce dépôt peut utiliser [Spec Kit](https://github.com/github/spec-kit),

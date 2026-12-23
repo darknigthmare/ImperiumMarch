@@ -1,5 +1,6 @@
 /** Painted articulated walker parts. This module never updates game state,
  * contacts, inverse kinematics, damage, targeting or saved data. */
+import { shadedSprite } from './painted-tint.mjs';
 import { PAINTED_WALKER_LAYOUT } from './painted-walker-layout.mjs';
 import { PRODUCTION_RIGS, SENTINELLE_RIG } from './production-assets.mjs';
 import { CATALOGUE_WALKERS } from './chassis.mjs';
@@ -193,7 +194,8 @@ export function drawPaintedWalkerPart(ctx, options = {}) {
     ctx.imageSmoothingEnabled = true;
     ctx.translate(x, y); if (angle) ctx.rotate(angle);
     ctx.scale(width / size[0] * (options.facing === -1 ? -1 : 1), height / size[1] * upright);
-    if (options.back) {
+    const shade = options.back && shadedSprite(ctx, image, frame.source, frame.target);
+    if (options.back && !shade) {
       const filter = typeof ctx.filter === 'string' && ctx.filter !== 'none' ? `${ctx.filter} ` : '';
       ctx.filter = `${filter}brightness(0.7)`;
     }
@@ -205,7 +207,7 @@ export function drawPaintedWalkerPart(ctx, options = {}) {
       ctx.beginPath(); ctx.rect(...lowerClipBounds(frame)); ctx.clip();
     }
     if (frame.rotation) ctx.rotate(frame.rotation);
-    ctx.drawImage(image, ...frame.source, ...frame.target);
+    if (shade) ctx.drawImage(shade, ...frame.target); else ctx.drawImage(image, ...frame.source, ...frame.target);
     if (options.part === 'radiator' && options.state === 'repairing' && options.progress > 0 && options.progress < 1) {
       const restored = frameData(atlas, 'radiator-repaired');
       const top = Math.min(frame.target[1], restored.target[1]);

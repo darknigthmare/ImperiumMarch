@@ -2,7 +2,7 @@
  * One validator for every shared sortie. A save is accepted only when its dates, bodies,
  * people, capacity and facts could have been produced by the engine from the same declarations.
  */
-import { sortieRules, sortieFacts, sortieObjectives, sortieCapacity, sortieSlots, sortieRoster, sortieOpen } from './engine.mjs';
+import { sortieRules, sortieFacts, sortieObjectives, sortieCapacity, sortieSlots, sortieRoster, sortieOpen, REFUSALS } from './engine.mjs';
 
 const STEP = .06; // One clamped simulation frame plus rounding.
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
@@ -21,7 +21,8 @@ export function sortieContextFor(campaign, missionId) {
 /** `view` is either a live mission or a report rebuilt as one. */
 function validateScene(view, template, finished) {
   const { sortie: scene, elapsed } = view, rules = sortieRules(view.missionId), model = template.sortie, context = view.campaign.context;
-  need(keysMatch(scene, model), 'scène de sortie incomplète');
+  const { refusals, ...played } = scene; // Written only after a first refusal.
+  need(keysMatch(played, model), 'scène de sortie incomplète');
   for (const group of Object.keys(model)) need(keysMatch(scene[group], model[group]), `éléments de sortie : ${group}`);
   for (const [id, part] of Object.entries(scene.parts)) {
     const base = model.parts[id], rule = rules.parts.find(item => item.id === id);
@@ -48,6 +49,12 @@ function validateScene(view, template, finished) {
     else need(Number.isFinite(person.goalX) && Math.abs(person.x - person.startX) <= template.mission.sortie.walkSpeed * ((person.arrivedAt ?? elapsed) - person.departedAt + STEP) && (person.state !== 'safe' || person.x === person.goalX), `marche ${id}`);
   }
   const jobs = typeof rules.jobs === 'function' ? rules.jobs(context) : rules.jobs, spans = [];
+  if (refusals !== undefined) {
+    need(Array.isArray(refusals) && refusals.length > 0 && new Set(refusals.map(item => `${item?.job}/${item?.why}`)).size === refusals.length, 'refus en double');
+    refusals.forEach((item, i) => { const rule = jobs.find(job => job.id === item.job);
+      need(keysMatch(item, { job: 0, why: 0, at: 0 }) && Object.hasOwn(REFUSALS, item.why) && Number.isFinite(item.at) && item.at >= (refusals[i - 1]?.at ?? 0) && item.at <= elapsed + 1e-9, 'refus mal daté');
+      need(item.why === 'reserved' ? rules.reserved?.some(kept => kept.id === item.job) : rule && (item.why === 'order' ? rule.needs?.length : rule.seats), `refus sans objet : ${item.job}`); });
+  }
   for (const [id, work] of Object.entries(scene.jobs)) {
     const rule = jobs.find(job => job.id === id), minimum = rule.minTime ?? (typeof rule.time === 'function' ? 0 : rule.time);
     need(keysMatch(work, model.jobs[id]) && typeof work.working === 'boolean' && Number.isFinite(work.progress) && work.progress >= 0 && work.progress <= 1, `travail ${id}`);
@@ -128,6 +135,7 @@ export function validateSortieProgress(old, game) {
   need(!old.decision.resolved || game.decision.resolved && game.decision.choice === old.decision.choice, 'choix modifié');
   const a = old.sortie, b = game.sortie;
   const kept = (before, after, keys, label) => { for (const key of keys) need(before[key] === null || before[key] === after[key], `date effacée : ${label}`); };
+  need((a.refusals || []).every((item, i) => same(item, b.refusals?.[i])), 'refus effacé');
   for (const id of Object.keys(a.parts)) { kept(a.parts[id], b.parts[id], ['destroyedAt', 'departedAt', 'arrivedAt', 'goalX'], id); need(b.parts[id].hp <= a.parts[id].hp, `réparation sans travail : ${id}`); }
   for (const id of Object.keys(a.people)) {
     kept(a.people[id], b.people[id], ['destroyedAt', 'freedAt', 'departedAt', 'arrivedAt', 'boardedAt', 'goalX'], id);

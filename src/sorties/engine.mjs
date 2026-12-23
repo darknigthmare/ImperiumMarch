@@ -198,13 +198,32 @@ const activeJob = s => sortieJobs(s).find(job => job.work?.working);
 export function sortieInteraction(s) {
   const job = activeJob(s) || nearestJob(s);
   if (job) return job.work?.working ? `${job.text} · ${Math.floor(job.work.progress * 100)} %` : `E · ${job.text}`;
-  const full = openJobs(s).filter(item => item.seats > freeSlots(s) && Math.abs(item.x - s.player.x) <= s.mission.sortie.interactionRadius).sort((a, b) => Math.abs(a.x - s.player.x) - Math.abs(b.x - s.player.x))[0];
-  if (full) return `PLUS DE PLACE · il en faut ${full.seats}, il en reste ${Math.max(0, freeSlots(s))}`;
-  return rulesOf(s).idleHint?.(s) || '';
+  return sortieRefusal(s)?.text || '';
 }
+export const REFUSALS = { capacity: 'plus de place', order: 'étape manquante', loaded: 'déjà à bord', reserved: 'places réservées' };
+/** Why the key would do nothing here: no seat left, a step missing before, already on board, or seats nobody may take. */
+export function sortieRefusal(s) {
+  const near = list => list.filter(item => Math.abs(item.x - s.player.x) <= s.mission.sortie.interactionRadius).sort((a, b) => Math.abs(a.x - s.player.x) - Math.abs(b.x - s.player.x))[0];
+  const full = near(openJobs(s).filter(job => job.seats > freeSlots(s)));
+  if (full) return { job: full.id, why: 'capacity', text: `PLUS DE PLACE · il en faut ${full.seats}, il en reste ${Math.max(0, freeSlots(s))}` };
+  const jobs = allJobs(rulesOf(s), s.campaign.context), open = openJobs(s), located = test => jobs.filter(test).map(job => ({ id: job.id, seats: job.seats, needs: job.needs, x: placeOf(s, job) }));
+  const early = near(located(job => (job.decision ? !s.decision.resolved : !done(s, job.id)) && !needsMet(s, job) && (!job.when || job.when(s)) && job.needs.some(id => open.some(item => item.id === id))));
+  if (early) return { job: early.id, why: 'order', text: `D’ABORD · ${text(jobs.find(job => early.needs.includes(job.id) && open.some(item => item.id === job.id)).label, s)}` };
+  const taken = near(located(job => job.seats && done(s, job.id)));
+  if (taken && sortieSlots(s)) return { job: taken.id, why: 'loaded', text: 'DÉJÀ À BORD · sa place est prise une seule fois' };
+  const kept = near(rulesOf(s).reserved || []);
+  return kept ? { job: kept.id, why: 'reserved', text: kept.text } : null;
+}
+/** Seats asked for in all: what is taken, and what could still be. A mission that closes its lists first keeps its own count. */
+export const seatsAsked = s => rulesOf(s).asked?.(s) ?? sortieSlots(s) + openJobs(s).reduce((n, job) => n + (job.seats || 0), 0);
 export function interactSortie(s, runtime) {
   refreshSortieFacts(s);
   const job = nearestJob(s);
+  if (!job && !activeJob(s)) { // A refusal is written down once, and gives nothing.
+    const no = sortieRefusal(s), list = s.sortie.refusals || [];
+    if (no && !list.some(item => item.job === no.job && item.why === no.why)) { s.sortie.refusals = [...list, { job: no.job, why: no.why, at: s.elapsed }]; acts(s, runtime).note(`Refus inscrit : ${REFUSALS[no.why]}.`); }
+    return false;
+  }
   if (!job || activeJob(s)) return false;
   if (job.decision) { s.decision.active = true; s.campaign.phase = 'decision'; s.decision.body = rulesOf(s).decisionBody(s); return true; }
   if (!anchored(s) || job.work.working) return false;

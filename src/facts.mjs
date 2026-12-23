@@ -231,9 +231,22 @@ export function factsOf(campaign) {
     ...Object.keys(campaign.contracts).flatMap(id => read(id, campaign.contracts[id], `Après le ${missionDate(sortieRules(id).after)}`)),
   ];
 }
+/** Who was with Sera, and since which report. Reading the log later makes nobody a witness. */
+const CREW = [
+  { id: 'tess', name: 'Tess', since: 'MI01', there: 'J’y étais.', absent: '' }, { id: 'sami', name: 'Sami', since: 'MI01', there: 'J’étais dessus.', absent: '' }, { id: 'ilan', name: 'Ilan', since: 'MI01', there: 'Je l’ai vu avec toi.', absent: '' },
+  { id: 'hela', name: 'Hela', since: 'MI16', there: 'Mon bateau y était.', absent: 'Mon bateau n’y était pas. Demande à ceux qui y étaient.' }, { id: 'kader', name: 'Kader', since: 'MI16', there: 'J’ai compté.', absent: 'Pas à bord. Je ne signe pas ce que je n’ai pas compté.' },
+  { id: 'milo', name: 'Milo', since: 'MI16', there: 'C’est dans mon carnet.', absent: 'Ma première page, c’est le quai 4. Avant, je n’ai rien.' }, { id: 'jun', name: 'Jun', since: 'MI16', there: 'J’avais l’écouteur.', absent: 'Je n’écoutais pas encore avec vous. Je l’ai lu, c’est tout.' },
+];
+/** A contract has no date of its own: only those already aboard when it opened are held to have seen it. The dead are not asked. */
+export function askCrew(campaign, fact) {
+  const when = fact.report.startsWith('CT') ? sortieRules(fact.report).after : fact.report;
+  return CREW.filter(member => campaign.crew?.[member.id]?.alive !== false && (member.since === 'MI01' || campaign.completed[member.since])).map(member => {
+    const witness = when >= member.since; return { id: member.id, name: member.name, witness, text: witness ? `${fact.kind === 'rumour' ? 'On nous l’a dit. Aucun de nous ne l’a vu.' : member.there} ${fact.source} : ${fact.text}` : member.absent };
+  });
+}
 const escape = value => String(value).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 export function renderFacts(campaign) {
   const facts = factsOf(campaign); if (!facts.length) return '<p class="fact-empty">Aucun rapport classé. Le journal ne contient que ce que vous avez vu.</p>';
   const groups = []; for (const fact of facts) { if (groups.at(-1)?.report !== fact.report) groups.push({ report: fact.report, date: fact.date, place: fact.place, facts: [] }); groups.at(-1).facts.push(fact); }
-  return `<div class="fact-log">${groups.map(group => `<section><h3>${escape(group.date)} <span>${escape(group.place)} · ${group.report}</span></h3><ul>${group.facts.map(fact => `<li class="fact-${fact.kind}"><b>${FACT_KINDS[fact.kind]}</b><div><strong>${escape(fact.title)}</strong><p>${escape(fact.text)}</p><small>${escape(fact.source)}</small></div></li>`).join('')}</ul></section>`).join('')}</div>`;
+  return `<div class="fact-log">${groups.map(group => `<section><h3>${escape(group.date)} <span>${escape(group.place)} · ${group.report}</span></h3><ul>${group.facts.map(fact => `<li class="fact-${fact.kind}"><b>${FACT_KINDS[fact.kind]}</b><div><strong>${escape(fact.title)}</strong><p>${escape(fact.text)}</p><small>${escape(fact.source)}</small><details class="fact-crew"><summary>Demander à l’équipage</summary>${askCrew(campaign, fact).map(item => `<p${item.witness ? '' : ' class="absent"'}><b>${item.name}</b> ${escape(item.text)}</p>`).join('')}</details></div></li>`).join('')}</ul></section>`).join('')}</div>`;
 }

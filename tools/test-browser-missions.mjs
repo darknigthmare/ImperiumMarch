@@ -17,6 +17,8 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), '..'), args = proc
 const port = Number(option('--port', 4194)), out = resolve(root, option('--out', 'test-results/browser-missions')), wanted = args.length ? args : ['MI11', 'MI12', 'MI13', 'MI14'];
 /** The dossier each run starts from, the pilot, and a moment worth interrupting. */
 const RUNS = {
+  MI01: { fixture: null, next: 'MI02', pilot: 'mi01-driver.mjs#pilotMI01', choice: 'defy', interrupt: s => s.campaign.passageSecured && !s.convoy.arrived },
+  MI02: { fixture: 'campaign-v1-mi01', next: 'MI02', pilot: 'mi02-driver.mjs#pilotMI02', choice: 'defy', interrupt: s => s.train.moving && s.train.harpoons.every(h => h.released) },
   MI11: { fixture: 'campaign-v10-mi10', pilot: 'mi11-driver.mjs#pilotMI11', choice: 'defy', interrupt: s => s.voice.leth.testimonyStarted && !s.voice.leth.testimonyRecorded && s.voice.leth.progress > .2 },
   MI12: { fixture: 'campaign-v11-mi11', pilot: 'mi12-driver.mjs#pilotMI12', choice: 'refuse', interrupt: s => s.relay.copy.started && !s.relay.copy.copied && s.relay.copy.progress > .2 },
   MI13: { fixture: 'campaign-v11-mi11', before: 'MI12', pilot: 'mi13-driver.mjs#pilotMI13', choice: 'defy', interrupt: s => s.elapsed > 30 },
@@ -29,7 +31,7 @@ async function pilotFor(entry) {
     .replace(/import \{ commandGame, updateGame \} from '[^']+';/, 'const { commandGame, updateGame } = globalThis.__pilot;')
     .replace(/from '\.\.\/\.\.\/src\//g, `from '${pathToFileURL(resolve(root, 'src')).href}/`).replace(/from '\.\//g, `from '${pathToFileURL(resolve(root, 'tests/helpers')).href}/`)
     .replace(/export function (pilot|move|fireAt)/g, 'export async function $1').replace(/(?<!function )\b(updateGame|commandGame|moveMI\d\d|fireAtMI\d\d)\(/g, 'await $1(');
-  const path = resolve(scratch, file); await writeFile(path, source); return (await import(pathToFileURL(path).href))[name];
+  const path = resolve(scratch, file); await writeFile(path, source.replace('const act = () =>', 'const act = async () =>').replace(/\bact\(\);/g, 'await act();')); return (await import(pathToFileURL(path).href))[name];
 }
 const KEYS = { left: 'KeyA', right: 'KeyD', brace: 'Space', vent: 'KeyV', interact: 'KeyE', reload: 'KeyR' };
 
@@ -74,8 +76,11 @@ async function play(browser, id) {
   const pilot = await pilotFor(run.pilot), started = Date.now();
   await page.goto(`http://127.0.0.1:${port}/index.html?test=1`); await page.locator('#view-campaign').waitFor({ state: 'visible' });
   await click('.nav-item[data-view="settings"]'); await page.locator('#graphics').selectOption('classic'); await click('.nav-item[data-view="campaign"]'); // No graphics card here.
-  let original = run.text ?? await readFile(resolve(root, 'tests/fixtures', `${run.fixture}.json`), 'utf8'); const wrapped = JSON.parse(original); if (wrapped.provenance) original = JSON.stringify(wrapped.completed); // The oldest evidence files hold two dossiers.
-  await importFile(`${run.fixture}.json`, original); const reports = Object.keys((await dossier()).completed).length; log.checks.push(`Dossier ${JSON.parse(original).version ? `v${JSON.parse(original).version} ` : ''}importé par le sélecteur de fichier : ${reports} rapports conservés`);
+  let reports = 0;
+  if (run.fixture) {
+    let original = run.text ?? await readFile(resolve(root, 'tests/fixtures', `${run.fixture}.json`), 'utf8'); const wrapped = JSON.parse(original); if (!wrapped.format) original = JSON.stringify(wrapped.completed); // The oldest evidence files hold two dossiers.
+    await importFile(`${run.fixture}.json`, original); reports = Object.keys((await dossier()).completed).length; log.checks.push(`Dossier ${JSON.parse(original).version ? `v${JSON.parse(original).version} ` : ''}importé par le sélecteur de fichier : ${reports} rapports conservés`);
+  } else log.checks.push('Dossier neuf, sans import');
   await click(`[data-chapter="${id}"]`); await click('#campaign-deploy'); await shot('briefing'); await click('#launch'); await page.waitForFunction(id => window.__IMPERIUM_TEST__.snapshot().game?.missionId === id, id); box = await page.locator('#game-canvas').boundingBox();
   let state; try { state = await pilot(await game(), { choice: run.choice }); } catch (error) {
     await shot('echec'); const page_ = await page.evaluate(() => { const { game, paused, inGame, view } = window.__IMPERIUM_TEST__.snapshot(); return { elapsed: game?.elapsed, status: game?.status, decision: game?.decision, paused, inGame, view, open: [...document.querySelectorAll('dialog[open]')].map(d => d.id), focus: document.activeElement?.id }; });
@@ -85,6 +90,11 @@ async function play(browser, id) {
   log.simulated = Number(state.elapsed.toFixed(2)); log.real = Number(((Date.now() - started) / 1000).toFixed(1)); log.status = state.status; assert.equal(state.status, 'won', `${id} : ${state.status}`); assert.ok(interrupted, 'interruption jamais atteinte');
   await page.locator('#result-dialog').waitFor({ state: 'visible' }); await shot('bilan'); await click('#result-menu'); const after = await dossier(); assert.equal(after.completed[id].choice, run.choice); assert.equal(Object.keys(after.completed).length, reports + 1);
   const file = await exportFile(); parseCampaign(file); await importFile('retour.json', file); assert.deepEqual(await dossier(), after); log.checks.push('Rapport classé, dossier exporté, réimporté et identique'); for (const other of Object.values(RUNS)) if (other.before === id) other.text = file;
+  if (run.next) { // Opened by the report, or played again: the filed dossier stays as it is.
+    await click(`[data-chapter="${run.next}"]`); await click('#campaign-deploy'); await click('#launch'); await page.waitForFunction(id => { const { game } = window.__IMPERIUM_TEST__.snapshot(); return game?.missionId === id && game.elapsed > 2; }, run.next);
+    await page.keyboard.press('Escape'); await click('#to-menu'); const later = await dossier(); assert.deepEqual(later.completed, after.completed); if (run.next === id) assert.deepEqual(later, after);
+    log.checks.push(run.next === id ? 'Mission relue puis quittée : dossier inchangé' : `${run.next} ouverte par ce rapport et lancée ; rapport de ${id} inchangé`);
+  }
   assert.deepEqual(log.errors, []); await context.close(); return log;
 }
 
