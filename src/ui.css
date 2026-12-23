@@ -76,7 +76,7 @@
 #hud .hud-bottom{position:fixed;left:120px;right:276px;bottom:10px;gap:14px}#hud .hull-panel,#hud .ammo-panel{width:auto;flex:1 1 0;min-width:0;padding:0;max-width:none}#hud .heat-panel{flex:1.6 1 0;gap:4px 12px;padding:0;max-width:none}#hud .weapon-lock:not(.thermal-locked),#hud .heat-panel .radiator-instrument{display:none}#hud .hull-numbers span,#hud .hull-panel>.small-caps,#hud .ammo-panel>.small-caps,#hud .leg-status{display:none}#hud .ammo-panel small{letter-spacing:-.3px;white-space:nowrap;margin:0}#hud .ammo-panel>div{margin:0}#hud .hud-bottom{align-items:flex-end}
 }
 /* A small window or a strong zoom keeps the gauges above the line of keys. */
-@media(max-height:620px) and (pointer:fine){.mission-intro{top:47%}.hud-bottom{bottom:54px}.leg-status{display:none}}
+@media(max-height:620px) and (pointer:fine){.mission-intro{top:47%}.mission-intro span{display:none}.hud-bottom{bottom:54px}.leg-status{display:none}}
 
 /* Scenes: black bands, the place, one text, two buttons. */
 .scene{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:space-between;gap:28px;padding:0 5% 26px;background:linear-gradient(#05090a 0 9%,transparent 9% 74%,#05090af2 74%);color:#eee8d6}.scene[hidden]{display:none}.scene>div:first-child{max-width:820px;min-height:19%}.scene .eyebrow{margin:0 0 8px}#scene-text{margin:0;font-size:clamp(14px,1.35vw,21px);line-height:1.5;text-wrap:pretty}.scene-actions{display:flex;align-items:center;gap:16px;flex:none}#scene-count{font:12px var(--mono);color:#b9b9a6}
