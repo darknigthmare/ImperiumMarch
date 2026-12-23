@@ -497,6 +497,13 @@ Le jeu s’appelle **ORDRE DE CENDRE**. Signature : **Chaque pas laisse une trac
 - `options.shot` place la caméra du renderer et retire marcheur, repères et instruments.
 - Une relecture ne joue pas de scène : le rapport classé n’est pas le sien.
 
+## Vrai navigateur — 0.45
+
+- `docs/NAVIGATEUR_V045.md` décrit la tranche. `tools/test-browser-missions.mjs` joue une mission entière par clavier et souris ; `tools/test-browser-reception.mjs` observe les critères techniques.
+- Un pilote utilisé là n’emploie que `updateGame` et `commandGame` ; tout geste doit avoir sa touche.
+- Une feuille qui s’ouvre pendant le jeu met le focus sur son titre, jamais sur une réponse.
+- `docs/CONVOIS_V045.md` : `src/rail-motion.mjs` et `src/care-motion.mjs` animent le train de MI02 et l’ambulance de MI07. Présentation seule, historique hors sauvegarde ; une reprise retrouve les choses en place.
+
 ## Outils de développement IA
 
 Ce dépôt peut utiliser [Spec Kit](https://github.com/github/spec-kit),

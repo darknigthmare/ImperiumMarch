@@ -83,3 +83,4 @@
 #game-screen[data-scene] #hud,#game-screen[data-scene] #touch-controls{display:none!important}
 .briefing-dialog #launch{position:sticky;bottom:0;z-index:1}.briefing-view{display:block;width:100%;height:auto;aspect-ratio:16/6;object-fit:cover;object-position:50% 62%;margin:16px 0;border:1px solid var(--line)}.briefing-view[hidden]{display:none}
 @media(max-width:600px) and (orientation:portrait){.scene{position:fixed;top:56.25vw;background:none;flex-direction:column;align-items:stretch;justify-content:space-between;padding:22px 18px 30px}#scene-text{font-size:17px}.scene-actions{justify-content:space-between}}
+#decision-title:focus,#result-title:focus{outline:none}

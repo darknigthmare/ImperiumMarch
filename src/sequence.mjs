@@ -60,6 +60,11 @@ export function shotCamera(shot, time, reducedMotion = false) {
   const most = Math.max(0, shot.state.mission.length - 1500), drift = reducedMotion ? 0 : (time / shot.seconds - .5) * 180;
   return Math.max(0, Math.min(most, shot.x - 800 + drift));
 }
+/** The train went over the broken track: the defeat is shown before it is reported. The state is the one just lost. */
+export function lossScene(game) {
+  if (game?.status !== 'lost' || !game.train || game.train.x < game.train.breakX) return [];
+  return [{ state: structuredClone(game), x: game.train.x - 120, place: 'La voie rompue', text: game.outcome, derail: true, seconds: readingTime(game.outcome) }];
+}
 /** The reconnaissance shown with the orders: the first third of the ground, there and back. */
 export function scoutCamera(state, time, reducedMotion = false) {
   const reach = Math.max(0, Math.min(state.mission.length - 1500, state.mission.length * .35)); return reducedMotion ? 0 : reach * (1 - Math.cos(time * .16)) / 2;

@@ -87,7 +87,7 @@ export function nacreAmbulanceWheelPoses(vehicle, groundY, { reducedMotion = fal
   return [-1, 1].map(side => ({ x: vehicle.x + side * 58, y: groundY - 11, radius: 12,
     angle: reducedMotion ? 0 : vehicle.x / 12 }));
 }
-export function drawPaintedNacreAmbulance(ctx, vehicle, { groundY, reducedMotion = false } = {}) {
+export function drawPaintedNacreAmbulance(ctx, vehicle, { groundY, reducedMotion = false, dip = 0 } = {}) {
   const frame = paintedNacreAmbulanceFrame(vehicle);
   if (!ready('ambulance', frame) || frame !== 'destroyed' && !ready('ambulance', 'wheel') || typeof ctx.drawImage !== 'function') return false;
   if (!Number.isFinite(groundY)) return false;
@@ -95,7 +95,7 @@ export function drawPaintedNacreAmbulance(ctx, vehicle, { groundY, reducedMotion
   if (frame !== 'destroyed') for (const pose of nacreAmbulanceWheelPoses(vehicle, groundY, { reducedMotion })) {
     ctx.save(); ctx.translate(pose.x, pose.y); ctx.rotate(pose.angle); drawFrame(ctx, 'ambulance', 'wheel'); ctx.restore();
   }
-  ctx.translate(vehicle.x, vehicle.y); ctx.scale(vehicle.w / 176, vehicle.h / 78);
+  ctx.translate(vehicle.x, vehicle.y); if (dip) ctx.rotate(dip); ctx.scale(vehicle.w / 176, vehicle.h / 78);
   drawFrame(ctx, 'ambulance', frame); ctx.restore(); return true;
 }
 

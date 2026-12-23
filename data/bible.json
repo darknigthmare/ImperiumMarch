@@ -3,7 +3,7 @@
     "title": "ORDRE DE CENDRE",
     "tagline": "Chaque pas laisse une trace.",
     "codename": "ImperiumMarch",
-    "version": "0.44.0",
+    "version": "0.45.0",
     "date": "2026-12-23",
     "language": "fr-FR",
     "owner": "Darknigthmare",
@@ -17,7 +17,7 @@
     "balanceDisclaimer": "Dimensions, charges et valeurs de gameplay décrites ici sont des hypothèses à calibrer.",
     "qualityDisclaimer": "AAA est une ambition de qualité, pas une description du niveau de finition du prototype.",
     "sheetCount": 20,
-    "recordCount": 1308,
+    "recordCount": 1309,
     "release": {
       "playableCampaignMissions": [
         "MI01",
@@ -6866,9 +6866,9 @@
           "category": "Animation",
           "deliverable": "Arrêt et transfert sanitaire",
           "spec": "Ralentissement, immobilisation, accès latéral et transfert adaptés aux lieux et au terrain.",
-          "acceptance": "Contact au sol, accès sans traversée de coque et accueil compréhensible pour les six châssis.",
+          "acceptance": "Contact au sol, accès sans traversée de coque et accueil compréhensible pour les six châssis. Relu en 0.45 : arrêt, feux, rampe latérale et descente des patients animés (docs/CONVOIS_V045.md). Réception humaine ouverte.",
           "priority": "P1",
-          "status": "À produire"
+          "status": "Prototype"
         },
         {
           "id": "AS60",
@@ -7251,9 +7251,9 @@
           "workstream": "Finition du viaduc",
           "deliverable": "Art final du train et des harpons, animation des portes et des ouvriers, freinage et déraillement mis en scène.",
           "depends": "PR33; AS06; AS23",
-          "acceptance": "L’état de chaque wagon et de chaque câble reste lisible en mouvement, à petite résolution et sans audio. Les images montrent les mêmes collisions et événements que la simulation.",
+          "acceptance": "L’état de chaque wagon et de chaque câble reste lisible en mouvement, à petite résolution et sans audio. Les images montrent les mêmes collisions et événements que la simulation. Relu en 0.45 : freinage, porte, câbles et déraillement animés (docs/CONVOIS_V045.md). Les ouvriers libérés ne sont pas des corps simulés ; lisibilité à recevoir par une personne.",
           "priority": "P1",
-          "status": "À produire"
+          "status": "Prototype"
         },
         {
           "id": "PR36",
@@ -7647,9 +7647,9 @@
           "workstream": "Finition ambulance",
           "deliverable": "Art, gestes d’arrêt, accès sanitaire, balise et audio final de la chaussée.",
           "depends": "AS49; AS58–AS62",
-          "acceptance": "Matériel, collisions et actions restent concordants. Le kit procédural ne clôt pas les assets finaux.",
+          "acceptance": "Matériel, collisions et actions restent concordants. Le kit procédural ne clôt pas les assets finaux. Relu en 0.45 : arrêt, feux, rampe latérale et descente des patients animés (docs/CONVOIS_V045.md). Réception humaine ouverte.",
           "priority": "P1",
-          "status": "À produire"
+          "status": "Prototype"
         },
         {
           "id": "PR80",
@@ -7882,33 +7882,33 @@
           "id": "QA01",
           "area": "Installation",
           "scenario": "Lancer depuis une copie propre du dépôt avec la commande documentée.",
-          "expected": "Menu visible, ressources locales chargées, aucune dépendance cachée à la machine d’auteur.",
+          "expected": "Menu visible, ressources locales chargées, aucune dépendance cachée à la machine d’auteur. Reçu en 0.45 : clone Git neuf, « npm start » sans installation, menu et MI01 dans Chromium (docs/validation/v045-browser).",
           "priority": "P0",
-          "status": "À produire"
+          "status": "Vérifié"
         },
         {
           "id": "QA02",
           "area": "Bipède",
           "scenario": "Marcher, reculer, arrêter et reprendre sur chaque surface du prototype.",
-          "expected": "Deux membres visibles; contact continu pendant appui, corps cohérent et aucun téléport.",
+          "expected": "Deux membres visibles; contact continu pendant appui, corps cohérent et aucun téléport. Reçu en 0.45 : tests/bible-acceptance.test.mjs, dix-sept terrains ; aspect dans Chromium.",
           "priority": "P0",
-          "status": "À produire"
+          "status": "Vérifié"
         },
         {
           "id": "QA03",
           "area": "Quadrupède",
           "scenario": "Alterner déplacement et tir en ancrage avec Bastion.",
-          "expected": "Quatre pattes, motif spécifique et stabilité différente du bipède.",
+          "expected": "Quatre pattes, motif spécifique et stabilité différente du bipède. Reçu en 0.45 : même test avec Bastion, déplacement et tir ancré.",
           "priority": "P0",
-          "status": "À produire"
+          "status": "Vérifié"
         },
         {
           "id": "QA04",
           "area": "Hexapode",
           "scenario": "Avancer lentement puis rapidement avec Pèlerin.",
-          "expected": "Six membres et alternance des groupes lisibles; pas de membres superposés involontairement.",
+          "expected": "Six membres et alternance des groupes lisibles; pas de membres superposés involontairement. Reçu en 0.45 : même test avec Pèlerin, lent puis rapide.",
           "priority": "P0",
-          "status": "À produire"
+          "status": "Vérifié"
         },
         {
           "id": "QA05",
@@ -7930,9 +7930,9 @@
           "id": "QA07",
           "area": "Tirs",
           "scenario": "Tirer à gauche et à droite, de très près, en posture basse et haute.",
-          "expected": "Projectiles issus de l’arme et collision correcte sans traverser une cible proche.",
+          "expected": "Projectiles issus de l’arme et collision correcte sans traverser une cible proche. Reçu en 0.45 : tests/bible-acceptance.test.mjs, deux côtés, trois distances, deux postures.",
           "priority": "P0",
-          "status": "À produire"
+          "status": "Vérifié"
         },
         {
           "id": "QA08",
@@ -7946,17 +7946,17 @@
           "id": "QA09",
           "area": "Caméra",
           "scenario": "Aller aux deux limites de carte et changer taille de fenêtre pendant le mouvement.",
-          "expected": "Monde borné, HUD accessible, visée correcte et aucune zone vide involontaire.",
+          "expected": "Monde borné, HUD accessible, visée correcte et aucune zone vide involontaire. Reçu en 0.45 : huit changements de taille, touche tenue, aux deux bords (docs/validation/v045-browser).",
           "priority": "P0",
-          "status": "À produire"
+          "status": "Vérifié"
         },
         {
           "id": "QA10",
           "area": "Pause",
           "scenario": "Mettre en pause pendant un tir ennemi et une escorte.",
-          "expected": "Simulation gelée; reprise sans saut temporel ni projectile créé en rafale.",
+          "expected": "Simulation gelée; reprise sans saut temporel ni projectile créé en rafale. Reçu en 0.45 : OP02, escorte et projectile en vol (docs/validation/v045-browser).",
           "priority": "P0",
-          "status": "À produire"
+          "status": "Vérifié"
         },
         {
           "id": "QA11",
@@ -8026,9 +8026,9 @@
           "id": "QA19",
           "area": "Entrées",
           "scenario": "Perdre le focus en maintenant déplacement ou tir puis revenir.",
-          "expected": "Entrées réinitialisées; aucune action maintenue sans intention du joueur. Les deux échecs natifs 0.9 restent archivés dans docs/validation/v09-browser.json. La 0.10 corrige quatre lacunes modélisées; D+Tab puis Espace sur Pause ont aussi été observés dans Chrome. Un onglet déjà référencé reste sans pause après D + clic autre onglet; une copie créée par le menu Chrome affiche une pause après les clics avec D vers un autre onglet et la barre d’adresse. Cause de l’écart indéterminée; tir maintenu non exercé. Réception partielle, sans fermeture : docs/validation/native-v10/browser-reception.json et native-observations.json.",
+          "expected": "Entrées réinitialisées; aucune action maintenue sans intention du joueur. Les deux échecs natifs 0.9 restent archivés dans docs/validation/v09-browser.json. La 0.10 corrige quatre lacunes modélisées; D+Tab puis Espace sur Pause ont aussi été observés dans Chrome. Un onglet déjà référencé reste sans pause après D + clic autre onglet; une copie créée par le menu Chrome affiche une pause après les clics avec D vers un autre onglet et la barre d’adresse. Cause de l’écart indéterminée; tir maintenu non exercé. Réception partielle, sans fermeture : docs/validation/native-v10/browser-reception.json et native-observations.json. Reçu en 0.45 : touche Tab puis vraie perte de focus, déplacement et tir tenus (docs/validation/v045-browser). Un premier essai avec un navigateur sans perte de focus avait échoué ; l’outil a été corrigé, pas le jeu.",
           "priority": "P0",
-          "status": "À produire"
+          "status": "Vérifié"
         },
         {
           "id": "QA20",
@@ -8050,9 +8050,9 @@
           "id": "QA22",
           "area": "Audio",
           "scenario": "Démarrer sans interaction, activer le son, couper puis relancer.",
-          "expected": "Aucun son imposé avant interaction; volume maîtrisé, silence réel et absence d’erreur d’audio.",
+          "expected": "Aucun son imposé avant interaction; volume maîtrisé, silence réel et absence d’erreur d’audio. Reçu en 0.45 : signal mesuré : aucun avant geste, nul à zéro, sans saturation (docs/validation/v045-browser).",
           "priority": "P0",
-          "status": "À produire"
+          "status": "Vérifié"
         },
         {
           "id": "QA23",
@@ -9394,9 +9394,9 @@
           "id": "QA190",
           "area": "MI11 — réception native",
           "scenario": "Dans un navigateur réel, migrer un dossier, lancer la vallée, interrompre puis reprendre un échange, décider, extraire et réimporter.",
-          "expected": "Consigner gestes, captures, exports et environnement. Les checkpoints préparés ne constituent pas des actions natives; aucune réception déduite des tests automatiques. Constat 0.12 : docs/validation/native-v12/browser-reception.json, not_run, aucun nouvel essai; blocages 0.11 conservés.",
+          "expected": "Consigner gestes, captures, exports et environnement. Les checkpoints préparés ne constituent pas des actions natives; aucune réception déduite des tests automatiques. Constat 0.12 : docs/validation/native-v12/browser-reception.json, not_run, aucun nouvel essai; blocages 0.11 conservés. Reçu en 0.45 : MI11 jouée au clavier et à la souris dans Chromium, dossier v10 importé, échange interrompu, export réimporté (docs/validation/v045-browser).",
           "priority": "P1",
-          "status": "À produire"
+          "status": "Vérifié"
         },
         {
           "id": "QA191",
@@ -9626,9 +9626,9 @@
           "id": "QA219",
           "area": "Navigateur reconstruction",
           "scenario": "Exécuter les parcours MI12/MI13 dans un navigateur réel.",
-          "expected": "Entrées, DOM, rendu, pause, reprise, export et erreurs observés dans cet environnement.",
+          "expected": "Entrées, DOM, rendu, pause, reprise, export et erreurs observés dans cet environnement. Reçu en 0.45 : MI12 puis MI13 jouées de la même façon, le second dossier venant de l’export du premier (docs/validation/v045-browser).",
           "priority": "P1",
-          "status": "À produire"
+          "status": "Vérifié"
         },
         {
           "id": "QA220",
@@ -9714,9 +9714,9 @@
           "id": "QA230",
           "area": "Navigateur MI14",
           "scenario": "Jouer les étapes MI14 dans un navigateur réel et examiner pause, reprise, petite fenêtre et export.",
-          "expected": "Environnement, gestes réellement exécutés et limites consignés ; aucun test DOM substitué.",
+          "expected": "Environnement, gestes réellement exécutés et limites consignés ; aucun test DOM substitué. Reçu en 0.45 : MI14 jouée de la même façon, petite fenêtre 900 × 600 comprise (docs/validation/v045-browser).",
           "priority": "P1",
-          "status": "À produire"
+          "status": "Vérifié"
         },
         {
           "id": "QA231",
@@ -12375,6 +12375,15 @@
           "implemented": "Reconnaissance au briefing, trois ruptures et sept épilogues tirés des rapports classés.",
           "limits": "Lecture seule ; Nacre, Thyr et Kharon sans état complet.",
           "path": "src/sequence.mjs",
+          "status": "Prototype"
+        },
+        {
+          "id": "PX211",
+          "link": "PR25",
+          "name": "Parcours dans un vrai navigateur",
+          "implemented": "MI11 à MI14 jouées par touches, souris et fichiers ; une décision ne se signe plus avec la touche d’ancrage.",
+          "limits": "Sans personne, sans carte graphique, son mesuré et non écouté.",
+          "path": "tools/test-browser-missions.mjs",
           "status": "Prototype"
         }
       ]

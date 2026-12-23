@@ -1,0 +1,40 @@
+{
+  "type": "real-browser-missions",
+  "completed": true,
+  "date": "2026-12-23",
+  "environment": {
+    "browser": "Chromium 159.0.8154.112",
+    "headless": true,
+    "platform": "linux",
+    "viewport": "1280 × 720",
+    "input": "clavier, souris, boutons et fichiers émis par Playwright"
+  },
+  "runs": [
+    {
+      "mission": "MI14",
+      "choice": "defy",
+      "gestures": {
+        "keys": 344,
+        "clicks": 35,
+        "pointer": 27
+      },
+      "checks": [
+        "Dossier v13 importé par le sélecteur de fichier : 13 rapports conservés",
+        "Pause à 10.5 s : état identique après 0,7 s réelle",
+        "Fenêtre 900 × 600 : aucun débordement horizontal, état inchangé",
+        "Page rechargée : le point de reprise égale l’état en pause, et la partie repart de là",
+        "Décision « defy » prise au bouton ; Espace et Entrée n’avaient rien choisi",
+        "Rapport classé, dossier exporté, réimporté et identique"
+      ],
+      "errors": [],
+      "simulated": 142.72,
+      "real": 362.2,
+      "status": "won"
+    }
+  ],
+  "limitations": [
+    "Aucune personne ne joue : compréhension, plaisir et difficulté ne sont pas évalués.",
+    "Navigateur sans écran ni carte graphique ; qualité graphique « Classique », aucune mesure de performance.",
+    "Le son n’est pas écouté."
+  ]
+}

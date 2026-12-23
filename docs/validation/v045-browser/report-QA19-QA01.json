@@ -1,0 +1,30 @@
+{
+  "type": "real-browser-reception",
+  "completed": false,
+  "date": "2026-12-23",
+  "environment": {
+    "browser": "Chromium 159.0.8154.112",
+    "headless": true,
+    "platform": "linux"
+  },
+  "criteria": {
+    "QA19": {
+      "result": "failed",
+      "notes": [
+        "D et tir tenus, puis touche Tab : aucune action tenue au retour"
+      ],
+      "error": "autre onglet : déplacement toujours tenu\n\n1 !== 0\n"
+    },
+    "QA01": {
+      "result": "passed",
+      "notes": [
+        "git clone de a716495, sans installation de paquet, puis « npm start » : menu visible, MI01 lancée, aucune ressource manquante ni requête extérieure"
+      ]
+    }
+  },
+  "limitations": [
+    "Navigateur sans écran ni carte graphique, qualité « Classique ».",
+    "Signal audio mesuré, pas écouté.",
+    "Clavier et souris émis par Playwright, aucun matériel réel."
+  ]
+}

@@ -29,6 +29,8 @@ import { drawCerbere } from './painted-cerbere.mjs';
 import { drawPaintedVesperPart, drawPaintedVesperWinch, drawPaintedVesperTurbine, drawPaintedVesperGroundStrip, vesperNetworkState } from './painted-vesper.mjs';
 import { drawPaintedVesperTerrain, drawPaintedVesperDeck, drawPaintedVesperBrace, drawPaintedVesperSceneryPart, vesperGroundProp } from './painted-vesper-scenery.mjs';
 import { drawPaintedTrainCar, trainCouplerPose } from './painted-transport.mjs';
+import { careMotion, drawCareLights, drawCareStep, stepLift } from './care-motion.mjs';
+import { cablePoints, derailPose, drawRailEffects, railMotion, railStroke } from './rail-motion.mjs';
 import { drawPaintedNacreBoat, drawPaintedNacreAmbulance, drawPaintedNacreEquipment } from './painted-nacre.mjs';
 import { drawPaintedNacrePerson } from './painted-nacre-people.mjs';
 import { drawPaintedNacreCivilian } from './painted-nacre-civilians.mjs';
@@ -271,7 +273,7 @@ export class Renderer {
     for (const e of visibleEnemies) if (s.engagement && e.mode !== undefined) drawAdversaryTell(this, s, e); else this.drawTelegraph(e, s, t);
     for (const civilian of s.civilians) if (civilian.alive && !civilian.safe && this.visible(civilian.x, 100)) this.drawHuman(civilian, t, true);
     if (s.convoy && this.visible(s.convoy.x, 200)) this.drawConvoy(s.convoy, t);
-    if (s.train) this.drawTrain(s, t);
+    if (s.train) this.drawTrain(s, t, options.graphics ? railMotion(s, options) : null, shot?.derail ?? null);
     for (const e of visibleEnemies) if (e.kind !== 'air' && e.id !== 'workshop-security-1') this.drawEnemy(e, s, t);
     if (!shot) this.drawShadow(s.player.x, s.player.groundY, s.walker.width * 0.75, 15);
     if (!shot) drawWalker(c, s.player, s.walker, t, { reducedMotion: this.combatReducedMotion, softFlash: this.softFlash, traces: Boolean(options.graphics), ground: x => groundUnder(s, x) });
@@ -279,7 +281,7 @@ export class Renderer {
     if (options.graphics) drawAirTraces(this.ctx, s, { reducedMotion: this.combatReducedMotion });
     if (!shot) this.drawRadiator(s, t);
     if (s.dike) { this.drawDikeControls(s, t); this.drawDikePeople(s, t); }
-    if (s.ambulance) { this.drawAmbulanceVehicle(s, t); this.drawAmbulancePeople(s, t); }
+    if (s.ambulance) { const care = options.graphics ? careMotion(s, options) : null; this.drawAmbulanceVehicle(s, t, care); if (care) { drawCareStep(c, s, care); drawCareLights(c, s, care); } this.drawAmbulancePeople(s, t, care); }
     if (s.departure) { this.drawDepartureBoats(s, t); this.drawDeparturePeople(s, t); }
     if (s.livingRoute) drawLivingRouteActors(this, s, t);
     if (s.voice) drawVoiceActor(this, s);
@@ -662,11 +664,11 @@ export class Renderer {
     }
   }
 
-  drawAmbulanceVehicle(s, t) {
+  drawAmbulanceVehicle(s, t, care = null) {
     const c = this.ctx, a = s.ambulance, v = a.vehicle, x = v.x, y = v.y;
     if (!this.visible(x, 240)) return;
     this.drawShadow(x, terrainAt(x, s.planetId), 112, 11);
-    const paintedAmbulance = drawPaintedNacreAmbulance(c, v, { groundY: terrainAt(x, s.planetId), reducedMotion: this.combatReducedMotion });
+    const paintedAmbulance = drawPaintedNacreAmbulance(c, v, { groundY: terrainAt(x, s.planetId), reducedMotion: this.combatReducedMotion, dip: care?.dip });
     if (!paintedAmbulance) {
     if (v.destroyed) {
       poly(c, [[x - 90, y + 54], [x - 84, y - 5], [x - 55, y + 8], [x - 23, y - 20], [x + 12, y + 15], [x + 48, y - 12], [x + 84, y + 10], [x + 89, y + 54]], '#485d58', '#9f9c7d', 3);
@@ -746,8 +748,8 @@ export class Renderer {
     }
   }
 
-  drawAmbulancePeople(s, t) {
-    const c = this.ctx, a = s.ambulance;
+  drawAmbulancePeople(s, t, care = null) {
+    const c = this.ctx, a = s.ambulance, onStep = (person, draw) => { const lift = care ? stepLift(person, a.vehicle) : 0; if (!lift) return draw(); c.save(); c.translate(0, -lift); const drawn = draw(); c.restore(); return drawn; };
     for (const person of a.staff) {
       if (!this.visible(person.x, 60) || person.safe || person.phase === 'aboard') continue;
       if (!person.alive) {
@@ -755,8 +757,8 @@ export class Renderer {
           line(c, person.x - 11, person.y + 14, person.x + 12, person.y + 14, '#9b9b81', 4);
         continue;
       }
-      if (!drawPaintedNacrePerson(c, person, { time: s.elapsed, reducedMotion: this.combatReducedMotion,
-        shadow: (...args) => this.drawShadow(...args) })) this.drawHuman(person, t, true, null);
+      if (!onStep(person, () => drawPaintedNacrePerson(c, person, { time: s.elapsed, reducedMotion: this.combatReducedMotion,
+        shadow: (...args) => this.drawShadow(...args) }))) this.drawHuman(person, t, true, null);
       const offset = person.role === 'driver' ? 0 : 14;
       label(c, person.role === 'driver' ? 'CONDUCTRICE' : 'SOIGNANT', person.x, person.y - person.h / 2 - 16 - offset, 8, '#c0dacc', 'center');
       if (person.hp < person.maxHp) { c.fillStyle = '#d0b18a'; c.fillRect(person.x - 13, person.y - person.h / 2 - 8, 26 * person.hp / person.maxHp, 3); }
@@ -769,7 +771,7 @@ export class Renderer {
           line(c, x - 13, y + 9, x + 13, y + 9, '#91947b', 5);
         continue;
       }
-      if (drawPaintedNacrePerson(c, person, { role: 'patient', time: s.elapsed, reducedMotion: this.combatReducedMotion })) continue;
+      if (onStep(person, () => drawPaintedNacrePerson(c, person, { role: 'patient', time: s.elapsed, reducedMotion: this.combatReducedMotion }))) continue;
       line(c, x - 15, y + 5, x + 15, y + 5, '#bdc9a8', 4);
       for (const side of [-1, 1]) circle(c, x + side * 9, y + 10, 3, '#1b343c', '#a9bc9d', 1);
       c.fillStyle = '#82a99a'; c.fillRect(x - 9, y - 4, 19, 9);
@@ -2046,12 +2048,13 @@ export class Renderer {
     }
   }
 
-  drawTrain(s, t) {
+  drawTrain(s, t, motion = null, derail = null) {
     const c = this.ctx, train = s.train, state = s.campaign;
+    if (motion) for (const [i, harpoon] of train.harpoons.entries()) if (motion.cables[i] > 0 && this.visible(harpoon.x, 260)) railStroke(c, cablePoints(harpoon, motion.cables[i], s.planetId), '#a8946f', 2);
     const cars = [...train.wagons].sort((a, b) => a.x - b.x);
     for (const [index, wagon] of cars.entries()) {
       const next = cars[index + 1] || train;
-      if (this.visible(wagon.x, 400)) {
+      if (this.visible(wagon.x, 400) && !(derail > .3)) {
         const options = { painted: typeof c.drawImage === 'function' };
         const from = trainCouplerPose(wagon, train, state, 1, options), to = trainCouplerPose(next, train, state, -1, options);
         line(c, from.x, from.y, to.x, to.y, '#293e40', from.painted || to.painted ? 5 : 8);
@@ -2060,7 +2063,11 @@ export class Renderer {
     }
     for (const car of [...cars, train]) {
       if (!this.visible(car.x, 260)) continue;
-      if (drawPaintedTrainCar(c, car, train, state, { reducedMotion: this.combatReducedMotion })) continue;
+      const lie = derail === null ? null : derailPose(car, train, derail);
+      if (lie) { c.save(); c.translate(car.x + lie.dx, car.y + lie.dy); c.rotate(lie.angle); c.translate(-car.x, -car.y); }
+      const painted = drawPaintedTrainCar(c, car, train, state, { reducedMotion: this.combatReducedMotion, door: motion?.door, time: motion && !motion.still ? t : null });
+      if (lie) c.restore();
+      if (painted) continue;
       const locomotive = car === train, occupied = car.kind === 'hostages' || car.id === 'hostages' || car.offset === -352;
       const half = car.w / 2, roof = -car.h / 2, bottom = car.h / 2;
       const integrity = clamp(car.hp / car.maxHp, 0, 1);
@@ -2103,6 +2110,7 @@ export class Renderer {
       }
       c.restore();
     }
+    if (motion) drawRailEffects(c, s, motion, { derail, softFlash: this.softFlash });
   }
 
   drawTrainLabels(s) {

@@ -57,7 +57,7 @@ import { streamCore, streamPlanet, streamEverything, streamingStatus } from './s
 import { CONTROL_ACTIONS, normalizeBindings, bindingLabel, remapBinding, keyboardActions, GamepadInput, defaultBindings, formatControlText, Latch, LATCH_MODES, PACES } from './controls.mjs';
 import { EXERCISES } from './exercises.mjs';
 import { createScenePlayer } from './sequence-ui.mjs';
-import { SCENE_MISSIONS, scoutCamera, sequenceFor } from './sequence.mjs';
+import { SCENE_MISSIONS, lossScene, scoutCamera, sequenceFor } from './sequence.mjs';
 import { renderExerciseCards, renderAdversarySheet, exerciseStats, exerciseSummary, trimStatus, machineLine } from './exercise-ui.mjs';
 import { openVoyage, buyStore, salvage, takeAdvance, settleDebt, entrust } from './voyage.mjs';
 import { renderRoad, roadBriefing } from './voyage-ui.mjs';
@@ -1009,7 +1009,9 @@ function showDecision() {
   clearInput(); audio.setPaused(true);
   $('decision-title').textContent = game.decision.title; $('decision-body').textContent = game.decision.body;
   $('decision-options').innerHTML = game.decision.options.map((o, i) => `<button class="decision-choice" data-choice="${o.id}"><span>0${i + 1}</span><strong>${escapeHTML(o.label)}</strong></button>`).join('');
-  all('[data-choice]').forEach(el => el.addEventListener('click', () => { commandGame(game, 'choice', el.dataset.choice); captureCampaign(); $('decision-dialog').close(); audio.setPaused(false); clearInput(); $('game-canvas').focus(); updateHUD(); }));
+  // The sheet can open under a hand that is anchoring or firing: the title takes the focus, and a press of the first instant is not an answer.
+  const openedAt = lastTime;
+  all('[data-choice]').forEach(el => el.addEventListener('click', event => { if (event?.timeStamp - openedAt < 450) return; commandGame(game, 'choice', el.dataset.choice); captureCampaign(); $('decision-dialog').close(); audio.setPaused(false); clearInput(); $('game-canvas').focus(); updateHUD(); }));
   $('decision-dialog').showModal();
 }
 function showResult() {
@@ -1114,7 +1116,7 @@ function showResult() {
     persist('imperium.records.v1', records);
   }
   const open = () => $('result-dialog').showModal();
-  if (filed && !campaignReplay) scenes.play(sequenceFor(filed, campaign), open); else open();
+  if (filed && !campaignReplay) scenes.play(sequenceFor(filed, campaign), open); else if (game.train && !won) scenes.play(lossScene(game), open); else open();
 }
 
 let lastObjectives = '';

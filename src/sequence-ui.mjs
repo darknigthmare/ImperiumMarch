@@ -27,7 +27,7 @@ export function createScenePlayer($, { settings }) {
     /** With reduced motion nothing moves on by itself. */
     frame(dt, renderer, options) {
       const shot = shots[index]; time += dt;
-      renderer.render(shot.state, { ...options, shot: { x: shotCamera(shot, Math.min(time, shot.seconds), settings().motion) } });
+      renderer.render(shot.state, { ...options, shot: { x: shotCamera(shot, Math.min(time, shot.seconds), settings().motion), derail: shot.derail ? settings().motion ? 99 : time : null } });
       if (!settings().motion && time >= shot.seconds) player.next();
     },
   };

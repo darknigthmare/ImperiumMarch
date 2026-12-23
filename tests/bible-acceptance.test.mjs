@@ -108,3 +108,36 @@ test('QA26: every mix of proofs, losses, pacts and services gives one of four en
   assert.deepEqual([...seen].sort(), ['FI01', 'FI02', 'FI03', 'FI04']);
   const forged = full(), other = Object.keys(ENDINGS).find(id => id !== forged.completed.MI32.ending); forged.completed.MI32.ending = other; assert.throws(() => serializeCampaign(forged), /Sauvegarde invalide/);
 });
+
+const GROUNDS = ['op01', 'op02', 'op03', ...CAMPAIGN_MISSIONS.slice(0, 14).map(m => m.id)];
+/** Walks, reverses, stops and starts again; returns what the legs did. */
+function legs(missionId, walkerId, seconds = [6, 3, 2, 3], extra = {}) {
+  const s = createGame({ missionId, walkerId, difficulty: 'story', seed: 9 }), seen = { lifts: new Map(), stepped: 0, stable: Infinity, span: 0 };
+  for (const [part, move] of [1, -1, 0, 1].entries()) for (let i = 0; i < seconds[part] * 60 && s.status === 'playing' && !s.decision.active; i++) {
+    const before = s.player.feet.map(f => ({ ...f })), x = s.player.x, y = s.player.y; updateGame(s, 1 / 60, { move, ...extra });
+    assert.ok(Math.abs(s.player.x - x) < 12 && Math.abs(s.player.y - y) < 14, `${missionId} ${walkerId} : coque déplacée de ${(s.player.x - x).toFixed(1)}, ${(s.player.y - y).toFixed(1)}`);
+    for (const [n, foot] of s.player.feet.entries()) {
+      if (before[n].contact && foot.contact) assert.ok(Math.abs(foot.x - before[n].x) < .01, `${missionId} ${walkerId} : appui ${n} glisse`);
+      if (before[n].contact && !foot.contact) { seen.stepped++; seen.lifts.set(foot.group, (seen.lifts.get(foot.group) || 0) + 1); }
+    }
+    assert.ok(s.player.feet.some(f => f.contact), `${missionId} ${walkerId} : plus aucun appui`); seen.stable = Math.min(seen.stable, s.player.stability);
+    if (part === 2 && i === seconds[2] * 60 - 1) assert.ok(s.player.feet.every(f => f.contact), `${missionId} ${walkerId} : arrêt sans appuis posés`);
+    const on = s.player.feet.filter(f => f.contact).map(f => f.x); seen.span += Math.max(...on) - Math.min(...on);
+  }
+  return { s, seen };
+}
+test('QA02 QA03 QA04: two, four and six legs keep their planted feet still on every ground of the prototype', () => {
+  for (const [walkerId, count] of [['WK01', 2], ['WK05', 4], ['WK09', 6]]) for (const missionId of GROUNDS) {
+    const { s, seen } = legs(missionId, walkerId); assert.equal(s.player.feet.length, count); assert.equal(new Set(s.player.feet.map(f => f.homeOffset)).size, count, 'appuis superposés');
+    assert.ok(seen.lifts.size >= 2 && Math.min(...seen.lifts.values()) > 0, `${missionId} ${walkerId} : les groupes n’alternent pas`); assert.ok(seen.stepped >= 6, `${missionId} ${walkerId} : ${seen.stepped} pas`);
+  }
+});
+test('QA07: a shell leaves the barrel, left or right, low or high, and never passes through a close target', () => {
+  for (const side of [-1, 1]) for (const posture of ['low', 'high', null]) for (const gap of [60, 135, 420]) {
+    const s = createGame({ missionId: 'op01', walkerId: 'WK01', difficulty: 'story', seed: 4 }); for (let i = 0; i < 300; i++) updateGame(s, 1 / 60, { move: i < 200 ? 1 : 0 });
+    if (posture) for (let i = 0; i < 90; i++) updateGame(s, 1 / 60, { [posture]: true });
+    const p = s.player, target = s.enemies.find(e => !e.dead); for (const e of s.enemies) if (e !== target) e.dead = true; Object.assign(target, { x: p.x + 9 + side * gap, active: true, armor: 0, hp: 9999, maxHp: 9999, fireCooldown: 99 });
+    let shell = null; const life = target.hp; for (let i = 0; i < 150 && target.hp === life; i++) { const x = target.x, y = target.y; updateGame(s, 1 / 60, { brace: true, fire: i < 20, aimX: x, aimY: y }); target.x = x; target.y = y; const first = s.projectiles.find(q => q.team === 'player'); if (!shell && first) { shell = { ...first }; const from = [first.x - first.vx / 60, first.y - first.vy / 60], reach = Math.hypot(from[0] - p.x - 9, from[1] - p.y - 8); assert.ok(reach > 60 && reach < 130, `bouche à ${reach.toFixed(0)}`); assert.equal(Math.sign(first.vx), side); } }
+    assert.ok(target.hp < life, `${side} ${posture} ${gap} : la cible n’a rien reçu`); assert.ok(!s.projectiles.some(q => q.team === 'player' && Math.sign(q.x - target.x) === side && Math.abs(q.x - target.x) > target.w), 'obus passé au travers');
+  }
+});
