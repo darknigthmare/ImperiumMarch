@@ -16,7 +16,8 @@ import { workshopSummary } from './workshop-renderer.mjs';
 import { SORTIE_IDS } from './sorties/index.mjs';
 import { nameOf } from './sorties/kit.mjs';
 import { factsOf, renderFacts } from './facts.mjs';
-import { CODEX_GROUPS, renderCodex } from './codex.mjs';
+import { CODEX_GROUPS, FACES, renderCodex } from './codex.mjs';
+import { moodOf, speakerOf } from './radio-voice.mjs';
 import { renderPowers, renderWorlds } from './powers.mjs';
 import { missionDate, missionTransit } from './calendar.mjs';
 import { sortieRules, sortieSummary } from './sorties/engine.mjs';
@@ -1347,7 +1348,15 @@ function drawCaptions() {
   captionLines = settings.soundText ? captionLines.filter(line => line.until > game.elapsed && line.until < game.elapsed + 3) : [];
   const html = captionLines.map(line => `<li${line.danger ? ' class="danger"' : ''}>${line.text}</li>`).join(''); if ($('captions').innerHTML !== html) $('captions').innerHTML = html;
 }
+/** Name and face of the voice on the air. The face follows what has just happened, not the words. */
+function speak(text) {
+  const { name, aside, words, portrait } = speakerOf(controlsText(text)), known = portrait !== null;
+  $('radio-name').textContent = name ? `${name}${aside ? ` · ${aside}` : ''}`.toLocaleUpperCase('fr-FR') : 'CANAL DE BORD';
+  $('radio-text').textContent = words; $('radio-face').hidden = !known; $('radio').classList.toggle('has-face', known);
+  if (known) { $('radio-portrait').src = FACES[portrait]; $('radio-face').dataset.mood = String(moodOf(game, portrait)); }
+}
 function events() {
+  moodOf(game);
   const fresh = game.events.filter(e => e.id > lastEventId); let sounds = 0;
   for (const e of fresh) {
     lastEventId = e.id;
@@ -1368,7 +1377,7 @@ function events() {
   }
   if (game.elapsed >= radioUntil && radioQueue.length) {
     const next = radioQueue.shift();
-    $('radio-text').textContent = controlsText(next.text);
+    speak(next.text);
     radioUntil = game.elapsed + clamp(next.text.length / 23, 4, 10);
   }
   $('radio').classList.toggle('visible', game.elapsed < radioUntil);

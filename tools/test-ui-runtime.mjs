@@ -247,6 +247,12 @@ await check('the ending names what held and what was missing, without a mark', a
   const html = h.ids.get('campaign-debrief').innerHTML; assert.match(html, /Ce qui a tenu/); assert.match(html, /On vit encore de ses propres pompes à [A-Z]/); assert.doesNotMatch(html, /undefined|\[object/); assert.equal(html.match(/<li><strong>/g).length, 7);
 });
 
+await check('the radio shows who speaks, with a face when there is one', async () => {
+  const h = harness(); await h.data('chapter', 'MI01'); await h.click('campaign-deploy'); await h.click('launch'); const seen = [];
+  for (let i = 0; i < 60 && !seen.some(v => v[2]); i++) { h.frames(30); seen.push([h.ids.get('radio-name').textContent, h.ids.get('radio-text').textContent, h.ids.get('radio-face').hidden === false && h.ids.get('radio-portrait').src]); }
+  const [name, words, face] = seen.find(v => v[2]) ?? []; assert.ok(face, JSON.stringify(seen.slice(-3))); assert.match(name, /^(TESS|SAMI|HOLT|ILAN|SERA)/); assert.match(words, /^«/);
+});
+
 await check('the library opens with the reports, turns its shelves, and writes nothing', async () => {
   const h = harness(new Map([[CAMPAIGN_SAVE_KEY, readFileSync(resolve(root, 'tests/fixtures/campaign-v16-mi32.json'), 'utf8')]])), before = JSON.stringify(h.snapshot().campaign), shelf = id => h.ids.get('archive-content').dispatch('click', { target: { closest: () => ({ dataset: { codex: id } }) } });
   await h.data('view', 'archives'); await h.data('archive', 'codex'); assert.match(h.ids.get('archive-content').innerHTML, /Sera Vey/); assert.match(h.ids.get('archive-content').innerHTML, /<img src="data:/);

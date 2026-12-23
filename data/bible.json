@@ -3,7 +3,7 @@
     "title": "ORDRE DE CENDRE",
     "tagline": "Chaque pas laisse une trace.",
     "codename": "ImperiumMarch",
-    "version": "0.40.0",
+    "version": "0.41.0",
     "date": "2026-12-23",
     "language": "fr-FR",
     "owner": "Darknigthmare",
@@ -17,7 +17,7 @@
     "balanceDisclaimer": "Dimensions, charges et valeurs de gameplay décrites ici sont des hypothèses à calibrer.",
     "qualityDisclaimer": "AAA est une ambition de qualité, pas une description du niveau de finition du prototype.",
     "sheetCount": 20,
-    "recordCount": 1304,
+    "recordCount": 1305,
     "release": {
       "playableCampaignMissions": [
         "MI01",
@@ -6424,10 +6424,10 @@
           "id": "AS10",
           "category": "Personnages",
           "deliverable": "Équipage et portraits",
-          "spec": "Quatorze personnages récurrents avec expressions sobres et tenues fonctionnelles. Réception partielle 0.19 : quatre expressions (neutre, tension, apaisement, peine) et leurs miniatures pour les quatorze personnages, dérivées des portraits peints. Aucune n’est affichée en jeu ; relecture artistique humaine ouverte.",
+          "spec": "Quatorze personnages récurrents avec expressions sobres et tenues fonctionnelles. Réception partielle 0.19 : quatre expressions (neutre, tension, apaisement, peine) et leurs miniatures pour les quatorze personnages, dérivées des portraits peints. Aucune n’est affichée en jeu ; relecture artistique humaine ouverte. Reçu au stade prototype en 0.41 : visages et expressions affichés à la radio et dans la bibliothèque. Relecture artistique humaine toujours ouverte.",
           "acceptance": "Visages distincts, mêmes détails entre portrait, scène et miniature.",
           "priority": "P1",
-          "status": "À produire"
+          "status": "Prototype"
         },
         {
           "id": "AS11",
@@ -12339,6 +12339,15 @@
           "implemented": "Pieds qui roulent et suivent la pente, coque qui porte son poids, chargeur visible.",
           "limits": "Présentation seule ; le radiateur garde ses bornes physiques.",
           "path": "src/walker-motion.mjs",
+          "status": "Prototype"
+        },
+        {
+          "id": "PX207",
+          "link": "AS10",
+          "name": "Visages à la radio",
+          "implemented": "Nom du locuteur, portrait et expression tirée de la scène simulée.",
+          "limits": "Quatorze portraits ; les autres voix gardent leur nom seul.",
+          "path": "src/radio-voice.mjs",
           "status": "Prototype"
         }
       ]

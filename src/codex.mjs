@@ -2,7 +2,7 @@
  * The ship's library. An entry opens with the report of the mission where the crew can first explain it.
  * It reads the filed reports and stores nothing. What a person became is read from the same reports, never guessed.
  */
-const face = [
+export const FACES = [
   new URL('../assets/production/expressions/pn01.webp', import.meta.url).href, new URL('../assets/production/expressions/pn02.webp', import.meta.url).href,
   new URL('../assets/production/expressions/pn03.webp', import.meta.url).href, new URL('../assets/production/expressions/pn04.webp', import.meta.url).href,
   new URL('../assets/production/expressions/pn05.webp', import.meta.url).href, new URL('../assets/production/expressions/pn06.webp', import.meta.url).href,
@@ -141,7 +141,7 @@ export const CODEX_IDS = Object.freeze([...PEOPLE.map(p => p[0]), ...ENTRIES.map
 /** Every open entry of one group, then how many are still closed. A closed entry gives neither its name nor its subject. */
 export function codexOf(campaign, group) {
   const { completed } = campaign, all = group === 'people'
-    ? PEOPLE.map(([id, after, name, role, text, state]) => ({ id, after, title: name, source: role, text, state: completed[after] ? state?.(campaign) ?? null : null, face: face[Number(id.slice(2)) - 1] ?? null }))
+    ? PEOPLE.map(([id, after, name, role, text, state]) => ({ id, after, title: name, source: role, text, state: completed[after] ? state?.(campaign) ?? null : null, face: FACES[Number(id.slice(2)) - 1] ?? null }))
     : ENTRIES.filter(e => e[1] === group).map(([id, , after, title, source, text, when]) => ({ id, after, title, source, text, lost: when ? !when(completed) : false }));
   const open = all.filter(e => completed[e.after] && !e.lost);
   return { open, closed: all.length - open.length };

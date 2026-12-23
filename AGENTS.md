@@ -474,6 +474,11 @@ Le jeu s’appelle **ORDRE DE CENDRE**. Signature : **Chaque pas laisse une trac
 - La coque tourne autour de l’axe du canon (`leaned`), qui ne bouge jamais. Ne pas translater la coque ni le canon pour un effet.
 - Sans `graphics` ou avec la réduction des mouvements, `drawWalker` rend exactement l’ancien dessin.
 
+## Des visages à la radio — 0.41
+
+- `docs/RADIO_V041.md` décrit la tranche. `src/radio-voice.mjs` tire le locuteur de la phrase (`Nom, précision : « … »`) et l’expression de l’état simulé ; il n’écrit rien.
+- Un personnage nouveau à portrait s’ajoute dans `PORTRAITS`. Sans portrait, seul le nom s’affiche ; ne jamais prêter un visage.
+
 ## Outils de développement IA
 
 Ce dépôt peut utiliser [Spec Kit](https://github.com/github/spec-kit),
