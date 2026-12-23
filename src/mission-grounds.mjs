@@ -28,6 +28,7 @@ export const GROUNDS = Object.freeze({
   MI07: ground({ living: [life('FL06', 2530, 3, 90), life('FL06', 4760, 4, 90)], mines: [['metal', 5560], ['wood', 5700], ['metal', 5820]] }),
   MI08: ground({ living: [life('FL05', 460, 2, 120)] }),
   MI10: ground({ mines: [['metal', 1560], ['metal', 1720], ['wood', 1880]] }),
+  MI11: ground({ living: [life('FL09', 800, 2, 80), life('FL08', 1420), life('FL09', 3560, 2, 80), life('FL08', 4300)] }),
   MI12: ground({ decks: [boards('passerelle', 'la passerelle de service', [3000, 3240], 24, 2790, 2900)], mines: [['metal', 4990], ['wood', 5150], ['metal', 5290]] }),
   MI13: ground({ living: [life('FL10', 580, 3, 110), life('FL10', 2850, 2, 90), life('FU12', 2960)], hazards: [{ kind: 'steam', x: 2990, period: 9 }] }),
   MI14: ground({ living: [life('FU10', 1020, 2, 60, { link: 'bac' }), life('FL12', 2620, 3, 140)], sites: [tray(1150)] }),

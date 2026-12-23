@@ -19,11 +19,11 @@ const legs = s => s.player.feet.reduce((sum, foot) => sum + foot.health, 0);
 const api = { particles() {}, emit() {}, hitSite: () => {}, ground: () => 600, hitPerson() {} };
 const work = (s, id) => { move(s, s.engagement.sites.find(site => site.id === id).x); run(s, 1.5); commandGame(s, 'interact'); return run(s, 4, {}, () => s.engagement.sites.find(site => site.id === id).done); };
 
-test('twenty-one animals and twenty-one plants, painted, placed and explained', () => {
-  assert.equal(Object.keys(FAUNA).length, 21); assert.equal(Object.keys(FLORA).length, 21); assert.deepEqual([...CREATURE_ROUTINES].sort(), Object.keys(FAUNA).sort());
+test('twenty-one animals and twenty-three plants, painted, placed and explained', () => {
+  assert.equal(Object.keys(FAUNA).length, 21); assert.equal(Object.keys(FLORA).length, 23); assert.deepEqual([...CREATURE_ROUTINES].sort(), Object.keys(FAUNA).sort());
   const placed = new Set(EXERCISES.flatMap(m => (m.engagement.nature?.life || []).map(item => item.type)));
-  for (const [type, def] of Object.entries(LIVING)) { assert.ok(placed.has(type), type); assert.ok(MOTIONS.includes(type.toLowerCase()), type); assert.ok(def.tell && def.answer, type); }
-  for (const m of EXERCISES.filter(item => item.engagement.nature)) { const s = createGame({ missionId: m.id, seed: 2 }); for (const a of s.engagement.nature.creatures) for (const key of ['x', 'y', 'up', 'hp', 'home']) assert.ok(Number.isFinite(a[key]), `${m.id} ${a.type} ${key}`); assert.equal((renderAdversarySheet(m).match(/<dt>/g) || []).length >= 6, true); }
+  for (const [type, def] of Object.entries(LIVING)) { assert.ok(placed.has(type), type); assert.ok(def.cell || MOTIONS.includes(type.toLowerCase()), type); assert.ok(def.tell && def.answer, type); }
+  for (const m of EXERCISES.filter(item => item.engagement.nature)) { const s = createGame({ missionId: m.id, seed: 2 }); for (const a of s.engagement.nature.creatures) for (const key of ['x', 'y', 'up', 'hp', 'home']) assert.ok(Number.isFinite(a[key]), `${m.id} ${a.type} ${key}`); assert.equal((renderAdversarySheet(m).match(/<dt>/g) || []).length >= new Set(m.engagement.nature.life.map(item => item.type)).size, true); }
 });
 test('standing still and quiet writes a species down; moving or shooting does not', () => {
   const { s, n } = lone('EX15', ['FL03'], -200); run(s, 3, { move: .2 }); s.stats.shots = 0; const before = n.notes.FL03; run(s, 3); assert.ok(n.notes.FL03); assert.equal(before, undefined);
@@ -104,3 +104,22 @@ test('crust under moss and soft ground under willow answer to weight', () => {
 });
 test('small animals leave the shadow of a foot', () => { const { s, of } = lone('EX15', ['FU01'], -260); run(s, 9, { move: 1 }); assert.ok(of('FU01').filter(a => a.alive).length >= 5); });
 test('the debrief reads the notes, the losses and the plants', () => { const { s, a } = lone('EX19', ['FU16', 'FL16'], -200); run(s, 5); hitCreature(s, a, 99, api); const r = engagementReport(s); assert.equal(r.nature.harmed, 1); assert.deepEqual(exerciseStats(s)[0], ['ESPÈCES RELEVÉES', `${r.nature.seen} / 2`]); assert.match(exerciseSummary(s), /Lièvre de silice : 1 perdu sur 3/); });
+test('FL08 keeps the air good for people and hull, wears out, and dies by fire or blast, not by a foot', () => {
+  const smoke = (s, x) => s.engagement.clouds.push({ kind: 'toxic', x, y: 500, w: 190, h: 130, until: s.elapsed + 400 }), pin = s => () => { for (const c of s.engagement.clouds) c.x = s.engagement.nature.creatures[0].x; return {}; };
+  const { s, a } = lone('EX28', ['FL08'], 0); s.engagement.nature.hazards = []; const people = s.engagement.people; for (const person of people) Object.assign(person, { x: a.x, role: 'still' }); smoke(s, a.x); s.player.heat = 0;
+  run(s, 8, pin(s)); assert.ok(people.every(person => person.hp === 50)); assert.equal(s.player.heat, 0); assert.ok(a.worn > .25 && a.worn < .4);
+  assert.ok(run(s, 40, pin(s), () => a.worn >= 1)); run(s, 2, pin(s)); assert.ok(people.every(person => person.hp < 50)); assert.ok(s.player.heat > 0);
+  natureFootfall(s, { ...s.player.feet[0], x: a.x }, api); assert.equal(a.alive, true); hitCreature(s, a, 200, api); assert.equal(a.alive, false);
+});
+test('FL09 leans toward what walks, names it, and says nothing under our own steps or for what flies', () => {
+  const { s, a } = lone('EX28', ['FL09'], -300), person = s.engagement.people[0], walkBy = speed => () => { person.x += speed * dt; return {}; }; s.engagement.nature.hazards = []; for (const other of s.engagement.people) other.role = 'still'; run(s, 2); assert.equal(a.heard, null);
+  person.x = a.x + 420; run(s, 1, walkBy(20)); assert.equal(a.heard, 'PAS'); assert.equal(a.side, 1); assert.ok(a.sign > .9); person.x = a.x - 380; run(s, 1.5, walkBy(20)); assert.equal(a.side, -1);
+  let masked = false; run(s, 3, () => { person.x += 20 * dt; masked ||= a.masked && a.heard === null; return { move: 1 }; }); assert.ok(masked); person.x = a.x + 2000; run(s, 3, walkBy(20)); assert.equal(a.heard, null);
+});
+test('six people cross from vine to vine; smothering the fire is cleaner than blowing it up', () => {
+  const free = ids => { const s = createGame({ missionId: 'EX28', walkerId: 'WK01', seed: 3 }); s.enemies = []; for (const id of ids) s.engagement.sites.find(site => site.id === id).done = 1; move(s, 1430); run(s, .1); move(s, 700); return s; }, group = s => s.engagement.people;
+  const s = free(['tas-1', 'tas-2']); assert.ok(run(s, 130, {}, () => group(s).every(p => p.safe))); assert.ok(group(s).every(p => p.alive && p.x > 3290));
+  const lit = free([]); let waited = false; run(lit, 60, () => { waited ||= group(lit).some(p => p.end !== undefined && p.state === 'waiting'); return {}; }); assert.ok(waited && group(lit).every(p => p.alive)); assert.ok(lit.engagement.clouds.length);
+  const b = free(['tas-2']), heap = b.engagement.sites.find(site => site.id === 'tas-1'); heap.destroyed = true; run(b, .2); assert.ok(b.engagement.clouds.some(c => c.w === 340)); assert.equal(b.engagement.nature.hazards[0].state, 'over');
+  for (const m of ['EX28']) assert.equal(EXERCISES.find(item => item.id === m).planetId, 'PL03');
+});

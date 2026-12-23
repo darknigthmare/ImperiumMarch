@@ -223,5 +223,15 @@ export const EXERCISES = Object.freeze([
     gates: [{ id: 'epave', kind: 'hurdle', name: 'l’épave', detour: 'La tirer au treuil, ou la casser.', stop: 'Tess : « Ça ne s’enjambe pas. Tire-la, ou mets-la en morceaux. »', x: 2330, w: 150, clear: 400, site: 'epave' }],
     field: { papers: ['classeur-1', 'classeur-2', 'classeur-3'] },
     goals: [{ id: 'papers', papers: true, label: 'Copier les trois classeurs' }] }),
+  ground('28', 'L’air des sous-bois', 'PL03', 'Thyr', 'SOUS-BOIS DES LIANES', 'Vie sauvage', '#a9c58a', ['#1d2f2b', '#46634f', '#a3b58c'], {
+    difficulty: 'DE VIGNE EN VIGNE', description: 'On a mis le feu aux broussailles pour faire sortir six personnes. L’air tient sous les vignes. L’herbe, elle, dit qui arrive.',
+    briefing: '« Sous la vigne, tu respires. Entre deux vignes, tu cours. » — Mara',
+    hint: 'La fumée suit le vent. Étouffez les tas avec E ; éclatés, ils lâchent tout. Arrêtez-vous pour lire l’herbe d’écho : elle penche vers ce qui marche, même hors de vue.' }, {
+    units: [{ type: 'rifle', x: 1980 }, { type: 'rifle', x: 2960 }, { type: 'EN03', x: 3080 }, { type: 'rifle', x: 3680 }],
+    sites: [{ id: 'tas-1', kind: 'brush', x: 1240, w: 110, h: 58, hp: 130, work: 4, prompt: 'Étouffer le feu', label: 'FEU DE BROUSSAILLES' }, { id: 'tas-2', kind: 'brush', x: 2420, w: 110, h: 58, hp: 130, work: 4, prompt: 'Étouffer le feu', label: 'FEU DE BROUSSAILLES' }],
+    people: [{ x: 1000, to: 3300, n: 6, when: 1420, role: 'halt' }],
+    nature: { hazards: [{ kind: 'smoke', x: 1240, period: 13, site: 'tas-1' }, { kind: 'smoke', x: 2420, period: 13, first: 6, site: 'tas-2' }],
+      life: [{ type: 'FL08', x: 1050 }, { type: 'FL09', x: 1440, n: 2, gap: 70 }, { type: 'FL08', x: 1700 }, { type: 'FL08', x: 2230 }, { type: 'FL09', x: 2560, n: 2, gap: 70 }, { type: 'FL08', x: 2760 }] },
+    goals: [{ id: 'halts', units: [], role: 'halt', label: 'Faire passer les six personnes' }, { id: 'notes', notes: true, label: 'Relever les espèces' }] }),
 ]);
 export const EXERCISE_IDS = EXERCISES.map(item => item.id);

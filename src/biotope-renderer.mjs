@@ -4,6 +4,7 @@ import { LIVING } from './biotope.mjs';
 import { underGround } from './biotope-simulation.mjs';
 import { drawBasin } from './engagement-renderer.mjs';
 import { groundUnder } from './simulation.mjs';
+import { drawPaintedName } from './painted-cells.mjs';
 
 const write = (c, text, x, y, color, size = 11) => { c.font = `600 ${size}px "Barlow Condensed", "Arial Narrow", sans-serif`; c.textAlign = 'center'; c.lineWidth = 3; c.lineJoin = 'round'; c.strokeStyle = '#10191be0'; c.strokeText(text, x, y); c.fillStyle = color; c.fillText(text, x, y); };
 function glow(c, x, y, r, color, k) { if (k < .03) return; const g = c.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, color); g.addColorStop(1, color.slice(0, 7) + '00'); c.save(); c.globalAlpha *= k; c.globalCompositeOperation = 'lighter'; c.fillStyle = g; c.beginPath(); c.arc(x, y, r, 0, 7); c.fill(); c.restore(); }
@@ -28,8 +29,14 @@ function jet(view, s, item) {
   if (item.state === 'idle') return; const on = item.state === 'on', count = on ? 12 : 4;
   for (let i = 0; i < count; i++) { const k = still ? (i + .5) / count : (s.elapsed * (on ? 1.7 : .5) + i / count) % 1, r = (on ? 20 : 8) + k * (on ? 58 : 16), cy = y - k * (on ? 330 : 60), cx = item.x + Math.sin(i * 2.3 + k * 4) * (6 + k * 26), g = c.createRadialGradient(cx, cy, 0, cx, cy, r); g.addColorStop(0, `rgba(236,232,220,${(on ? .55 : .3) * (1 - k)})`); g.addColorStop(1, 'rgba(210,205,194,0)'); c.fillStyle = g; c.beginPath(); c.arc(cx, cy, r, 0, 7); c.fill(); }
 }
+/** The vine and the grass of Thyr keep their painted states: a sheet of poses, not a loop. */
+export function drawThyrPlant(c, a, floor, still) {
+  if (a.type === 'FL08') return drawPaintedName(c, `thyr/plants/vine-${!a.alive ? 'burnt' : a.worn > .6 ? 'wilted' : !still && a.sign > .6 ? 'inhale' : 'normal'}`, a.x, floor + 3, a.h * 1.25);
+  const lean = Math.abs(a.sign) < .3 ? 'calm' : a.sign < 0 ? 'left' : 'right'; return drawPaintedName(c, `thyr/plants/grass-${a.alive ? lean : 'flattened'}`, a.x, floor + 3, a.h * (a.alive ? 1.2 : .5));
+}
 function draw(view, s, a, t) {
   const c = view.ctx, def = LIVING[a.type], name = a.type.toLowerCase(), floor = groundUnder(s, a.x), still = view.combatReducedMotion;
+  if (def.cell) { drawThyrPlant(c, a, floor, still); return; }
   if (!a.alive) {
     if (s.elapsed - a.lostAt > 40) return;
     c.save(); c.translate(a.x, floor + 2); c.scale(1, def.plant ? .28 : .55); c.globalAlpha = .85; if ('filter' in c) c.filter = 'saturate(.35) brightness(.6)';
@@ -67,6 +74,8 @@ export function drawNatureLabels(view, s) {
   for (const a of [...n.creatures].sort((a, b) => Math.abs(a.x - p.x) - Math.abs(b.x - p.x))) {
     if (named.has(a.type) || !a.alive || underGround(a) || Math.abs(a.x - p.x) > 460) continue; named.add(a.type);
     const y = groundUnder(s, a.x) - a.up - a.h - 22, looking = n.looking?.type === a.type; write(c, `${n.notes[a.type] ? '✓ ' : ''}${LIVING[a.type].name.toUpperCase()}`, a.x, y, n.notes[a.type] ? '#a6c3aa' : '#dce3cf');
+    if (a.type === 'FL09' && !a.masked && a.heard) write(c, a.side < 0 ? `◀ ${a.heard}` : `${a.heard} ▶`, a.x, y - 15, '#efd9a0', 13);
+    if (a.type === 'FL08') write(c, a.worn >= 1 ? 'NE FILTRE PLUS' : `FILTRE ${Math.ceil((1 - a.worn) * 100)} %`, a.x, y - 15, a.worn > .6 ? '#e8a06a' : '#a6c3aa', 12);
     if (looking) { c.fillStyle = '#10191bd0'; c.fillRect(a.x - 32, y + 4, 64, 6); c.fillStyle = '#9fd0d2'; c.fillRect(a.x - 31, y + 5, 62 * Math.min(1, n.looking.k), 4); }
   }
 }

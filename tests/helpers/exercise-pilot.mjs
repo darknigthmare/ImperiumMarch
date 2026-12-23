@@ -44,6 +44,7 @@ export function pilotExercise(s, options = {}) {
       if (ice && n.stillFor > 2.2) note.go = s.elapsed + .8; const steam = n.hazards.some(item => item.kind === 'steam' && Math.abs(item.x - p.x) < 260 && Math.abs(item.x - p.x) > 90 && item.x > p.x && item.state !== 'idle');
       if ((wait || steam || g.people.some(person => person.alive && !person.safe && person.state === 'walking' && person.x > p.x - 60 && person.x < p.x + 340)) && !(note.go > s.elapsed)) input.move = 0; if (n.creatures.some(a => a.mode === 'rise' && Math.abs(a.x - p.x) < 150)) input.move = 1;
     }
+    const halts = g.people.filter(person => person.role === 'halt' && person.alive && !person.safe && person.state === 'walking' && person.x > p.x - 120 && person.x < p.x + 330); if (halts.length) input.move = 0;
     if (g.field) { // Stops to listen in the lane, lifts what it knows, waits for the people it came for.
       const f = g.field, reach = fieldReach(s), known = f.mines.find(mine => mine.known && !mine.end && mine.x > p.x - reach && mine.x < p.x + reach - 12), wire = f.mines.some(mine => mine.kind === 'wired' && !mine.end) && g.sites.find(item => item.id === f.box && !item.destroyed);
       if (f.lane && f.mines.some(mine => !mine.end) && p.x > f.lane[0] - 460 && p.x < f.lane[1] + 100 && !note.wait) { if (note.listen === undefined || Math.abs(p.x - note.listen) > 190) { note.listen = p.x; note.pause = s.elapsed + 2.6; } if (s.elapsed < note.pause) input.move = 0; }

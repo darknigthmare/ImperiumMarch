@@ -4,7 +4,7 @@
  */
 import { LIVING } from './biotope.mjs';
 
-export const NATURE_LIMITS = Object.freeze({ see: 430, still: 3, quiet: 2.5, note: 1.6, steps: 5, ice: 3.6, wind: 26 });
+export const NATURE_LIMITS = Object.freeze({ see: 430, still: 3, quiet: 2.5, note: 1.6, steps: 5, ice: 3.6, wind: 26, halt: 115, filter: 26, hear: 720, masked: 1.4 });
 const L = NATURE_LIMITS, near = (a, b, r) => Math.abs(a - b) <= r, side = v => v < 0 ? -1 : 1;
 const clampTo = (v, a, b) => Math.max(a, Math.min(b, v));
 
@@ -18,7 +18,8 @@ export function createNature(s, rule, api) {
         zone: item.zone || null, goal: item.to !== undefined ? item.to + i * (item.gap ?? def.sheet * .9) : null, link: item.link || null, sign: 0, seen: false });
     }
   }
-  for (const a of n.creatures) settle(s, a, api);
+  for (const a of n.creatures) { settle(s, a, api); if (a.type === 'FL08') a.worn = 0; if (a.type === 'FL09') Object.assign(a, { heard: null, side: 0 }); }
+  if (n.creatures.some(a => a.type === 'FL09')) n.steps = {};
   return n;
 }
 function settle(s, a, api) { const def = LIVING[a.type]; a.y = api.ground(s, a.x) - (def.water ? -8 : a.h / 2) - a.up; }
@@ -32,6 +33,8 @@ const siteOf = (s, id) => s.engagement.sites.find(site => site.id === id);
 const say = (s, api, key, text) => { const n = s.engagement.nature; if (n[key]) return; n[key] = true; api.emit(s, 'radio', text); };
 
 export function loudNoise(s, x) { const n = s.engagement.nature; if (n && !plantAt(n, 'FL11', x)) { n.loudAt = s.elapsed; n.loudX = x; } }
+/** Under a vine that still filters, the air is good for people and machine alike. */
+const airAt = (n, x) => n.creatures.find(a => a.type === 'FL08' && a.alive && a.worn < 1 && near(a.x, x, L.halt));
 function cloud(s, kind, x, r, seconds, api) { s.engagement.clouds.push({ kind, x, y: api.ground(s, x) - 60, w: r * 2, h: 130, until: s.elapsed + seconds }); }
 
 export function hitCreature(s, a, damage, api, byWalker = true) {
@@ -42,6 +45,7 @@ export function hitCreature(s, a, damage, api, byWalker = true) {
   if (a.type === 'FL01') { cloud(s, 'dust', a.x, 130, 10, api); say(s, api, 'saidDust', 'Le lichen tenait la poussière. On n’y voit plus.'); }
   if (a.type === 'FL02') { cloud(s, 'toxic', a.x, 120, 9, api); say(s, api, 'saidSoot', 'Tout ce que les roseaux avaient filtré est dans l’air.'); }
   if (a.type === 'FL12') { cloud(s, 'toxic', a.x, 100, 8, api); say(s, api, 'saidSulphur', 'Soufre. Le nuage part avec le vent.'); }
+  if (a.type === 'FL08') say(s, api, 'saidVine', 'La vigne est perdue. Là-dessous, l’air pique comme ailleurs.');
   if (a.type === 'FL03') { sink(s, a.x, 150, 14, api); say(s, api, 'saidRoot', 'La racine a cassé. Le talus descend.'); }
   if (a.link) { const site = siteOf(s, a.link); if (site && !site.destroyed) api.hitSite(s, site, 9999); }
 }
@@ -179,9 +183,13 @@ function updateHazards(s, n, dt, api) {
         if (item.state === 'on') { for (const foot of p.feet) if (foot.contact && foot.x > item.reach[0] && foot.x < item.reach[1]) foot.health = Math.max(10, foot.health - 4 * dt); for (const person of s.engagement.people) if (person.alive && !person.safe && person.x > item.reach[0] && person.x < item.reach[1]) api.hitPerson(s, person, 26 * dt); } }
     }
     if (item.kind === 'purge') { const site = siteOf(s, item.site); if (item.start === null && p.x > item.when) { item.start = s.elapsed; api.emit(s, 'radio', 'La lentille brunit. Quelqu’un purge la citerne.'); } item.state = site.done || site.destroyed ? 'over' : item.start !== null ? 'on' : 'idle'; if (item.state === 'on') item.k = Math.min(1, item.k + dt / item.time); }
+    if (item.kind === 'smoke') { // Burning brush. Put out it stops; blown up it gives everything at once.
+      const site = siteOf(s, item.site); if (site.destroyed && item.state !== 'over') { cloud(s, 'toxic', item.x, 170, 20, api); say(s, api, 'saidBrush', 'Le tas a éclaté. Tout ce qu’il restait part d’un coup.'); }
+      item.state = site.done || site.destroyed ? 'over' : 'on'; if (item.state === 'on' && s.elapsed >= (item.next ?? item.first ?? 2)) { cloud(s, 'toxic', item.x, 95, 17, api); item.next = s.elapsed + item.period; }
+    }
     if (item.kind === 'fog') { item.x = item.home + Math.sin(s.elapsed * .11) * item.drift; const bank = s.engagement.clouds.find(c => c.kind === 'mist') || s.engagement.clouds[s.engagement.clouds.push({ kind: 'mist', w: 330, h: 190, until: Infinity }) - 1]; bank.x = item.x; bank.y = api.ground(s, item.x) - 80; }
   }
-  for (const c of s.engagement.clouds) if (c.kind === 'toxic' || c.kind === 'dust') { c.x += L.wind * dt * (c.kind === 'toxic' ? 1 : .3); if (c.kind === 'toxic') { if (near(c.x, p.x, c.w / 2)) p.heat = Math.min(98, p.heat + 9 * dt); for (const person of s.engagement.people) if (person.alive && !person.safe && near(person.x, c.x, c.w / 2)) api.hitPerson(s, person, 7 * dt); } }
+  for (const c of s.engagement.clouds) if (c.kind === 'toxic' || c.kind === 'dust') { c.x += L.wind * dt * (c.kind === 'toxic' ? 1 : .3); if (c.kind === 'toxic') { if (near(c.x, p.x, c.w / 2) && !airAt(n, p.x)) p.heat = Math.min(98, p.heat + 9 * dt); for (const person of s.engagement.people) if (person.alive && !person.safe && near(person.x, c.x, c.w / 2) && !airAt(n, person.x)) api.hitPerson(s, person, 7 * dt); } }
 }
 /** A foot coming down is seen: small and quick animals leave its shadow. The heavy ones cannot. */
 function dodge(s, a, def, dt) {
@@ -204,9 +212,30 @@ export function updateNature(s, dt, api) {
   // People who read the same sign, or whom the walker reached in time.
   for (const person of g.people) if (person.role === 'warned' && person.state === 'waiting' && (n.notes.FU21 && n.hazards.some(item => item.kind === 'surge' && item.start !== null) || near(person.x, p.x, 210))) { person.state = 'walking'; say(s, api, 'saidWarned', 'Ils vous ont vus. Ils remontent sur la digue.'); }
   for (const person of g.people) if (person.role === 'shelter' && person.state === 'waiting' && n.notes.FU15) { person.state = 'walking'; say(s, api, 'saidShelter', 'Air tiède sous la roche. Ils y vont.'); }
+  haltWalk(s, n, api); if (n.steps) for (const [id, x] of movers(s)) n.steps[id] = x;
   watch(s, n, dt, api);
 }
+/** People who cross the smoke from vine to vine: they leave a halt when no cloud would catch them before the next one. */
+function haltWalk(s, n, api) {
+  const smokes = n.hazards.filter(item => item.kind === 'smoke'), group = s.engagement.people.filter(person => person.role === 'halt' && person.alive && !person.safe); if (!group.length) return;
+  const clouds = [...s.engagement.clouds.filter(c => c.kind === 'toxic').map(c => ({ x: c.x, r: c.w / 2, from: 0, to: c.until - s.elapsed })), ...smokes.filter(item => item.state === 'on').flatMap(item => [0, 1, 2].map(i => { const from = (item.next ?? 0) - s.elapsed + i * item.period; return { x: item.x, r: 95, from, to: from + 17 }; }))];
+  for (const person of group) {
+    if (person.end === undefined) { if (s.player.x < person.when) continue; person.end = person.goalX; person.goalX = person.x; }
+    if (person.state === 'walking' && !near(person.x, person.goalX, 4)) continue;
+    const next = n.creatures.filter(a => a.type === 'FL08' && a.alive && a.worn < 1 && a.x > person.x + L.halt && a.x < person.end - 60).sort((a, b) => a.x - b.x)[0], goal = next ? next.x - 40 + (person.hp * 7 + Number(person.id.split('-').at(-1)) * 17) % 80 : person.end, time = (goal - person.x) / 34;
+    const caught = clouds.some(c => { for (let t = Math.max(0, c.from); t <= Math.min(time, c.to); t += .5) { const x = person.x + 34 * t; if (near(c.x + L.wind * (t - Math.max(0, c.from)) , x, c.r + 14) && !airAt(n, x)) return true; } return false; });
+    if (caught) { person.state = 'waiting'; continue; }
+    person.goalX = goal; person.state = 'walking'; say(s, api, 'saidHalt', 'Ils partent. Ils s’arrêteront à la prochaine vigne.');
+  }
+}
+/** What makes the ground move, other than us. Wings do not. */
+const movers = s => [...s.enemies.filter(e => !e.dead && e.kind !== 'air' && e.mode !== 'left').map(e => [e.id, e.x, e.w > 60 ? 'ROUES' : 'PAS']), ...s.engagement.people.filter(person => person.alive && !person.safe).map(person => [person.id, person.x, 'PAS']), ...s.engagement.rigs.filter(rig => !rig.destroyed && !rig.safe).map(rig => [rig.id, rig.x, 'ROUES'])];
 function growPlant(s, a, n, dt) {
+  if (a.type === 'FL08') { const load = s.engagement.clouds.filter(c => c.kind === 'toxic' && near(c.x, a.x, c.w / 2)).length; if (a.worn < 1) a.worn = clampTo(a.worn + dt * (load ? load / L.filter : -.008), 0, 1); a.sign = (Math.sin(s.elapsed * 1.6 + a.index) + 1) / 2; return; }
+  if (a.type === 'FL09') { // Our own steps drown everything else.
+    const own = n.lastStep !== undefined && s.elapsed - n.lastStep < L.masked && near(s.player.x, a.x, 520), near1 = own ? null : movers(s).filter(([id, x]) => n.steps[id] !== undefined && Math.abs(x - n.steps[id]) > dt * 6 && near(x, a.x, L.hear)).sort((b, c) => Math.abs(b[1] - a.x) - Math.abs(c[1] - a.x))[0];
+    a.masked = own; a.heard = near1 ? near1[2] : null; a.side = near1 ? side(near1[1] - a.x) : 0; const goal = own ? Math.sin(s.elapsed * 9 + a.index) * .4 : a.side; a.sign += clampTo(goal - a.sign, -dt * 3, dt * 3); return;
+  }
   const ease = target => { a.sign += clampTo(target - a.sign, -dt * 1.5, dt * 1.5); };
   if (a.type === 'FL05') ease(n.creatures.some(b => b.type === 'FU06' && b.alive && near(b.x, a.x, 130)) || s.player.feet.some(foot => foot.phase === 'swing' && near(foot.x, a.x, 90)) ? 1 : 0);
   if (a.type === 'FL06') { const leak = siteOf(s, a.link || ''); ease(leak && !leak.done && !leak.destroyed ? 1 : 0); }

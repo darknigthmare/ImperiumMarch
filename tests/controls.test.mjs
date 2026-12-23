@@ -1,6 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { defaultBindings, normalizeBindings, remapBinding, keyboardActions, bindingLabel, GamepadInput , formatControlText } from '../src/controls.mjs';
+import { defaultBindings, normalizeBindings, remapBinding, keyboardActions, bindingLabel, GamepadInput , formatControlText, Latch, PACES } from '../src/controls.mjs';
+import { soundCaption, cueOf } from '../src/audio.mjs';
+import { createGame, updateGame } from '../src/simulation.mjs';
 const pad = (changes = {}) => ({ index: 0, id: 'standard-fixture', mapping: 'standard', connected: true, axes: [0, 0, 0, 0], buttons: Array.from({ length: 17 }, () => ({ pressed: false, value: 0 })), ...changes });
 const press = (p, index, value = 1) => { p.buttons[index] = { pressed: value > .55, value }; return p; };
 
@@ -71,4 +73,25 @@ test('key hints respect accented letters, combining marks and apostrophes in Fre
     "L’ambulance. D’une porte. L'ambulance. D'une porte. l'Échap. Appuis A et B. 'D' et ’E’.",
   ]) assert.equal(formatControlText(prose, bindings), prose);
   assert.equal(formatControlText('(D), [E] — Q/A ; Échap.', bindings), '(G), [T] — H ; P / Échap.');
+});
+
+test('a held key becomes a switch: one press engages, the next releases, walking off frees the anchor', () => {
+  const latch = new Latch(), press = (mode, held) => latch.sample(mode, { brace: false, fire: false, move: 0, ...held });
+  assert.deepEqual(press('hold', { brace: true, fire: true }), { brace: true, fire: true }); assert.deepEqual(press('hold', {}), { brace: false, fire: false });
+  assert.equal(press('brace', { brace: true }).brace, true); assert.equal(press('brace', {}).brace, true); assert.equal(press('brace', { fire: true }).fire, true); assert.equal(press('brace', {}).fire, false);
+  assert.equal(press('brace', { brace: true }).brace, false); press('brace', {}); press('brace', { brace: true }); assert.equal(press('brace', { move: 1 }).brace, false); assert.equal(press('brace', { move: 1, brace: true }).brace, true);
+  press('all', {}); press('all', { fire: true }); assert.equal(press('all', {}).fire, true); latch.reset(); assert.deepEqual(press('all', {}), { brace: false, fire: false });
+});
+test('the pace changes real time only: same steps, same facts', () => {
+  const play = pace => { const s = createGame({ missionId: 'op01', walkerId: 'WK01', seed: 9 }); let real = 0; while (s.elapsed < 20) { updateGame(s, Math.min(.05, .05), { move: 1, aimX: s.player.x + 400, aimY: s.player.y, fire: s.elapsed > 4 }); real += .05 / pace; } return [real, JSON.stringify(s)]; };
+  const full = play(PACES.full), slow = play(PACES.slower); assert.equal(full[1], slow[1]); assert.ok(slow[0] > full[0] * 1.4);
+  // A shorter step is the same game, not the same digits: the mission still ends the same way.
+  const end = dt => { const s = createGame({ missionId: 'op01', walkerId: 'WK01', seed: 9 }); s.enemies = []; for (let i = 0; i < 120 / dt && s.status === 'playing'; i++) updateGame(s, dt, { move: 1, aimX: s.player.x + 400, aimY: s.player.y }); return s; };
+  const a = end(1 / 60), b = end(.7 / 60); assert.equal(a.status, b.status); assert.ok(Math.abs(a.player.x - b.player.x) < 40);
+});
+test('useful sounds are written with their side; what is already written or seen is not', () => {
+  const game = { planetId: 'PL02', player: { x: 1000 } };
+  assert.deepEqual(soundCaption({ type: 'explosion', x: 1900 }, game), { id: 'explosion', danger: false, text: 'Détonation et débris ▶' }); assert.equal(soundCaption({ type: 'explosion', x: 200 }, game).text, '◀ Détonation et débris'); assert.equal(soundCaption({ type: 'explosion', x: 1050 }, game).text, 'Détonation et débris');
+  assert.equal(soundCaption({ type: 'overheat' }, game).danger, true); for (const type of ['radio', 'objective', 'step', 'shot', 'unknown']) assert.equal(soundCaption({ type }, game), null);
+  assert.equal(cueOf({ type: 'step' }, game), 'step-wet'); assert.equal(cueOf({ type: 'radio', soundCue: 'gate-open' }, game), 'gate-open');
 });

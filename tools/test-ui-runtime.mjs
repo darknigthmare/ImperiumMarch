@@ -1300,6 +1300,19 @@ for (const choice of ['obey', 'defy']) await check(`MI10 ${choice} choice perfor
   assert.equal(h.snapshot().campaignReplay, true); assert.equal(JSON.stringify(h.snapshot().campaign), official);
 });
 
+await check('comfort settings: latched anchor and gun, slower pace, written sounds, all kept', async () => {
+  const h = harness(), set = async (id, key, value) => { h.ids.get(id)[key] = value; await h.ids.get(id).dispatch('input'); };
+  await set('latch', 'value', 'all'); await set('pace', 'value', 'slower'); await set('softFlash', 'checked', true); await set('soundText', 'checked', true);
+  await h.data('view', 'operations'); await h.data('mission', 'op01'); await h.click('deploy'); await h.click('launch'); h.frames(2);
+  const game = () => h.snapshot().game, at = game().elapsed; h.frames(60); assert.ok(Math.abs(game().elapsed - at - .7) < .03, `pace ${game().elapsed - at}`);
+  await h.key('Space'); h.frames(4); await h.key('Space', false); h.frames(20); assert.equal(game().player.braced, true); await h.key('Space'); h.frames(4); await h.key('Space', false); h.frames(20); assert.equal(game().player.braced, false);
+  await h.key('Space'); h.frames(4); await h.key('Space', false); await h.key('Escape'); await h.click('unpause'); h.frames(20); assert.equal(game().player.braced, false, 'a pause lets go');
+  const gun = down => (down ? h.ids.get('game-canvas') : h.window).dispatch(down ? 'pointerdown' : 'pointerup', { pointerId: 1, pointerType: 'mouse', button: 0, clientX: 1000, clientY: 300 }), shots = () => game().stats.shots;
+  await gun(true); h.frames(3); await gun(false); h.frames(90); const fired = shots(); assert.ok(fired > 2, 'one click keeps firing'); await gun(true); h.frames(3); await gun(false); h.frames(30); const held = shots(); h.frames(60); assert.equal(shots(), held);
+  await h.key('KeyR'); h.frames(6); await h.key('KeyR', false); assert.match(h.ids.get('captions').innerHTML, /fermeture du magasin/); h.frames(480); assert.doesNotMatch(h.ids.get('captions').innerHTML, /fermeture du magasin/);
+  const kept = harness(h.values).snapshot().settings; assert.deepEqual([kept.latch, kept.pace, kept.softFlash, kept.soundText], ['all', 'slower', true, true]);
+});
+
 await check('Enter assigned to fullscreen leaves button activation available and operates from the Canvas',async()=>{
   const h=harness();let calls=0;h.document.documentElement.requestFullscreen=async()=>{calls++;};
   await h.data('view','settings');await h.data('binding','fullscreen');await h.key('Enter');

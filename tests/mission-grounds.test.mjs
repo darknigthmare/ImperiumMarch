@@ -6,6 +6,7 @@ import { createCampaign, parseCampaign, serializeCampaign, beginCampaignMission,
 import { GROUNDS, groundsBriefing, groundsReceipt, groundsStats, groundsFacts } from '../src/mission-grounds.mjs';
 import { playableIntervals } from '../src/level-design.mjs';
 import { groundLots } from '../src/streaming.mjs';
+import { LIVING } from '../src/biotope.mjs';
 import { MOTIONS } from '../src/painted-motions.mjs';
 import { CONTRACT_PILOTS } from './helpers/contract-pilots.mjs';
 import { checkFacts } from './helpers/facts-check.mjs';
@@ -24,7 +25,7 @@ test('a ground is only there when asked for, and keeps clear of what the mission
     assert.equal(g.overlay, true); g.sites.forEach(o => clear(o.x, o.w / 2, o.id)); g.field?.mines.forEach(o => clear(o.x, 20, o.id)); g.nature?.creatures.forEach(o => clear(o.x, 8, o.type)); g.people.forEach(o => clear(o.x, 5, o.role));
     for (const { zone } of [...(g.soil?.decks || []), ...(g.soil?.patches || [])]) clear((zone[0] + zone[1]) / 2, (zone[1] - zone[0]) / 2, 'sol');
     assert.ok(/^MI(0\d|1[0-4])$/.test(id) ? rule.units.length === 0 : true, `${id} : pas d’adversaire ajouté avant les sorties communes`);
-    for (const type of [...(g.nature?.creatures || []), ...g.rigs, ...rule.units].map(item => item.type)) assert.ok(MOTIONS.includes(type.toLowerCase()), `${id} ${type}`);
+    for (const type of [...(g.nature?.creatures || []), ...g.rigs, ...rule.units].map(item => item.type)) assert.ok(LIVING[type]?.cell || MOTIONS.includes(type.toLowerCase()), `${id} ${type}`);
     assert.ok(groundsBriefing(id).length > 10, id); assert.ok(groundLots(id).length || !rule.nature && !rule.rigs.length, id);
   }
 });

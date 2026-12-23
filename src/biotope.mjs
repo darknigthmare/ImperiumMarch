@@ -1,5 +1,5 @@
 /**
- * Living things of seven worlds (Thyr keeps its own in MI09). `w`/`h` is the body, `sheet` the painted width.
+ * Living things of eight worlds (the animals of Thyr stay in MI09). `w`/`h` is the body, `sheet` the painted width.
  * `tell` is what can be seen first, `answer` what can be done about it. Nothing here has to be killed.
  */
 const animal = (name, w, h, hp, sheet, more, tell, answer) => ({ name, w, h, hp, sheet, speed: 60, up: 0, ...more, tell, answer });
@@ -34,6 +34,8 @@ export const FLORA = Object.freeze({
   FL04: plant('Mangrove à haubans', 60, 150, 240, 270, { shot: true, screen: true }, 'Ses racines tiennent la passerelle.', 'Passez entre les troncs. Coupée, la passerelle part avec elle.'),
   FL05: plant('Ruban lumineux', 80, 40, 30, 96, { foot: true, glows: true }, 'Il s’allume quand quelque chose nage à côté.', 'Lisez l’eau avant d’y poser le pied. Il éclaire aussi pour les autres.'),
   FL06: plant('Fleur de sel', 50, 34, 20, 66, { foot: true }, 'Elle pousse à la limite ordinaire de l’eau.', 'De l’eau au-dessus d’elle : une pompe est en faute.'),
+  FL08: plant('Vigne respirante', 96, 120, 90, 120, { shot: true, cell: 'thyr/plants/vine' }, 'L’air ne pique plus à son pied.', 'Mettez les gens dessous. Elle s’use à filtrer : coupez la fumée à sa source.'),
+  FL09: plant('Herbe d’écho', 84, 60, 40, 88, { foot: true, cell: 'thyr/plants/grass' }, 'Elle penche du côté de ce qui marche.', 'Arrêtez-vous pour la lire. Sous vos propres pas, elle ne dit plus rien.'),
   FL10: plant('Fougère de fonte', 84, 60, 60, 112, { foot: true }, 'Elle se couche du côté du jet, deux secondes avant.', 'Attendez qu’elle se relève.'),
   FL11: plant('Mousse de scorie', 128, 18, 60, 146, { foot: false }, 'Les pas n’y font plus de bruit.', 'Dessous, la croûte est mince : ne piétinez pas.'),
   FL12: plant('Bulbe soufré', 60, 46, 16, 86, { foot: true, shot: true }, 'La poche est pleine et tendue.', 'Contournez, ou percez-le de loin. Le nuage suit le vent.'),

@@ -3,7 +3,7 @@
     "title": "ORDRE DE CENDRE",
     "tagline": "Chaque pas laisse une trace.",
     "codename": "ImperiumMarch",
-    "version": "0.36.0",
+    "version": "0.37.0",
     "date": "2026-12-23",
     "language": "fr-FR",
     "owner": "Darknigthmare",
@@ -17,7 +17,7 @@
     "balanceDisclaimer": "Dimensions, charges et valeurs de gameplay décrites ici sont des hypothèses à calibrer.",
     "qualityDisclaimer": "AAA est une ambition de qualité, pas une description du niveau de finition du prototype.",
     "sheetCount": 20,
-    "recordCount": 1288,
+    "recordCount": 1294,
     "release": {
       "playableCampaignMissions": [
         "MI01",
@@ -879,7 +879,7 @@
           "counterplay": "L’assistance de marche ne modifie pas les faits narratifs; les alertes essentielles restent visibles sans audio.",
           "acceptance": "Briefing, pause, reprise et décision terminables avec les modes de contrôle déclarés.",
           "priority": "P1",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "SY43",
@@ -4751,8 +4751,8 @@
           "planet": "PL03",
           "ecology": "Liane à membranes purifiant l’air des sous-bois.",
           "interaction": "Offre des haltes respirables aux équipes à pied.",
-          "risk": "Interaction de filtration et fumée toxique encore conçue. Le kit Thyr 0.10 et les cellules peintes 0.15.4 fournissent une vigne visuelle et ses variantes. Les poses de respiration, flétrissement ou brûlure disponibles au dessin ne créent aucun effet respiratoire, incendie ou état écologique simulé.",
-          "status": "Conçu"
+          "risk": "Terrain 28 et MI11 : la vigne protège des fumées à 115 unités, s’use en filtrant et meurt au feu ou au souffle. Elle ne repousse pas entre deux sorties.",
+          "status": "Prototype"
         },
         {
           "id": "FL09",
@@ -4760,8 +4760,8 @@
           "planet": "PL03",
           "ecology": "Tiges creuses transmettant les vibrations au vent.",
           "interaction": "Annonce des mouvements derrière la végétation.",
-          "risk": "L’annonce fiable des mouvements de faune et de machines civiles reste conçue. Le kit Thyr 0.10 et les cellules peintes 0.15.4 présentent seulement la réaction visuelle des brins. L’herbe ne devient pas un capteur simulé; la cellule aplatie est une référence sans écrasement physique ajouté.",
-          "status": "Conçu"
+          "risk": "Terrain 28 et MI11 : l’herbe penche vers ce qui marche ou roule à moins de 720 unités et se tait sous vos pas. Elle ne donne ni nombre ni camp.",
+          "status": "Prototype"
         },
         {
           "id": "FL10",
@@ -10333,6 +10333,22 @@
           "expected": "La personne peut dire qui était garant avant d’avoir signé.",
           "priority": "P1",
           "status": "À produire"
+        },
+        {
+          "id": "QA308",
+          "area": "Commandes en bascule",
+          "scenario": "Faire terminer le terrain 28 à une personne qui ne peut pas maintenir une touche.",
+          "expected": "Briefing, pause, tir, ancrage et sortie se font sans maintien prolongé.",
+          "priority": "P1",
+          "status": "À produire"
+        },
+        {
+          "id": "QA309",
+          "area": "Jeu sans le son",
+          "scenario": "Faire jouer MI03 son coupé, avec les sons écrits.",
+          "expected": "La personne dit de quel côté vient une explosion hors de l’écran.",
+          "priority": "P1",
+          "status": "À produire"
         }
       ]
     },
@@ -12199,6 +12215,42 @@
           "implemented": "Fenêtres de contrats, sources perdues, retours de conséquences, services, pactes, défection et fins sont lus par des tests automatiques.",
           "limits": "Leur compréhension par une personne n’est pas établie.",
           "path": "tests/",
+          "status": "Prototype"
+        },
+        {
+          "id": "PX195",
+          "link": "FL08",
+          "name": "Air filtré",
+          "implemented": "Les gens et la machine respirent sous une vigne vivante ; elle s’use avec la fumée.",
+          "limits": "Seule la fumée de feu ou de plante est filtrée ; les nappes de MI10 gardent leur règle.",
+          "path": "src/biotope-simulation.mjs",
+          "status": "Prototype"
+        },
+        {
+          "id": "PX196",
+          "link": "FL09",
+          "name": "Herbe qui écoute",
+          "implemented": "Direction et nature du mouvement, pas ou roues, même hors de l’écran.",
+          "limits": "Muette dès que vous marchez près d’elle.",
+          "path": "src/biotope-simulation.mjs",
+          "status": "Prototype"
+        },
+        {
+          "id": "PX197",
+          "link": "SY42",
+          "name": "Bascule et rythme",
+          "implemented": "Ancrage et tir en bascule, jeu à 85 ou 70 %, sans effet sur les règles.",
+          "limits": "Aucun essai avec une personne concernée.",
+          "path": "src/controls.mjs",
+          "status": "Prototype"
+        },
+        {
+          "id": "PX198",
+          "link": "VI13",
+          "name": "Sons écrits et éclats atténués",
+          "implemented": "Bruits utiles écrits avec leur côté ; éclairs retirés, lumière des tirs baissée.",
+          "limits": "La radio est écrite mais sans voix enregistrée.",
+          "path": "src/audio.mjs",
           "status": "Prototype"
         }
       ]

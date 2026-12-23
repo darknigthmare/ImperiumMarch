@@ -46,11 +46,11 @@ La 0.16.1 satisfait la **conception narrative** de ce périmètre, pas sa produc
 | Contrats de campagne | 16 | 16 (prototype) | réception humaine, équilibrage |
 | Épreuves de châssis | 8 | 8 (prototype) | réception humaine, équilibrage |
 | Châssis | 20 (`WK01`–`WK20`) | 20 jouables | aptitudes de tunnel et de secours, réception humaine |
-| Armes | 18 familles | 1 famille déclinée (`AR01`) | recul, dispersion, munitions spéciales, composants |
-| Modules | 16 | partiels (radiateur, kits, caisses) | nacelles, brouilleurs, plaques, treuils |
-| Ennemis | 40 | sous-ensemble | composants localisés, doctrines d’escouade, reddition |
-| Véhicules | 18 | quelques-uns | conduite, amphibie, convois |
-| Faune / flore | 24 / 24 | décoratif | interactions écologiques, dangers, filtration |
+| Armes | 18 familles | 18 (prototype, [détail](EQUIPEMENT_V028.md)) | réception humaine, équilibrage |
+| Modules | 16 | 16 (prototype) | réception humaine, équilibrage |
+| Ennemis | 40 | 40 (prototype, [détail](ADVERSAIRES_V029.md)) | plupart dans les reconstitutions, peu dans la campagne |
+| Véhicules | 18 | 18 (prototype, [détail](VEHICULES_V030.md)) | conduite par le joueur : hors périmètre |
+| Faune / flore | 24 / 24 | 24 / 24 (prototype, [détail](BIOTOPE_V031.md)) | réception humaine |
 | Fins | 4 familles (`FI01`–`FI04`) | 4 (prototype) | réception humaine |
 | Codex | `SY140` | prototype : journal des faits et bibliothèque de 106 fiches ([détail](BIBLIOTHEQUE_V036.md)) | réception humaine, dialogues qui citent le journal, texte localisé |
 | Calendrier et dates | `SY141` | prototype : jours, saisons, contrats qui ferment ([détail](ROUTE_V035.md)) | détours libres, essai humain |

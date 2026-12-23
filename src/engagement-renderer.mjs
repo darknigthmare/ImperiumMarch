@@ -27,6 +27,12 @@ const LOOKS = {
 const RUBBLE = 'vesper-scenery/props/slate-rubble';
 const DRAWN = {
   wall: (c, site, y) => wall(c, site, y), stone() {}, stairs() {}, wreck() {},
+  brush(c, site, y, t) { // Green wood heaped on embers.
+    if (!site.done) { const g = c.createRadialGradient(site.x, y - 14, 4, site.x, y - 14, 92); g.addColorStop(0, '#ff9b4a90'); g.addColorStop(1, '#ff7a2a00'); c.save(); c.globalCompositeOperation = 'lighter'; c.fillStyle = g; c.beginPath(); c.arc(site.x, y - 14, 92, 0, 7); c.fill(); c.restore(); }
+    for (let i = 0; i < 26; i++) { const k = Math.sin(i * 5.7), m = Math.cos(i * 3.1), h = site.h * (1 - Math.abs(k) * .75), x = site.x + k * site.w * .5; line(c, x - 26 * m, y - h * .25, x + 24 * m, y - h * (.7 + .3 * Math.abs(m)), i % 3 ? '#3a3226' : '#6b5a3c', 4 + (i % 3)); }
+    for (let i = 0; i < 9; i++) { const k = Math.sin(i * 4.3); c.fillStyle = i % 2 ? '#4b5a3a' : '#33402c'; c.beginPath(); c.ellipse(site.x + k * site.w * .42, y - site.h * (.95 - Math.abs(k) * .6), 17, 7, k, 0, 7); c.fill(); }
+    if (!site.done) for (let i = 0; i < 6; i++) { const x = site.x + (i - 2.5) * site.w * .13, h = 15 + Math.abs(Math.sin(t * 5 + i * 1.8)) * 15; c.fillStyle = i % 2 ? '#ffce73' : '#f0813a'; c.beginPath(); c.moveTo(x - 6, y - 4); c.quadraticCurveTo(x - 5, y - h * .6, x, y - h); c.quadraticCurveTo(x + 6, y - h * .5, x + 6, y - 4); c.fill(); }
+  },
   rock(c, site, y) { if (!drawPaintedNacreSceneryPart(c, { part: 'shore-rock', x: site.x, y: y + 5, height: site.h * 1.18, width: site.w * 1.35 })) rubble(c, site.x, y, site.w); },
   debris(c, site, y) { for (const [dx, k, face] of [[-.24, .8, -1], [.26, .74, 1], [.02, 1.18, 1]]) if (!drawPaintedName(c, RUBBLE, site.x + dx * site.w, y + 4, site.h * k, { facing: face })) rubble(c, site.x, y, site.w); line(c, site.x + site.w * .3, y - 6, site.x - site.w * .04, y - site.h * 1.15, '#2a2f2e', 8); line(c, site.x + site.w * .3, y - 7, site.x - site.w * .04, y - site.h * 1.15 - 1, '#77654a', 4); },
   track(c, site, y) { c.fillStyle = '#26353a'; c.fillRect(site.x - site.w / 2 - 6, y - 5, site.w + 12, 7); for (let i = 0; i < 6; i++) { const x = site.x + (i - 2.5) * site.w / 6; c.fillStyle = '#a9ded5'; c.beginPath(); c.moveTo(x - 4, y - 4); c.lineTo(x, y - 15 - (i % 2) * 5); c.lineTo(x + 4, y - 4); c.closePath(); c.fill(); } },
@@ -52,7 +58,7 @@ export function drawEngagementSites(view, s, t) {
   for (const site of g.sites) {
     if (!view.visible(site.x, 260) || site.hidden) continue; const y = groundUnder(s, site.x);
     if (site.destroyed) { rubble(c, site.x, y, site.w); continue; }
-    if (DRAWN[site.kind]) { DRAWN[site.kind](c, site, y); continue; }
+    if (DRAWN[site.kind]) { DRAWN[site.kind](c, site, y, view.combatReducedMotion ? 0 : t); continue; }
     const [name, width, height, worked] = LOOKS[site.kind], spent = site.done || site.kind === 'archive' && site.docs < 4;
     if (site.kind === 'archive') for (let i = 0; i < 6 - site.docs; i++) { c.fillStyle = '#242221'; c.beginPath(); c.ellipse(site.x + 58 + i * 11, y - 2, 9, 4, 0, 0, 7); c.fill(); }
     if (!drawPaintedName(c, spent && worked || name, site.x, y, height, { width })) { c.fillStyle = '#596059'; c.fillRect(site.x - site.w / 2, y - site.h, site.w, site.h); c.strokeStyle = INK.dark; c.lineWidth = 2; c.strokeRect(site.x - site.w / 2, y - site.h, site.w, site.h); }
@@ -152,7 +158,7 @@ export function drawEngagementFront(view, s, t) {
     const veil = cloud.kind === 'veil', n = veil ? 9 : 10; if (!view.visible(cloud.x, cloud.w)) continue;
     for (let i = 0; i < n; i++) { const sway = still ? 0 : Math.sin(s.elapsed * .7 + i * 1.9) * 8, x = cloud.x + (i / (n - 1) - .5) * cloud.w * .8, y = cloud.y + (veil ? 0 : Math.sin(i * 2.4) * cloud.h * .28) + sway;
       if (veil) { const q = c.createLinearGradient(0, cloud.y - cloud.h / 2, 0, cloud.y + cloud.h / 2); q.addColorStop(0, '#dff5ea00'); q.addColorStop(.35, '#cfeadfa8'); q.addColorStop(1, '#8fb9ad5c'); c.fillStyle = q; c.beginPath(); c.moveTo(x - 24 + sway, cloud.y - cloud.h / 2); c.quadraticCurveTo(x + 12, cloud.y, x - 22, cloud.y + cloud.h / 2); c.lineTo(x + 22, cloud.y + cloud.h / 2); c.quadraticCurveTo(x + 34, cloud.y, x + 18 + sway, cloud.y - cloud.h / 2); c.fill(); }
-      else { const r = cloud.w * .34, q = c.createRadialGradient(x, y, r * .1, x, y, r); q.addColorStop(0, '#c3c6bcc0'); q.addColorStop(1, '#6b767400'); c.fillStyle = q; c.beginPath(); c.arc(x, y, r, 0, 7); c.fill(); } }
+      else { const r = cloud.w * .34, q = c.createRadialGradient(x, y, r * .1, x, y, r); const foul = cloud.kind === 'toxic'; q.addColorStop(0, foul ? '#8f8a72b8' : '#c3c6bcc0'); q.addColorStop(1, foul ? '#4c483a00' : '#6b767400'); c.fillStyle = q; c.beginPath(); c.arc(x, y, r, 0, 7); c.fill(); } }
   }
 }
 const RIG_STATE = { stalled: 'EN PANNE', land: 'EMBARQUEMENT', hover: 'EN ATTENTE', broken: 'DÉSACCORDÉ' };

@@ -33,11 +33,12 @@ export class SceneAtmosphere {
   constructor(renderer) { this.renderer = renderer; this.gpu = null; this.state = null; this.lit = false; }
   status() { return { tier: this.tierName, lit: this.lit, weather: this.state && { cover: this.state.cover, rain: this.state.rain, fog: this.state.fog }, gpu: this.gpu?.status() || null }; }
 
-  begin(s, { graphics, reducedMotion = false, highContrast = false }) {
+  begin(s, { graphics, reducedMotion = false, highContrast = false, softFlash = false }) {
     const r = this.renderer;
     this.game = s; this.tierName = graphics; this.tier = GRAPHICS_TIERS[graphics] || GRAPHICS_TIERS.low;
     this.reducedMotion = reducedMotion; this.strength = highContrast ? .5 : 1;
     this.state = atmosphereAt({ missionId: s.missionId, planetId: s.planetId, time: s.elapsed, reducedMotion });
+    this.softFlash = softFlash; if (softFlash && this.state) this.state = { ...this.state, lightning: 0 };
     if (this.tier.gpu && !this.gpu) this.gpu = new GpuAtmosphere(makeCanvas(1, 1));
     this.lit = Boolean(this.state && this.tier.gpu && this.gpu.available);
     // Mip-mapped sampling is the texture level of detail: atlases are often drawn at a quarter of their size.
@@ -94,7 +95,8 @@ export class SceneAtmosphere {
   drawEmission() {
     const c = this.glow.getContext('2d'), k = FIELD_W / W;
     c.globalCompositeOperation = 'source-over'; c.fillStyle = '#000'; c.fillRect(0, 0, FIELD_W, FIELD_H); c.globalCompositeOperation = 'lighter';
-    for (const [x, y, radius, red, green, blue] of sceneLights(this.game)) {
+    for (const [x, y, radius, ...light] of sceneLights(this.game)) {
+      const [red, green, blue] = this.softFlash ? light.map(value => value * .3) : light;
       const at = this.renderer.toScreen(x, y), px = at[0] * k, py = at[1] * k, size = Math.max(4, radius * k);
       if (px < -size || px > FIELD_W + size) continue;
       const g = c.createRadialGradient(px, py, 0, px, py, size);

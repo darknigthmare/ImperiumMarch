@@ -132,6 +132,7 @@ const LOTS = Object.freeze({
   EX25: [],
   EX26: [],
   EX27: ['en14'],
+  EX28: ['en03'],
   GRMI01: ['fl01', 'fu02'],
   GRMI03: ['fl02', 'fu01'],
   GRMI04: ['fl02', 'fl03'],

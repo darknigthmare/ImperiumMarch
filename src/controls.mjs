@@ -64,6 +64,22 @@ export function remapBinding(bindings, actionId, code) {
 export function keyboardActions(keys, bindings) {
   return Object.fromEntries(CONTROL_ACTIONS.map(a => [a.id, bindings[a.id].some(code => keys.has(code))]));
 }
+/** Held keys turned into switches. `brace` latches the anchor, `all` the main gun too. Walking off lets the anchor go. */
+export const LATCH_MODES = Object.freeze(['hold', 'brace', 'all']);
+export class Latch {
+  constructor() { this.reset(); }
+  reset() { this.brace = this.fire = false; this.was = { brace: false, fire: false, move: false }; }
+  sample(mode, { brace, fire, move }) {
+    const was = this.was; this.was = { brace: Boolean(brace), fire: Boolean(fire), move: Boolean(move) };
+    if (!LATCH_MODES.includes(mode) || mode === 'hold') { this.brace = this.fire = false; return { brace: Boolean(brace), fire: Boolean(fire) }; }
+    if (brace && !was.brace) this.brace = !this.brace; else if (move && !was.move) this.brace = false;
+    if (fire && !was.fire) this.fire = !this.fire;
+    if (mode !== 'all') this.fire = false;
+    return { brace: this.brace, fire: mode === 'all' ? this.fire : Boolean(fire) };
+  }
+}
+/** Real time per simulated second. The simulation keeps its own clock: nothing in it knows the pace. */
+export const PACES = Object.freeze({ full: 1, slow: .85, slower: .7 });
 const neutral = () => ({ move: 0, fire: false, secondary: false, brace: false, vent: false, reload: false, repair: false, interact: false, high: false, low: false, power: false, stepA: false, stepB: false, aimActive: false, aimX: 0, aimY: 0, pausePressed: false });
 const clamp = (n, lo, hi) => Math.max(lo, Math.min(hi, n));
 function axis(value, deadzone) {

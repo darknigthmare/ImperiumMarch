@@ -4,12 +4,13 @@ ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'); P = 'asse
 LOTS = {'PL05': ['FU14', 'FU15', 'EN31', 'EN38', 'EN39'], 'PL06': ['FU16', 'FU17', 'FU18', 'EN24', 'EN25', 'EN27', 'EN28', 'EN31'], 'PL07': ['FU19', 'FU20', 'FU21', 'EN29', 'EN30', 'EN37', 'EN38', 'EN39'], 'PL08': ['FU22', 'FU23', 'EN34', 'EN35', 'EN36', 'EN37', 'EN38', 'EN39'], 'CTPL04': ['EN34'], 'CTPL01': ['EN34', 'EN37', 'EN39'], 'CTPL05': ['EN34']}
 # Adversaries of each training ground, taken from its unit list so that none is forgotten.
 import re
+PAINTED = {'FL08', 'FL09'}  # Poses of the Thyr atlas, not loops.
 for block in re.split(r"\n  ground\(", open(os.path.join(ROOT, 'src/exercises.mjs')).read())[1:]:
-    LOTS['EX' + block[1:3]] = sorted(set(re.findall(r"type: '((?:EN|VE|FU|FL)\d\d)'", block)))
+    LOTS['EX' + block[1:3]] = sorted(set(re.findall(r"type: '((?:EN|VE|FU|FL)\d\d)'", block)) - PAINTED)
 # Living things and vehicles of each campaign ground.
 for line in open(os.path.join(ROOT, 'src/mission-grounds.mjs')):
     found = re.match(r"  ((?:MI|CT)\d\d): ground\(", line)
-    if found and (ids_ := sorted(set(re.findall(r"'((?:VE|FU|FL)\d\d)'", line)))): LOTS['GR' + found[1]] = ids_
+    if found and (ids_ := sorted(set(re.findall(r"'((?:VE|FU|FL)\d\d)'", line)) - PAINTED)): LOTS['GR' + found[1]] = ids_
 records = {r['id']: r for r in json.load(open(os.path.join(ROOT, P + 'manifest.json')))['records']}
 WALKER = 'assets/production/marches-catalogue/'  # Walk loops of whole chassis: the first twelve cells are the forward gait.
 WALKERS = {'CTPL04': ['WK12']}

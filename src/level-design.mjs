@@ -217,6 +217,8 @@ export const LEVEL_PLANS = Object.freeze({
     far: [['ministry', 460], ['conduit', 1140], ['arch', 1960], ['vault', 3240], ['ministry', 3960]], set: [] },
   EX27: { beats: [[0, 'approach'], [1150, 'arena'], [2250, 'reveal'], [2500, 'arena'], [4040, 'exit']],
     far: [['barn', 460], ['silo', 1140], ['levee', 1840], ['barn', 2560], ['silo', 3240], ['orchard', 3960]], set: [] },
+  EX28: { beats: [[0, 'approach'], [900, 'reveal'], [1860, 'arena'], [2300, 'reveal'], [2840, 'arena'], [4040, 'exit']],
+    far: [['column', 460], ['rootarch', 1140], ['column', 1840], ['rootarch', 2560], ['column', 3240], ['rootarch', 3960]], set: [] },
 });
 
 const IGNORED = new Set(['player', 'walker', 'mission', 'enemies', 'convoy', 'decision', 'events', 'projectiles', 'particles', 'objectives']);

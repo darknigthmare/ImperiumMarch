@@ -146,7 +146,7 @@ export function drawWalker(c, p, walker, t, options = {}) {
   drawWalkerPart(c, { walkerId: walker.id, part: 'turret', x: p.x + 9 - Math.cos(p.aimAngle || 0) * recoil, y: p.y + 8 - Math.sin(p.aimAngle || 0) * recoil, rotation: p.aimAngle || 0 });
   if (p.fireCooldown > .1 && !options.hangar) {
     const barrel = walker.legs === 4 ? 105 : walker.legs === 6 ? 94 : 85;
-    c.save(); c.translate(p.x + 9, p.y + 8); c.rotate(p.aimAngle || 0);
+    c.save(); c.translate(p.x + 9, p.y + 8); c.rotate(p.aimAngle || 0); if (options.softFlash) c.globalAlpha *= .35;
     glow(c, barrel + 15, 0, 42, '#ffd58766');
     if (!drawPaintedMuzzleFlash(c, { fireCooldown: p.fireCooldown, fireRate: walker.fireRate,
       muzzleX: barrel + 7, hangar: options.hangar, reducedMotion: options.reducedMotion }))
@@ -204,7 +204,7 @@ export class Renderer {
 
   render(s, options = {}) {
     this.prepare(W, H);
-    this.combatReducedMotion = Boolean(options.reducedMotion);
+    this.combatReducedMotion = Boolean(options.reducedMotion); this.softFlash = Boolean(options.softFlash);
     let c = this.ctx;
     const targetCamera = clamp(s.player.x - W * 0.33 + ((s.walker.mast || 0) + lookAhead(s)) * s.player.facing, 0, s.mission.length - W + 100);
     if (this.lastGame !== s) { this.cameraX = targetCamera; this.lastGame = s; }
@@ -259,7 +259,7 @@ export class Renderer {
     if (s.train) this.drawTrain(s, t);
     for (const e of visibleEnemies) if (e.kind !== 'air' && e.id !== 'workshop-security-1') this.drawEnemy(e, s, t);
     this.drawShadow(s.player.x, s.player.groundY, s.walker.width * 0.75, 15);
-    drawWalker(c, s.player, s.walker, t, { reducedMotion: this.combatReducedMotion, traces: Boolean(options.graphics) });
+    drawWalker(c, s.player, s.walker, t, { reducedMotion: this.combatReducedMotion, softFlash: this.softFlash, traces: Boolean(options.graphics) });
     if (s.loadout) drawMountedArm(c, s.player, s.loadout.arm);
     if (options.graphics) drawAirTraces(this.ctx, s, { reducedMotion: this.combatReducedMotion });
     this.drawRadiator(s, t);

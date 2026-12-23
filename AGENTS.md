@@ -447,6 +447,13 @@ Le jeu s’appelle **ORDRE DE CENDRE**. Signature : **Chaque pas laisse une trac
 - `voyage.debts` est facultatif. L'état « saisie » se déduit de la date ; il n'est jamais écrit.
 - `landing` seul décide du prix d'un débarquement ; le validateur le rejoue.
 
+## Sous-bois et confort — 0.37
+
+- `docs/BOIS_ET_CONFORT_V037.md` décrit la tranche. FL08 et FL09 sont des poses de l'atlas de Thyr (`cell` dans `src/biotope.mjs`), pas des boucles : `tools/index-motions.py` les écarte.
+- Une personne `halt` n'est à l'abri qu'à son but final ; un arrêt sous une vigne n'est pas une arrivée.
+- Les réglages de confort ne touchent jamais la simulation. Le rythme multiplie le temps réel, la bascule transforme une touche, rien d'autre.
+- `cueOf` choisit le son ; `soundCaption` l'écrit. Un nouveau son utile n'a besoin que de sa légende dans `SOUND_CUES`.
+
 ## Outils de développement IA
 
 Ce dépôt peut utiliser [Spec Kit](https://github.com/github/spec-kit),

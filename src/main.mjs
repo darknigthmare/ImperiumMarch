@@ -48,10 +48,10 @@ import { paintedParticleImpactsStatus } from './painted-particle-impacts.mjs';
 import { paintedVesperIndustryStatus } from './painted-vesper-industry.mjs';
 import { paintedWalkerFxStatus } from './painted-walker-fx.mjs';
 import { paintedVesperSceneryStatus } from './painted-vesper-scenery.mjs';
-import { AudioEngine } from './audio.mjs';
+import { AudioEngine, soundCaption } from './audio.mjs';
 import { GraphicsGovernor, GRAPHICS_SETTINGS } from './atmosphere-model.mjs';
 import { streamCore, streamPlanet, streamEverything, streamingStatus } from './streaming.mjs';
-import { CONTROL_ACTIONS, normalizeBindings, bindingLabel, remapBinding, keyboardActions, GamepadInput, defaultBindings, formatControlText } from './controls.mjs';
+import { CONTROL_ACTIONS, normalizeBindings, bindingLabel, remapBinding, keyboardActions, GamepadInput, defaultBindings, formatControlText, Latch, LATCH_MODES, PACES } from './controls.mjs';
 import { EXERCISES } from './exercises.mjs';
 import { renderExerciseCards, renderAdversarySheet, exerciseStats, exerciseSummary, trimStatus, machineLine } from './exercise-ui.mjs';
 import { openVoyage, buyStore, salvage, takeAdvance, settleDebt, entrust } from './voyage.mjs';
@@ -65,12 +65,14 @@ import { corpsChassis } from './walker-corps.mjs';
 const $ = id => document.getElementById(id);
 const all = selector => [...document.querySelectorAll(selector)];
 const clamp = (n, a, b) => Math.max(a, Math.min(b, n));
-const defaults = { difficulty: 'normal', assist: true, shake: true, motion: matchMedia('(prefers-reduced-motion: reduce)').matches, contrast: false, volume: 55, graphics: 'auto', walkerId: 'WK01', missionId: 'op01' };
+const defaults = { difficulty: 'normal', assist: true, shake: true, motion: matchMedia('(prefers-reduced-motion: reduce)').matches, contrast: false, softFlash: false, soundText: false, latch: 'hold', pace: 'full', volume: 55, graphics: 'auto', walkerId: 'WK01', missionId: 'op01' };
 function load(key, fallback) { try { const v = JSON.parse(localStorage.getItem(key)); return v && typeof v === 'object' && !Array.isArray(v) ? v : fallback; } catch { return fallback; } }
 const saved = load('imperium.settings.v1', {});
 const settings = { ...defaults, bindings: normalizeBindings(saved.bindings) };
-for (const key of ['assist', 'shake', 'motion', 'contrast']) if (typeof saved[key] === 'boolean') settings[key] = saved[key];
+for (const key of ['assist', 'shake', 'motion', 'contrast', 'softFlash', 'soundText']) if (typeof saved[key] === 'boolean') settings[key] = saved[key];
 if (Object.hasOwn(DIFFICULTIES, saved.difficulty)) settings.difficulty = saved.difficulty;
+if (LATCH_MODES.includes(saved.latch)) settings.latch = saved.latch;
+if (Object.hasOwn(PACES, saved.pace)) settings.pace = saved.pace;
 if (GRAPHICS_SETTINGS.includes(saved.graphics)) settings.graphics = saved.graphics;
 if (Number.isFinite(saved.volume)) settings.volume = clamp(saved.volume, 0, 100);
 if (PLAYABLE_WALKERS.some(w => w.id === saved.walkerId)) settings.walkerId = saved.walkerId;
@@ -96,7 +98,7 @@ let campaign = openVoyage(loadedCampaign.campaign), campaignBlocked = loadedCamp
 let selectedCampaignId = nextCampaignMissionId(campaign) || CAMPAIGN_MISSIONS.at(-1).id, pendingCampaignId = selectedCampaignId;
 if (observed) streamEverything(); else streamPlanet(CAMPAIGN_MISSIONS.find(m => m.id === pendingCampaignId).planetId);
 let activeMode = 'operations', pendingMode = 'operations', campaignReplay = false, pendingReplay = false, lastCampaignSaveAt = -1, decisionCheckpointTaken = false, pendingImport = null;
-const keys = new Set(), touch = {};
+const keys = new Set(), touch = {}, latch = new Latch();
 const gamepad = new GamepadInput();
 let padState = gamepad.sample([]), bindingCapture = null, aimMode = 'pointer';
 const padAim = { x: 1, y: 0 };
@@ -204,7 +206,7 @@ const timeLabel = time => `${Math.floor(time / 60).toString().padStart(2, '0')}:
 let toastTimer;
 function toast(message) { $('toast').textContent = message; $('toast').hidden = false; clearTimeout(toastTimer); toastTimer = setTimeout(() => $('toast').hidden = true, 3200); }
 function releasePointer() { pointer.fire = false; pointer.secondary = false; }
-function clearInput() { keys.clear(); gamepad.reset(); padState = { ...padState, input: gamepad.sample([]).input }; releasePointer(); for (const k of Object.keys(touch)) touch[k] = false; }
+function clearInput() { keys.clear(); latch.reset(); gamepad.reset(); padState = { ...padState, input: gamepad.sample([]).input }; releasePointer(); for (const k of Object.keys(touch)) touch[k] = false; }
 function hasPageFocus() { return !document.hidden && document.hasFocus?.() !== false; }
 function missionAcceptsInput() { return inGame && game?.status === 'playing' && !paused && !game.decision.active && hasPageFocus(); }
 function suspendForFocus() {
@@ -860,9 +862,10 @@ $('bindings-reset').addEventListener('click', () => { bindingCapture = null; set
 
 function applySettings() {
   $('difficulty').value = settings.difficulty;
-  for (const key of ['assist', 'shake', 'motion', 'contrast']) $(key).checked = settings[key];
+  for (const key of ['assist', 'shake', 'motion', 'contrast', 'softFlash', 'soundText']) $(key).checked = settings[key];
   $('volume').value = settings.volume;
-  $('graphics').value = settings.graphics;
+  for (const key of ['graphics', 'latch', 'pace']) $(key).value = settings[key];
+  latch.reset();
   document.body.classList.toggle('reduced-motion', settings.motion);
   document.body.classList.toggle('high-contrast', settings.contrast);
   document.body.classList.toggle('manual-gait', !settings.assist);
@@ -870,7 +873,8 @@ function applySettings() {
   renderBindings();
   if (game?.status === 'playing') commandGame(game, 'assist', settings.assist);
 }
-for (const key of ['difficulty', 'assist', 'shake', 'motion', 'contrast', 'volume', 'graphics']) $(key).addEventListener('input', () => { settings[key] = key === 'difficulty' || key === 'graphics' ? $(key).value : key === 'volume' ? Number($(key).value) : $(key).checked; applySettings(); saveSettings(); });
+const LISTS = ['difficulty', 'graphics', 'latch', 'pace'];
+for (const key of [...LISTS, 'assist', 'shake', 'motion', 'contrast', 'softFlash', 'soundText', 'volume']) $(key).addEventListener('input', () => { settings[key] = LISTS.includes(key) ? $(key).value : key === 'volume' ? Number($(key).value) : $(key).checked; applySettings(); saveSettings(); });
 
 function showBriefing() {
   const m = pendingMode === 'campaign' ? CAMPAIGN_MISSIONS.find(m => m.id === pendingCampaignId) : pendingMode === 'contract' ? CONTRACTS.find(m => m.id === pendingCampaignId) : selectedMission(), w = PLAYABLE_WALKERS.find(item => item.id === m.walkerId) || selectedWalker();
@@ -1352,14 +1356,23 @@ function input() {
     aimX = target?.x ?? game.player.x + 600; aimY = target?.y ?? game.player.y + 60;
   }
   if (renderer.tilt) { keyboard.right ||= keyboard.high; keyboard.left ||= keyboard.low; keyboard.high = keyboard.low = false; const free = code => !Object.values(settings.bindings).some(codes => codes.includes(code)); keyboard.right ||= ['ArrowUp', 'KeyW'].some(code => keys.has(code) && free(code)); keyboard.left ||= ['ArrowDown', 'KeyS'].some(code => keys.has(code) && free(code)); } // On a wall, up is ahead.
-  return { move: clamp((keyboard.right || touch.right ? 1 : 0) - (keyboard.left || touch.left ? 1 : 0) + pad.move, -1, 1), fire: pointer.fire || touch.fire || pad.fire, secondary: pointer.secondary || touch.secondary || pad.secondary,
-    aimX, aimY, brace: keyboard.brace || touch.brace || pad.brace, vent: keyboard.vent || touch.vent || pad.vent, reload: keyboard.reload || pad.reload, repair: keyboard.repair || pad.repair, stepA: keyboard.stepA || pad.stepA, stepB: keyboard.stepB || pad.stepB, interact: keyboard.interact || pad.interact, high: keyboard.high || pad.high && !renderer.tilt, low: keyboard.low || pad.low && !renderer.tilt, power: keyboard.power || pad.power };
+  const move = clamp((keyboard.right || touch.right ? 1 : 0) - (keyboard.left || touch.left ? 1 : 0) + pad.move, -1, 1), held = latch.sample(settings.latch, { move, fire: pointer.fire || touch.fire || pad.fire, brace: keyboard.brace || touch.brace || pad.brace });
+  return { move, fire: held.fire, secondary: pointer.secondary || touch.secondary || pad.secondary,
+    aimX, aimY, brace: held.brace, vent: keyboard.vent || touch.vent || pad.vent, reload: keyboard.reload || pad.reload, repair: keyboard.repair || pad.repair, stepA: keyboard.stepA || pad.stepA, stepB: keyboard.stepB || pad.stepB, interact: keyboard.interact || pad.interact, high: keyboard.high || pad.high && !renderer.tilt, low: keyboard.low || pad.low && !renderer.tilt, power: keyboard.power || pad.power };
+}
+/** Written sounds: three lines at most, a repeated sound renews its own line. */
+let captionLines = [];
+function caption(item) { if (!item) return; captionLines = [{ ...item, until: game.elapsed + 2.6 }, ...captionLines.filter(line => line.text !== item.text)].slice(0, 3); }
+function drawCaptions() {
+  captionLines = settings.soundText ? captionLines.filter(line => line.until > game.elapsed && line.until < game.elapsed + 3) : [];
+  const html = captionLines.map(line => `<li${line.danger ? ' class="danger"' : ''}>${line.text}</li>`).join(''); if ($('captions').innerHTML !== html) $('captions').innerHTML = html;
 }
 function events() {
   const fresh = game.events.filter(e => e.id > lastEventId); let sounds = 0;
   for (const e of fresh) {
     lastEventId = e.id;
     if (sounds < 5 && !['victory','defeat'].includes(e.type) && audio.event(e, game)) sounds++;
+    if (settings.soundText) caption(soundCaption(e, game));
     if (e.text && ['radio','objective','overheat','pressure','gate','boarding','departure','arrival'].includes(e.type) && !radioQueue.some(item => item.text === e.text)) {
       const priority = ['overheat','pressure','departure'].includes(e.type), routine = ['boarding','arrival'].includes(e.type);
       const item = { type:e.type, text:e.text, priority };
@@ -1379,6 +1392,7 @@ function events() {
     radioUntil = game.elapsed + clamp(next.text.length / 23, 4, 10);
   }
   $('radio').classList.toggle('visible', game.elapsed < radioUntil);
+  drawCaptions();
 }
 function syncThermalHUD() {
   if (!game) return;
@@ -1403,13 +1417,13 @@ function frame(now) {
   try {
     refreshGamepad();
     if (inGame && game) {
-      if (!paused && game.status === 'playing' && !game.decision.active) updateGame(game, dt, input());
+      if (!paused && game.status === 'playing' && !game.decision.active) updateGame(game, dt * PACES[settings.pace], input());
       if (!paused && activeMode === 'campaign' && !campaignReplay) {
         const fuelChanged = game.missionId === 'MI06' && game.campaign.fuelSpent !== campaign.checkpoint?.campaign.fuelSpent;
         const failedSortie = PERSISTENT_SORTIES.includes(game.missionId) && game.status === 'lost' && campaign.checkpoint?.status !== 'lost';
         if (fuelChanged || failedSortie || (game.status === 'playing' && game.elapsed - lastCampaignSaveAt >= 8)) captureCampaign();
       }
-      renderer.render(game, { shake: settings.shake && !settings.motion, reducedMotion: settings.motion, highContrast: settings.contrast, tideInstrument: false, departureInstrument: false, foundryInstrument: false, workshopInstrument: false, sortieInstrument: false, interactionPrompt: false, pointer, graphics: graphicsTier(now) });
+      renderer.render(game, { shake: settings.shake && !settings.motion, reducedMotion: settings.motion, highContrast: settings.contrast, softFlash: settings.softFlash, tideInstrument: false, departureInstrument: false, foundryInstrument: false, workshopInstrument: false, sortieInstrument: false, interactionPrompt: false, pointer, graphics: graphicsTier(now) });
       if (!paused) { audio.update(game); events(); }
       syncThermalHUD();
       hudTick += dt; if (hudTick > .1) { updateHUD(); hudTick = 0; }

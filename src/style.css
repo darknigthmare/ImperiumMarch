@@ -236,3 +236,5 @@
 .codex-card.has-face{display:grid;grid-template-columns:112px 1fr;gap:16px}.codex-face{width:112px;height:132px;overflow:hidden;background:linear-gradient(#22302f,#141d1e)}.codex-face img{display:block;height:165px;width:auto;max-width:none;margin-left:calc(-10px - 132px*var(--mood))}
 @media(max-width:640px){.codex-card.has-face{grid-template-columns:84px 1fr}.codex-face{width:84px;height:104px}.codex-face img{height:130px;margin-left:calc(-10px - 104px*var(--mood))}}
 .road-list em.road-surety{display:block;white-space:normal;color:#e0b48c;margin-top:4px}.road-pair{display:flex;flex-wrap:wrap;gap:8px}.road-called{color:#e09a7f}.fact-log .fact-confirmed>b{color:#8fa3a8}.fact-log .fact-confirmed p{color:#a9b5a8}
+.captions{position:absolute;left:50%;top:43%;transform:translateX(-50%);margin:0;padding:0;list-style:none;display:grid;gap:4px;justify-items:center;pointer-events:none}.captions li{background:#0a1213d9;color:#e6e2d3;font:500 clamp(11px,.95vw,15px)/1.4 var(--mono);padding:4px 10px}.captions .danger{color:#ffb08f}
+.setting-row select{min-width:150px}
