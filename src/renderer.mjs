@@ -38,6 +38,7 @@ import { drawPaintedNacreCivilian } from './painted-nacre-civilians.mjs';
 import { drawPaintedNacreTerrain, drawPaintedNacreSceneryPart, nacreGroundProp } from './painted-nacre-scenery.mjs';
 import { drawPaintedThyrTerrain, drawPaintedThyrSceneryPart, thyrGroundProp } from './painted-thyr-scenery.mjs';
 import { drawLevelFar, drawLevelSet, drawLevelFront } from './level-design.mjs';
+import { observeFeel, drawHitMark, drawBlows } from './combat-feel.mjs';
 import { drawPaintedKharonTerrain, drawPaintedKharonSceneryPart, kharonGroundProp } from './painted-kharon-scenery.mjs';
 import { drawPaintedParticle, drawPaintedSmokePuff } from './painted-particles.mjs';
 import { drawPaintedProjectile } from './painted-projectiles.mjs';
@@ -324,6 +325,7 @@ export class Renderer {
     if (tilt) drawTrialLabels(this, s, (x, y) => this.toScreen(x, y));
     this.cameraX = view;
     this.drawAtmosphere(s, t);
+    const feel = options.graphics ? observeFeel(s) : null; if (feel) drawBlows(this.ctx, feel.blows, W, H, this.softFlash);
     this.drawMarkers(s);
     if (s.loadout && !tilt) drawArmsHud(this, s, W);
     if (s.engagement) drawEngagementHud(this, s);
@@ -332,7 +334,7 @@ export class Renderer {
     if (s.foundry && options.foundryInstrument !== false) drawFoundryInstrument(this, s);
     if (s.workshop && options.workshopInstrument !== false) drawWorkshopInstrument(this, s);
     if (s.sortie && options.sortieInstrument !== false) drawSortieInstrument(this, s);
-    if (options.pointer?.visible) this.drawReticle(options.pointer, s);
+    if (options.pointer?.visible) this.drawReticle(options.pointer, s, feel);
     if (s.interaction && options.interactionPrompt !== false) this.drawInteraction(s);
   }
 
@@ -2352,7 +2354,7 @@ export class Renderer {
     label(c, done, bx + bw, by + 24, 10, '#a9b8a4', 'right');
   }
 
-  drawReticle(pointer, s) {
+  drawReticle(pointer, s, feel = null) {
     const c = this.ctx;
     // Accept client coordinates or already-converted logical screen coordinates.
     let x = pointer.x, y = pointer.y;
@@ -2362,7 +2364,7 @@ export class Renderer {
     const color = s.player.overheated || s.player.venting ? '#e99b75' : '#e3cc9d';
     circle(c, x, y, 13, null, color, 1);
     for (const a of [0, Math.PI / 2, Math.PI, Math.PI * 1.5]) line(c, x + Math.cos(a) * 18, y + Math.sin(a) * 18, x + Math.cos(a) * 24, y + Math.sin(a) * 24, color, 1.5);
-    circle(c, x, y, 1.6, color);
+    circle(c, x, y, 1.6, color); if (feel) drawHitMark(c, x, y, feel);
   }
 
   drawInteraction(s) {

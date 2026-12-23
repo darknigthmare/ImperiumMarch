@@ -17,6 +17,7 @@ import { workshopSummary } from './workshop-renderer.mjs';
 import { SORTIE_IDS } from './sorties/index.mjs';
 import { CROSSED, LOST, namesOf } from './sorties/kit.mjs';
 import { factsOf, renderFacts } from './facts.mjs';
+import { TitleScene } from './title-scene.mjs';
 import { BasinMap, MAP, basinState, worldDates } from './basin-map.mjs';
 import { CODEX_GROUPS, FACES, renderCodex } from './codex.mjs';
 import { moodOf, speakerOf } from './radio-voice.mjs';
@@ -382,6 +383,8 @@ function campaignReceiptFacts(receipt) {
   ];
   return [['FILTRES', receipt.filtersDeliveredCount], ['CONDUITE', receipt.pipeIntact ? 'Préservée' : campaign.world.vesper.pipeRepaired ? 'Réparée au retour' : 'À réparer'], ['CALES-BASSES', receipt.noticeFiled ? 'Signalement joint' : 'Hors du bordereau'], ['PERTES CIVILES', receipt.collateral]];
 }
+const title = new TitleScene(document.querySelector('.menu-backdrop'), $('title-life')); let lean = null;
+window.addEventListener('pointermove', e => { if (!inGame && e.pointerType === 'mouse') lean = [e.clientX / innerWidth * 2 - 1, e.clientY / innerHeight * 2 - 1]; });
 let movedAt = 0, shownWorld = null, centredWorld = null, basinWorlds = [];
 const basin = new BasinMap($('basin-map')), WORLD_STATES = { closed: 'Aucun ordre encore', here: 'Ordre en attente', filed: 'Tous les rapports classés', open: 'Rapports partiels' };
 /** Choosing a world shows its orders; it only changes the chosen mission when one is available there. */
@@ -1473,7 +1476,8 @@ function frame(now) {
     } else if (scout && $('briefing-dialog').open) {
       scout.time += dt; renderer.render(scout.state, { reducedMotion: settings.motion, graphics: graphicsTier(now), shot: { x: scoutCamera(scout.state, scout.time, settings.motion) } });
       const view = $('briefing-view'); view.getContext('2d').drawImage(renderer.canvas, 0, 0, view.width, view.height);
-    } else if (view === 'campaign') { centreBasin(); basin.frame(dt, basinWorlds, { shown: shownWorld, still: settings.motion }); }
+    } else if (view === 'campaign') { title.frame(dt, { pointer: lean, still: settings.motion }); centreBasin(); basin.frame(dt, basinWorlds, { shown: shownWorld, still: settings.motion }); }
+    else if (view === 'operations') title.frame(dt, { pointer: lean, still: settings.motion });
     else if (view === 'hangar') hangarRenderer.renderHangar(selectedWalker(), settings.motion ? 0 : now / 1000, selectedKit());
   } catch (error) {
     console.error('Rendering stopped safely:', error); paused = true; audio.setPaused(true);

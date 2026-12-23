@@ -25,7 +25,7 @@ export function placeOf(event, game) {
 export function tensionOf(game) {
   if (!game || game.status !== 'playing' || game.decision?.active) return 0;
   const p = game.player, near = (game.enemies || []).filter(e => !e.dead && enemyPresent(game, e) && Math.abs(e.x - p.x) < 1050), shots = (game.projectiles || []).filter(shot => shot.team === 'enemy').length;
-  const called = Object.values(game.sortie?.alerts || {}).some(a => a.triggeredAt !== null && a.clearedAt === null), limbs = p.health / (p.maxHealth || p.health || 1);
+  const called = Object.values(game.sortie?.alerts || {}).some(a => a.triggeredAt !== null && a.clearedAt === null), limbs = p.hull / (p.maxHull || 1);
   return clamp((near.length ? .34 + Math.min(.36, near.length * .09) : 0) + (shots ? .16 : 0) + (called ? .24 : 0) + (near.length && limbs < .35 ? .2 : 0), 0, 1);
 }
 /** What each voice of the score does at a given tension. */

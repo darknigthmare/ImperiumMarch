@@ -524,6 +524,11 @@ Le jeu s’appelle **ORDRE DE CENDRE**. Signature : **Chaque pas laisse une trac
 - La musique s’écrit note par note entre deux images. Après un changement de son : `npm run check:sound`.
 - La route est en haut de l’écran de jeu (`routeTop`) ; les outils de réception gardent l’ancien cadre.
 
+## Titre et impacts — 0.49
+
+- `docs/TITRE_V049.md` décrit la tranche. `src/title-scene.mjs` pose fumée, feux et braises sur `key-art.png` sans le modifier ; ses positions sont dans les pixels de cette image. Changer l’image exige de les relever de nouveau.
+- `src/combat-feel.mjs` lit les compteurs et l’événement `hit` ; le bord éclairé montre le côté du point d’impact, jamais la position d’un tireur caché.
+
 ## Outils de développement IA
 
 Ce dépôt peut utiliser [Spec Kit](https://github.com/github/spec-kit),
