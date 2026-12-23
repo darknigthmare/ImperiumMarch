@@ -1,3 +1,4 @@
+import { decimal, percent } from './locale.mjs';
 import { groundsBriefing, groundsReceipt, groundsStats } from './mission-grounds.mjs';
 import { readKit, kitRefusal, fitWalker } from './equipment.mjs';
 import { EQUIPMENT_TABS, renderEquipment, withPart, secondaryLabel, kitStatus } from './equipment-ui.mjs';
@@ -295,7 +296,7 @@ function campaignReceiptFacts(receipt) {
     ['PRÉLÈVEMENT', receipt.sampleCollected ? 'Matière conservée à bord' : 'Perdu · aucune matière reconstituée'],
     ['PROVENANCE MATÉRIELLE', receipt.orisonRecordCopied ? 'Registre des lots copié' : 'Registre perdu'],
     ['PT02', receipt.pt02Acquired ? 'Prélèvement et provenance conservés' : 'Conditions matérielles non réunies'],
-    ['ÉCOULEMENT', `${receipt.spillRetained.toFixed(1)} unités retenues · ${receipt.spillDelivered.toFixed(1)} arrivées en aval`],
+    ['ÉCOULEMENT', `${decimal(receipt.spillRetained)} unités retenues · ${decimal(receipt.spillDelivered)} arrivées en aval`],
     ['CANAUX', `${receipt.canalsIntact} intacts · ${receipt.canalsPolluted} contaminés`],
     ['VILLAGE', receipt.villageHabitable ? 'Habitable' : 'Habitabilité compromise'],
   ];
@@ -746,8 +747,8 @@ function chemicalArchive() {
   const r = campaign.completed.MI10;
   if (!r) return '';
   const tanks = r.roster.tanks.map((t, i) => `<tr><th scope="row">Cuve ${i + 1}</th><td>${t.identified ? escapeHTML(chemicalTankRole(t.role)) : 'Composition non relevée'}</td><td>${t.destroyed ? 'Détruite' : t.secured ? 'Isolée' : 'Non isolée'} · ${t.identified ? 'marquage copié' : 'aucun marquage conservé'}</td></tr>`).join('');
-  const canals = r.roster.canals.map((c, i) => `<tr><th scope="row">Canal ${i + 1}</th><td>${c.destroyed ? 'Ouvrage rompu' : c.covered ? 'Pontage préservé' : 'Canal sans couverture'}</td><td>${c.contamination.toFixed(1)} unités reçues · ${c.contamination >= 20 ? 'contaminé' : 'sous le seuil de contamination'}</td></tr>`).join('');
-  return `<section class="nacre-dossiers chemical-dossiers" aria-label="Dossier du champ de Thyr"><p class="eyebrow">THYR / PRÉLÈVEMENT ET EAU DU VILLAGE</p><details class="dossier-detail"><summary>Le champ que personne n’a semé <span>${r.pt02Acquired ? 'PT02 conservé' : 'PT02 absent'} · ${r.canalsIntact} canaux intacts · ${r.homesHabitable} habitats préservés</span></summary><p>${r.sampleCollected ? 'Le prélèvement a été accompli et sa matière conservée à bord.' : 'Le prélèvement n’a pas pu être conservé ; le rapport ne le reconstitue pas.'} ${r.orisonRecordCopied ? 'Une copie du registre matériel relie les lots aux terraformes d’Orison.' : 'Aucune copie du registre matériel n’a été obtenue.'} ${r.pt02Acquired ? 'PT02 associe ce prélèvement aux trois marquages et au registre. La chaîne complète de fabrication, de financement et de commandement reste à établir.' : 'Les pièces réunies ne suffisent pas à constituer PT02.'}</p><div class="dossier-table-wrap"><table><caption>Relevés et états matériels à l’extraction</caption><thead><tr><th scope="col">Élément</th><th scope="col">Relevé</th><th scope="col">État conservé</th></tr></thead><tbody>${tanks}${canals}</tbody></table></div><p>${r.spillReleased.toFixed(1)} unités ont quitté les cuves : ${r.spillRetained.toFixed(1)} retenues au collecteur, ${r.spillDelivered.toFixed(1)} arrivées en aval. ${r.waterRestored ? 'La circulation de l’eau a été rétablie.' : 'L’alimentation n’a pas pu être rétablie.'} ${r.villageHabitable ? 'Les canaux préservés permettent au village de rester habitable.' : 'Les dommages ou la contamination compromettent l’habitabilité du village.'} Aucun effectif d’habitants n’est inventé par ce relevé.</p></details></section>`;
+  const canals = r.roster.canals.map((c, i) => `<tr><th scope="row">Canal ${i + 1}</th><td>${c.destroyed ? 'Ouvrage rompu' : c.covered ? 'Pontage préservé' : 'Canal sans couverture'}</td><td>${decimal(c.contamination)} unités reçues · ${c.contamination >= 20 ? 'contaminé' : 'sous le seuil de contamination'}</td></tr>`).join('');
+  return `<section class="nacre-dossiers chemical-dossiers" aria-label="Dossier du champ de Thyr"><p class="eyebrow">THYR / PRÉLÈVEMENT ET EAU DU VILLAGE</p><details class="dossier-detail"><summary>Le champ que personne n’a semé <span>${r.pt02Acquired ? 'PT02 conservé' : 'PT02 absent'} · ${r.canalsIntact} canaux intacts · ${r.homesHabitable} habitats préservés</span></summary><p>${r.sampleCollected ? 'Le prélèvement a été accompli et sa matière conservée à bord.' : 'Le prélèvement n’a pas pu être conservé ; le rapport ne le reconstitue pas.'} ${r.orisonRecordCopied ? 'Une copie du registre matériel relie les lots aux terraformes d’Orison.' : 'Aucune copie du registre matériel n’a été obtenue.'} ${r.pt02Acquired ? 'PT02 associe ce prélèvement aux trois marquages et au registre. La chaîne complète de fabrication, de financement et de commandement reste à établir.' : 'Les pièces réunies ne suffisent pas à constituer PT02.'}</p><div class="dossier-table-wrap"><table><caption>Relevés et états matériels à l’extraction</caption><thead><tr><th scope="col">Élément</th><th scope="col">Relevé</th><th scope="col">État conservé</th></tr></thead><tbody>${tanks}${canals}</tbody></table></div><p>${decimal(r.spillReleased)} unités ont quitté les cuves : ${decimal(r.spillRetained)} retenues au collecteur, ${decimal(r.spillDelivered)} arrivées en aval. ${r.waterRestored ? 'La circulation de l’eau a été rétablie.' : 'L’alimentation n’a pas pu être rétablie.'} ${r.villageHabitable ? 'Les canaux préservés permettent au village de rester habitable.' : 'Les dommages ou la contamination compromettent l’habitabilité du village.'} Aucun effectif d’habitants n’est inventé par ce relevé.</p></details></section>`;
 }
 
 function thyrArchive() {
@@ -1147,7 +1148,7 @@ function updateHUD() {
     const d = game.chemical, f = game.campaign, v = chemicalSummary(game);
     $('chemical-stage').textContent = v.stage;
     $('chemical-tanks').textContent = `${v.inspected} / 3 CUVES RELEVÉES · ${v.identified} MARQUAGES · ${v.secured} ISOLÉES`;
-    $('chemical-leak').textContent = `${f.leakStopped ? 'FUITE ARRÊTÉE' : 'FUITE ACTIVE'} · ${d.collector.destroyed ? 'COLLECTEUR ROMPU' : d.collector.closed ? 'COLLECTEUR FERMÉ' : 'COLLECTEUR OUVERT'} · ${f.spillInTransit.toFixed(1)} EN TRANSIT`;
+    $('chemical-leak').textContent = `${f.leakStopped ? 'FUITE ARRÊTÉE' : 'FUITE ACTIVE'} · ${d.collector.destroyed ? 'COLLECTEUR ROMPU' : d.collector.closed ? 'COLLECTEUR FERMÉ' : 'COLLECTEUR OUVERT'} · ${decimal(f.spillInTransit)} EN TRANSIT`;
     $('chemical-sample').textContent = `${v.sample} · ${f.pt02Acquired ? 'PT02 CONSERVÉ' : f.orisonRecordCopied ? 'REGISTRE COPIÉ' : f.orisonRecordLost ? 'REGISTRE PERDU' : 'REGISTRE À RELEVER'}`;
     $('chemical-water').textContent = `${v.clean} / 2 CANAUX PRÉSERVÉS · ${v.covered} COUVERTS · ${d.water.resolved ? f.villageHabitable ? 'VILLAGE HABITABLE' : 'HABITABILITÉ COMPROMISE' : 'EAU À RÉTABLIR'}`;
     $('chemical-instrument').classList.toggle('chemical-warning', !f.leakStopped || f.canalsPolluted > 0 || f.canalsIntact < 2 || f.sampleLost);
@@ -1195,11 +1196,11 @@ function updateHUD() {
   $('hud-interaction').hidden = !game.interaction;
   $('hud-interaction').textContent = controlsText(game.interaction);
   const hull = Math.ceil(p.hull / p.maxHull * 100);
-  $('hull-value').textContent = `${hull.toString().padStart(3, '0')}%`;
+  $('hull-value').textContent = percent(hull);
   $('hull-bar').style.width = `${hull}%`; $('hull-bar').style.background = hull < 25 ? '#e07c65' : '#c0c6aa';
-  $('heat-value').textContent = p.overheated ? 'SURCHAUFFE' : `${Math.round(p.heat)}%`;
+  $('heat-value').textContent = p.overheated ? 'SURCHAUFFE' : percent(p.heat);
   $('heat-value').style.color = p.overheated ? '#ff9a79' : '';
-  $('heat-bar').style.width = `${p.heat}%`; $('stability-value').textContent = `${Math.round(p.stability)}%`;
+  $('heat-bar').style.width = `${p.heat}%`; $('stability-value').textContent = percent(p.stability);
   $('stability-bar').style.width = `${p.stability}%`;
   const radiator = p.radiator;
   const repairReady = !p.move && Math.abs(p.speed) <= 3 && p.feet.every(foot => foot.contact);
@@ -1217,7 +1218,7 @@ function updateHUD() {
   $('ammo-meter').classList.toggle('low', !magazine.reloading && magazine.share <= .25);
   $('ammo-reserve').textContent = p.reserveAmmo === 0 ? 'RÉSERVE ÉPUISÉE · REJOIGNEZ UN DÉPÔT' : `RÉSERVE ${p.reserveAmmo} / ${p.maxReserveAmmo}`;
   $('ammo-reserve').classList.toggle('ammo-warning', p.reserveAmmo <= p.maxAmmo);
-  $('rocket-value').textContent = p.reloadTime > 0 ? `RECHARGEMENT ${p.reloadTime.toFixed(1)} s` : secondaryLabel(game);
+  $('rocket-value').textContent = p.reloadTime > 0 ? `RECHARGEMENT ${decimal(p.reloadTime)} s` : secondaryLabel(game);
   $('kit-status').hidden = !game.loadout; if (game.loadout) $('kit-status').textContent = kitStatus(game, listenGround(game).length);
   $('trim-status').hidden = !game.trim; if (game.trim) $('trim-status').textContent = trimStatus(game);
   $('assist-hint').textContent = game.assist ? 'ASSISTANCE AUX APPUIS ACTIVE' : `${keyLabel('stepA')} / ${keyLabel('stepB')} — APPUIS MANUELS`;
@@ -1386,7 +1387,7 @@ function events() {
 function syncThermalHUD() {
   if (!game) return;
   const p = game.player;
-  $('heat-value').textContent = p.overheated ? 'SURCHAUFFE' : `${Math.round(p.heat)}%`;
+  $('heat-value').textContent = p.overheated ? 'SURCHAUFFE' : percent(p.heat);
   $('heat-value').style.color = p.overheated ? '#ff9a79' : '';
   $('heat-bar').style.width = `${p.heat}%`;
   $('weapon-lock').textContent = p.overheated ? 'ARMEMENT VERROUILLÉ · REPRISE SOUS 48 %' : p.venting ? 'VENTILATION · TIR SUSPENDU' : 'ARMEMENT DISPONIBLE';

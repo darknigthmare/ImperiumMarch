@@ -1,4 +1,5 @@
 /** Hangar panel of the mounted parts, and the HUD lines that follow them. Text only; the caller owns the choice. */
+import { decimal } from './locale.mjs';
 import { ARMS, MODULES, SLOTS, DEFAULT_ARM, armOf, moduleOf, massOf, carryLimit } from './equipment.mjs';
 
 export const EQUIPMENT_TABS = Object.freeze({ arm: 'Appoint', ...SLOTS });
@@ -22,7 +23,7 @@ export function renderEquipment({ walker, kit, tab, open, missionName }) {
 export function secondaryLabel(s) {
   const p = s.player, arm = armOf(s.loadout?.arm);
   if (!arm) return `ROQUETTES  ${p.rockets.toString().padStart(2, '0')} / ${p.maxRockets}`;
-  const state = s.loadout.charge > 0 ? ` · CHARGE ${Math.round(s.loadout.charge * 100)} %` : p.rocketCooldown > .5 ? ` · ${p.rocketCooldown.toFixed(1)} s` : '';
+  const state = s.loadout.charge > 0 ? ` · CHARGE ${Math.round(s.loadout.charge * 100)} %` : p.rocketCooldown > .5 ? ` · ${decimal(p.rocketCooldown)} s` : '';
   return `${arm.unit}  ${p.rockets.toString().padStart(2, '0')} / ${p.maxRockets}${state}`;
 }
 export function kitStatus(s, heard) {

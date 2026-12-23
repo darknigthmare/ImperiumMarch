@@ -3,7 +3,7 @@
     "title": "ORDRE DE CENDRE",
     "tagline": "Chaque pas laisse une trace.",
     "codename": "ImperiumMarch",
-    "version": "0.42.0",
+    "version": "0.43.0",
     "date": "2026-12-23",
     "language": "fr-FR",
     "owner": "Darknigthmare",
@@ -17,7 +17,7 @@
     "balanceDisclaimer": "Dimensions, charges et valeurs de gameplay décrites ici sont des hypothèses à calibrer.",
     "qualityDisclaimer": "AAA est une ambition de qualité, pas une description du niveau de finition du prototype.",
     "sheetCount": 20,
-    "recordCount": 1306,
+    "recordCount": 1307,
     "release": {
       "playableCampaignMissions": [
         "MI01",
@@ -8034,7 +8034,7 @@
           "id": "QA20",
           "area": "Affichage",
           "scenario": "Vérifier écran large, petite fenêtre et zoom de texte.",
-          "expected": "Contrôles non tronqués, boutons atteignables, indicateurs lisibles et canvas proportionnel. Réception partielle 0.10 : fenêtre Chrome 1363 × 1023, HUD à 100 %, briefing défilé à 125 %, décision à 125/150 % avec choix réel et bilan défilé à 150 %. Les tentatives de réduction native n’ont pas changé la géométrie mesurée; véritable petite fenêtre non établie. Preuve : docs/validation/native-v10/browser-reception.json. Les précontrôles réalisés sur un autre onglet ne reçoivent pas ce critère. QA20 reste ouverte.",
+          "expected": "Contrôles non tronqués, boutons atteignables, indicateurs lisibles et canvas proportionnel. Réception partielle 0.10 : fenêtre Chrome 1363 × 1023, HUD à 100 %, briefing défilé à 125 %, décision à 125/150 % avec choix réel et bilan défilé à 150 %. Les tentatives de réduction native n’ont pas changé la géométrie mesurée; véritable petite fenêtre non établie. Preuve : docs/validation/native-v10/browser-reception.json. Les précontrôles réalisés sur un autre onglet ne reçoivent pas ce critère. QA20 reste ouverte. Réception partielle 0.43 : Chromium à 1440, zoom 150 et 200 %, téléphone debout et couché émulés, sans texte coupé ni superposé (docs/LISIBILITE_V043.md). Matériel réel non essayé.",
           "priority": "P0",
           "status": "À produire"
         },
@@ -12357,6 +12357,15 @@
           "implemented": "Huit sols, murs, tissus et blindages répondent différemment ; débris et feux brefs.",
           "limits": "Présentation bornée, sans danger ni lumière simulés.",
           "path": "src/combat-traces.mjs",
+          "status": "Prototype"
+        },
+        {
+          "id": "PX209",
+          "link": "AS29",
+          "name": "Contrôle de lisibilité et interface de téléphone",
+          "implemented": "Chaque écran relu dans un navigateur sur cinq cadres ; HUD en colonne debout, jauges entre les pouces couché.",
+          "limits": "Tactile émulé ; langues non externalisées.",
+          "path": "tools/audit-text.mjs",
           "status": "Prototype"
         }
       ]

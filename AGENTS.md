@@ -484,6 +484,12 @@ Le jeu s’appelle **ORDRE DE CENDRE**. Signature : **Chaque pas laisse une trac
 - `docs/IMPACTS_V042.md` décrit la tranche. Éclats, débris et feux vivent dans `src/combat-traces.mjs`, avec des listes bornées. Une nouvelle planète exige son entrée `GROUND_CHIPS`.
 - Le feu dessiné ne blesse pas et n’éclaire pas : le garder bas, court et seulement sur une machine détruite. Aucun sang.
 
+## Lisibilité — 0.43
+
+- `docs/LISIBILITE_V043.md` décrit la tranche. Après un changement d’écran ou de style : `npm run check:text` (Playwright, environ une minute ; un identifiant de mission en second argument).
+- Aucun texte sous 11 px. Les nombres affichés passent par `src/locale.mjs`.
+- Sur téléphone debout, `#hud` est une colonne sous l’image : un nouvel encadré de mission est une `section` de `.objectives-panel`, rien d’autre.
+
 ## Outils de développement IA
 
 Ce dépôt peut utiliser [Spec Kit](https://github.com/github/spec-kit),
