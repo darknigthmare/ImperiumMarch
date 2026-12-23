@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { ALL_MISSIONS, PLAYABLE_WALKERS } from '../src/content.mjs';
 import { createGame, updateGame } from '../src/simulation.mjs';
 import { KIT, KIT_PLANETS } from '../src/level-kit.mjs';
+import { sortieRules } from '../src/sorties/engine.mjs';
 import { BEATS, LEVEL_PLANS, levelLayout, playableIntervals } from '../src/level-design.mjs';
 
 test('every playable mission has a plan whose beats and pieces exist', () => {
@@ -117,4 +118,9 @@ test('every walker can walk every mission to its exit; only the marked low branc
     }
   }
   assert.deepEqual(stopped, ['WK01', 'WK06', 'WK14', 'WK03', 'WK08', 'WK11', 'WK15', 'WK16', 'WK19'].map(id => `MI09 ${id}`));
+});
+
+test('every sortie that goes under a roof has that wall in the kit of its planet', () => {
+  let halls = 0; for (const mission of ALL_MISSIONS) if (sortieRules(mission.id)?.halls?.length) { halls++; assert.ok(KIT[mission.planetId].hallbay, `${mission.id} ${mission.planetId}`); }
+  assert.ok(halls >= 10);
 });

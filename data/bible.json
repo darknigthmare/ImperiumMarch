@@ -3,8 +3,8 @@
     "title": "ORDRE DE CENDRE",
     "tagline": "Chaque pas laisse une trace.",
     "codename": "ImperiumMarch",
-    "version": "0.33.0",
-    "date": "2026-12-22",
+    "version": "0.34.0",
+    "date": "2026-12-23",
     "language": "fr-FR",
     "owner": "Darknigthmare",
     "scope": "MI01–MI32 jouables au stade prototype ; les seize contrats et les huit épreuves de châssis aussi. La 0.16 a établi le canon de la Continuité ; le complément de chronique 0.16.1 ajoute 63 fiches d’histoire et de lore : quatre principes de monde et de fin, quatre systèmes de journal, de calendrier, de cargaison et de résolution, trois factions, douze personnes dont l’équipage, quarante entrées de chronique, de langue, de rite, de lieu et d’archive, et le détail des quatre fins. La campagne se situe en EC 61 ; 1 177 fiches, 20 onglets de conception, 133 critères initiaux conservés, 26 critères QA de tranche à produire (QA232–QA257) et 20 critères QA MI16 à produire (QA258–QA277). Aucun statut promu, aucune fiche ni aucun ID retiré, aucune mission rendue jouable.",
@@ -17,7 +17,7 @@
     "balanceDisclaimer": "Dimensions, charges et valeurs de gameplay décrites ici sont des hypothèses à calibrer.",
     "qualityDisclaimer": "AAA est une ambition de qualité, pas une description du niveau de finition du prototype.",
     "sheetCount": 20,
-    "recordCount": 1260,
+    "recordCount": 1270,
     "release": {
       "playableCampaignMissions": [
         "MI01",
@@ -10269,6 +10269,38 @@
           "expected": "Elles relient la copie perdue au choc reçu et savent où la reprendre.",
           "priority": "P1",
           "status": "À produire"
+        },
+        {
+          "id": "QA300",
+          "area": "Mines en mission",
+          "scenario": "Faire jouer MI03 et MI24 à cinq personnes sans prévenir.",
+          "expected": "Elles s’arrêtent avant la deuxième mine et savent dire comment elles l’ont vue.",
+          "priority": "P1",
+          "status": "À produire"
+        },
+        {
+          "id": "QA301",
+          "area": "Planchers en mission",
+          "scenario": "Faire jouer MI12 avec un châssis léger puis un lourd.",
+          "expected": "La personne sonde ou étaie avant de passer avec le lourd, sans aide extérieure.",
+          "priority": "P1",
+          "status": "À produire"
+        },
+        {
+          "id": "QA302",
+          "area": "Vie sauvage en mission",
+          "scenario": "Observer cinq personnes dans MI17 et MI22.",
+          "expected": "Au moins une s’arrête d’elle-même ; aucune ne croit devoir tuer les bêtes.",
+          "priority": "P1",
+          "status": "À produire"
+        },
+        {
+          "id": "QA303",
+          "area": "Priorité de la touche E",
+          "scenario": "Jouer MI04 et MI29 près d’un sondage et d’un travail de mission.",
+          "expected": "La personne obtient toujours l’action qu’elle attendait.",
+          "priority": "P1",
+          "status": "À produire"
         }
       ]
     },
@@ -11955,6 +11987,60 @@
           "implemented": "Le treuil double tire une épave deux fois et demie plus vite, ancré. Le recycleur prend une pièce par machine abattue, dans toutes les missions.",
           "limits": "Le treuil ne sert que là où un travail de traction existe.",
           "path": "src/field-simulation.mjs",
+          "status": "Prototype"
+        },
+        {
+          "id": "PX175",
+          "link": "MI03",
+          "name": "Mines en campagne",
+          "implemented": "Dix missions et contrats portent des mines posées hors des zones d’objectif. Elles se repèrent, se relèvent ou se font sauter.",
+          "limits": "Placement non éprouvé par une personne.",
+          "path": "src/mission-grounds.mjs",
+          "status": "Prototype"
+        },
+        {
+          "id": "PX176",
+          "link": "MI12",
+          "name": "Planchers en campagne",
+          "implemented": "Six missions ont un plancher à sonder et à étayer. Il cède sous un appui trop lourd et reste effondré.",
+          "limits": "Seul MI12 cède sous le Pèlerin dans les parcours automatiques.",
+          "path": "src/mission-grounds.mjs",
+          "status": "Prototype"
+        },
+        {
+          "id": "PX177",
+          "link": "SY31",
+          "name": "Vie sauvage en campagne",
+          "implemented": "Presque chaque mission a ses plantes ou ses animaux. Ils se notent à l’arrêt et leurs pertes sont au bilan.",
+          "limits": "MI02, MI09 et MI11 n’en reçoivent pas.",
+          "path": "src/mission-grounds.mjs",
+          "status": "Prototype"
+        },
+        {
+          "id": "PX178",
+          "link": "VE01",
+          "name": "Véhicules en campagne",
+          "implemented": "Trois sorties ont un véhicule ami, cinq un véhicule adverse.",
+          "limits": "Aucun dans MI01–MI14. Les autres véhicules restent en simulation.",
+          "path": "src/mission-grounds.mjs",
+          "status": "Prototype"
+        },
+        {
+          "id": "PX179",
+          "link": "SY140",
+          "name": "Terrain au rapport",
+          "implemented": "Le rapport garde les espèces, mines, planchers, véhicules et pertes du terrain ; le journal les lit.",
+          "limits": "Aucune mission suivante ne s’en sert encore.",
+          "path": "src/mission-grounds.mjs",
+          "status": "Prototype"
+        },
+        {
+          "id": "PX180",
+          "link": "QA20",
+          "name": "Terrain dans la sauvegarde",
+          "implemented": "Le terrain d’une sortie en cours est validé, relu et ne peut revenir en arrière. Les anciens dossiers restent sans terrain.",
+          "limits": "Dossier v16 inchangé.",
+          "path": "src/mission-grounds.mjs",
           "status": "Prototype"
         }
       ]

@@ -260,8 +260,10 @@ export function levelLayout(missionId) {
     const at = settle(x, half * scale + 16, 420);
     set.push({ part, x: at, scale, flip: hash(at) > .5 }); taken.push([at - half * scale, at + half * scale]);
   }
-  // Clusters also leave the starting point of each enemy readable.
-  for (const enemy of createGame({ missionId }).enemies) taken.push([enemy.x - 70, enemy.x + 70]);
+  // Clusters also leave the starting point of each enemy readable, and the installations, mines and boards of the ground.
+  const { enemies, engagement } = createGame({ missionId, grounds: true });
+  for (const enemy of enemies) taken.push([enemy.x - 70, enemy.x + 70]);
+  if (engagement?.overlay) { for (const item of [...engagement.sites, ...(engagement.field?.mines || [])]) taken.push([item.x - 40, item.x + 40]); for (const { zone } of [...(engagement.soil?.decks || []), ...(engagement.soil?.patches || [])]) taken.push([...zone]); }
   const medium = Object.keys(kit).filter(part => kit[part][1] <= 200 && kit[part][0] <= 200);
   let previous = -1;
   plan.beats.forEach(([from, kind], index) => {

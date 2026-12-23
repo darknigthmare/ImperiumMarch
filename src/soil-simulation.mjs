@@ -43,7 +43,7 @@ export function soilFootfall(s, foot, api) {
   api.particles(s, foot.x, foot.y, 'dust', 6 + stage * 5);
   if (stage < 3) { api.emit(s, 'radio', stage === 1 ? `Ça craque sous ${deck.name}. Accroupi, on pose moins fort.` : `${deck.name.replace(/^./, c => c.toUpperCase())} va lâcher. Encore deux ou trois appuis.`); return; }
   deck.broken = true; for (const item of p.feet) if (item.contact && between(item.x, deck.zone)) item.health = Math.max(10, item.health - 22); p.stability = Math.max(0, p.stability - 35); s.cameraShake = Math.max(s.cameraShake, .5); api.emit(s, 'explosion', '', foot.x, foot.y);
-  const below = s.engagement.people.filter(person => person.state === 'below' && person.deck === deck.id && person.alive); for (const person of below) { person.hp = 0; person.alive = false; s.stats.collateral++; } // One sentence for the six, not six sentences.
+  const below = s.engagement.people.filter(person => person.state === 'below' && person.deck === deck.id && person.alive); for (const person of below) { person.hp = 0; person.alive = false; api.toll(s); } // One sentence for the six, not six sentences.
   api.emit(s, 'radio', below.length ? `${deck.name.replace(/^./, c => c.toUpperCase())} est passé au travers. Il y avait ${below.length} personnes dessous.` : `${deck.name.replace(/^./, c => c.toUpperCase())} est passé au travers. Le vide n’était pas profond.`);
 }
 export function updateSoil(s, api) {

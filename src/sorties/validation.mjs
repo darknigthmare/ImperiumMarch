@@ -105,7 +105,7 @@ export function sortieReceipt(game) {
 export function validateSortieReceipt(receipt, createGame, context = null) {
   const rules = sortieRules(receipt.missionId);
   need(receipt.sortieContext && typeof receipt.sortieContext === 'object' && (!context || same(receipt.sortieContext, context)), 'héritage du rapport');
-  const template = createGame({ missionId: receipt.missionId, walkerId: receipt.walkerId, difficulty: 'normal', seed: 1, campaignContext: receipt.sortieContext });
+  const template = createGame({ missionId: receipt.missionId, walkerId: receipt.walkerId, difficulty: 'normal', seed: 1, campaignContext: receipt.sortieContext, grounds: receipt.grounds !== undefined });
   need(receipt.roster && Array.isArray(receipt.roster.forces) && receipt.roster.forces.length === template.enemies.length, 'forces du rapport');
   receipt.roster.forces.forEach((unit, i) => need(keysMatch(unit, { id: 0, type: 0, hp: 0, maxHp: 0, dead: 0 }) && unit.id === template.enemies[i].id && unit.type === template.enemies[i].type && Number.isFinite(unit.hp) && unit.hp >= 0 && unit.hp <= unit.maxHp && unit.dead === (unit.hp === 0), 'force du rapport'));
   const { forces, ...scene } = receipt.roster;

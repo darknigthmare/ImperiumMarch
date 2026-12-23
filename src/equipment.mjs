@@ -1,6 +1,6 @@
 /**
  * The workshop catalogue (AR02–AR18, MD01–MD16): one support weapon in place of the rockets, one module per slot.
- * Only what the simulation really does is listed. `grounds` names the reconstructions where a part finds its use: the missions have none yet. `unlock` names the report that brings the part aboard.
+ * Only what the simulation really does is listed. `grounds` names the only simulations where a part finds its use; a part exercised by the missions has none. `unlock` names the report that brings the part aboard.
  */
 export const DEFAULT_ARM = Object.freeze({ id: 'AR00', name: 'Roquettes du châssis', mass: 0, effect: 'Souffle court, tout terrain.', cost: 'Une réserve par sortie.' });
 export const ARMS = Object.freeze([
@@ -19,7 +19,7 @@ export const ARMS = Object.freeze([
   { id: 'AR14', name: 'Lance-harpon Ligne', unlock: 'MI07', mass: 3, stock: 6, unit: 'CÂBLES', cooldown: 3.5, heat: 6, effect: 'Accroche un véhicule, le tire et le retient quatre secondes.', cost: 'Le câble lâche si l’on s’éloigne.' },
   { id: 'AR15', name: 'Projecteur Lumen', unlock: 'MI10', mass: 3, stock: 240, unit: 'IMPULSIONS', cooldown: .1, heat: 2.4, energy: 1.5, effect: 'Chauffe une pièce tant que le trait la tient.', cost: 'Vide l’énergie de marche. La fumée l’arrête.' },
   { id: 'AR16', name: 'Bouclier mobile Voûte', unlock: 'MI06', mass: 4, stock: 3, unit: 'PLAQUES', cooldown: 2, heat: 2, stance: 'planted', effect: 'Plante une plaque devant vous. Elle arrête les tirs.', cost: 'Les vôtres aussi. Une seule debout à la fois.' },
-  { id: 'AR17', name: 'Sonde Défriche', unlock: 'MI24', mass: 2, stock: 6, unit: 'SONDES', cooldown: 1.4, heat: 3, grounds: '25', effect: 'Fait sauter une mine déjà repérée, de loin.', cost: 'Ne trouve rien seule. Le bois ne lui répond pas.' },
+  { id: 'AR17', name: 'Sonde Défriche', unlock: 'MI24', mass: 2, stock: 6, unit: 'SONDES', cooldown: 1.4, heat: 3, effect: 'Fait sauter une mine déjà repérée, de loin.', cost: 'Ne trouve rien seule. Le bois ne lui répond pas.' },
   { id: 'AR18', name: 'Lance-câble Secours', unlock: 'MI28', mass: 2, stock: 5, unit: 'CÂBLES', cooldown: 2, heat: 2, stance: 'planted', grounds: '26', effect: 'Descend les gens d’un toit, deux fois plus vite que l’escalier.', cost: 'Clouée sur place tant que le câble est tendu. Jamais sous le feu.' },
 ]);
 export const SLOTS = Object.freeze({ feet: 'Pieds', hull: 'Coque', reactor: 'Réacteur', sensors: 'Capteurs', cockpit: 'Cockpit', payload: 'Charge utile' });
@@ -35,9 +35,9 @@ export const MODULES = Object.freeze([
   { id: 'MD09', slot: 'sensors', name: 'Microphone de sol', unlock: 'MI21', mass: 1, effect: 'À l’arrêt, situe ce qui bouge hors de l’image.', cost: 'Sourd dès que l’on marche ou tire.', fit: w => { w.listening = 2600; } },
   { id: 'MD11', slot: 'sensors', name: 'Mât optique', unlock: 'MI20', mass: 1, effect: 'La vue porte plus loin devant.', cost: 'Il dépasse. Repéré de 12 % plus loin.', fit: w => { w.mast = 170; w.visible *= 1.12; } },
   { id: 'MD10', slot: 'sensors', name: 'Archiveur scellé', unlock: 'MI23', mass: 1, grounds: '27', effect: 'Une copie à bord ne craint plus les chocs.', cost: 'Sous un tiers de coque, il brûle avec tout ce qu’il garde.', fit: w => { w.archive = true; } },
-  { id: 'MD12', slot: 'cockpit', name: 'Traducteur de terrain', unlock: 'MI11', mass: 1, grounds: '25', effect: 'Lit les pierres kheltes et dit à quel point il en est sûr.', cost: 'Un doute reste un doute. Il ne lit personne.', fit: w => { w.reader = true; } },
+  { id: 'MD12', slot: 'cockpit', name: 'Traducteur de terrain', unlock: 'MI11', mass: 1, effect: 'Lit les pierres kheltes et dit à quel point il en est sûr.', cost: 'Un doute reste un doute. Il ne lit personne.', fit: w => { w.reader = true; } },
   { id: 'MD13', slot: 'payload', name: 'Nacelle sanitaire', unlock: 'MI07', mass: 2, grounds: '26', effect: 'Quatre blessés couchés, à l’abri de la coque.', cost: 'Deux magasins de réserve en moins. Embarque au calme seulement.', fit: w => { w.nacelle = true; w.racks = 6; } },
-  { id: 'MD14', slot: 'payload', name: 'Treuil double', unlock: 'MI05', mass: 3, grounds: '22, 23, 27', effect: 'Poutres, étais, épaves : deux fois et demie plus vite.', cost: 'Tire autant sur vous. Sans ancrage, il lâche.', fit: w => { w.winch = true; } },
+  { id: 'MD14', slot: 'payload', name: 'Treuil double', unlock: 'MI05', mass: 3, effect: 'Poutres, étais, épaves : deux fois et demie plus vite.', cost: 'Tire autant sur vous. Sans ancrage, il lâche.', fit: w => { w.winch = true; } },
   { id: 'MD15', slot: 'payload', name: 'Recycleur de pièces', unlock: 'MI25', mass: 2, effect: 'Une épave de véhicule rend un kit de radiateur, une tourelle un magasin.', cost: 'Cinq secondes immobile, contre l’épave, sans personne qui tire.', fit: w => { w.salvage = true; } },
   { id: 'MD16', slot: 'payload', name: 'Poste relais', unlock: 'MI24', mass: 1, grounds: '27', effect: 'Envoie chaque copie en quatre secondes.', cost: 'Émet sans arrêt. Repéré de 30 % plus loin, et on vient voir.', fit: w => { w.beacon = true; w.visible *= 1.3; } },
 ]);

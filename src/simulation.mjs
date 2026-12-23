@@ -1,6 +1,7 @@
 import { PLAYABLE_WALKERS, MISSIONS, ALL_MISSIONS, ENEMY_TYPES, DIFFICULTIES } from './content.mjs';
 import { ENEMY_WEAPON_RIGS, enemyWeaponPose } from './enemy-weapon-pose.mjs';
 import { cerbereWeaponPose } from './cerbere-weapon-pose.mjs';
+import { GROUNDS } from './mission-grounds.mjs';
 import { readKit, kitIsEmpty, fitWalker, newLoadout } from './equipment.mjs';
 import { rideHeight, gateAhead, setPosture, cyclePower, tripped, updateMachine, strideOf, rechargeOf, cadenceOf, spreadOf, steadiness, legExposure, newTrim } from './machine-simulation.mjs';
 import { soilTraction, strikeSkin, markHit } from './soil-simulation.mjs';
@@ -36,7 +37,7 @@ const sortieRuntime = { terrainAt, emit, finish, damagePlayer };
 const chemicalRuntime = { terrainAt, emit };
 const voiceRuntime = { terrainAt, emit };
 const armsRuntime = { random, emit, particles, ground: groundUnder, present: enemyPresent, rocket: s => fire(s, true), shoot: launch };
-const engagementRuntime = { present: enemyPresent, random, emit, particles, ground: groundUnder, held: unitHeld, hitEnemy, hitPerson: hitCivilian, hurt: damagePlayer, hitSite: (s, site, damage) => hitSite(s, site, damage, engagementRuntime),
+const engagementRuntime = { present: enemyPresent, random, emit, particles, ground: groundUnder, held: unitHeld, hitEnemy, hitPerson: hitCivilian, toll, hurt: damagePlayer, hitSite: (s, site, damage) => hitSite(s, site, damage, engagementRuntime),
   shot: (s, shot) => s.projectiles.push({ id: `enemy-shot-${++s.entityId}`, prevX: shot.x, prevY: shot.y, team: 'enemy', type: 'bullet', radius: 2, trail: [], ...shot }) };
 /** Ground units the microphone places outside the picture. */
 export const listenGround = s => heardUnits(s, enemyPresent);
@@ -404,11 +405,13 @@ export function createGame(options = {}) {
   if (mission.id === 'MI14') createWorkshopMission(state, options.campaignContext || {}, workshopRuntime);
   if (mission.type === 'sortie') createSortie(state, options.campaignContext, sortieRuntime);
   if (mission.type === 'engagement') createEngagement(state, engagementRuntime);
+  else if (options.grounds && GROUNDS[mission.id]) createEngagement(state, engagementRuntime, GROUNDS[mission.id]);
   state.enemies = spawnEnemies(state);
-  if (state.engagement) state.enemies = mission.engagement.units.map((rule, i) => dressUnit(state, enemy(state, rule.type, rule.x, i), rule, engagementRuntime));
+  if (mission.type === 'engagement') state.enemies = mission.engagement.units.map((rule, i) => dressUnit(state, enemy(state, rule.type, rule.x, i), rule, engagementRuntime));
   if (state.sortie) {
     state.enemies.push(...sortieForces(state, (type, x, index) => enemy(state, type, x, index)));
     for (const unit of state.enemies) unit.y = groundUnder(state, unit.x) - (unit.type === 'drone' ? 190 : unit.h / 2);
+    if (state.engagement) state.enemies.push(...GROUNDS[mission.id].units.map((rule, i) => Object.assign(dressUnit(state, enemy(state, rule.type, rule.x, i), rule, engagementRuntime), { id: `terrain-${i + 1}` })));
     refreshSortieFacts(state); emit(state, 'radio', sortieRules(mission.id).opening(state));
   }
   if (mission.id === 'MI14') {
@@ -789,7 +792,8 @@ function interactTrainMission(s) {
 
 function interact(s) {
   if (s.status !== 'playing' || s.decision.active) return false;
-  if (s.engagement) return interactEngagement(s, engagementRuntime);
+  if (s.engagement && !s.engagement.overlay) return interactEngagement(s, engagementRuntime);
+  if (s.engagement?.offered) return interactEngagement(s, engagementRuntime);
   if (s.sortie) { const changed = interactSortie(s, sortieRuntime); refreshObjectives(s); return changed; }
   if (s.missionId === 'MI12') { const changed = interactRelayMission(s, relayRuntime); refreshRelayFacts(s); refreshObjectives(s); return changed; }
   if (s.missionId === 'MI13') { const changed = interactFoundryMission(s, foundryRuntime); refreshFoundryFacts(s); refreshObjectives(s); return changed; }
@@ -966,12 +970,14 @@ export function commandGame(s, action, payload) {
   return false;
 }
 
+/** Someone or something of the ground: counted with it, never in the mission's own tally. */
+function toll(s, n = 1) { if (s.engagement.overlay) s.engagement.lost += n; else s.stats.collateral += n; }
 function hitCivilian(s, c, damage) {
   if (!c.alive || c.safe) return;
   c.hp -= damage;
   c.fleeing = true;
   if (c.hp <= 0) {
-    c.alive = false; s.stats.collateral++;
+    c.alive = false; if (s.engagement?.people.includes(c)) toll(s); else s.stats.collateral++;
     particles(s, c.x, c.y, 'smoke', 7);
     emit(s, 'radio', 'Victime civile confirmée. Cette perte restera dans votre rapport.');
   }
@@ -1209,7 +1215,7 @@ function updateWalker(s, dt, input) {
   const anchor = p.feet.reduce((sum, f) => sum + f.x - f.homeOffset, 0) / p.feet.length;
   const lastX = p.x;
   p.anchorX = anchor;
-  const surfaceSpeed = gripped(s, s.sortie ? sortieSurfaceAt(s, p.x).traction : s.channel ? channelSurfaceAt(s, p.x).traction : s.livingRoute ? livingRouteSurfaceAt(s, p.x).traction : s.chemical ? chemicalSurfaceAt(s, p.x).traction : s.voice ? voiceSurfaceAt(s, p.x).traction : s.relay ? relaySurfaceAt(s, p.x).traction : s.foundry ? foundrySurfaceAt(s, p.x).traction : s.workshop ? workshopSurfaceAt(s, p.x).traction : s.engagement?.soil ? soilTraction(s, p.x, groundUnder) : 1);
+  const surfaceSpeed = gripped(s, s.sortie ? sortieSurfaceAt(s, p.x).traction : s.channel ? channelSurfaceAt(s, p.x).traction : s.livingRoute ? livingRouteSurfaceAt(s, p.x).traction : s.chemical ? chemicalSurfaceAt(s, p.x).traction : s.voice ? voiceSurfaceAt(s, p.x).traction : s.relay ? relaySurfaceAt(s, p.x).traction : s.foundry ? foundrySurfaceAt(s, p.x).traction : s.workshop ? workshopSurfaceAt(s, p.x).traction : 1) * (s.engagement?.soil ? soilTraction(s, p.x, groundUnder) : 1);
   p.x += clamp((anchor - p.x) * 6 * dt, -s.walker.speed * surfaceSpeed * dt, s.walker.speed * surfaceSpeed * dt);
   p.x = clamp(p.x, 110, s.mission.length - 110);
   p.speed = (p.x - lastX) / Math.max(dt, 0.0001);
@@ -3584,7 +3590,7 @@ function updateWorld(s, dt) {
     }
   }
   s.interaction = '';
-  if (s.engagement) { updateEngagement(s, dt, engagementRuntime); s.interaction = engagementInteraction(s); }
+  if (s.engagement && !s.engagement.overlay) { updateEngagement(s, dt, engagementRuntime); s.interaction = engagementInteraction(s); }
   else if (s.missionId === 'MI02') s.interaction = trainInteraction(s);
   else if (s.missionId === 'MI03') s.interaction = networkInteraction(s);
   else if (s.missionId === 'MI04') s.interaction = industrialInteraction(s);
@@ -3605,11 +3611,13 @@ function updateWorld(s, dt) {
     s.interaction = s.campaign ? !s.campaign.filtersDelivered ? 'Attendre Sami au poste · rapprochez le camion en restant près de lui' : e.scanning ? 'Lecture du manifeste… restez à proximité' : 'E · Vérifier le manifeste avec Sami' : e.scanning ? 'Lecture du registre… restez à proximité' : 'E · Lire le registre de transmissions';
   } else if (e.collected && !s.decision.resolved && Math.abs(p.x - s.mission.decisionX) < 300) s.interaction = s.campaign ? 'E · Classer le compte rendu de livraison' : 'E · Répondre au commandement';
   else if (Math.abs(p.x - s.extraction.x) < 250 && !s.extraction.active) s.interaction = 'Extraction verrouillée · objectifs incomplets';
+  // The mission's own work comes first; a mere reminder gives way to what the ground offers within reach.
+  if (s.engagement?.overlay) { updateEngagement(s, dt, engagementRuntime); const text = /^E |%/.test(s.interaction) && !s.engagement.job ? '' : engagementInteraction(s); s.engagement.offered = Boolean(text); if (text) s.interaction = text; }
   refreshObjectives(s);
   if (p.hull <= 0) finish(s, false, 'Marcheur immobilisé. Votre équipage a déclenché la balise de secours.');
   else if (s.convoy && s.convoy.hp <= 0) finish(s, false, s.campaign ? s.campaign.filtersDelivered ? 'Le camion de Sami est perdu au poste. Les filtres ont été livrés, mais l’escorte a échoué. Reprenez le dernier point de contrôle pour retenter la mission.' : 'Le camion de Sami est perdu. Les filtres n’atteindront pas le poste des mineurs. Reprenez le dernier point de contrôle pour retenter l’escorte.' : 'Le transport est perdu. La route du bac se ferme.');
   else if (s.extraction.active && Math.abs(p.x - s.extraction.x) < s.extraction.radius) {
-    if (s.engagement) { finish(s, true, engagementOutcome(s)); return; }
+    if (s.mission.type === 'engagement') { finish(s, true, engagementOutcome(s)); return; }
     if (s.sortie) { refreshSortieFacts(s); s.campaign.phase = 'complete'; finish(s, true, sortieRules(s.missionId).outcome(s)); return; }
     if (s.missionId === 'MI12') { refreshRelayFacts(s); s.campaign.phase = 'complete'; finish(s, true, 'Les trois relais ont reçu une intervention matérielle. Le rapport conserve les copies effectivement obtenues, les pertes et la réponse donnée à Holt. Aucune défection n’est encore actée.'); return; }
     if (s.missionId === 'MI13') { refreshFoundryFacts(s); s.campaign.phase = 'complete'; finish(s, true, `Porteur arrivé et opérations de transfert résolues. ${s.campaign.pt03Acquired ? 'PT03 conservé : deux marquages, bordereau et analyse achevée.' : 'Le dossier garde les pièces acquises et leurs absences ; PT03 reste incomplet.'} La chaîne politique reste à établir.`); return; }
@@ -3750,7 +3758,7 @@ function refreshObjectives(s) {
     s.objectives = goals; return;
   }
 
-  if (s.engagement) { s.objectives = engagementObjectives(s); return; }
+  if (s.mission.type === 'engagement') { s.objectives = engagementObjectives(s); return; }
   if (s.missionId === 'MI04') {
     const c = s.campaign;
     goals.push({ id: 'coolant', label: c.coolantRestored ? 'Liquide de refroidissement disponible' : 'Brancher la pompe portative : conduite interrompue', current: c.coolantRestored ? 1 : 0, target: 1, complete: c.coolantRestored });

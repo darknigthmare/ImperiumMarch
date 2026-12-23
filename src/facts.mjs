@@ -2,6 +2,7 @@
  * SY140, the log of facts: what the crew has really read, copied, heard or lost.
  * It is a reading of the filed reports. It stores nothing, completes nothing and merges nothing.
  */
+import { groundsFacts } from './mission-grounds.mjs';
 import { CAMPAIGN_MISSIONS } from './content.mjs';
 import { CONTRACTS } from './contracts.mjs';
 import { sortieRules } from './sorties/engine.mjs';
@@ -217,6 +218,7 @@ const place = Object.fromEntries([...CAMPAIGN_MISSIONS, ...CONTRACTS].map(item =
 function read(id, receipt, date) {
   const facts = (TABLE[id] || []).map(([kind, when, title, source, text], index) => when(receipt) && { id: `${id}-${index + 1}`, report: id, place: place[id], date, kind, title, source, text: text(receipt) }).filter(Boolean);
   if ('peopleLost' in receipt && receipt.peopleLost > 0 && !facts.some(fact => fact.kind === 'lost' && /personne/.test(fact.text))) facts.push({ id: `${id}-morts`, report: id, place: place[id], date, kind: 'lost', title: 'Morts du rapport', source: 'Rapport de sortie', text: `${n(receipt.peopleLost, 'personne perdue', 'personnes perdues')}.` });
+  if ('grounds' in receipt) for (const [key, kind, title, source, text] of groundsFacts(id, receipt.grounds)) facts.push({ id: `${id}-terrain-${key}`, report: id, place: place[id], date, kind, title, source, text });
   if (!facts.length) facts.push({ id: `${id}-0`, report: id, place: place[id], date, kind: 'seen', title: receipt.missionName, source: 'Rapport de sortie', text: plain(id, receipt) });
   return facts;
 }

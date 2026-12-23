@@ -3,6 +3,7 @@
  * This module has no DOM, clock, network or implicit access to localStorage.
  * Every campaign transition returns a new value; gameplay remains in simulation.mjs.
  */
+import { groundsReceipt, validateGrounds, validateGroundUnit, validateGroundsProgress, validateGroundsReceipt } from './mission-grounds.mjs';
 import { validateTrim } from './machine-simulation.mjs';
 import { readKit, kitRefusal } from './equipment.mjs';
 import { WALKERS, PLAYABLE_WALKERS, DIFFICULTIES, ENEMY_TYPES } from './content.mjs';
@@ -74,7 +75,8 @@ function matchesShape(value, template, path = '') {
     for (const [key, child] of Object.entries(template)) {
       requireValue(own(value, key), `${path}.${key} absent`);
       // These maps contain event/interaction keys produced during simulation.
-      if (['inputHeld', 'notified'].includes(key)) requireValue(isObject(value[key]), `${path}.${key}`);
+      // The ground of a mission has its own validator.
+      if (['inputHeld', 'notified', 'engagement'].includes(key)) requireValue(isObject(value[key]), `${path}.${key}`);
       else matchesShape(value[key], child, `${path}.${key}`);
     }
     return;
@@ -116,9 +118,10 @@ function validateGame(value, finished = false) {
   number(value.seed, 0, 0xffffffff, 'graine', true);
   number(value.rng, 0, 0xffffffff, 'générateur aléatoire', true);
   const template = clone(createGame({ missionId: value.missionId, walkerId: walker.id, difficulty: value.difficultyId, seed: value.seed, assist: value.assist,
-    campaignContext: value.campaign?.context, kit: value.loadout, trim: value.trim !== undefined }));
+    campaignContext: value.campaign?.context, kit: value.loadout, trim: value.trim !== undefined, grounds: value.engagement !== undefined }));
   requireValue(template.missionId === value.missionId, 'mission indisponible dans cette version');
   matchesShape(value, template, 'mission');
+  if (template.engagement) validateGrounds(value, template);
   requireValue(value.planetId === template.planetId, 'planète incohérente');
   requireValue(missionDefinitionKey(value.mission) === missionDefinitionKey(template.mission), 'définition de mission incompatible');
   requireValue(JSON.stringify(value.walker) === JSON.stringify(template.walker), 'définition de châssis incompatible');
@@ -159,10 +162,11 @@ function validateGame(value, finished = false) {
   for (const collection of ['enemies', 'relays', 'civilians', 'pickups']) {
     requireValue(value[collection].length === template[collection].length, `${collection} incomplet`);
     value[collection].forEach((entry, index) => {
-      matchesShape(entry, template[collection][index], `${collection}[${index}]`);
+      const ofGround = collection === 'enemies' && template.enemies[index].id.startsWith('terrain-');
+      if (ofGround) validateGroundUnit(entry, template.enemies[index], value.elapsed); else matchesShape(entry, template[collection][index], `${collection}[${index}]`);
       requireValue(entry.id === template[collection][index].id, `${collection} : identifiant incompatible`);
       if (collection === 'enemies') {
-        requireValue(entry.type === template[collection][index].type && own(ENEMY_TYPES, entry.type), 'type ennemi incompatible');
+        requireValue(entry.type === template[collection][index].type && (ofGround || own(ENEMY_TYPES, entry.type)), 'type ennemi incompatible');
         for (const key of ['w', 'h', 'maxHp', 'speed', 'range', 'cooldown', 'damage', 'projectileSpeed', 'windup', 'score', 'kind']) requireValue(entry[key] === template[collection][index][key], `caractéristique ennemie ${key}`);
         number(entry.hp, -1000, entry.maxHp, 'intégrité ennemi');
       }
@@ -863,6 +867,7 @@ function applyDikeFuel(next, previous, game) {
 }
 
 function validateAmbulanceSortie(previous, game) {
+  if (previous.checkpoint?.missionId === game.missionId) validateGroundsProgress(previous.checkpoint, game);
   if (game.sortie) { validateSortieProgress(previous.checkpoint, game); return; }
   if (game.missionId === 'MI14') {
     validateWorkshopSortie(previous.checkpoint, game);
@@ -910,7 +915,8 @@ function validateReceipt(receipt) {
     : receipt.missionId === 'MI02' ? ['trainIntegrity', 'trainStopped', 'harpoonsReleased', 'hostagesTotal', 'hostagesRescued', 'hostagesLost', 'evidencePreserved', 'recordFiled']
       : receipt.missionId === 'MI03' ? ['signalsIdentified', 'militaryRelayDisabled', 'verifiedBuildings', 'networkPreserved', 'civilRelaysOnline', 'dispensaryIntact', 'witnessAvailable', 'residentsLost', 'holtAlerted', 'reportFiled']
         : receipt.missionId === 'MI04' ? Object.keys(createIndustrialDossier()) : receipt.missionId === 'MI05' ? Object.keys(createChannelDossier()) : receipt.missionId === 'MI06' ? Object.keys(createDikeDossier()) : receipt.missionId === 'MI07' ? Object.keys(createAmbulanceDossier()) : receipt.missionId === 'MI08' ? Object.keys(createDepartureDossier()) : receipt.missionId === 'MI09' ? Object.keys(createLivingRouteDossier()) : receipt.missionId === 'MI10' ? Object.keys(createChemicalDossier()) : receipt.missionId === 'MI11' ? Object.keys(createVoiceDossier()) : receipt.missionId === 'MI12' ? Object.keys(createRelayDossier()) : receipt.missionId === 'MI13' ? Object.keys(createFoundryDossier()) : Object.keys(createWorkshopDossier());
-  const expectedKeys = [...commonKeys, ...specificKeys];
+  const expectedKeys = [...commonKeys, ...specificKeys, ...(own(receipt, 'grounds') ? ['grounds'] : [])];
+  if (own(receipt, 'grounds')) validateGroundsReceipt(receipt.missionId, receipt.grounds);
   requireValue(Object.keys(receipt).length === expectedKeys.length && expectedKeys.every(key => own(receipt, key)), 'champs du rapport incompatibles');
   for (const key of ['walkerName', 'missionName', 'decisionLabel', 'tessLine', 'samiLine']) requireValue(typeof receipt[key] === 'string', `rapport ${key}`);
   requireValue((receipt.missionId === 'MI08' ? ['obey', 'delay', 'defy'] : receipt.missionId === 'MI12' ? ['obey', 'defy', 'refuse'] : ['obey', 'defy']).includes(receipt.choice), 'choix du rapport');
@@ -1508,7 +1514,7 @@ export function beginCampaignMission(campaign, options = {}) {
   if (!replay && campaign.stage === 'mission' && !options.restart) return { ok: false, campaign, game: null, replay: false, message: 'Une sortie est déjà en cours. Reprenez-la ou recommencez-la explicitement.' };
   const campaignContext = campaignContextFor(campaign, missionId);
   if (replay && missionId === 'MI06') campaignContext.fuelAvailable = campaign.completed.MI06 ? campaign.resources.fuel + campaign.completed.MI06.fuelSpent : campaign.checkpoint?.missionId === 'MI06' ? campaign.checkpoint.campaign.context.fuelAvailable : campaign.resources.fuel;
-  const game = createGame({ missionId, walkerId, difficulty: options.difficulty, assist: options.assist, seed: options.seed, campaignContext, kit: options.kit });
+  const game = createGame({ missionId, walkerId, difficulty: options.difficulty, assist: options.assist, seed: options.seed, campaignContext, kit: options.kit, grounds: options.grounds });
   requireValue(game.missionId === missionId, 'mission de campagne indisponible');
   if (replay) return { ok: true, campaign, game, replay: true, message: 'Rejeu d’entraînement : le dossier de campagne reste inchangé.' };
   const next = clone(campaign);
@@ -1558,7 +1564,7 @@ export function beginContract(campaign, options = {}) {
   const refusal = loan ? '' : kitProblem(campaign, walkerId, options.kit);
   if (refusal) return refuse(refusal);
   const replay = own(campaign.contracts, id);
-  const game = createGame({ missionId: id, walkerId, kit: options.kit, difficulty: options.difficulty, assist: options.assist, seed: options.seed, campaignContext: sortieContextFor(campaign, id) });
+  const game = createGame({ missionId: id, walkerId, kit: options.kit, difficulty: options.difficulty, assist: options.assist, seed: options.seed, campaignContext: sortieContextFor(campaign, id), grounds: options.grounds });
   const condition = campaign.fleet[walkerId];
   if (!replay && !loan && condition) { // The walker leaves the workshop as the last report left it.
     game.player.hull = condition.hull; game.player.radiator.health = condition.radiator;
@@ -1575,7 +1581,7 @@ export function finishContract(campaign, game) {
   if (game.status !== 'won') return unchanged('Contrat non rempli. Rien n’est classé.');
   validateGame(clone(game), true);
   const next = clone(campaign), rules = sortieRules(id), effect = rules.consequences(game.campaign);
-  const receipt = { ...receiptOf(game), ...sortieReceipt(game), partsGranted: effect.parts, decisionLabel: rules.decisionLabel(game.campaign) };
+  const receipt = { ...receiptOf(game), ...sortieReceipt(game), partsGranted: effect.parts, decisionLabel: rules.decisionLabel(game.campaign), ...groundsOf(game) };
   next.contracts[id] = receipt; next.revision++; next.resources.parts += receipt.partsGranted;
   if (!game.mission.walkerId) next.fleet[game.walkerId] = walkerCondition(game);
   applyTrust(next, effect);
@@ -1583,6 +1589,8 @@ export function finishContract(campaign, game) {
   return { ok: true, campaign: next, receipt: clone(receipt), applied: true, message: `Contrat rempli. ${receipt.partsGranted} ${receipt.partsGranted > 1 ? 'lots reçus' : 'lot reçu'}.` };
 }
 const walkerCondition = game => ({ hull: game.player.hull, feet: game.player.feet.map(foot => foot.health), radiator: game.player.radiator.health });
+/** Absent from the reports of a sortie played before the grounds existed. */
+const groundsOf = game => game.engagement ? { grounds: groundsReceipt(game) } : {};
 const receiptOf = game => ({
   missionId: game.missionId, missionName: game.mission.name, walkerId: game.walkerId, walkerName: `${game.walker.designation} ${game.walker.name}`,
   hull: game.player.hull, integrity: game.player.hull / game.player.maxHull,
@@ -1747,7 +1755,7 @@ export function finishCampaignMission(campaign, game, options = {}) {
   validateAmbulanceSortie(campaign, game);
   const next = clone(campaign), mission = game.campaign;
   applyDikeFuel(next, campaign, game);
-  const commonReceipt = receiptOf(game);
+  const commonReceipt = { ...receiptOf(game), ...groundsOf(game) };
   const receipt = game.sortie ? { ...commonReceipt, ...sortieReceipt(game), partsGranted: sortieRules(game.missionId).consequences(mission).parts, decisionLabel: sortieRules(game.missionId).decisionLabel(mission) }
     : game.missionId === 'MI14' ? {
     ...commonReceipt, ...workshopDossierFromGame(game),

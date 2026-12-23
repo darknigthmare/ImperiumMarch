@@ -38,7 +38,7 @@ export function hitCreature(s, a, damage, api, byWalker = true) {
   if (!creaturePresent(a)) return;
   a.hp -= damage; a.flash = .08; if (a.hp > 0) return;
   const n = s.engagement.nature, def = LIVING[a.type]; a.alive = false; a.mode = 'gone'; a.lostAt = s.elapsed; api.particles(s, a.x, a.y, def.plant ? 'dust' : 'smoke', 6);
-  if (!def.plant) { n.harmed++; if (byWalker) s.stats.collateral++; if (n.harmed === 1) api.emit(s, 'radio', 'Il n’avait rien contre nous. Je le note quand même.'); }
+  if (!def.plant) { n.harmed++; if (byWalker && !s.engagement.overlay) s.stats.collateral++; if (n.harmed === 1) api.emit(s, 'radio', 'Il n’avait rien contre nous. Je le note quand même.'); }
   if (a.type === 'FL01') { cloud(s, 'dust', a.x, 130, 10, api); say(s, api, 'saidDust', 'Le lichen tenait la poussière. On n’y voit plus.'); }
   if (a.type === 'FL02') { cloud(s, 'toxic', a.x, 120, 9, api); say(s, api, 'saidSoot', 'Tout ce que les roseaux avaient filtré est dans l’air.'); }
   if (a.type === 'FL12') { cloud(s, 'toxic', a.x, 100, 8, api); say(s, api, 'saidSulphur', 'Soufre. Le nuage part avec le vent.'); }

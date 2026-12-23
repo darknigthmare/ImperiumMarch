@@ -134,6 +134,7 @@ const medium = { boulders: [200, 110, boulders], slabs: [180, 96, slabs], post: 
  * Sizes are world units; WK01 stands about 200 high. */
 export const KIT = Object.freeze({
   PL01: {
+    hallbay: [320, 530, hallbay], // CT01 goes down into a gallery.
     headframe: [300, 400, b => { b.lattice(-10, -330, 54, 150, 6, 9); b.beam(16, -326, 138, 0, 11); b.beam(70, -186, 40, -120, 6); b.box(-58, -352, 112, 24, 'metal'); b.wheel(-26, -362, 25); b.wheel(24, -362, 25); b.cable(-2, -362, 128, -6, 0, 2); b.box(88, -62, 58, 62, 'wall'); b.windowAt(102, -46); b.footing(-120, 140, 40); }],
     ruin: [290, 230, b => ruin(b, 270, 210)],
     conveyor: [430, 290, b => { for (const [x, h] of [[-170, 62], [-60, 122], [60, 186]]) b.lattice(x, -h, 26, 46, Math.max(2, Math.round(h / 44)), 6); b.solid([[-205, -40], [150, -232], [160, -270], [-205, -76]], 'metal', { angle: -.5 }); for (let i = 0; i < 6; i++) b.windowAt(-150 + i * 46, -97 - i * 25, 15, 11); b.beam(150, -240, 196, -238, 6); b.beam(152, -262, 180, -282, 5); b.cable(178, -280, 194, -236, 12); b.footing(-205, 90, 42); }],

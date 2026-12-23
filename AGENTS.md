@@ -422,6 +422,15 @@ Le jeu s’appelle **ORDRE DE CENDRE**. Signature : **Chaque pas laisse une trac
 - `loadout.salvaged` n'existe qu'avec MD15.
 - L'édition autonome range chaque image dans son propre bloc `asset-N`, hors du programme. Lire ce fichier par `readOffline` (`tools/offline-html.mjs`), jamais par une recherche de `data:image` dans le script.
 
+## Terrains de campagne — 0.34
+
+- `docs/TERRAINS_CAMPAGNE_V034.md` décrit la tranche. `src/mission-grounds.mjs` porte la table par mission, le rapport, le journal et les validateurs du terrain. Les règles restent celles des simulations.
+- `createGame({ grounds: true })` seul crée le terrain (`s.engagement.overlay`). Sans ce champ, rien ne change : les anciennes reprises, fixtures et rapports doivent rester valables. Tester `s.mission.exercise`, jamais `s.engagement`, pour reconnaître une simulation.
+- Un terrain n'est ni un objectif ni une fermeture. Ses pertes vont dans `s.engagement.lost`, jamais dans `s.stats.collateral`.
+- Aucun adversaire de terrain dans MI01–MI14. Ailleurs, il est ajouté après les forces de la mission, avec un identifiant `terrain-`. Un blindé qui épuise les munitions avant un final est un piège : jouer la mission par son pilote après tout ajout.
+- Changer une position ou un identifiant d'un terrain publié invalide les reprises qui le portent.
+- Après un changement de la table : `python3 tools/index-motions.py`, puis `tests/mission-grounds*.test.mjs`.
+
 ## Outils de développement IA
 
 Ce dépôt peut utiliser [Spec Kit](https://github.com/github/spec-kit),

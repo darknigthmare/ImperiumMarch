@@ -225,6 +225,11 @@ await check('the field grounds say what they hold, and start with a bare chassis
   await h.data('mission', 'EX27'); assert.match(h.ids.get('exercise-sheet').innerHTML, /treuil/); await h.click('deploy'); await h.click('launch'); h.frames(30); const game = h.snapshot().game; assert.equal(game.engagement.field.papers.length, 3); assert.equal(game.status, 'playing');
 });
 
+await check('a new campaign sortie says what its ground holds, saves it, and a simulation still reads as one', async () => {
+  const h = harness(); await h.click('campaign-deploy'); assert.match(h.ids.get('briefing-description').textContent, /Vie sauvage : /); await h.click('launch'); h.frames(30);
+  const { game, campaign } = h.snapshot(); assert.equal(game.missionId, 'MI01'); assert.equal(game.engagement.overlay, true); assert.ok(campaign.checkpoint.engagement.nature.creatures.length > 0); assert.equal(parseCampaign(h.values.get(CAMPAIGN_SAVE_KEY)).checkpoint.engagement.overlay, true);
+});
+
 await check('decision, debrief, pipe repair and replay leave one official dossier', async () => {
   const values = new Map([[CAMPAIGN_SAVE_KEY, serializeCampaign(nearDecisionDossier())]]), h = harness(values);
   await h.click('campaign-resume'); h.frames(2); assert.equal(h.ids.get('decision-dialog').open, true);

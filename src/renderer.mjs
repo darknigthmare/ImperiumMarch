@@ -253,7 +253,7 @@ export class Renderer {
     this.drawExtraction(s, t);
     for (const item of s.pickups) if (!item.collected && this.visible(item.x, 100)) this.drawSupply(item, t);
     const visibleEnemies = s.enemies.filter(e => !e.dead && this.visible(e.x, 200) && (!s.engagement || unitPresent(s, e)) && (e.id !== 'holt-observer' || s.network?.scrutinyTriggered) && (e.id !== 'private-hauler' || !s.industrial?.retreatEscaped) && (!e.id.startsWith('seizure-drone-') || s.ambulance?.raidTriggered) && (!e.id.startsWith('aval-control-drone-') || s.departure?.alert.triggered) && (!e.id.startsWith('thyr-sniper-') || s.livingRoute?.alert.triggered) && (!e.id.startsWith('chemical-private-') || s.chemical?.alert.ready) && (!e.id.startsWith('voice-private-') || s.voice?.alert.ready) && (!e.id.startsWith('foundry-private-') || s.foundry?.alert.ready) && (e.id !== 'workshop-security-1' || s.workshop?.alert.ready) && (!s.sortie || sortieForcePresent(s, e)));
-    for (const e of visibleEnemies) if (s.engagement) drawAdversaryTell(this, s, e); else this.drawTelegraph(e, s, t);
+    for (const e of visibleEnemies) if (s.engagement && e.mode !== undefined) drawAdversaryTell(this, s, e); else this.drawTelegraph(e, s, t);
     for (const civilian of s.civilians) if (civilian.alive && !civilian.safe && this.visible(civilian.x, 100)) this.drawHuman(civilian, t, true);
     if (s.convoy && this.visible(s.convoy.x, 200)) this.drawConvoy(s.convoy, t);
     if (s.train) this.drawTrain(s, t);

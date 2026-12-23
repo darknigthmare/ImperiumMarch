@@ -3,6 +3,7 @@
  * there is likely or chosen, and another planet's atlases are released on deployment.
  * Drawing never waits: until a lot is ready, its module keeps its vector fallback.
  */
+import { GROUNDS } from './mission-grounds.mjs';
 import { loadPaintedSprites, clearPaintedSprites } from './painted-sprites.mjs';
 import { loadPaintedCombat } from './painted-combat.mjs';
 import { loadPaintedHangar } from './painted-hangar.mjs';
@@ -80,6 +81,9 @@ const CONTRACT_LOTS = Object.freeze({
 const EXERCISE_LOTS = Object.freeze({ EX01: [], EX02: ['sortie-PL07', 'nacre-civilians'], EX03: ['foundry-sites'], EX04: ['relay'], EX05: ['sortie-PL07'], EX06: ['nacre-civilians'], EX07: ['route'], EX08: ['sortie-PL07'], EX09: [], EX10: [], EX11: [], EX12: ['vesper-scenery'], EX13: ['nacre-civilians'], EX14: ['nacre-civilians'], EX15: [], EX16: [], EX17: [], EX18: [], EX19: ['foundry-sites'], EX20: [], EX21: ['relay', 'chemical', 'sortie-PL05', 'vesper'], EX22: ['vesper-scenery', 'nacre-sites'], EX23: ['nacre-civilians', 'nacre-sites', 'vesper-scenery', 'foundry-sites', 'route'], EX24: ['relay'], EX25: ['nacre-civilians', 'relay', 'thyr-scenery'], EX26: ['nacre-civilians', 'vesper', 'sortie-PL05'], EX27: ['relay', 'transport', 'vesper-scenery'] });
 const exerciseLots = (planetId, id) => [...new Set([...PLANET_LOTS[planetId], ...EXERCISE_LOTS[id], `motions-${id}`])];
 export const contractLots = planetId => [...new Set([...PLANET_LOTS[planetId], ...CONTRACT_LOTS.all, ...(CONTRACT_LOTS[planetId] || [])])];
+/** The ground of a mission: its living things and vehicles, then the sheets its few installations borrow. */
+const SITE_LOTS = { gauge: 'route', prop: 'foundry-sites', cooler: 'foundry-sites', debris: 'vesper-scenery' };
+export const groundLots = id => { const g = GROUNDS[id]; return g ? [`motions-GR${id}`, ...g.sites.map(site => SITE_LOTS[site.kind]), ...(g.people.length ? ['nacre-civilians'] : [])].filter(name => name && LOTS[name]) : []; };
 const active = new Map();
 
 /** Decoding before a lot is declared ready moves the cost out of the first drawn frame. */
@@ -100,9 +104,10 @@ const start = (name, loadImage) => {
 export function streamCore({ loadImage = decodedImage } = {}) { return Promise.all(CORE.map(load => load({ loadImage }))); }
 
 /** exclusive releases the atlases that only other planets use; prefetching keeps them. */
-export function streamPlanet(planetId, { contract = false, exercise = null, exclusive = false, loadImage = decodedImage } = {}) {
-  const planet = PLANET_LOTS[planetId], wanted = planet && exercise ? exerciseLots(planetId, exercise) : planet && contract ? contractLots(planetId) : planet;
-  if (!wanted) return Promise.resolve([]);
+export function streamPlanet(planetId, { contract = false, exercise = null, grounds = null, exclusive = false, loadImage = decodedImage } = {}) {
+  const planet = PLANET_LOTS[planetId], place = planet && exercise ? exerciseLots(planetId, exercise) : planet && contract ? contractLots(planetId) : planet;
+  if (!place) return Promise.resolve([]);
+  const wanted = [...new Set([...place, ...groundLots(grounds)])];
   if (exclusive) for (const name of [...active.keys()]) {
     const release = LOTS[name][1];
     if (wanted.includes(name) || !release) continue;

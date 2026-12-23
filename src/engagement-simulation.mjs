@@ -15,8 +15,9 @@ const UNITS = { ...ADVERSARIES, ...VEHICLES }, AIR_HEIGHT = { EN35: 270, VE06: 2
 const OVER = new Set(['surrendered', 'left', 'calm', 'immobilised', 'confiscated']);
 export const LIMITS = Object.freeze({ work: 110, still: 6, track: 7, link: 9, count: 9, mark: 8, climb: 4, shoulder: 280 });
 
-export function createEngagement(s, api) {
-  const rule = s.mission.engagement;
+/** The simulations pass their whole rule; a campaign mission passes the ground it lies on (`overlay`), which counts its own losses. */
+export function createEngagement(s, api, rule = s.mission.engagement) {
+  const overlay = rule !== s.mission.engagement;
   s.engagement = {
     sites: rule.sites.map(site => ({ ...site, y: api.ground(s, site.x) - site.h / 2, maxHp: site.hp, destroyed: false, done: null })),
     people: (rule.people || []).flatMap((group, g) => Array.from({ length: group.n }, (_, i) => {
@@ -26,6 +27,7 @@ export function createEngagement(s, api) {
     })),
     rigs: [], devices: [], zones: [], clouds: [], casualties: [], alerts: {}, job: null, count: 0, noiseAt: -99, noiseX: 0, evacuated: 0, executed: 0,
     effects: { marked: -1, angle: -1, dazzled: -1, locked: -1, localUntil: -1, link: 0, track: 0, jam: false, tether: null, boarder: null, haul: null },
+    ...(overlay && { overlay, lost: 0, offered: false }),
   };
   s.engagement.gates = (rule.gates || []).map(gate => ({ ...gate, open: false }));
   s.engagement.soil = rule.soil ? createSoil(rule.soil) : null;
@@ -35,7 +37,7 @@ export function createEngagement(s, api) {
 }
 /** Fields that only the training grounds give to a unit. */
 export function dressUnit(s, unit, rule, api) {
-  Object.assign(unit, { squad: rule.squad || null, lead: Boolean(rule.lead), cover: rule.cover || null, after: rule.after || null, when: rule.when || 0, site: rule.site || null, zone: rule.zone || null, exit: rule.exit || 0, perch: rule.perch || 0, mode: '', clock: 0, mark: 0, steps: 0, nerve: api.random(s) });
+  Object.assign(unit, { squad: rule.squad || null, lead: Boolean(rule.lead), cover: rule.cover || null, after: rule.after || null, when: rule.when || 0, site: rule.site || null, zone: rule.zone || null, exit: rule.exit || 0, perch: rule.perch || 0, mode: '', clock: 0, clock2: 0, v: 0, lane: null, mark: 0, steps: 0, nerve: api.random(s), alarmed: false, gaveUpAt: null, aside: false });
   unit.y = api.ground(s, unit.x) - unit.h / 2 - unit.perch;
   if (unit.kind === 'air' && UNITS[unit.type]) unit.y = api.ground(s, unit.x) - (AIR_HEIGHT[unit.type] || 150);
   if (VEHICLES[unit.type]) Object.assign(unit, { parts: makeParts(unit.parts), stage: 0, armor: unit.plating });
@@ -84,7 +86,7 @@ export function hitSite(s, site, damage, api) {
   site.destroyed = true; api.particles(s, site.x, site.y, 'smoke', 14); api.emit(s, 'explosion', '', site.x, site.y);
   const lost = { bridge: 'La passerelle est coupée.', stock: 'Le stock a sauté.', granary: 'Le grenier brûle. Il nourrissait les deux camps.', home: 'C’était une maison. Il y avait de la lumière.', archive: 'Il ne reste rien à lire.', pump: 'La pompe ne tournera plus.', box: 'Détonateur coupé. Les fils ne mènent plus nulle part.', wreck: 'L’épave est en morceaux. On passe.', papers: 'Le classeur a brûlé.', barge: 'La barge coule.', track: 'La piste s’est tue.', debris: 'Voie dégagée.' }[site.kind];
   if (lost) api.emit(s, 'radio', lost);
-  if (site.kind === 'home') s.stats.collateral += 2;
+  if (site.kind === 'home') api.toll(s, 2);
   if (site.kind === 'barge') for (const person of s.engagement.people) if (person.state === 'aboard' && person.alive) { person.state = 'waiting'; api.hitPerson(s, person, 99); }
   if (site.kind === 'lever') openSorter(s, api);
   if (site.kind === 'pump') for (const e of s.enemies) if (e.type === 'EN29' && !unitOver(s, e)) { e.zone = [0, s.mission.length]; api.emit(s, 'radio', 'Le milicien n’a plus rien à garder. Il sort de son quartier.'); }
@@ -103,19 +105,19 @@ export const shotNoise = (s, x) => { s.engagement.noiseAt = s.elapsed; s.engagem
 /** Asked before any damage. Hitting someone who has given up is recorded, and it is not a kill. */
 export function struckUnit(s, e, damage, api) {
   if (e.mode === 'surrendered' && VEHICLES[e.type]) return false;
-  if (e.mode === 'surrendered') { if (e.aside || s.elapsed - e.gaveUpAt < .8) return false; e.dead = true; s.engagement.executed++; s.stats.collateral++; api.emit(s, 'radio', 'Il avait posé son arme. Ça restera au rapport.'); return false; }
+  if (e.mode === 'surrendered') { if (e.aside || s.elapsed - e.gaveUpAt < .8) return false; e.dead = true; s.engagement.executed++; api.toll(s); api.emit(s, 'radio', 'Il avait posé son arme. Ça restera au rapport.'); return false; }
   if (OVER.has(e.mode) && e.mode !== 'immobilised' || e.type === 'VE16') return false;
   if (e.type === 'EN30' && e.mode !== 'immobilised' && e.hp - damage * (1 - e.armor) < e.maxHp * .35) { e.hp = e.maxHp * .3; e.mode = 'immobilised'; e.phase = 'recover'; e.telegraph = 0; api.emit(s, 'radio', 'Tess : « Les lames sont arrêtées. Laisse-la là, le moteur est bon. »'); return false; }
-  e.alarmed = true; return true;
+  if (e.mode !== undefined) e.alarmed = true; return true;
 }
 export function unitDown(s, e, api) {
-  const g = s.engagement;
+  const g = s.engagement; if (e.mode === undefined) return; // A force of the mission, not of the ground.
   if (g.effects.tether?.id === e.id) g.effects.tether = null;
   if (g.effects.boarder === e.id) g.effects.boarder = null;
   if (g.effects.haul?.id === e.id) g.effects.haul = null;
   g.devices = g.devices.filter(item => item.owner !== e.id || item.kind !== 'cable');
   if (e.kind === 'infantry' && e.type !== 'EN06' && e.w < 40) g.casualties.push({ x: e.x, by: null, done: false });
-  if (e.type === 'EN06') s.stats.collateral++;
+  if (e.type === 'EN06') api.toll(s);
   const mates = e.squad ? living(s, e.squad) : [];
   if (e.lead && mates.length) { for (const mate of mates) { mate.timer = Math.max(mate.timer, 3); mate.cooldown *= 1.6; } api.emit(s, 'radio', 'Plus personne ne compte pour eux. Ils tirent quand ils peuvent.'); }
   if (e.type === 'EN36') g.zones.push({ x: e.x, r: 210, at: s.elapsed + .6, damage: 400, shots: 1 });
@@ -419,6 +421,7 @@ export const screensOf = s => s.engagement.clouds.filter(cloud => cloud.screen);
 
 /** Returns true when the unit has been entirely handled here; the seven historical types keep their own update. */
 export function updateAdversary(s, e, dt, api) {
+  if (e.mode === undefined) return false;
   if (!unitPresent(s, e) && !hidden(e)) { e.active = false; e.phase = 'idle'; return true; }
   const p = s.player, d = Math.abs(e.x - p.x), brain = BRAINS[e.type], grounded = e.kind !== 'air' && !['climb', 'plant', 'dazed'].includes(e.mode);
   if (['surrendered', 'calm', 'confiscated', 'immobilised'].includes(e.mode)) {
@@ -488,7 +491,7 @@ export function engagementInteraction(s) {
   if (fx.link > .12) return `E · Mode local (liaison ${Math.round(fx.link * 100)} %)`;
   if (g.job) return `${g.job.prompt} ${Math.round(g.job.progress * 100)} % · ne bougez pas`;
   const work = workNearby(s); if (work) return `E · ${work.prompt} (${String(work.time).replace('.', ',')} s, à l’arrêt)`;
-  return Math.abs(s.player.x - s.extraction.x) < 250 && !s.extraction.active ? 'Sortie fermée · objectifs incomplets' : '';
+  return !g.overlay && Math.abs(s.player.x - s.extraction.x) < 250 && !s.extraction.active ? 'Sortie fermée · objectifs incomplets' : '';
 }
 export function interactEngagement(s, api) {
   const g = s.engagement, fx = g.effects;
