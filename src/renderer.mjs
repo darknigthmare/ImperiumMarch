@@ -44,6 +44,7 @@ import { drawPaintedVesperIndustryPart, drawPaintedVesperIndustryMaintenance } f
 import { drawPaintedMuzzleFlash, drawPaintedVentPuff } from './painted-walker-fx.mjs';
 import { SceneAtmosphere } from './scene-atmosphere.mjs';
 import { drawAirTraces, drawGroundTraces, gunRecoil } from './combat-traces.mjs';
+import { leaned, walkerMotion } from './walker-motion.mjs';
 import { drawPaintedNacreSitePart, drawPaintedNacreSiteGate, drawPaintedNacreSiteGateControl,
   drawPaintedNacreSitePump, drawPaintedNacreSiteValve, drawPaintedNacreSiteLatch, drawPaintedNacreSiteWinch,
   drawPaintedNacreSiteDeck, drawPaintedNacreSiteDepartureRamp, nacreSiteDamageState } from './painted-nacre-sites.mjs';
@@ -104,8 +105,9 @@ function ram(c, x1, y1, x2, y2, back) {
   line(c, x1, y1, x2, y2, back ? '#4d585a' : '#8f9891', 2.6);
   line(c, x1, y1, mx, my, '#12191c', 6.4); line(c, x1, y1 - .8, mx, my - .8, back ? '#2c3639' : '#46524f', 3.4);
 }
-function drawLeg(c, p, walker, f, back) {
-  const pose = productionLegPose(p, walker, f), [hx, hy] = pose.hip, [kx, ky] = pose.knee;
+function drawLeg(c, p, walker, f, back, motion) {
+  const tilt = motion.foot(f), still = productionLegPose(p, walker, f);
+  const pose = tilt || motion.lean ? productionLegPose(p, walker, f, { hip: leaned(p, motion.lean, still.hip), ankle: [f.x + Math.sin(tilt) * 8, f.y - Math.cos(tilt) * 8] }) : still, [hx, hy] = pose.hip, [kx, ky] = pose.knee;
   const thickness = walker.limb || (walker.legs === 2 ? 23 : 18), state = f.health < 45 ? 'damaged' : p.braced ? 'braced' : 'normal';
   // Painted plates already include their mechanical body. The old thick offset
   // underlays only support vector parts; keeping them behind the PNGs creates
@@ -133,16 +135,27 @@ function drawLeg(c, p, walker, f, back) {
   }
   for (const [part, x, y, scale] of [['hip', hx, hy, 1.24], ['knee', kx, ky, 1.3]])
     drawWalkerPart(c, { walkerId: walker.id, part, x, y, width: thickness * scale, height: thickness * scale, back, state });
-  drawWalkerPart(c, { walkerId: walker.id, part: 'foot', x: f.x, y: f.y, back, state });
+  drawWalkerPart(c, { walkerId: walker.id, part: 'foot', x: f.x, y: f.y, rotation: tilt, back, state });
+}
+
+/** The empty box drops under the breech, a full one comes up. It is drawn behind the gun, on the gun's own axis. */
+function drawMagazine(c, p, { leaving, drop }) {
+  const angle = p.aimAngle || 0;
+  c.save(); c.translate(p.x + 9, p.y + 8); c.rotate(angle); if (Math.cos(angle) < 0) c.scale(1, -1);
+  c.globalAlpha *= 1 - drop * .95; c.translate(12, 9 + drop * 30); if (leaving) c.rotate(drop * .35);
+  plate(c, [[-9, 0], [9, 0], [8, 21], [-8, 21]], '#7d7f70', '#39423f'); line(c, -8, 6, 8, 6, '#ba8d52', 2.5); line(c, -7, 16, 7, 16, '#202d2e', 1.5);
+  c.restore();
 }
 
 export function drawWalker(c, p, walker, t, options = {}) {
-  const recoil = options.traces ? gunRecoil(p, walker, options) : 0;
+  const motion = walkerMotion(p, walker, { elapsed: t, ground: options.ground, reducedMotion: options.reducedMotion || !options.traces, hangar: options.hangar });
+  const recoil = (options.traces ? gunRecoil(p, walker, options) : 0) + motion.stroke, [hullX, hullY] = leaned(p, motion.lean, [p.x, p.y]);
   c.save();
-  for (const f of p.feet.filter(f => f.side === 'back')) drawLeg(c, p, walker, f, true);
-  drawWalkerPart(c, { walkerId: walker.id, part: 'hull', x: p.x, y: p.y, width: p.width, height: p.height,
+  for (const f of p.feet.filter(f => f.side === 'back')) drawLeg(c, p, walker, f, true, motion);
+  drawWalkerPart(c, { walkerId: walker.id, part: 'hull', x: hullX, y: hullY, rotation: motion.lean, width: p.width, height: p.height,
     facing: p.facing || 1, state: p.hull / p.maxHull < .45 ? 'damaged' : p.braced ? 'braced' : 'normal' });
-  for (const f of p.feet.filter(f => f.side !== 'back')) drawLeg(c, p, walker, f, false);
+  for (const f of p.feet.filter(f => f.side !== 'back')) drawLeg(c, p, walker, f, false, motion);
+  if (motion.magazine) drawMagazine(c, p, motion.magazine);
   drawWalkerPart(c, { walkerId: walker.id, part: 'turret', x: p.x + 9 - Math.cos(p.aimAngle || 0) * recoil, y: p.y + 8 - Math.sin(p.aimAngle || 0) * recoil, rotation: p.aimAngle || 0 });
   if (p.fireCooldown > .1 && !options.hangar) {
     const barrel = walker.legs === 4 ? 105 : walker.legs === 6 ? 94 : 85;
@@ -259,7 +272,7 @@ export class Renderer {
     if (s.train) this.drawTrain(s, t);
     for (const e of visibleEnemies) if (e.kind !== 'air' && e.id !== 'workshop-security-1') this.drawEnemy(e, s, t);
     this.drawShadow(s.player.x, s.player.groundY, s.walker.width * 0.75, 15);
-    drawWalker(c, s.player, s.walker, t, { reducedMotion: this.combatReducedMotion, softFlash: this.softFlash, traces: Boolean(options.graphics) });
+    drawWalker(c, s.player, s.walker, t, { reducedMotion: this.combatReducedMotion, softFlash: this.softFlash, traces: Boolean(options.graphics), ground: x => groundUnder(s, x) });
     if (s.loadout) drawMountedArm(c, s.player, s.loadout.arm);
     if (options.graphics) drawAirTraces(this.ctx, s, { reducedMotion: this.combatReducedMotion });
     this.drawRadiator(s, t);

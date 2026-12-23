@@ -468,6 +468,12 @@ Le jeu s’appelle **ORDRE DE CENDRE**. Signature : **Chaque pas laisse une trac
 - Une action qui prend des places le déclare par `seats`, jamais par `freeSlots` dans `when` : c’est ce qui permet d’afficher le refus.
 - L’écran de fin nomme les conditions (`endingAccount`) ; il ne donne ni total ni note.
 
+## La marche — 0.40
+
+- `docs/MARCHE_V040.md` décrit la tranche. `src/walker-motion.mjs` donne roulis des pieds, inclinaison de coque et chargeur : présentation seule, historique hors sauvegarde, une seule horloge (`elapsed`).
+- La coque tourne autour de l’axe du canon (`leaned`), qui ne bouge jamais. Ne pas translater la coque ni le canon pour un effet.
+- Sans `graphics` ou avec la réduction des mouvements, `drawWalker` rend exactement l’ancien dessin.
+
 ## Outils de développement IA
 
 Ce dépôt peut utiliser [Spec Kit](https://github.com/github/spec-kit),

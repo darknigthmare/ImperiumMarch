@@ -356,13 +356,13 @@ export function productionComponentGeometry({part='beacon',state='normal',progre
 
 /** Derive visible joints from authoritative feet, exactly as the existing inverse-kinematics renderer.
  * This helper never moves a foot, changes a contact or introduces a new collision. */
-export function productionLegPose(player,walker,foot){
-  const hip=[player.x+foot.homeOffset*(walker.legs===2?.37:.68),player.y+player.height/2-9];
+export function productionLegPose(player,walker,foot,{hip:from,ankle:to}={}){
+  const hip=from||[player.x+foot.homeOffset*(walker.legs===2?.37:.68),player.y+player.height/2-9];
   const upper=walker.height*.62,lower=walker.height*.64,dx=foot.x-hip[0],dy=foot.y-hip[1];
   const reach=Math.max(2,Math.min(Math.hypot(dx,dy),upper+lower-2));
   const a=Math.acos(paClamp((upper*upper+reach*reach-lower*lower)/(2*upper*reach),-1,1)),base=Math.atan2(dy,dx),bend=walker.legs===2?-1:foot.homeOffset<0?1:-1;
   const knee=[hip[0]+Math.cos(base+a*bend)*upper,hip[1]+Math.sin(base+a*bend)*upper];
-  return{hip,knee,ankle:[foot.x,foot.y-8],contact:[foot.x,foot.y],upper,lower};
+  return{hip,knee,ankle:to||[foot.x,foot.y-8],contact:[foot.x,foot.y],upper,lower};
 }
 export function productionWalkerParts(player,walker,{includeRadiator=true}={}){
   const parts=[],walkerId=walker.id,add=(part,options)=>parts.push({walkerId,part,...options});

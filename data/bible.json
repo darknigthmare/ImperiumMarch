@@ -3,7 +3,7 @@
     "title": "ORDRE DE CENDRE",
     "tagline": "Chaque pas laisse une trace.",
     "codename": "ImperiumMarch",
-    "version": "0.39.0",
+    "version": "0.40.0",
     "date": "2026-12-23",
     "language": "fr-FR",
     "owner": "Darknigthmare",
@@ -17,7 +17,7 @@
     "balanceDisclaimer": "Dimensions, charges et valeurs de gameplay décrites ici sont des hypothèses à calibrer.",
     "qualityDisclaimer": "AAA est une ambition de qualité, pas une description du niveau de finition du prototype.",
     "sheetCount": 20,
-    "recordCount": 1302,
+    "recordCount": 1304,
     "release": {
       "playableCampaignMissions": [
         "MI01",
@@ -6388,37 +6388,37 @@
           "id": "AS06",
           "category": "Animation",
           "deliverable": "Cycle d’appui bipède",
-          "spec": "Préparation, transfert de masse, levée, trajectoire, pose et absorption; variantes avant/arrière.",
+          "spec": "Préparation, transfert de masse, levée, trajectoire, pose et absorption; variantes avant/arrière. Reçu au stade prototype en 0.40 : talon, pointe, pente, avant et arrière, oscillation à la pose. Ressenti humain non évalué.",
           "acceptance": "Pied posé sans glissement visible et centre de masse crédible.",
           "priority": "P0",
-          "status": "À produire"
+          "status": "Prototype"
         },
         {
           "id": "AS07",
           "category": "Animation",
           "deliverable": "Cycles quadrupède et hexapode",
-          "spec": "Paires diagonales, tripodes, marche prudente, pivot et adaptation après avarie.",
+          "spec": "Paires diagonales, tripodes, marche prudente, pivot et adaptation après avarie. Reçu au stade prototype en 0.40 : un seul groupe en l’air vérifié sur vingt châssis, boiterie selon la patte abîmée ; aucun pivot sur place. Ressenti humain non évalué.",
           "acceptance": "Nombre et groupe de pattes corrects dans tous les états.",
           "priority": "P0",
-          "status": "À produire"
+          "status": "Prototype"
         },
         {
           "id": "AS08",
           "category": "Animation",
           "deliverable": "Postures et ancrage",
-          "spec": "Basse, nominale, haute, ancrage, désancrage, choc et redressement.",
+          "spec": "Basse, nominale, haute, ancrage, désancrage, choc et redressement. Reçu au stade prototype en 0.40 : hauteurs et ancrage depuis la 0.32, choc et retour au calme en 0.40. Ressenti humain non évalué.",
           "acceptance": "Transitions continues et collisions synchronisées.",
           "priority": "P1",
-          "status": "À produire"
+          "status": "Prototype"
         },
         {
           "id": "AS09",
           "category": "Animation",
           "deliverable": "Recul et rechargement",
-          "spec": "Recul par point d’arme, évacuation des douilles, trappes et manipulation des grosses munitions. Réception partielle 0.15.11 : quatre phases peintes du noyau de flash primaire, raccordées au pivot et à la bouche des six châssis jouables. Le halo procédural, l’enveloppe et la fenêtre de présence existante sont conservés, dont 20 ms pour Caracal. La réduction des mouvements fixe la première phase. Recul, douilles, trappes, rechargements finaux et réception humaine restent ouverts ; statut À produire inchangé. Réception partielle 0.19 : recul du canon le long de son axe pour les sept châssis, douilles éjectées qui retombent au sol. Trappes et manipulation des grosses munitions restent ouvertes ; statut inchangé.",
+          "spec": "Recul par point d’arme, évacuation des douilles, trappes et manipulation des grosses munitions. Réception partielle 0.15.11 : quatre phases peintes du noyau de flash primaire, raccordées au pivot et à la bouche des six châssis jouables. Le halo procédural, l’enveloppe et la fenêtre de présence existante sont conservés, dont 20 ms pour Caracal. La réduction des mouvements fixe la première phase. Recul, douilles, trappes, rechargements finaux et réception humaine restent ouverts ; statut À produire inchangé. Réception partielle 0.19 : recul du canon le long de son axe pour les sept châssis, douilles éjectées qui retombent au sol. Trappes et manipulation des grosses munitions restent ouvertes ; statut inchangé. Reçu au stade prototype en 0.40 : recul et douilles en 0.19, chargeur et culasse en 0.40 ; grosses munitions non dessinées. Ressenti humain non évalué.",
           "acceptance": "Origine du tir, position du chargeur et retour en batterie cohérents.",
           "priority": "P1",
-          "status": "À produire"
+          "status": "Prototype"
         },
         {
           "id": "AS10",
@@ -10357,6 +10357,14 @@
           "expected": "Chacune cite un rapport et non un score supposé.",
           "priority": "P1",
           "status": "À produire"
+        },
+        {
+          "id": "QA311",
+          "area": "Marche — ressenti",
+          "scenario": "Faire marcher, reculer, ancrer et recharger un bipède, un quadrupède et un hexapode à une personne qui ne connaît pas le jeu.",
+          "expected": "La personne décrit la machine comme lourde, ne voit aucun pied glisser et repère la fin du rechargement sans le HUD.",
+          "priority": "P1",
+          "status": "À produire"
         }
       ]
     },
@@ -12322,6 +12330,15 @@
           "implemented": "Une soute pleine dit combien de places il faut et combien il en reste, dans toutes les sorties.",
           "limits": "Le tri entre place réservée et place prise n’est pas détaillé.",
           "path": "src/sorties/engine.mjs",
+          "status": "Prototype"
+        },
+        {
+          "id": "PX206",
+          "link": "AS06",
+          "name": "Marche des vingt châssis",
+          "implemented": "Pieds qui roulent et suivent la pente, coque qui porte son poids, chargeur visible.",
+          "limits": "Présentation seule ; le radiateur garde ses bornes physiques.",
+          "path": "src/walker-motion.mjs",
           "status": "Prototype"
         }
       ]
