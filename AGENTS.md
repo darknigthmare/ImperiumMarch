@@ -454,6 +454,13 @@ Le jeu s’appelle **ORDRE DE CENDRE**. Signature : **Chaque pas laisse une trac
 - Les réglages de confort ne touchent jamais la simulation. Le rythme multiplie le temps réel, la bascule transforme une touche, rien d'autre.
 - `cueOf` choisit le son ; `soundCaption` l'écrit. Un nouveau son utile n'a besoin que de sa légende dans `SOUND_CUES`.
 
+## Puissances, mondes et voix de Nacre — 0.38
+
+- `docs/PUISSANCES_V038.md` décrit la tranche. `src/powers.mjs` porte les douze factions et les huit mondes : lecture pure des rapports, aucun score, aucune écriture.
+- Une ligne lit un champ qui existe dans le rapport ; `tests/powers.test.mjs` refuse un champ inconnu et essaie chaque valeur inversée.
+- Une fiche n'annonce un effet que si une règle existante l'applique (dépôts, hôtes).
+- Les noms des habitants de MI06 sont du texte radio. Ne pas les ajouter au rapport ni aux corps simulés.
+
 ## Outils de développement IA
 
 Ce dépôt peut utiliser [Spec Kit](https://github.com/github/spec-kit),

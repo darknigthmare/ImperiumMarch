@@ -246,7 +246,9 @@ await check('the library opens with the reports, turns its shelves, and writes n
   const h = harness(new Map([[CAMPAIGN_SAVE_KEY, readFileSync(resolve(root, 'tests/fixtures/campaign-v16-mi32.json'), 'utf8')]])), before = JSON.stringify(h.snapshot().campaign), shelf = id => h.ids.get('archive-content').dispatch('click', { target: { closest: () => ({ dataset: { codex: id } }) } });
   await h.data('view', 'archives'); await h.data('archive', 'codex'); assert.match(h.ids.get('archive-content').innerHTML, /Sera Vey/); assert.match(h.ids.get('archive-content').innerHTML, /<img src="data:/);
   await shelf('acts'); assert.match(h.ids.get('archive-content').innerHTML, /Annexe C du DC-7/); assert.doesNotMatch(h.ids.get('archive-content').innerHTML, /undefined|\[object/); assert.equal(JSON.stringify(h.snapshot().campaign), before);
-  const fresh = harness(); await fresh.data('view', 'archives'); await fresh.data('archive', 'codex'); assert.match(fresh.ids.get('archive-content').innerHTML, /Rien sur ce rayon/);
+  await h.data('archive', 'factions'); assert.match(h.ids.get('archive-content').innerHTML, /<img src="data:image\/svg[^>]*>.*Tisserands d’Ilex/s); assert.match(h.ids.get('archive-content').innerHTML, /À vos côtés/);
+  await h.data('archive', 'worlds'); assert.match(h.ids.get('archive-content').innerHTML, /4 missions sur 4/);
+  const fresh = harness(); await fresh.data('view', 'archives'); await fresh.data('archive', 'codex'); await fresh.data('archive', 'factions'); assert.match(fresh.ids.get('archive-content').innerHTML, /Dossier non communiqué/); assert.doesNotMatch(fresh.ids.get('archive-content').innerHTML, /Directoire/); await fresh.data('archive', 'codex'); assert.match(fresh.ids.get('archive-content').innerHTML, /Rien sur ce rayon/);
 });
 
 await check('decision, debrief, pipe repair and replay leave one official dossier', async () => {

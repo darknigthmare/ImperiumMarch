@@ -17,6 +17,7 @@ import { SORTIE_IDS } from './sorties/index.mjs';
 import { nameOf } from './sorties/kit.mjs';
 import { factsOf, renderFacts } from './facts.mjs';
 import { CODEX_GROUPS, renderCodex } from './codex.mjs';
+import { renderPowers, renderWorlds } from './powers.mjs';
 import { missionDate, missionTransit } from './calendar.mjs';
 import { sortieRules, sortieSummary } from './sorties/engine.mjs';
 import { paintedSpriteStatus } from './painted-sprites.mjs';
@@ -699,27 +700,6 @@ $('walker-corps').addEventListener('click', event => {
   if (chassis) { corpsSelected = chassis.dataset.corpsChassis; renderCorps(); }
 });
 
-const worlds = [
-  ['01', 'Vesper', 'Poussière et acier', 'Des villes minières vivent sous les filtres d’Orison. Les relais transmettent autre chose que des slogans.'],
-  ['02', 'Nacre', 'La mer sous blocus', 'Ports sur pilotis, digues et convois. Ici, le contrôle des marées décide qui mange et qui part.'],
-  ['03', 'Thyr', 'La forêt qui écoute', 'Des racines traversent les stations impériales. Les Veilleurs Khelt suivent la maladie des bassins.'],
-  ['04', 'Kharon', 'Les forges volcaniques', 'L’industrie avance entre les coulées. Une panne de refroidissement peut ensevelir des quartiers.'],
-  ['05', 'Sereis', 'Les archives sous la glace', 'Les glaciers conservent les traces des premières évacuations. L’Empire en a changé les dates.'],
-  ['06', 'Ilex', 'Les plaines de silice', 'Les habitats Khelt répondent aux vibrations. Marcher lourdement peut briser davantage que la pierre.'],
-  ['07', 'Méridien', 'Le grenier des mondes', 'Des tours de stockage surplombent les champs. L’abondance existe ; sa répartition est une arme.'],
-  ['08', 'Orthe', 'Le cœur de l’Empire', 'Derrière les parades et les façades intactes se trouvent les bureaux qui ont signé chaque ordre.'],
-];
-const factions = [
-  ['01 / PUISSANCE IMPÉRIALE', 'Empire d’Orthe', 'Des mondes unis sous une autorité unique. Le corps expéditionnaire impose les décisions du centre et dépend de ses convois.'],
-  ['03 / RÉSISTANCE LOCALE', 'Ligue des Rives', 'Un réseau de communes, de mécaniciens et de dissidents. Ses cellules ne s’accordent ni sur les moyens ni sur le futur.'],
-  ['04 / PIRATERIE', 'Flotte des Brisants', 'Des équipages chassés des routes commerciales. Certains ouvrent les blocus ; d’autres ne voient que des cargaisons.'],
-  ['02 / POUVOIR INDUSTRIEL', 'Consortium Orison', 'Le constructeur des filtres, des stations et de leurs contrats. Sa sécurité privée protège aussi des registres.'],
-  ['05 / CIVILISATION KHELT', 'Accords Khelt', 'Des cités souveraines liées par des traités. Leurs Veilleurs cherchent des preuves et des garanties, pas un nouveau maître.'],
-  ['06 / COOPÉRATIVES DE MÉRIDIEN', 'Gardiens du Sillon', 'Milices agricoles et mécaniciens tiennent les portes des canaux. Ils veulent nourrir les quartiers et craignent qu’une insurrection ne ferme les réserves.'],
-  ['07 / ACCÈS RÉSERVÉ', 'Dossier non communiqué', 'La carte des forces transmise au pilote comporte une section réservée au commandement. Son contenu n’est pas établi à ce stade de votre affectation.'],
-  ['08 / SECOURS CIVILS', 'Compagnies de secours libres', 'Ambulances, marcheurs-outils et observateurs évacuent les blessés. Leurs équipes refusent que leurs balises deviennent une couverture pour les opérations militaires.'],
-  ['09 / COHORTE VÉTÉRANE', 'Cohorte des Serments', 'Des équipages expérimentés disposent de machines et de ravitaillement prioritaires. Leur fidélité au commandement se mesure aussi à la peur de perdre ceux qui dépendent d’eux.'],
-];
 $('archive-content').addEventListener('click', event => {
   const next = event.target.closest?.('[data-codex]')?.dataset.codex;
   if (CODEX_GROUPS[next]) { shelf = next; renderArchive(); document.querySelector(`[data-codex="${next}"]`)?.focus({ preventScroll: true }); }
@@ -815,13 +795,13 @@ function renderArchive() {
   if (archive === 'doctrine') {
     $('archive-content').innerHTML = `<div class="doctrine-layout"><div><blockquote>« Une frontière n’est pacifiée que lorsque nos convois peuvent la traverser. »</blockquote><p>Vous êtes la lieutenante <strong>Sera Vey</strong>, pilote de marcheur au service de l’Empire d’Orthe. On vous a appris à voir une carte, un objectif et un ordre. Depuis le cockpit, les fenêtres des maisons paraissent minuscules.</p><p>Sur Vesper, votre première affectation consiste à escorter des filtres jusqu’au poste des mineurs. <strong>Tess Ardan</strong> veille sur vos appuis. <strong>Sami Pell</strong> conduit le camion. Le Major Holt attend un couloir dégagé et une livraison signée. Depuis le siège du pilote, il vous faudra aussi regarder ce qui se trouve entre les bornes de l’ordre.</p></div><div><p class="eyebrow">EXTRAIT DU MANUEL DE PILOTAGE</p><p>Préservez vos appuis. Ancrez le châssis avant un tir prolongé. Un canon surchauffé ne vaut plus rien ; une articulation détruite vous condamne à rester là.</p><p>Identifiez ce qui se trouve sous vos pieds. Les repères civils sont cyan. Une silhouette petite n’est pas une cible.</p><div class="dossier-stamp">DOSSIER PERSONNEL : SERA VEY<br>AFFECTATION : VIIe CORPS EXPÉDITIONNAIRE<br>ACCÈS : FRONTIÈRE EXTÉRIEURE</div></div></div>`;
   } else if (archive === 'worlds') {
-    $('archive-content').innerHTML = `<div class="lore-grid">${worlds.map(([id, name, biome, text]) => `<article class="lore-card"><p class="eyebrow">PL${id} / ${biome.toUpperCase()}</p><h3>${name}</h3><p>${text}</p></article>`).join('')}</div><p class="muted" style="margin-top:20px">Les huit mondes de la Ligne. Aucun vaisseau ne quitte le bassin.</p>`;
+    $('archive-content').innerHTML = renderWorlds(campaign);
   } else if (archive === 'codex') {
     $('archive-content').innerHTML = renderCodex(campaign, shelf);
   } else if (archive === 'facts') {
     $('archive-content').innerHTML = `<p class="muted">Ce que le bord a lu, copié, entendu ou perdu, dans l’ordre des rapports classés. Une source détruite reste une perte.</p>${renderFacts(campaign)}`;
   } else if (archive === 'factions') {
-    $('archive-content').innerHTML = `<div class="lore-grid">${[...factions].sort((a, b) => a[0].localeCompare(b[0])).map(([id, name, text]) => `<article class="lore-card"><p class="eyebrow">${id}</p><h3>${name}</h3><p>${text}</p></article>`).join('')}</div><p class="muted" style="margin-top:20px">Ces notices situent les forces de la campagne. Leurs doctrines, unités et relations complètes restent à déployer dans les missions suivantes.</p>`;
+    $('archive-content').innerHTML = renderPowers(campaign);
   } else {
     const finished = SIMULATIONS.filter(m => records[m.id]?.completed);
     const official = [...Object.values(campaign.completed), ...Object.values(campaign.contracts)].map(r => {

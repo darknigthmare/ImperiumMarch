@@ -2180,6 +2180,13 @@ function interactDikeMission(s) {
   return false;
 }
 
+/** The ten people of the two houses (NA56). Mara reads them out; the count stays the simulation's. */
+const DIKE_NAMES = Object.freeze({
+  'house-white-mark': ['Odile Raye', 'Bastien Raye', 'la petite Noor', 'Henk Vael', 'Suzon Vael', 'le père Tamm'],
+  'house-kitchen-window': ['Irma Coste', 'Jules Coste', 'Piet', 'la vieille Anke'],
+});
+const dikeName = person => DIKE_NAMES[person.homeId]?.[Number(person.id.split('-').at(-1)) - 1] ?? 'Une personne', named = text => text[0].toLocaleUpperCase('fr-FR') + text.slice(1);
+
 function hitDikePerson(s, person, damage) {
   if (!person.alive || person.safe) return;
   person.hp = Math.max(0, person.hp - damage);
@@ -2188,7 +2195,7 @@ function hitDikePerson(s, person, damage) {
   if ('safe' in person) person.safe = false;
   if ('arrived' in person) { person.arrived = false; person.covering = false; }
   s.stats.collateral++;
-  emit(s, 'radio', person.homeId ? 'Mara : « Une personne ne rejoindra pas l’abri. Note sa perte ; ne l’ajoute pas aux arrivées. »' : 'Tess : « Un technicien est tombé. Nous avons encore l’étai et la commande manuelle ; rien ne remplacera cette personne. »');
+  emit(s, 'radio', person.homeId ? `Mara : « ${named(dikeName(person))} n’arrivera pas. Je barre son nom, je garde la ligne. »` : 'Tess : « Un technicien est tombé. Nous avons encore l’étai et la commande manuelle ; rien ne remplacera cette personne. »');
 }
 
 function hitDikePart(s, part, damage) {
@@ -2261,9 +2268,13 @@ function updateDikeMission(s, dt) {
   }
   const locker = d.technicians.find(t => t.alive && t.called && !t.covering && Math.abs(t.x - d.panel.workX) <= 8);
   if (!c.panelSecured && !d.panel.destroyed && locker && d.panel.supported) {
+    if (!d.panel.latchProgress) emit(s, 'radio', 'Technicien du génie : « Ça porte. Bouge pas. Je passe le verrou. »');
     c.phase = 'support'; d.panel.latchProgress = Math.min(1, d.panel.latchProgress + dt / settings.latchTime);
     if (d.panel.latchProgress >= 1) { d.panel.locked = true; d.panel.manualWorking = false; d.panel.manualProgress = 0; emit(s, 'objective', 'Équipe du génie : « Verrou passé ! Le panneau tient sur ses ferrures. Tu peux quitter l’ancrage et nous couvrir jusqu’aux vannes. »'); }
-  } else if (!d.panel.locked) d.panel.latchProgress = 0;
+  } else if (!d.panel.locked) {
+    if (d.panel.latchProgress > .15 && !d.panel.destroyed) emit(s, 'radio', locker ? 'Technicien du génie : « Lâche pas ! Elle redescend, je retire mes mains. On recommence. »' : 'Tess : « Plus personne au verrou. Repose l’appui, on verra qui répond. »');
+    d.panel.latchProgress = 0;
+  }
   if (d.panel.manualWorking) {
     if (!dikeSupportReady(s)) { d.panel.manualWorking = false; d.panel.manualProgress = 0; emit(s, 'radio', 'Tess : « L’appui s’est levé. Étai interrompu ; replace les pieds et maintiens l’ancrage. »'); }
     else {
@@ -2309,7 +2320,7 @@ function updateDikeMission(s, dt) {
     if (!resident.alive || resident.safe || resident.phase !== 'evacuating') continue;
     if (!dikeThreatsNear(s, resident, 330)) resident.x = Math.max(settings.shelterX, resident.x - dt * 28);
     resident.y = terrainAt(resident.x, s.planetId) - resident.h / 2;
-    if (resident.x <= settings.shelterX) { resident.safe = true; resident.phase = 'sheltered'; emit(s, 'objective', 'Mara : « Une personne vient de passer la porte de l’abri. Je l’inscris parmi les arrivées. »'); }
+    if (resident.x <= settings.shelterX) { resident.safe = true; resident.phase = 'sheltered'; emit(s, 'objective', `Mara : « ${named(dikeName(resident))} a passé la porte. ${s.dike.residents.filter(r => r.alive && !r.safe).length ? 'Au suivant.' : 'C’était le dernier nom de la page.'} »`); }
   }
   refreshDikeFacts(s);
 }
@@ -2522,7 +2533,9 @@ function updateAmbulanceMission(s, dt) {
     }
   }
   for (const [job, duration, text] of [[a.technical, settings.technicalTime, 'Technicien du chantier, radio : « Je vous guide sur les raccords de cette rampe. Le verrou d’hier ne remplace pas le déploiement d’aujourd’hui. »'],
-    [a.mara, settings.maraTime, 'Mara, radio : « Je reçois votre relevé. Gardez la pièce si vous l’avez ; les noms des patients restent sur le dossier de soins. Je n’ai pas vu poser ce boîtier. »']]) if (job.working) {
+    [a.mara, settings.maraTime, !a.patients.some(person => person.alive) ? 'Mara, radio : « J’ai votre relevé. Il parle d’une ambulance. Les quatre noms sont chez moi, et je vais devoir appeler les familles. Je n’ai pas vu poser ce boîtier. »'
+      : a.vehicle.destroyed ? 'Mara, radio : « Relevé reçu. Pour l’ambulance, tant pis. Les patients, vous ne les nommez à personne. Je n’ai pas vu poser ce boîtier. »'
+        : 'Mara, radio : « Relevé reçu. Gardez la pièce si vous l’avez. Les noms des patients restent sur le dossier de soins. Je n’ai pas vu poser ce boîtier. »']]) if (job.working) {
     if (!near(job.x)) { job.working = false; job.progress = 0; }
     else { job.progress = Math.min(1, job.progress + dt / duration); if (job.progress >= 1) { job.working = false; job.contacted = true; emit(s, 'radio', text); } }
   }

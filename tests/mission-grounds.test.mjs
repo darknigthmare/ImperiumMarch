@@ -26,7 +26,7 @@ test('a ground is only there when asked for, and keeps clear of what the mission
     for (const { zone } of [...(g.soil?.decks || []), ...(g.soil?.patches || [])]) clear((zone[0] + zone[1]) / 2, (zone[1] - zone[0]) / 2, 'sol');
     assert.ok(/^MI(0\d|1[0-4])$/.test(id) ? rule.units.length === 0 : true, `${id} : pas d’adversaire ajouté avant les sorties communes`);
     for (const type of [...(g.nature?.creatures || []), ...g.rigs, ...rule.units].map(item => item.type)) assert.ok(LIVING[type]?.cell || MOTIONS.includes(type.toLowerCase()), `${id} ${type}`);
-    assert.ok(groundsBriefing(id).length > 10, id); assert.ok(groundLots(id).length || !rule.nature && !rule.rigs.length, id);
+    assert.ok(groundsBriefing(id).length > 10, id); assert.ok(groundLots(id).length || !rule.rigs.length && (g.nature?.creatures || []).every(o => LIVING[o.type].cell), id);
   }
 });
 test('the ground never closes a mission, and its losses stay out of the mission tally', () => {

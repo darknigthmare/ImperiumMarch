@@ -16,6 +16,13 @@ export const CODEX_GROUPS = Object.freeze({ people: 'Personnes', acts: 'Actes of
 
 const trusted = (campaign, id) => { const c = campaign.crew?.[id]; return !c ? null : !c.alive ? ['Mort à bord.', GRIEF] : c.trust >= 70 ? ['À bord. Vous suit.', EASED] : c.trust >= 40 ? ['À bord. Fait son travail.', CALM] : ['À bord. Ne vous parle plus que du travail.', TENSE]; };
 const said = (r, map, field) => map[r?.[field]] ?? null;
+/** Mara counts what she can count: people out, ambulances that still roll, care that goes on. Never a favour done to her. */
+function maraState({ MI06: dike, MI07: road, MI08: quay }, contracts = {}) {
+  const lost = (dike?.residentsLost ?? 0) + (road?.patientsLost ?? 0) + (quay?.peopleLost ?? 0) + (contracts.CT03?.crossingLost ?? 0);
+  const where = !quay ? 'Jointe par radio, jamais rencontrée.' : quay.maraDeparted ? 'Partie avec les patients.' : quay.maraPresent ? 'Restée au quai.' : 'Jointe par radio, jamais rencontrée.';
+  const view = lost > 3 ? [`Elle a ${lost} noms barrés, et elle sait qui était dessus.`, GRIEF] : lost ? [`${lost} nom${lost > 1 ? 's' : ''} barré${lost > 1 ? 's' : ''}. Elle vous répond, sans plus.`, TENSE] : road?.vehicleSeized ? ['Personne n’est mort, mais son ambulance est à la fourrière.', TENSE] : road ? ['Aucun nom barré. Elle décroche à la première sonnerie.', EASED] : ['Aucun nom barré à la digue.', CALM];
+  return [`${where} ${view[0]}`, view[1]];
+}
 /** id, first report, name, role, text, and what the reports say became of them: [line, expression]. */
 const PEOPLE = [
   ['PN01', 'MI01', 'Sera Vey', 'Lieutenante, pilote', 'Vingt-sept ordres de relève exécutés, tous signés. Elle croit que tenir une ligne empêche les massacres. Son carnet est à jour.', c => c.completed.MI16?.defected ? ['Portée déserteuse depuis Kharon.', TENSE] : null],
@@ -25,7 +32,7 @@ const PEOPLE = [
   ['PN03', 'MI03', 'Major Daren Holt', 'Commandant de section', 'Ancien sauveteur. Il a vu ce que devient une ville quand personne ne donne d’ordre, et il n’en est pas revenu.', ({ completed: { MI31: r } }) => said(r, { yielded: ['A annulé son dernier ordre, à la main.', EASED], captured: ['Prisonnier à Orthe.', GRIEF], down: ['Son marcheur est au sol. Lui aussi.', GRIEF], standing: ['Tient toujours la grille.', TENSE] }, 'holt')],
   ['PN28', 'MI04', 'Sorel Dain', 'Directeur des terraformes, Orison', 'Les carnets d’entretien portent ses initiales. Il ne croit pas à un complot. Il croit à la continuité, comme on croit à une assurance.'],
   ['PN08', 'MI05', 'Capitaine Vann Ostre', 'Navigateur des Brisants', 'Il vend ce qu’il sait des courants et dit ne rien devoir à personne. Il revient quand même vérifier les amarres.', ({ completed: { MI08: r } }) => r ? [r.vannContacted ? 'A piloté le départ de Nacre.' : 'N’a pas été rappelé au départ de Nacre.', CALM] : null],
-  ['PN07', 'MI06', 'Mara Eren', 'Médecin de Nacre', 'Elle soigne aussi ceux qui ont détruit son dispensaire. Elle note leurs noms de la même écriture.', ({ completed: { MI08: r } }) => r ? r.maraDeparted ? ['Partie avec les patients.', EASED] : r.maraPresent ? ['Restée au quai.', TENSE] : ['Jointe par radio, jamais rencontrée.', CALM] : null],
+  ['PN07', 'MI06', 'Mara Eren', 'Médecin de Nacre', 'Elle soigne aussi ceux qui ont détruit son dispensaire. Elle note leurs noms de la même écriture.', ({ completed: c, contracts }) => maraState(c, contracts)],
   ['PN30', 'MI06', 'Petra Noll', 'Ingénieure des communes de Nacre', 'Elle négocie chaque pompe pièce par pièce. Les gens de la digue la citent. Vous n’avez eu affaire qu’à ses consignes, collées sur les vannes.'],
   ['PN15', 'MI08', 'Orlan Voss', 'Commissaire des Poids et des Conduites', 'Il a fermé le registre des passagers de Nacre. Il croit qu’un chiffre exact est une forme de pitié. Il n’élève pas la voix, dit-on ; on ne l’a jamais entendu à bord.'],
   ['PN06', 'MI11', 'Leth de la Septième Rive', 'Interprète khelt', 'Leth parle pour soi, pas pour sa cité, et le répète à chaque fois qu’on l’oublie.', ({ completed: { MI11: r } }) => !r ? null : !r.lethAlive ? ['Tué sur le site.', GRIEF] : r.testimonyRecorded ? ['Témoignage enregistré, accord limité.', EASED] : r.consentRefused || r.consentWithdrawn ? ['A refusé. C’est noté comme un refus.', TENSE] : ['Rien d’enregistré.', CALM]],

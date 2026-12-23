@@ -36,4 +36,9 @@ test('a person keeps the end the reports gave them, and a lost voice is never qu
   assert.equal(codexOf(c, 'voices').open.some(e => e.id === 'NA119'), false); assert.equal(codexOf(c, 'voices').closed, 1);
 });
 
+test('Mara keeps the count of the people lost in Nacre, not of the favours done', () => {
+  const c = full(), mara = () => codexOf(c, 'people').open.find(e => e.id === 'PN07').state[0]; assert.match(mara(), /^Partie avec les patients\. Aucun nom barré/);
+  c.completed.MI07.vehicleSeized = true; assert.match(mara(), /fourrière/); c.completed.MI07.patientsLost = 1; assert.match(mara(), /1 nom barré\./); c.completed.MI06.residentsLost = 4; assert.match(mara(), /5 noms barrés/);
+});
+
 test('reading the library changes nothing in the dossier', () => { const c = full(), copy = JSON.stringify(c); for (const g of groups) renderCodex(c, g); assert.equal(JSON.stringify(c), copy); });

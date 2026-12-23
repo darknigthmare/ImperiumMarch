@@ -3,7 +3,7 @@
     "title": "ORDRE DE CENDRE",
     "tagline": "Chaque pas laisse une trace.",
     "codename": "ImperiumMarch",
-    "version": "0.37.0",
+    "version": "0.38.0",
     "date": "2026-12-23",
     "language": "fr-FR",
     "owner": "Darknigthmare",
@@ -17,7 +17,7 @@
     "balanceDisclaimer": "Dimensions, charges et valeurs de gameplay décrites ici sont des hypothèses à calibrer.",
     "qualityDisclaimer": "AAA est une ambition de qualité, pas une description du niveau de finition du prototype.",
     "sheetCount": 20,
-    "recordCount": 1294,
+    "recordCount": 1300,
     "release": {
       "playableCampaignMissions": [
         "MI01",
@@ -2536,7 +2536,7 @@
           "terrain": "Croûte de scories fragile, poussière thermique et routes élevées; bien poser les pieds près des galeries.",
           "reveal": "Un rejet prétendument accidentel suit une commande de maintenance militaire antidatée. La même circulaire classe la rue voisine en charge non récupérable avant l’incident.",
           "missions": "MI01–MI04",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "PL02",
@@ -2576,7 +2576,7 @@
           "terrain": "Glace fissurée, traction limitée et tempêtes réduisant l’observation; chaleur attire certains prédateurs.",
           "reveal": "Une archive météorologique indépendante prouve la simultanéité planifiée des désastres. Le dégel a ouvert une fosse que l’Empire classe en aléa climatique.",
           "missions": "MI17–MI20",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "PL06",
@@ -2586,7 +2586,7 @@
           "terrain": "Cristaux fragiles porteurs de mémoire, vibrations dangereuses et terrains qui transmettent le bruit.",
           "reveal": "L’effacement des archives n’est pas un dommage secondaire : les ordres nomment des écoles, des lignées, des langues et des porteurs. La restitution est une dette, pas une faveur.",
           "missions": "MI21–MI24",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "PL07",
@@ -2596,7 +2596,7 @@
           "terrain": "Machines agricoles civiles, routes bondées et infrastructures dont la destruction affame plusieurs quartiers.",
           "reveal": "Les contrats révèlent le financement de PALINODE par les rations et crédits du centre. La famine d’un secteur est le prix comptable du ravitaillement d’un autre.",
           "missions": "MI25–MI28",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "PL08",
@@ -2606,7 +2606,7 @@
           "terrain": "Étagement urbain, tunnels de service, ponts fragiles, tir croisé et très nombreux non-combattants.",
           "reveal": "Les décisions signées et les journaux de délégation relient le programme à la hiérarchie dirigeante. Détruire le registre libère du classement et efface des droits : la vérité et la protection ne sont pas le même acte.",
           "missions": "MI29–MI32",
-          "status": "Conçu"
+          "status": "Prototype"
         }
       ]
     },
@@ -2658,7 +2658,7 @@
           "means": "Armées de marcheurs, garnisons, tribunaux, logistique standardisée et propagande de protection.",
           "contradiction": "Des soldats protègent réellement les populations; la hiérarchie utilise ce devoir pour couvrir l’occupation.",
           "relations": "Protège FA02; infiltre FA03; réprime FA05.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "FA02",
@@ -2667,7 +2667,7 @@
           "means": "Sécurité privée, drones, contrats exclusifs et experts indispensables.",
           "contradiction": "Les ingénieurs de terrain peuvent ignorer l’usage final de leurs pièces.",
           "relations": "Partenaire FA01; rival commercial de FA04.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "FA03",
@@ -2676,7 +2676,7 @@
           "means": "Réseaux de refuge, sabotage précis, preuves publiques et défense de proximité.",
           "contradiction": "Une aile veut rallier les soldats; une autre exige une vengeance immédiate.",
           "relations": "Cherche accord avec FA05 et FA06.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "FA04",
@@ -2685,7 +2685,7 @@
           "means": "Embarcations rapides, harpons, mercenaires et usage des marées.",
           "contradiction": "Certains équipages sauvent des réfugiés; d’autres vendent les personnes à Orison.",
           "relations": "Traite avec toutes les factions selon capitaines.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "FA05",
@@ -2694,7 +2694,7 @@
           "means": "Capteurs de sol, unités légères, architecture résonante et diplomatie de délégués.",
           "contradiction": "Les cités n’ont pas toutes la même attitude envers les humains ni envers la guerre.",
           "relations": "Alliés possibles FA03; subissent FA01 et FA02.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "FA06",
@@ -2703,7 +2703,7 @@
           "means": "Coopératives, milices agricoles, mécaniciens et contrôle des portes de canal.",
           "contradiction": "La peur de la famine les pousse parfois à soutenir des ordres qui l’aggravent ailleurs.",
           "relations": "Loyauté conditionnelle à FA01; négocie avec FA03.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "FA07",
@@ -2712,7 +2712,7 @@
           "means": "Agents d’archives, faux incidents, unités sans insigne et délégations signées.",
           "contradiction": "Luttes de succession et dépendance aux techniciens qui conservent les preuves.",
           "relations": "Organe clandestin de FA01; collusion avec FA02.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "FA08",
@@ -2721,7 +2721,7 @@
           "means": "Ambulances blindées, marcheurs-outils, balises neutres et observateurs.",
           "contradiction": "Ressources rares; leur neutralité est refusée par certains combattants.",
           "relations": "Travaillent avec les populations de tous les camps.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "FA09",
@@ -2730,7 +2730,7 @@
           "means": "Marcheurs vétérans, tactiques de contre-pilotage et logistique privilégiée.",
           "contradiction": "Des pilotes doutent mais craignent que leur défection condamne leurs équipages.",
           "relations": "Force d’élite de FA01; instrument de FA07.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "FA10",
@@ -2739,7 +2739,7 @@
           "means": "Greffiers, archivistes et agents de guichet qui modifient des fiches, rouvrent des titres et détournent des lots. Pas d’armes, pas de uniforme, des horaires de bureau.",
           "contradiction": "Chaque fiche sauvée en condamne une autre, et le réseau le sait : il tient sa propre comptabilité des remplacements.",
           "relations": "Infiltre FA01 ; méfié par FA03 qui le juge complice ; chassé par FA07 quand un recompte ne tombe pas juste.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "FA11",
@@ -2748,7 +2748,7 @@
           "means": "Observatoires, caves de glace, cahiers doublés, piste de traîneaux. Une neutralité stricte, coûteuse et parfois lâche.",
           "contradiction": "Leur neutralité protège les registres et abandonne les personnes qui les tiennent ; ils refusent d’évacuer sans leurs cahiers.",
           "relations": "Tolérés par FA01 tant qu’ils ne publient pas ; courtisés par FA03 et FA05 ; détestés par FA07.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "FA12",
@@ -2757,7 +2757,7 @@
           "means": "Jardins de mémoire, gestes et résonances, registres tissés, refus opposables. Aucune armée, mais un droit d’accès qu’ils peuvent retirer.",
           "contradiction": "Ils défendent une mémoire qui ne se traduit pas entièrement : toute restitution humaine en trahit une part.",
           "relations": "Composante autonome de FA05 ; hostiles à l’IMM ; alliés conditionnels de FA03, jamais de FA01.",
-          "status": "Conçu"
+          "status": "Prototype"
         }
       ]
     },
@@ -4982,7 +4982,7 @@
           "name": "Confiance de Mara",
           "rule": "Suit les personnes réellement sorties, l’intégrité des transports et le maintien des soins.",
           "sources": "MI06–MI08, MI19, CT03, finale.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "NA07",
@@ -5078,7 +5078,7 @@
           "name": "Parler depuis un métier",
           "rule": "Tess parle d’appuis et de pièces, Mara de lits et de trajets, Leth de traductions et de permissions.",
           "sources": "Chaque réplique répond à une situation observable; limiter les exposés de doctrine.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "NA15",
@@ -5086,7 +5086,7 @@
           "name": "L’ordre et sa trace",
           "rule": "Présenter d’abord l’ordre bref, ensuite sa conséquence dans le monde, enfin le compte rendu et sa possible contradiction.",
           "sources": "Briefing, action, hangar et retour au lieu dans un autre contexte.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "NA16",
@@ -5174,7 +5174,7 @@
           "name": "Confiance et consentement",
           "rule": "Distinguer survie d’une personne, confiance envers Sera et accord à témoigner ou diffuser son identité.",
           "sources": "TE01, TE02, Nima, Leth et futurs témoins de Vesper.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "NA27",
@@ -5182,7 +5182,7 @@
           "name": "Le retour au métier",
           "rule": "Exprimer une relation par une action : réparer une pièce, ouvrir une route, préparer un lit ou restituer une archive.",
           "sources": "Tess, Sami, Mara, Leth; scènes du hangar et des lieux revisités.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "NA28",
@@ -5206,7 +5206,7 @@
           "name": "Connaissance bornée",
           "rule": "Chaque personnage sait ce qu’il a vu, reçu ou consulté. Le dossier indique la source d’une information transmise hors scène.",
           "sources": "Toutes missions, particulièrement Holt et les témoins.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "NA31",
@@ -5270,7 +5270,7 @@
           "name": "Conditions de réplique",
           "rule": "Une réplique future définit condition, source de connaissance et texte de repli. Zéro survivant, original détruit, contact ignoré et reprise après décision sont écrits avant le doublage.",
           "sources": "Matrice de Vesper; tous les retours de campagne.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "NA39",
@@ -5286,7 +5286,7 @@
           "name": "Mémoire d’une relecture",
           "rule": "Un ancien chapitre rejoué conserve son horizon de connaissance. Les faits du dossier officiel avancé n’autorisent pas une révélation prématurée dans cette scène.",
           "sources": "Relectures MI01–MI07; dossiers historiques et ressources officiels isolés de la simulation rejouée.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "NA41",
@@ -5382,7 +5382,7 @@
           "name": "Tant que le verrou est ouvert",
           "rule": "Les techniciens doivent annoncer le besoin de soutien puis l’achèvement mécanique. Une réplique d’alarme suit une interruption réelle et ne prétend pas qu’un intervenant perdu répond encore.",
           "sources": "MI06; soutien et verrouillage. Voix, personnages détaillés et mise en scène finale à produire.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "NA53",
@@ -5414,7 +5414,7 @@
           "name": "Des personnes derrière le bilan",
           "rule": "La première version simule dix personnes distinctes marchant jusqu’à un abri, puis agrège leur bilan. La finition doit leur donner noms, accueil incarné et vie ultérieure sans modifier les faits déjà inscrits.",
           "sources": "MI06 puis épilogues de Nacre; silhouettes finales et accueil individuel à produire.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "NA57",
@@ -5462,7 +5462,7 @@
           "name": "Les noms restent au soin",
           "rule": "La transmission à Mara doit garder la portée du relevé compilé, y compris lorsqu’il ne contient qu’une perte. Elle distingue le véhicule des données personnelles des patients. Sa réponse n’implique ni recrutement ni présence physique.",
           "sources": "PN07; finition de l’appel MI07, voix enregistrées à produire.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "NA63",
@@ -6472,7 +6472,7 @@
           "spec": "Dix-huit véhicules, variantes civiles et militaires documentées séparément. Réception partielle 0.19 : VE01, VE02, VE07 et VE17 sont réunis sous leur identifiant avec leurs états peints ; les dix-huit fiches ont un visuel. Hitbox et intégration du parc complet restent ouvertes.",
           "acceptance": "Pas de réutilisation d’une même hitbox pour des profils incompatibles.",
           "priority": "P1",
-          "status": "À produire"
+          "status": "Prototype"
         },
         {
           "id": "AS16",
@@ -6526,7 +6526,7 @@
           "spec": "Vingt-quatre espèces animales et vingt-quatre plantes décrites au catalogue. Le prototype MI09 relie FL07, FU07 et FU08; FL08 et FL09 restent décoratives ou seulement réactives visuellement. 0.15.4 peint partiellement FU07–FU09 et FL07–FL09, sans créer d’espèce ni recevoir toute leur écologie. Le reste du catalogue, les interactions et les animations finales restent à produire.",
           "acceptance": "Distribution écologique par planète et animation adaptée à son rôle.",
           "priority": "P2",
-          "status": "À produire"
+          "status": "Prototype"
         },
         {
           "id": "AS22",
@@ -6553,7 +6553,7 @@
           "spec": "Navigation diegétique, choix d’équipement, itinéraires, preuves et équipage.",
           "acceptance": "Toute donnée exposée sert une décision concrète.",
           "priority": "P1",
-          "status": "À produire"
+          "status": "Prototype"
         },
         {
           "id": "AS25",
@@ -6634,7 +6634,7 @@
           "spec": "Finition typographique et animée des quantités déjà présentes dans le HUD : magasin, réserve, chargement partiel et caisse collectée. Réception partielle 0.19 : barre de cartouches du magasin, alerte sous un quart et durée de rechargement distincte des quantités. Caisse collectée et essai humain de lisibilité restent ouverts.",
           "acceptance": "Lecture au clavier et à faible contraste; aucune animation ne suggère des cartouches créées.",
           "priority": "P1",
-          "status": "À produire"
+          "status": "Prototype"
         },
         {
           "id": "AS34",
@@ -6670,7 +6670,7 @@
           "spec": "Une surface, une plante structurante et une espèce animale dont besoins et réactions se répondent. MI09 prototype les colonnes porteuses, migrateurs et colonies avec leurs issues propres. 0.15.4 ajoute leur présentation peinte. Cette réception graphique partielle ne reçoit ni écologie générale ni toutes les interactions attendues; FL08 et FL09 ne gagnent aucun pouvoir simulé.",
           "acceptance": "La scène montre observation, intervention et retour au calme; catalogue complet hors portée de ce lot.",
           "priority": "P1",
-          "status": "À produire"
+          "status": "Prototype"
         },
         {
           "id": "AS38",
@@ -7064,7 +7064,7 @@
           "depends": "PR04; PR05",
           "acceptance": "Ennemis et joueur utilisent les mêmes règles; avarie visible et comportement modifié.",
           "priority": "P1",
-          "status": "À produire"
+          "status": "Prototype"
         },
         {
           "id": "PR15",
@@ -7073,7 +7073,7 @@
           "depends": "PR05; SY16–SY18",
           "acceptance": "Scénarios contre chaque doctrine, sans tirs à travers obstacles ni poursuite infinie.",
           "priority": "P1",
-          "status": "À produire"
+          "status": "Prototype"
         },
         {
           "id": "PR16",
@@ -7091,16 +7091,16 @@
           "depends": "PR16; AS16; AS17",
           "acceptance": "Parcours complet avec variantes de preuves et pertes locales persistantes.",
           "priority": "P1",
-          "status": "À produire"
+          "status": "Prototype"
         },
         {
           "id": "PR18",
           "workstream": "Acte II",
-          "deliverable": "MI09–MI16 et CT05–CT08. MI09–MI14 sont jouables au stade prototype ; MI15–MI16, les quatre contrats et la défection de MI16 restent à produire.",
+          "deliverable": "MI09–MI16 et CT05–CT08, jouables au stade prototype, défection de MI16 comprise. Essai humain à faire.",
           "depends": "PR17; AS18; AS19",
           "acceptance": "Défection cohérente avec équipage, stocks et sources conservées.",
           "priority": "P1",
-          "status": "À produire"
+          "status": "Prototype"
         },
         {
           "id": "PR19",
@@ -7109,7 +7109,7 @@
           "depends": "PR18; AS19; AS20",
           "acceptance": "Démontrer plusieurs chemins valides vers dossier triangulé et coalition.",
           "priority": "P1",
-          "status": "À produire"
+          "status": "Prototype"
         },
         {
           "id": "PR20",
@@ -7118,7 +7118,7 @@
           "depends": "PR19; NA01–NA16",
           "acceptance": "Quatre familles de fins testées avec états antérieurs et conséquences locales.",
           "priority": "P1",
-          "status": "À produire"
+          "status": "Prototype"
         },
         {
           "id": "PR21",
@@ -7136,7 +7136,7 @@
           "depends": "PR21; WK01–WK12",
           "acceptance": "Routes de niveaux validées pour châssis autorisés; aucun softlock par choix matériel.",
           "priority": "P1",
-          "status": "À produire"
+          "status": "Prototype"
         },
         {
           "id": "PR23",
@@ -7145,7 +7145,7 @@
           "depends": "PR17–PR20; FU01–FU24; FL01–FL24",
           "acceptance": "Rencontre écologique contextualisée, états après mission et budgets de simulation respectés.",
           "priority": "P2",
-          "status": "À produire"
+          "status": "Prototype"
         },
         {
           "id": "PR24",
@@ -7334,7 +7334,7 @@
           "depends": "SY37; EN01–EN04",
           "acceptance": "Rôle difficile identifiable, télégraphe lisible et réponse différente d’un simple tir soutenu.",
           "priority": "P1",
-          "status": "À produire"
+          "status": "Prototype"
         },
         {
           "id": "PR45",
@@ -7343,7 +7343,7 @@
           "depends": "SY40; SY41; PR21",
           "acceptance": "Parcours avec pertes et dépenses maximales conservent une route viable sans récompense répétable.",
           "priority": "P1",
-          "status": "À produire"
+          "status": "Prototype"
         },
         {
           "id": "PR46",
@@ -7361,7 +7361,7 @@
           "depends": "SY39; AS37; PL03",
           "acceptance": "Interaction prévisible, conséquence visible et intégration dans une mission; variantes produites ensuite.",
           "priority": "P1",
-          "status": "À produire"
+          "status": "Prototype"
         },
         {
           "id": "PR48",
@@ -7370,7 +7370,7 @@
           "depends": "NA20–NA31; PR20",
           "acceptance": "Table d’états testée et lecture narrative humaine; aucun témoin ressuscité ni source inventée.",
           "priority": "P1",
-          "status": "À produire"
+          "status": "Prototype"
         },
         {
           "id": "PR49",
@@ -7424,7 +7424,7 @@
           "depends": "PR50; SY36; EN01–EN36",
           "acceptance": "Le joueur identifie la pièce, la neutralise par collision réelle et obtient une fenêtre tactique lisible.",
           "priority": "P1",
-          "status": "À produire"
+          "status": "Prototype"
         },
         {
           "id": "PR55",
@@ -10349,6 +10349,14 @@
           "expected": "La personne dit de quel côté vient une explosion hors de l’écran.",
           "priority": "P1",
           "status": "À produire"
+        },
+        {
+          "id": "QA310",
+          "area": "Relations lisibles",
+          "scenario": "Après MI16, demander à cinq personnes qui les aide encore et pourquoi.",
+          "expected": "Chacune cite un rapport et non un score supposé.",
+          "priority": "P1",
+          "status": "À produire"
         }
       ]
     },
@@ -12251,6 +12259,51 @@
           "implemented": "Bruits utiles écrits avec leur côté ; éclairs retirés, lumière des tirs baissée.",
           "limits": "La radio est écrite mais sans voix enregistrée.",
           "path": "src/audio.mjs",
+          "status": "Prototype"
+        },
+        {
+          "id": "PX199",
+          "link": "FA01",
+          "name": "Forces en présence",
+          "implemented": "Douze fiches avec emblème, relation et rapports qui l’expliquent ; quatre restent fermées au départ.",
+          "limits": "La relation se lit ; elle n’ouvre ni mission ni rue.",
+          "path": "src/powers.mjs",
+          "status": "Prototype"
+        },
+        {
+          "id": "PX200",
+          "link": "PL01",
+          "name": "État des huit mondes",
+          "implemented": "Ce qui tient, ce qui est perdu, la saison et la date du dernier passage.",
+          "limits": "Les lieux déjà joués ne changent pas à l’écran quand on y revient en contrat.",
+          "path": "src/powers.mjs",
+          "status": "Prototype"
+        },
+        {
+          "id": "PX201",
+          "link": "NA56",
+          "name": "Dix noms à la digue",
+          "implemented": "Mara nomme chaque arrivée et chaque perte de MI06.",
+          "limits": "Le rapport garde un total, sans la liste des morts.",
+          "path": "src/simulation.mjs",
+          "status": "Prototype"
+        },
+        {
+          "id": "PX202",
+          "link": "NA52",
+          "name": "Techniciens au verrou",
+          "implemented": "Un technicien vivant annonce la prise et la chute du panneau ; Tess prend le relais s’ils sont morts.",
+          "limits": "Texte sans voix enregistrée.",
+          "path": "src/simulation.mjs",
+          "status": "Prototype"
+        },
+        {
+          "id": "PX203",
+          "link": "NA06",
+          "name": "Mara compte les noms",
+          "implemented": "Sa fiche lit les pertes de MI06, MI07, MI08 et CT03 ; sa réponse radio change en MI07.",
+          "limits": "Elle ne revient pas en scène après Nacre.",
+          "path": "src/codex.mjs",
           "status": "Prototype"
         }
       ]
