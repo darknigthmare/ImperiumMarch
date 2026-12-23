@@ -3,7 +3,7 @@
     "title": "ORDRE DE CENDRE",
     "tagline": "Chaque pas laisse une trace.",
     "codename": "ImperiumMarch",
-    "version": "0.34.0",
+    "version": "0.35.0",
     "date": "2026-12-23",
     "language": "fr-FR",
     "owner": "Darknigthmare",
@@ -17,7 +17,7 @@
     "balanceDisclaimer": "Dimensions, charges et valeurs de gameplay décrites ici sont des hypothèses à calibrer.",
     "qualityDisclaimer": "AAA est une ambition de qualité, pas une description du niveau de finition du prototype.",
     "sheetCount": 20,
-    "recordCount": 1270,
+    "recordCount": 1278,
     "release": {
       "playableCampaignMissions": [
         "MI01",
@@ -861,7 +861,7 @@
           "counterplay": "Une dotation minimale garantit une route de campagne; les pénuries imposent un choix de matériel ou de trajet.",
           "acceptance": "Aucun état valide ne crée une sauvegarde condamnée sans avertissement ni sortie praticable.",
           "priority": "P1",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "SY41",
@@ -1770,7 +1770,7 @@
           "counterplay": "Choisir un détour, attendre une marée ou renoncer à un contrat. Le temps perdu n’est jamais rendu ; un contrat fermé le reste.",
           "acceptance": "Une mission ne peut pas changer de date en cours de route. Les effets saisonniers annoncés sont ceux que la simulation applique.",
           "priority": "P1",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "SY142",
@@ -1779,7 +1779,7 @@
           "counterplay": "Répartir, laisser, transférer à un contact ou renoncer à une preuve. Un transfert réel change le poids et le compte.",
           "acceptance": "Le poids embarqué est réconcilié après chaque chargement. Aucune place n’est créée par un dialogue ou par une relecture.",
           "priority": "P0",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "SY143",
@@ -10301,6 +10301,22 @@
           "expected": "La personne obtient toujours l’action qu’elle attendait.",
           "priority": "P1",
           "status": "À produire"
+        },
+        {
+          "id": "QA304",
+          "area": "Carnet de route",
+          "scenario": "Faire jouer Nacre à cinq personnes sans leur parler des jours.",
+          "expected": "Quatre comprennent avant MI08 qu’un contrat va fermer.",
+          "priority": "P1",
+          "status": "À produire"
+        },
+        {
+          "id": "QA305",
+          "area": "Pénurie",
+          "scenario": "Observer la campagne après une rupture sans allié.",
+          "expected": "La personne hésite entre vivres et pièces sans se croire bloquée.",
+          "priority": "P1",
+          "status": "À produire"
         }
       ]
     },
@@ -12041,6 +12057,60 @@
           "implemented": "Le terrain d’une sortie en cours est validé, relu et ne peut revenir en arrière. Les anciens dossiers restent sans terrain.",
           "limits": "Dossier v16 inchangé.",
           "path": "src/mission-grounds.mjs",
+          "status": "Prototype"
+        },
+        {
+          "id": "PX181",
+          "link": "SY141",
+          "name": "Jours entre deux rapports",
+          "implemented": "Chaque escale compte ses jours sur place et sur la Ligne ; réparer, chercher, confier et remplir un contrat en dépensent.",
+          "limits": "Les missions gardent leur date et leur ordre. Pas de détour libre.",
+          "path": "src/voyage.mjs",
+          "status": "Prototype"
+        },
+        {
+          "id": "PX182",
+          "link": "SY141",
+          "name": "Contrats qui ferment",
+          "implemented": "Un contrat attend l’escale suivante ou ferme au départ du monde ; il reste jouable sans être classé. Un même parcours peut remplir les seize.",
+          "limits": "Les dossiers antérieurs gardent les demandes déjà proposées sans date.",
+          "path": "src/voyage.mjs",
+          "status": "Prototype"
+        },
+        {
+          "id": "PX183",
+          "link": "SY141",
+          "name": "Saisons simulées",
+          "implemented": "Grandes eaux, mois des fours, dégel et récolte changent vitesse ou refroidissement, et le briefing l’annonce.",
+          "limits": "Un seul effet global par saison ; la marée de MI05 garde sa propre horloge.",
+          "path": "src/voyage.mjs",
+          "status": "Prototype"
+        },
+        {
+          "id": "PX184",
+          "link": "SY142",
+          "name": "Vivres et places",
+          "implemented": "Caisses de munitions et kits de radiateur occupent des places réelles, partent avec la mission et ne se dédoublent pas.",
+          "limits": "Pas de second berceau ni de réserve d’eau comptée.",
+          "path": "src/voyage.mjs",
+          "status": "Prototype"
+        },
+        {
+          "id": "PX185",
+          "link": "SY40",
+          "name": "Logistique après la rupture",
+          "implemented": "Sans dépôt, les vivres coûtent double et les pièces demandent plus de jours, sauf chez un hôte encore debout. Rafistoler reste toujours possible.",
+          "limits": "Prix et délais non éprouvés par une personne.",
+          "path": "src/voyage.mjs",
+          "status": "Prototype"
+        },
+        {
+          "id": "PX186",
+          "link": "PR45",
+          "name": "Registre d’entretien long",
+          "implemented": "Plus de vingt réparations n’empêchent plus la sauvegarde.",
+          "limits": "Le registre garde les vingt dernières lignes.",
+          "path": "src/campaign.mjs",
           "status": "Prototype"
         }
       ]

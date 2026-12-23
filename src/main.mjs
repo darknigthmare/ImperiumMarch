@@ -17,7 +17,6 @@ import { SORTIE_IDS } from './sorties/index.mjs';
 import { nameOf } from './sorties/kit.mjs';
 import { factsOf, renderFacts } from './facts.mjs';
 import { missionDate, missionTransit } from './calendar.mjs';
-import { SHIP_SEATS, seatsUsed } from './sorties/ledger.mjs';
 import { sortieRules, sortieSummary } from './sorties/engine.mjs';
 import { paintedSpriteStatus } from './painted-sprites.mjs';
 import { paintedCombatStatus } from './painted-combat.mjs';
@@ -54,8 +53,10 @@ import { streamCore, streamPlanet, streamEverything, streamingStatus } from './s
 import { CONTROL_ACTIONS, normalizeBindings, bindingLabel, remapBinding, keyboardActions, GamepadInput, defaultBindings, formatControlText } from './controls.mjs';
 import { EXERCISES } from './exercises.mjs';
 import { renderExerciseCards, renderAdversarySheet, exerciseStats, exerciseSummary, trimStatus, machineLine } from './exercise-ui.mjs';
+import { openVoyage, buyStore, salvage, entrust } from './voyage.mjs';
+import { renderRoad, roadBriefing } from './voyage-ui.mjs';
 import { renderContracts } from './contract-ui.mjs';
-import { chassisOpen, beginContract, finishContract, createCampaign, readCampaign, writeCampaign, beginCampaignMission, checkpointCampaign, restoreCampaignGame, finishCampaignMission, serviceCampaignWalker, repairCampaignPipe, campaignRepairCost, serializeCampaign, parseCampaign, nextCampaignMissionId } from './campaign.mjs';
+import { chassisOpen, beginContract, finishContract, createCampaign, readCampaign, writeCampaign, beginCampaignMission, checkpointCampaign, restoreCampaignGame, finishCampaignMission, serviceCampaignWalker, patchCampaignWalker, repairCampaignPipe, campaignRepairCost, serializeCampaign, parseCampaign, nextCampaignMissionId } from './campaign.mjs';
 import { renderArenaView, illustrationLot } from './arena-ui.mjs';
 import { renderWalkerCorps } from './walker-corps-ui.mjs';
 import { corpsChassis } from './walker-corps.mjs';
@@ -90,7 +91,7 @@ let game = null, view = 'campaign', archive = 'doctrine', inGame = false, paused
 let campaignStorage;
 try { campaignStorage = window.localStorage; } catch { campaignStorage = null; }
 const loadedCampaign = readCampaign(campaignStorage);
-let campaign = loadedCampaign.campaign, campaignBlocked = loadedCampaign.blocked === true, campaignWarning = loadedCampaign.warning || '';
+let campaign = openVoyage(loadedCampaign.campaign), campaignBlocked = loadedCampaign.blocked === true, campaignWarning = loadedCampaign.warning || '';
 let selectedCampaignId = nextCampaignMissionId(campaign) || CAMPAIGN_MISSIONS.at(-1).id, pendingCampaignId = selectedCampaignId;
 if (observed) streamEverything(); else streamPlanet(CAMPAIGN_MISSIONS.find(m => m.id === pendingCampaignId).planetId);
 let activeMode = 'operations', pendingMode = 'operations', campaignReplay = false, pendingReplay = false, lastCampaignSaveAt = -1, decisionCheckpointTaken = false, pendingImport = null;
@@ -449,9 +450,7 @@ function renderCampaignUI() {
 }
 /** What is really aboard, seat by seat. The save already refuses a hold that the reports do not explain. */
 function renderManifest() {
-  const { cargo } = campaign.ship, used = seatsUsed(cargo), kinds = { evidence: 'caisse', person: 'personne', stretcher: 'brancard' };
-  $('ship-manifest').hidden = !campaign.completed.MI16;
-  $('ship-manifest').innerHTML = `<p class="eyebrow">LA VEILLEUSE / CARNET DE PLACES</p><p>${used} places prises sur ${SHIP_SEATS}. ${cargo.length ? 'Une place prise ne se libère pas en relisant une mission.' : 'La cale est vide.'}</p>${cargo.length ? `<ul>${cargo.map(entry => `<li>${escapeHTML(entry.name)} <span>${kinds[entry.kind]} · ${entry.slots}</span></li>`).join('')}</ul>` : ''}`;
+  $('ship-road').innerHTML = renderRoad(campaign, selectedWalker(), campaignBlocked);
 }
 function renderWorkshop() {
   const w = selectedWalker();
@@ -558,6 +557,13 @@ $('campaign-repair').addEventListener('click', () => {
   if (result.ok) { campaign = result.campaign; saveCampaign(); }
   toast(result.message); renderHangarUI(); renderCampaignUI();
 });
+$('ship-road').addEventListener('click', event => {
+  const target = event.target.closest('[data-road]'); if (!target || target.disabled || campaignBlocked) return;
+  const [action, ...rest] = target.dataset.road.split(':'), ref = rest.join(':');
+  const result = action === 'salvage' ? salvage(campaign) : action === 'store' ? buyStore(campaign, ref) : action === 'entrust' ? entrust(campaign, ref) : patchCampaignWalker(campaign, selectedWalker().id);
+  if (result.ok) { campaign = result.campaign; saveCampaign(); }
+  toast(result.message); renderHangarUI(); renderCampaignUI();
+});
 $('campaign-repair-pipe').addEventListener('click', () => {
   const result = repairCampaignPipe(campaign);
   if (result.ok) { campaign = result.campaign; saveCampaign(); }
@@ -588,7 +594,7 @@ $('campaign-file').addEventListener('change', async () => {
 function replaceCampaign(next) {
   clearInput(); paused = true; inGame = false;
   $('menu').hidden = false; $('game-screen').hidden = true;
-  campaign = next; campaignBlocked = false;
+  campaign = openVoyage(next); campaignBlocked = false;
   selectedCampaignId = nextCampaignMissionId(campaign) || CAMPAIGN_MISSIONS.at(-1).id;
   if (activeMode === 'campaign') { game = null; $('resume').hidden = true; }
   saveCampaign({ replaceInvalid: true }); closeDialogs(); renderCampaignUI(); renderHangarUI(); showView('campaign');
@@ -913,6 +919,7 @@ function showBriefing() {
   if (pendingMode === 'campaign' && m.id === 'MI14') $('briefing-description').textContent += ` ${campaign.completed.MI13?.pt03Acquired ? 'PT03 est conservée et pourra être rapprochée du lot local.' : 'Aucune provenance PT03 n’est disponible ; le relevé de l’atelier reste à examiner séparément.'} Demandez le passage puis attendez les ouvriers. Le diagnostic, l’isolation et la réparation du froid sont trois interventions sous ancrage. Les mécaniciens restent sur place, même après leur accord.`;
   if (pendingMode === 'campaign' && sortieRules(m.id)) $('briefing-description').textContent += ` ${sortieRules(m.id).ui.briefing(campaign, w)}`;
   const terrain = pendingMode !== 'operations' && groundsBriefing(m.id); if (terrain) $('briefing-description').textContent += ` ${terrain}`;
+  const road = roadBriefing(campaign, m.id, pendingMode, pendingReplay); if (road) $('briefing-description').textContent += ` ${road}`;
   $('briefing-walker').textContent = `${w.designation} ${w.name}`;
   $('briefing-assist').textContent = settings.assist ? 'Marche assistée' : 'Appuis manuels';
   $('briefing-difficulty').textContent = DIFFICULTIES[settings.difficulty].label;
@@ -1091,7 +1098,8 @@ function showResult() {
   if (won && campaignMission) {
     const result = contractRun ? finishContract(campaign, game) : finishCampaignMission(campaign, game, { replay: campaignReplay });
     if (result.ok) { campaign = result.campaign; if (result.applied) { if (!contractRun) selectedCampaignId = nextCampaignMissionId(campaign) || game.missionId; saveCampaign(); } }
-    if (campaignReplay) $('result-outcome').textContent += ' Relecture terminée. Votre dossier de campagne conserve la première réussite.';
+    if (campaignReplay && contractRun && !campaign.contracts[game.missionId]) $('result-outcome').textContent += ` ${result.message}`;
+    else if (campaignReplay) $('result-outcome').textContent += ' Relecture terminée. Votre dossier de campagne conserve la première réussite.';
     else if (!result.ok) $('result-outcome').textContent += ` Le rapport n’a pas été classé : ${result.message}`;
     const receipt = result.receipt;
     if (receipt && !campaignReplay) $('result-stats').innerHTML += `<div class="result-stat wide"><small>TESS / RETOUR À L’ATELIER</small><strong>${escapeHTML(receipt.tessLine)}</strong></div><div class="result-stat wide"><small>SAMI / CONVOI</small><strong>${escapeHTML(receipt.samiLine)}</strong></div>${receipt.ilanLine ? `<div class="result-stat wide"><small>ILAN / JOURNAL DE BORD</small><strong>${escapeHTML(receipt.ilanLine)}</strong></div>` : ''}`;

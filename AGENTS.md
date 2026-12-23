@@ -431,6 +431,15 @@ Le jeu s’appelle **ORDRE DE CENDRE**. Signature : **Chaque pas laisse une trac
 - Changer une position ou un identifiant d'un terrain publié invalide les reprises qui le portent.
 - Après un changement de la table : `python3 tools/index-motions.py`, puis `tests/mission-grounds*.test.mjs`.
 
+## Carnet de route — 0.35
+
+- `docs/ROUTE_V035.md` décrit la tranche. `src/voyage.mjs` porte jours, places, vivres, hôtes et saisons ; `src/voyage-ui.mjs` les affiche et n'écrit rien.
+- `campaign.voyage` est facultatif : `openVoyage` l'ajoute à la lecture dans `main.mjs`, jamais dans la migration. Sans ce champ, tout garde l'ancienne règle.
+- Les dates viennent de `calendar.mjs` et ne bougent pas. Toute dépense de jours passe par `noteStop` et doit tenir dans son escale.
+- Un nouveau contrat exige une durée dans `CONTRACT_DAYS` qui tienne dans une escale de son monde ; le test le vérifie.
+- `ship.cargo` reste la copie des rapports. Les places réelles se lisent par `seatsOf`.
+- Une saison n'est annoncée que si `state.season` l'applique.
+
 ## Outils de développement IA
 
 Ce dépôt peut utiliser [Spec Kit](https://github.com/github/spec-kit),

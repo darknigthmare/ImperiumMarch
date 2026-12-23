@@ -2,7 +2,9 @@
 import { done, flagged, choiceOf } from './engine.mjs';
 import { contract, painted } from './kit.mjs';
 
-export const LAMP = 1300, HOUND = 2150, DESK = 3060;
+export const LAMP = 1300;
+export const HOUND = 2150;
+export const DESK = 3060;
 /** Everything the watchers do is a function of the simulated clock: the player can learn it. */
 export const beamAt = t => LAMP + 390 * Math.sin(t * .62);
 export const truckAt = t => { const u = t % 21; return u < 10 ? HOUND - 1000 + u * 200 : null; }; // Its engine covers any footstep nearby.

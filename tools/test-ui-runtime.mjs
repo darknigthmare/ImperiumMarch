@@ -11,6 +11,7 @@ import { readOffline } from './offline-html.mjs';
 import { Script, createContext } from 'node:vm';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { openVoyage } from '../src/voyage.mjs';
 import { beginCampaignMission, checkpointCampaign, finishCampaignMission, createCampaign, serializeCampaign, parseCampaign, CAMPAIGN_SAVE_KEY, CAMPAIGN_SAVE_VERSION } from '../src/campaign.mjs';
 import { commandGame, updateGame } from '../src/simulation.mjs';
 import { pilotMI02 } from '../tests/helpers/mi02-driver.mjs';
@@ -228,6 +229,16 @@ await check('the field grounds say what they hold, and start with a bare chassis
 await check('a new campaign sortie says what its ground holds, saves it, and a simulation still reads as one', async () => {
   const h = harness(); await h.click('campaign-deploy'); assert.match(h.ids.get('briefing-description').textContent, /Vie sauvage : /); await h.click('launch'); h.frames(30);
   const { game, campaign } = h.snapshot(); assert.equal(game.missionId, 'MI01'); assert.equal(game.engagement.overlay, true); assert.ok(campaign.checkpoint.engagement.nature.creatures.length > 0); assert.equal(parseCampaign(h.values.get(CAMPAIGN_SAVE_KEY)).checkpoint.engagement.overlay, true);
+});
+
+await check('the logbook spends a day, fills a seat, closes a contract, and survives a reload', async () => {
+  const dossier = parseCampaign(readFileSync(resolve(root, 'tests/fixtures/campaign-v15-mi15.json'), 'utf8')), opened = openVoyage(dossier); opened.voyage.since = 0; opened.resources.parts = 5;
+  const h = harness(new Map([[CAMPAIGN_SAVE_KEY, serializeCampaign(opened)]])), press = road => { assert.ok(h.ids.get('ship-road').innerHTML.includes(`data-road="${road}"`), road); return h.ids.get('ship-road').dispatch('click', { target: { closest: () => ({ disabled: false, dataset: { road } }) } }); };
+  await h.data('view', 'hangar'); assert.match(h.ids.get('ship-road').innerHTML, /13 jours sur place/); await press('salvage'); await press('store:kit');
+  assert.equal(h.snapshot().campaign.resources.parts, 6); assert.match(h.ids.get('ship-road').innerHTML, /12 jours sur place/); assert.match(h.ids.get('ship-road').innerHTML, /1 place prise sur 16/);
+  await h.data('view', 'contracts'); assert.match(h.ids.get('contract-board').innerHTML, /FERMÉ · MONDE QUITTÉ/); assert.match(h.ids.get('contract-board').innerHTML, /OUVERT · 5 JOURS/);
+  await h.data('view', 'campaign'); await h.click('campaign-deploy'); assert.match(h.ids.get('briefing-description').textContent, /Mois des fours.*Chargé pour cette sortie : 1 × kit de radiateur/); await h.click('launch'); h.frames(5);
+  assert.equal(h.snapshot().game.player.radiator.repairKits, 3); const again = harness(h.values); assert.deepEqual(again.snapshot().campaign.voyage, h.snapshot().campaign.voyage);
 });
 
 await check('decision, debrief, pipe repair and replay leave one official dossier', async () => {
@@ -2359,14 +2370,14 @@ for (const missionId of SORTIE_IDS) {
     const press = async (kind, value) => { assert.ok(h.ids.get('kit-panel').innerHTML.includes(`data-kit-${kind}="${value}"`), `${kind} ${value} absent`); await h.ids.get('kit-panel').dispatch('click', { target: { closest: selector => selector === `[data-kit-${kind}]` ? { disabled: false, dataset: { [kind === 'tab' ? 'kitTab' : 'kitPart']: value } } : null } }); };
     await press('part', 'AR02'); await press('tab', 'feet'); await press('part', 'MD01'); await press('tab', 'arm');
     assert.match(h.ids.get('rig-secondary').textContent, /Jumelées/); assert.match(h.ids.get('kit-panel').innerHTML, /<b>2 \/ /);
-    assert.equal(h.ids.get('ship-manifest').hidden, Number(number) < 16); assert.equal(h.ids.get('workshop-sorties').hidden, false); assert.doesNotMatch(h.ids.get('workshop-sorties').textContent, /undefined|NaN/);
+    assert.match(h.ids.get('ship-road').innerHTML, /CARNET DE ROUTE/); assert.doesNotMatch(h.ids.get('ship-road').innerHTML, /undefined|NaN|\[object/); assert.equal(h.ids.get('workshop-sorties').hidden, false); assert.doesNotMatch(h.ids.get('workshop-sorties').textContent, /undefined|NaN/);
     const official = JSON.stringify(h.snapshot().campaign), fresh = harness(h.values); await fresh.data('chapter', missionId); await fresh.click('campaign-deploy'); await fresh.click('launch');
     assert.equal(fresh.snapshot().campaignReplay, true); fresh.frames(60); assert.equal(fresh.ids.get('kit-status').hidden, false); assert.match(fresh.ids.get('rocket-value').textContent, /CARTOUCHES/); await fresh.click('pause-button'); assert.equal(JSON.stringify(fresh.snapshot().campaign), official);
   });
 }
 
 // Contracts: the board opens them from the dossier, the same handlers play them, and the running mission is untouched.
-const lateDossier = () => parseCampaign(readFileSync(resolve(root, 'tests/fixtures/campaign-v16-mi32.json'), 'utf8'));
+const lateDossier = () => openVoyage(parseCampaign(readFileSync(resolve(root, 'tests/fixtures/campaign-v16-mi32.json'), 'utf8')));
 for (const contract of CONTRACTS) await check(`${contract.id} is read on the board, started, paused and left without touching the dossier`, async () => {
   const dossier = lateDossier(), h = harness(); await h.data('view', 'contracts');
   assert.equal(h.ids.get('view-contracts').hidden, false); assert.match(h.ids.get('contract-board').innerHTML, /0 OUVERT /);

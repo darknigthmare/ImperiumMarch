@@ -22,6 +22,8 @@ document.addEventListener('load', ({ target }) => {
 }, true);
 })();
 `;
+/** A name that a module does not hand over would be `undefined` in the offline file only: stop here instead. */
+const provided = new Map(), known = (names, dependency, id) => { for (const name of names) if (!provided.get(dependency)?.includes(name.split(/\s+as\s+/)[0])) throw new Error(`${id} imports ${name} which ${dependency} does not export on its own line`); };
 function bundle(file) {
   const id = relative(root, file).replaceAll('\\', '/');
   if (emitted.has(id)) return id;
@@ -31,16 +33,18 @@ function bundle(file) {
     const dependency = bundle(resolve(dirname(file), path));
     const bindings = names.split(',').map(name => name.trim()).filter(Boolean);
     if (!bindings.every(name => /^[A-Za-z_$][\w$]*(?:\s+as\s+[A-Za-z_$][\w$]*)?$/.test(name))) throw new Error(`Unsupported import binding in ${id}`);
+    known(bindings, dependency, id);
     return `const { ${bindings.map(name => name.replace(/\s+as\s+/, ': ')).join(', ')} } = __modules[${JSON.stringify(dependency)}];`;
   }).replace(/^export\s*\{([^}]+)\}\s*from\s*['"]([^'"]+)['"];?\s*$/gm, (_, names, path) => {
     const dependency = bundle(resolve(dirname(file), path));
     const bindings = names.split(',').map(name => name.trim()).filter(Boolean);
     if (!bindings.every(name => /^[A-Za-z_$][\w$]*$/.test(name))) throw new Error(`Unsupported re-export binding in ${id}`);
-    exports.push(...bindings);
+    known(bindings, dependency, id); exports.push(...bindings);
     return `const { ${bindings.join(', ')} } = __modules[${JSON.stringify(dependency)}];`;
   }).replace(/\bexport\s+(const|let|(?:async\s+)?function|class)\s+([\w$]+)/g, (_, kind, name) => { exports.push(name); return `${kind} ${name}`; });
   source = source.replace(/new URL\(['"]([^'"]+)['"],\s*import\.meta\.url\)\.href/g, (_, path) => JSON.stringify(picture(resolve(dirname(file), path))));
   if (/^\s*(?:import|export)\s/m.test(source) || /\bimport\.meta\b/.test(source)) throw new Error(`Unsupported module syntax in ${id}`);
+  provided.set(id, exports);
   if (moduleCount++) write('\n');
   write(`__modules[${JSON.stringify(id)}] = (() => {\n${source}\nreturn {${exports.join(',')}};\n})();`.replace(/<\/script/gi, '<\\/script'));
   return id;

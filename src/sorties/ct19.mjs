@@ -2,7 +2,8 @@
 import { done, choiceOf, flagged } from './engine.mjs';
 import { contract, painted } from './kit.mjs';
 
-export const FLIGHT = 5, BLAST = 165;
+export const FLIGHT = 5;
+export const BLAST = 165;
 const COLUMN = ['column-1', 'column-2', 'column-3'], FOOD = ['food-1', 'food-2'];
 const gone = (s, ids) => ids.filter(id => s.sortie.parts[id].destroyed).length, landed = (s, n) => flagged(s, `salvo-${n}`);
 const onRoad = s => s.player.x > 900 && s.player.x < 3300;

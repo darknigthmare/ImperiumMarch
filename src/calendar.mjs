@@ -1,6 +1,7 @@
 /** The EC calendar (NA140, SY141): ten months of 36 days, then five days of relève that belong to no month. */
 export const MONTHS = Object.freeze(['Semaille', 'Pluie', 'Compte', 'Poids', 'Veille', 'Cendre', 'Relève', 'Sel', 'Fonte', 'Sceau']);
-export const MONTH_DAYS = 36, YEAR_DAYS = 365;
+export const MONTH_DAYS = 36;
+export const YEAR_DAYS = 365;
 const whole = (value, low, high, name) => { if (!Number.isInteger(value) || value < low || value > high) throw new RangeError(`Date EC invalide : ${name}`); return value; };
 /** Day of the year, 1 to 365. An impossible date is refused, never corrected. */
 export function dayOf(day, month) {

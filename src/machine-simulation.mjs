@@ -15,7 +15,8 @@ export const POWERS = Object.freeze({
   eyes: { name: 'CAPTEURS', effect: 'Dispersion réduite de moitié, vue plus longue.', cost: 'L’énergie de marche revient 20 % moins vite.' },
 });
 export const POWER_ORDER = Object.freeze(Object.keys(POWERS));
-export const POSTURE_TIME = 1.1, TRIP_TIME = 2.5;
+export const POSTURE_TIME = 1.1;
+export const TRIP_TIME = 2.5;
 export const newTrim = () => ({ level: 0, goal: 0, power: 'even', tripUntil: 0 });
 const trimOf = s => s.trim || (s.trim = newTrim());
 

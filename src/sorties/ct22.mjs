@@ -2,7 +2,10 @@
 import { done, flagged, choiceOf } from './engine.mjs';
 import { contract, painted } from './kit.mjs';
 
-export const PADS = [900, 1420, 1940], STATION = 3300, FLIGHT = 4, BLAST = 130;
+export const PADS = [900, 1420, 1940];
+export const STATION = 3300;
+export const FLIGHT = 4;
+export const BLAST = 130;
 const HOMES = [['home-1', 3540], ['home-2', 3700], ['home-3', 3860]], SALVOS = [1, 2, 3, 4];
 /** The gun sight gives a distance: raising it carries farther. The wind is not on the sight. */
 export const rangeOf = s => 1000 + 1800 * Math.max(0, Math.min(1, (s.player.y - s.player.aimY) / 420));

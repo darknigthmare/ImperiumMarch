@@ -2,6 +2,7 @@ import { PLAYABLE_WALKERS, MISSIONS, ALL_MISSIONS, ENEMY_TYPES, DIFFICULTIES } f
 import { ENEMY_WEAPON_RIGS, enemyWeaponPose } from './enemy-weapon-pose.mjs';
 import { cerbereWeaponPose } from './cerbere-weapon-pose.mjs';
 import { GROUNDS } from './mission-grounds.mjs';
+import { SEASONS, readStores } from './voyage.mjs';
 import { readKit, kitIsEmpty, fitWalker, newLoadout } from './equipment.mjs';
 import { rideHeight, gateAhead, setPosture, cyclePower, tripped, updateMachine, strideOf, rechargeOf, cadenceOf, spreadOf, steadiness, legExposure, newTrim } from './machine-simulation.mjs';
 import { soilTraction, strikeSkin, markHit } from './soil-simulation.mjs';
@@ -406,6 +407,12 @@ export function createGame(options = {}) {
   if (mission.type === 'sortie') createSortie(state, options.campaignContext, sortieRuntime);
   if (mission.type === 'engagement') createEngagement(state, engagementRuntime);
   else if (options.grounds && GROUNDS[mission.id]) createEngagement(state, engagementRuntime, GROUNDS[mission.id]);
+  if (SEASONS[options.season]?.planetId === mission.planetId) state.season = options.season;
+  const stores = readStores(options.stores);
+  if (stores) { // Crates taken from the hold: they raise what the walker carries for this sortie only.
+    const p = state.player; state.stores = stores; p.maxReserveAmmo += stores.ammo * 3 * walker.ammo; p.reserveAmmo = p.maxReserveAmmo;
+    p.radiator.maxRepairKits += stores.kit; p.radiator.repairKits = p.radiator.maxRepairKits;
+  }
   state.enemies = spawnEnemies(state);
   if (mission.type === 'engagement') state.enemies = mission.engagement.units.map((rule, i) => dressUnit(state, enemy(state, rule.type, rule.x, i), rule, engagementRuntime));
   if (state.sortie) {
@@ -1173,6 +1180,9 @@ function gripped(s, traction) {
   return s.walker.grip ? traction + (1 - traction) * s.walker.grip : traction;
 }
 
+/** What a thaw or a wet quay takes from the pace; good soles take most of it back. */
+const seasonGrip = s => s.season && !(s.walker.iceGrip && s.planetId === 'PL05') ? 1 - (1 - SEASONS[s.season].grip) * (1 - (s.walker.grip || 0)) : 1;
+
 function updateWalker(s, dt, input) {
   const p = s.player;
   if (s.loadout && p.overheated) absorbHeat(s, armsRuntime);
@@ -1190,7 +1200,7 @@ function updateWalker(s, dt, input) {
   p.flash = Math.max(0, p.flash - dt);
   p.energy = clamp(p.energy + dt * (p.braced ? 25 : 16) * (s.walker.recharge || 1) * rechargeOf(s), 0, 100);
   updateMachine(s, dt, armsRuntime);
-  p.heat = clamp(p.heat - dt * s.walker.cooling * radiatorCoolingFactor(s) * (p.venting ? 3.3 : 0.7), 0, 100);
+  p.heat = clamp(p.heat - dt * s.walker.cooling * (s.season ? SEASONS[s.season].cool : 1) * radiatorCoolingFactor(s) * (p.venting ? 3.3 : 0.7), 0, 100);
   updateRepair(s, dt, input);
   if (p.overheated && p.heat < 48) { p.overheated = false; emit(s, 'radio', 'Température nominale. Armement disponible.'); }
   if (p.reloadTime > 0) {
@@ -1215,7 +1225,7 @@ function updateWalker(s, dt, input) {
   const anchor = p.feet.reduce((sum, f) => sum + f.x - f.homeOffset, 0) / p.feet.length;
   const lastX = p.x;
   p.anchorX = anchor;
-  const surfaceSpeed = gripped(s, s.sortie ? sortieSurfaceAt(s, p.x).traction : s.channel ? channelSurfaceAt(s, p.x).traction : s.livingRoute ? livingRouteSurfaceAt(s, p.x).traction : s.chemical ? chemicalSurfaceAt(s, p.x).traction : s.voice ? voiceSurfaceAt(s, p.x).traction : s.relay ? relaySurfaceAt(s, p.x).traction : s.foundry ? foundrySurfaceAt(s, p.x).traction : s.workshop ? workshopSurfaceAt(s, p.x).traction : 1) * (s.engagement?.soil ? soilTraction(s, p.x, groundUnder) : 1);
+  const surfaceSpeed = seasonGrip(s) * gripped(s, s.sortie ? sortieSurfaceAt(s, p.x).traction : s.channel ? channelSurfaceAt(s, p.x).traction : s.livingRoute ? livingRouteSurfaceAt(s, p.x).traction : s.chemical ? chemicalSurfaceAt(s, p.x).traction : s.voice ? voiceSurfaceAt(s, p.x).traction : s.relay ? relaySurfaceAt(s, p.x).traction : s.foundry ? foundrySurfaceAt(s, p.x).traction : s.workshop ? workshopSurfaceAt(s, p.x).traction : 1) * (s.engagement?.soil ? soilTraction(s, p.x, groundUnder) : 1);
   p.x += clamp((anchor - p.x) * 6 * dt, -s.walker.speed * surfaceSpeed * dt, s.walker.speed * surfaceSpeed * dt);
   p.x = clamp(p.x, 110, s.mission.length - 110);
   p.speed = (p.x - lastX) / Math.max(dt, 0.0001);
