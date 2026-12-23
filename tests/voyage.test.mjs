@@ -5,7 +5,8 @@ import { CAMPAIGN_MISSIONS, PLAYABLE_WALKERS } from '../src/content.mjs';
 import { CONTRACTS } from '../src/contracts.mjs';
 import { createGame, updateGame, CONTRACT_IDS, SORTIE_IDS } from '../src/simulation.mjs';
 import { createCampaign, parseCampaign, serializeCampaign, beginCampaignMission, beginContract, finishContract, serviceCampaignWalker, patchCampaignWalker, checkpointCampaign } from '../src/campaign.mjs';
-import { CONTRACT_DAYS, SEASONS, STORE_LIMIT, openVoyage, voyageWindow, contractStanding, buyStore, salvage, entrust, seatsOf, aboard, hostHere, seasonAt, missionSeason, storePrice } from '../src/voyage.mjs';
+import { factsOf } from '../src/facts.mjs';
+import { advanceHere, takeAdvance, settleDebt, debtsOf, salvageLots, landing, CONTRACT_DAYS, SEASONS, STORE_LIMIT, openVoyage, voyageWindow, contractStanding, buyStore, salvage, entrust, seatsOf, aboard, hostHere, seasonAt, missionSeason, storePrice } from '../src/voyage.mjs';
 import { shipLedger } from '../src/sorties/ledger.mjs';
 import { sortieRules } from '../src/sorties/engine.mjs';
 import { CONTRACT_PILOTS } from './helpers/contract-pilots.mjs';
@@ -82,4 +83,41 @@ test('a season announced is a season simulated', () => {
   for (const [id, season] of Object.entries(SEASONS)) { assert.equal(seasonAt(season.planetId, season.from - 1), null); assert.equal(seasonAt(season.planetId, season.from), id); assert.ok(ids.some(m => missionSeason(m) === id)); }
   const run = season => { const s = createGame({ missionId: 'MI17', walkerId: 'WK01', season, campaignContext: { completed: full.completed } }); s.player.heat = 80; for (let i = 0; i < 90; i++) updateGame(s, 1 / 60, { move: 1 }); return s; };
   const plain = run(), thaw = run('thaw'); assert.equal(run('harvest').season, undefined); assert.ok(thaw.player.heat < plain.player.heat); assert.ok(thaw.player.x <= plain.player.x);
+});
+const read = c => parseCampaign(serializeCampaign(c)), forge = (c, edit) => { const next = JSON.parse(serializeCampaign(c)); edit(next); return () => parseCampaign(JSON.stringify(next)); };
+const upTo = id => { const c = sketch(id); c.voyage.since = 0; return c; };
+
+test('an advance names its surety first, is due before the ship leaves, and is never forgotten', () => {
+  let c = upTo('MI09'); c.resources.parts = 1; const offer = advanceHere(c); assert.match(offer.surety, /récolte/);
+  c = ok(takeAdvance(c)); assert.equal(c.resources.parts, 4); assert.equal(advanceHere(c), null); assert.equal(takeAdvance(c).ok, false); assert.equal(debtsOf(c)[0].state, 'open');
+  const paid = ok(settleDebt(c, 'paid')); assert.equal(paid.resources.parts, 0); assert.equal(debtsOf(paid)[0].state, 'paid'); assert.equal(settleDebt(paid, 'paid').ok, false);
+  assert.equal(settleDebt(c, 'contested').ok, false, 'no document yet');
+  const later = upTo('MI10'); later.voyage = structuredClone(c.voyage); const free = ok(settleDebt(later, 'contested')); assert.equal(voyageWindow(free).used, 1); assert.equal(free.resources.parts, later.resources.parts);
+  const gone = upTo('MI13'); gone.voyage = structuredClone(c.voyage); assert.equal(debtsOf(gone)[0].state, 'called'); assert.equal(settleDebt(gone, 'paid').ok, false);
+});
+
+test('whoever paid for your parts remembers: fewer of them after the break, and no host on that world', () => {
+  const taken = ok(takeAdvance(upTo('MI14'))), broken = upTo('MI16'); assert.ok(hostHere(broken)); assert.equal(salvageLots(broken), 2);
+  broken.voyage = structuredClone(taken.voyage); assert.equal(hostHere(broken), null); assert.equal(salvageLots(broken), 1); assert.equal(advanceHere(broken), null);
+  const sereis = upTo('MI17'); sereis.voyage = structuredClone(taken.voyage); const before = sereis.resources.parts, found = ok(salvage(sereis)); assert.equal(found.resources.parts, before + 1); assert.equal(found.voyage.stops.at(-1).ref, 'wary');
+  sereis.voyage.debts[0] = { after: 'MI14', settled: 'paid', at: 'MI15' }; assert.equal(salvageLots(sereis), 2);
+});
+
+test('a title decides how someone lands', () => {
+  const person = { kind: 'person' }, box = { kind: 'evidence' };
+  assert.deepEqual(landing({ MI16: { columnCopied: true } }, person), { days: 1, parts: 0, why: '' });
+  assert.equal(landing({ MI16: { columnCopied: false } }, person).days, 2); assert.equal(landing({ MI16: { columnCopied: false } }, box).days, 1);
+  assert.equal(landing({ MI16: { columnCopied: false }, MI30: { wall: 'copied' } }, person).days, 1); assert.equal(landing({ MI30: { wall: 'destroyed' } }, person).parts, 1);
+});
+
+test('debts are saved, and a forged settlement is refused', () => {
+  const early = openVoyage(parseCampaign(readFileSync(new URL('./fixtures/campaign-v15-mi15.json', import.meta.url), 'utf8'))); early.voyage.since = 0;
+  const taken = read(ok(takeAdvance(early))), over = read(ok(settleDebt(taken, 'contested'))); assert.equal(debtsOf(over)[0].state, 'contested');
+  assert.throws(forge(taken, c => { c.voyage.debts.push({ ...c.voyage.debts[0] }); })); assert.throws(forge(taken, c => { Object.assign(c.voyage.debts[0], { settled: 'contested', at: 'MI15' }); }));
+  assert.throws(forge(taken, c => { Object.assign(c.voyage.debts[0], { settled: 'paid', at: 'MI04' }); })); assert.throws(forge(over, c => { c.voyage.debts[0].settled = null; c.voyage.debts[0].at = null; }));
+});
+
+test('the log keeps a dictated sentence apart from a confession and from a testimony', () => {
+  const facts = factsOf(full).filter(f => f.report === 'MI20'); assert.equal(facts.filter(f => f.kind === 'confirmed').length, 1);
+  assert.match(facts.find(f => f.kind === 'confirmed').text, /ni un aveu, ni un témoignage/);
 });

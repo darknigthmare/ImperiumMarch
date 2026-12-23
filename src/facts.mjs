@@ -8,9 +8,9 @@ import { CONTRACTS } from './contracts.mjs';
 import { sortieRules } from './sorties/engine.mjs';
 import { missionDate } from './calendar.mjs';
 
-export const FACT_KINDS = Object.freeze({ copy: 'Copie', original: 'Original', seen: 'Constat', voice: 'Témoignage', rumour: 'Rumeur', refused: 'Refus', lost: 'Perte' });
+export const FACT_KINDS = Object.freeze({ copy: 'Copie', original: 'Original', seen: 'Constat', voice: 'Témoignage', confirmed: 'Confirmation', rumour: 'Rumeur', refused: 'Refus', lost: 'Perte' });
 const copy = (when, title, source, text) => ['copy', when, title, source, text], original = (when, title, source, text) => ['original', when, title, source, text], seen = (when, title, source, text) => ['seen', when, title, source, text],
-  voice = (when, title, source, text) => ['voice', when, title, source, text], rumour = (when, title, source, text) => ['rumour', when, title, source, text], refused = (when, title, source, text) => ['refused', when, title, source, text], lost = (when, title, source, text) => ['lost', when, title, source, text];
+  voice = (when, title, source, text) => ['voice', when, title, source, text], rumour = (when, title, source, text) => ['rumour', when, title, source, text], confirmed = (when, title, source, text) => ['confirmed', when, title, source, text], refused = (when, title, source, text) => ['refused', when, title, source, text], lost = (when, title, source, text) => ['lost', when, title, source, text];
 const n = (value, one, many) => `${value} ${value > 1 ? many : one}`;
 
 /** One line per possible fact, in the order the mission makes it possible. Each condition reads the report, nothing else. */
@@ -126,6 +126,8 @@ const TABLE = {
     lost(r => r.leftBehind > 0, 'Restés au campement', 'Compte nominal du convoi', r => `${n(r.leftBehind, 'personne', 'personnes')}.`),
   ],
   MI20: [
+    confirmed(() => true, 'Phrase dictée à la chambre', 'Enregistreur de Sereis', () => '« Je confirme. » Dite trois fois, jusqu’à la bonne. Ce n’est ni un aveu, ni un témoignage : elle n’entre dans aucune preuve.'),
+    lost(r => r.chamber !== 'opened', 'Quatre personnes dans la chambre', 'Station de Sereis', r => ({ sealed: 'La porte est scellée. Leurs confirmations servent toujours.', collapsed: 'Le niveau bas s’est effondré.' })[r.chamber] ?? 'La porte est restée fermée.'),
     original(r => r.tapeTaken, 'Bande de la chambre', 'Remise par Raisa Ilves', () => 'Retirée à sa demande. Elle n’est versée à aucun dossier.'),
     seen(r => r.proofsShown > 0, 'Pièces transmises à Edda Renn', 'Fréquence de la station', r => `${n(r.proofsShown, 'pièce', 'pièces')}. Accusé de réception : « Lu. »`),
   ],

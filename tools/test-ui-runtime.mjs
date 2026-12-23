@@ -236,9 +236,17 @@ await check('the logbook spends a day, fills a seat, closes a contract, and surv
   const h = harness(new Map([[CAMPAIGN_SAVE_KEY, serializeCampaign(opened)]])), press = road => { assert.ok(h.ids.get('ship-road').innerHTML.includes(`data-road="${road}"`), road); return h.ids.get('ship-road').dispatch('click', { target: { closest: () => ({ disabled: false, dataset: { road } }) } }); };
   await h.data('view', 'hangar'); assert.match(h.ids.get('ship-road').innerHTML, /13 jours sur place/); await press('salvage'); await press('store:kit');
   assert.equal(h.snapshot().campaign.resources.parts, 6); assert.match(h.ids.get('ship-road').innerHTML, /12 jours sur place/); assert.match(h.ids.get('ship-road').innerHTML, /1 place prise sur 16/);
+  await press('advance'); assert.equal(h.snapshot().campaign.resources.parts, 9); assert.match(h.ids.get('ship-road').innerHTML, /En garantie : les congés/); await press('settle:paid'); assert.equal(h.snapshot().campaign.resources.parts, 5); assert.match(h.ids.get('ship-road').innerHTML, /rendue, garantie levée/);
   await h.data('view', 'contracts'); assert.match(h.ids.get('contract-board').innerHTML, /FERMÉ · MONDE QUITTÉ/); assert.match(h.ids.get('contract-board').innerHTML, /OUVERT · 5 JOURS/);
   await h.data('view', 'campaign'); await h.click('campaign-deploy'); assert.match(h.ids.get('briefing-description').textContent, /Mois des fours.*Chargé pour cette sortie : 1 × kit de radiateur/); await h.click('launch'); h.frames(5);
   assert.equal(h.snapshot().game.player.radiator.repairKits, 3); const again = harness(h.values); assert.deepEqual(again.snapshot().campaign.voyage, h.snapshot().campaign.voyage);
+});
+
+await check('the library opens with the reports, turns its shelves, and writes nothing', async () => {
+  const h = harness(new Map([[CAMPAIGN_SAVE_KEY, readFileSync(resolve(root, 'tests/fixtures/campaign-v16-mi32.json'), 'utf8')]])), before = JSON.stringify(h.snapshot().campaign), shelf = id => h.ids.get('archive-content').dispatch('click', { target: { closest: () => ({ dataset: { codex: id } }) } });
+  await h.data('view', 'archives'); await h.data('archive', 'codex'); assert.match(h.ids.get('archive-content').innerHTML, /Sera Vey/); assert.match(h.ids.get('archive-content').innerHTML, /<img src="data:/);
+  await shelf('acts'); assert.match(h.ids.get('archive-content').innerHTML, /Annexe C du DC-7/); assert.doesNotMatch(h.ids.get('archive-content').innerHTML, /undefined|\[object/); assert.equal(JSON.stringify(h.snapshot().campaign), before);
+  const fresh = harness(); await fresh.data('view', 'archives'); await fresh.data('archive', 'codex'); assert.match(fresh.ids.get('archive-content').innerHTML, /Rien sur ce rayon/);
 });
 
 await check('decision, debrief, pipe repair and replay leave one official dossier', async () => {

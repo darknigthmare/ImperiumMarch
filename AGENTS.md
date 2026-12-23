@@ -440,6 +440,13 @@ Le jeu s’appelle **ORDRE DE CENDRE**. Signature : **Chaque pas laisse une trac
 - `ship.cargo` reste la copie des rapports. Les places réelles se lisent par `seatsOf`.
 - Une saison n'est annoncée que si `state.season` l'applique.
 
+## Bibliothèque et comptes à rendre — 0.36
+
+- `docs/BIBLIOTHEQUE_V036.md` décrit la tranche. `src/codex.mjs` porte les fiches : une par entrée `NA99` et suivantes et par `PN`, le test refuse un oubli ou un ajout sans bible.
+- Une fiche lit les rapports et n'écrit rien. Le sort d'une personne vient d'un champ de rapport existant, jamais d'une supposition.
+- `voyage.debts` est facultatif. L'état « saisie » se déduit de la date ; il n'est jamais écrit.
+- `landing` seul décide du prix d'un débarquement ; le validateur le rejoue.
+
 ## Outils de développement IA
 
 Ce dépôt peut utiliser [Spec Kit](https://github.com/github/spec-kit),

@@ -16,6 +16,7 @@ import { workshopSummary } from './workshop-renderer.mjs';
 import { SORTIE_IDS } from './sorties/index.mjs';
 import { nameOf } from './sorties/kit.mjs';
 import { factsOf, renderFacts } from './facts.mjs';
+import { CODEX_GROUPS, renderCodex } from './codex.mjs';
 import { missionDate, missionTransit } from './calendar.mjs';
 import { sortieRules, sortieSummary } from './sorties/engine.mjs';
 import { paintedSpriteStatus } from './painted-sprites.mjs';
@@ -53,7 +54,7 @@ import { streamCore, streamPlanet, streamEverything, streamingStatus } from './s
 import { CONTROL_ACTIONS, normalizeBindings, bindingLabel, remapBinding, keyboardActions, GamepadInput, defaultBindings, formatControlText } from './controls.mjs';
 import { EXERCISES } from './exercises.mjs';
 import { renderExerciseCards, renderAdversarySheet, exerciseStats, exerciseSummary, trimStatus, machineLine } from './exercise-ui.mjs';
-import { openVoyage, buyStore, salvage, entrust } from './voyage.mjs';
+import { openVoyage, buyStore, salvage, takeAdvance, settleDebt, entrust } from './voyage.mjs';
 import { renderRoad, roadBriefing } from './voyage-ui.mjs';
 import { renderContracts } from './contract-ui.mjs';
 import { chassisOpen, beginContract, finishContract, createCampaign, readCampaign, writeCampaign, beginCampaignMission, checkpointCampaign, restoreCampaignGame, finishCampaignMission, serviceCampaignWalker, patchCampaignWalker, repairCampaignPipe, campaignRepairCost, serializeCampaign, parseCampaign, nextCampaignMissionId } from './campaign.mjs';
@@ -87,7 +88,7 @@ const hangarRenderer = new Renderer($('hangar-canvas'));
 // The observation hook keeps every atlas so its suites can compare all lots at once.
 const observed = new URLSearchParams(location.search).get('test') === '1';
 streamCore();
-let game = null, view = 'campaign', archive = 'doctrine', inGame = false, paused = false, lastTime = 0, hudTick = 0, lastEventId = 0, radioUntil = 0, resultRecorded = false, radioQueue = [];
+let game = null, view = 'campaign', archive = 'doctrine', shelf = 'people', inGame = false, paused = false, lastTime = 0, hudTick = 0, lastEventId = 0, radioUntil = 0, resultRecorded = false, radioQueue = [];
 let campaignStorage;
 try { campaignStorage = window.localStorage; } catch { campaignStorage = null; }
 const loadedCampaign = readCampaign(campaignStorage);
@@ -560,7 +561,7 @@ $('campaign-repair').addEventListener('click', () => {
 $('ship-road').addEventListener('click', event => {
   const target = event.target.closest('[data-road]'); if (!target || target.disabled || campaignBlocked) return;
   const [action, ...rest] = target.dataset.road.split(':'), ref = rest.join(':');
-  const result = action === 'salvage' ? salvage(campaign) : action === 'store' ? buyStore(campaign, ref) : action === 'entrust' ? entrust(campaign, ref) : patchCampaignWalker(campaign, selectedWalker().id);
+  const result = action === 'salvage' ? salvage(campaign) : action === 'store' ? buyStore(campaign, ref) : action === 'entrust' ? entrust(campaign, ref) : action === 'advance' ? takeAdvance(campaign) : action === 'settle' ? settleDebt(campaign, ref) : patchCampaignWalker(campaign, selectedWalker().id);
   if (result.ok) { campaign = result.campaign; saveCampaign(); }
   toast(result.message); renderHangarUI(); renderCampaignUI();
 });
@@ -717,6 +718,10 @@ const factions = [
   ['08 / SECOURS CIVILS', 'Compagnies de secours libres', 'Ambulances, marcheurs-outils et observateurs évacuent les blessés. Leurs équipes refusent que leurs balises deviennent une couverture pour les opérations militaires.'],
   ['09 / COHORTE VÉTÉRANE', 'Cohorte des Serments', 'Des équipages expérimentés disposent de machines et de ravitaillement prioritaires. Leur fidélité au commandement se mesure aussi à la peur de perdre ceux qui dépendent d’eux.'],
 ];
+$('archive-content').addEventListener('click', event => {
+  const next = event.target.closest?.('[data-codex]')?.dataset.codex;
+  if (CODEX_GROUPS[next]) { shelf = next; renderArchive(); document.querySelector(`[data-codex="${next}"]`)?.focus({ preventScroll: true }); }
+});
 all('[data-archive]').forEach(el => el.addEventListener('click', () => { archive = el.dataset.archive; renderArchive(); }));
 function relayArchive() {
   const r = campaign.completed.MI12;
@@ -809,6 +814,8 @@ function renderArchive() {
     $('archive-content').innerHTML = `<div class="doctrine-layout"><div><blockquote>« Une frontière n’est pacifiée que lorsque nos convois peuvent la traverser. »</blockquote><p>Vous êtes la lieutenante <strong>Sera Vey</strong>, pilote de marcheur au service de l’Empire d’Orthe. On vous a appris à voir une carte, un objectif et un ordre. Depuis le cockpit, les fenêtres des maisons paraissent minuscules.</p><p>Sur Vesper, votre première affectation consiste à escorter des filtres jusqu’au poste des mineurs. <strong>Tess Ardan</strong> veille sur vos appuis. <strong>Sami Pell</strong> conduit le camion. Le Major Holt attend un couloir dégagé et une livraison signée. Depuis le siège du pilote, il vous faudra aussi regarder ce qui se trouve entre les bornes de l’ordre.</p></div><div><p class="eyebrow">EXTRAIT DU MANUEL DE PILOTAGE</p><p>Préservez vos appuis. Ancrez le châssis avant un tir prolongé. Un canon surchauffé ne vaut plus rien ; une articulation détruite vous condamne à rester là.</p><p>Identifiez ce qui se trouve sous vos pieds. Les repères civils sont cyan. Une silhouette petite n’est pas une cible.</p><div class="dossier-stamp">DOSSIER PERSONNEL : SERA VEY<br>AFFECTATION : VIIe CORPS EXPÉDITIONNAIRE<br>ACCÈS : FRONTIÈRE EXTÉRIEURE</div></div></div>`;
   } else if (archive === 'worlds') {
     $('archive-content').innerHTML = `<div class="lore-grid">${worlds.map(([id, name, biome, text]) => `<article class="lore-card"><p class="eyebrow">PL${id} / ${biome.toUpperCase()}</p><h3>${name}</h3><p>${text}</p></article>`).join('')}</div><p class="muted" style="margin-top:20px">Les huit mondes de la Ligne. Aucun vaisseau ne quitte le bassin.</p>`;
+  } else if (archive === 'codex') {
+    $('archive-content').innerHTML = renderCodex(campaign, shelf);
   } else if (archive === 'facts') {
     $('archive-content').innerHTML = `<p class="muted">Ce que le bord a lu, copié, entendu ou perdu, dans l’ordre des rapports classés. Une source détruite reste une perte.</p>${renderFacts(campaign)}`;
   } else if (archive === 'factions') {

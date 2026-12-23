@@ -3,7 +3,7 @@
     "title": "ORDRE DE CENDRE",
     "tagline": "Chaque pas laisse une trace.",
     "codename": "ImperiumMarch",
-    "version": "0.35.0",
+    "version": "0.36.0",
     "date": "2026-12-23",
     "language": "fr-FR",
     "owner": "Darknigthmare",
@@ -17,7 +17,7 @@
     "balanceDisclaimer": "Dimensions, charges et valeurs de gameplay décrites ici sont des hypothèses à calibrer.",
     "qualityDisclaimer": "AAA est une ambition de qualité, pas une description du niveau de finition du prototype.",
     "sheetCount": 20,
-    "recordCount": 1278,
+    "recordCount": 1288,
     "release": {
       "playableCampaignMissions": [
         "MI01",
@@ -1725,7 +1725,7 @@
           "counterplay": "Copier un registre, restaurer un titre, cacher une fiche ou faire témoigner un agent. Détruire le registre libère du classement et efface aussi des droits à la ration.",
           "acceptance": "Un titre modifie l’accès au monde et le sort d’un groupe, pas seulement un indicateur. Aucune fiche détruite ne réapparaît sans copie.",
           "priority": "P0",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "SY137",
@@ -1734,7 +1734,7 @@
           "counterplay": "Refuser l’aide et tenir une voie locale, payer avec du matériel, contester la créance ou la rendre publique. Chaque issue conserve un coût daté.",
           "acceptance": "Le joueur voit la créance avant d’accepter. Un sauvetage réussi ne l’annule jamais silencieusement.",
           "priority": "P1",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "SY138",
@@ -1743,7 +1743,7 @@
           "counterplay": "Copier, répartir, confier à des dépositaires indépendants, protéger les porteurs. Publier sans précaution expose les personnes nommées.",
           "acceptance": "Aucune archive ni aucun porteur perdu ne revient sans source conservée. La restitution reste une dette vérifiable, pas une générosité.",
           "priority": "P0",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "SY139",
@@ -1752,7 +1752,7 @@
           "counterplay": "Refuser et payer le prix, enregistrer la séance, substituer un aveu, faire parler un greffier. Une confirmation obtenue sous peur reste utilisable par l’Empire.",
           "acceptance": "Refuser n’est jamais gratuit et accepter ne produit pas une vérité. Le dossier distingue aveu, confirmation et témoignage spontané.",
           "priority": "P1",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "SY140",
@@ -2809,7 +2809,7 @@
           "desire": "Croit que tenir une ligne empêche les massacres; confond encore fiabilité et obéissance.",
           "arc": "Comprend qu’un ordre et ses conséquences peuvent être tous deux vérifiables; construit une rupture dont elle assume les pertes.",
           "faction": "FA01→FA03",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "PN02",
@@ -2827,7 +2827,7 @@
           "desire": "Ancien sauveteur convaincu que seule une chaîne d’ordre solide prévient l’effondrement.",
           "arc": "Peut aider une évacuation sans accepter la rébellion; dernier conflit intime de Sera.",
           "faction": "FA01",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "PN04",
@@ -2836,7 +2836,7 @@
           "desire": "Vérifie tout pour ne plus servir de relais à un faux renseignement qui a tué son équipe.",
           "arc": "Assemble la chaîne des preuves; refuse une diffusion spectaculaire si elle expose inutilement ses sources.",
           "faction": "FA03",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "PN05",
@@ -2845,7 +2845,7 @@
           "desire": "Veut rentrer avec un nom honorable auprès de sa famille sur Orthe.",
           "arc": "Sa loyauté dépend d’actes observés, du sort de prisonniers et de l’accès aux preuves; il peut partir sans devenir caricatural.",
           "faction": "FA01",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "PN06",
@@ -2881,7 +2881,7 @@
           "desire": "A conçu un correcteur climatique qu’Orison a transformé en outil de dépendance.",
           "arc": "Fournit schémas et responsabilité technique; témoigner lui coûte carrière, protection et sécurité familiale.",
           "faction": "FA02",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "PN10",
@@ -2890,7 +2890,7 @@
           "desire": "Pense que le centre ne survivra pas sans périphéries forcées; rationalise chaque effacement comme statistique.",
           "arc": "Confrontée à ses ordres signés; essaie de diviser secours immédiat et vérité durable.",
           "faction": "FA07",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "PN11",
@@ -2899,7 +2899,7 @@
           "desire": "Doit alimenter des quartiers opposés avec des stocks insuffisants.",
           "arc": "Fait de l’accès à l’eau le prix d’une alliance et oblige la rébellion à organiser l’après.",
           "faction": "FA06",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "PN12",
@@ -2908,7 +2908,7 @@
           "desire": "Refuse de laisser une nouvelle offensive humaine atteindre les sites de mémoire.",
           "arc": "Peut coopérer si les archives et prisonniers sont respectés; conteste publiquement les tactiques de la Ligue.",
           "faction": "FA05",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "PN13",
@@ -2917,7 +2917,7 @@
           "desire": "Doit à Holt le sauvetage de son équipage et ne croit pas aux transfuges qui demandent la confiance.",
           "arc": "Adversaire technique récurrente; peut céder un passage après avoir vu des preuves authentifiées.",
           "faction": "FA09",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "PN14",
@@ -2935,7 +2935,7 @@
           "desire": "Que le compte tombe juste. Il croit que l’arithmétique est une miséricorde : un chiffre exact vaut mieux qu’une foule incertaine.",
           "arc": "Révoque un quartier entier sans élever la voix. Confronté à une fiche portant son propre nom, il cherche d’abord l’erreur de procédure avant de reconnaître la machine.",
           "faction": "FA01",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "PN16",
@@ -2944,7 +2944,7 @@
           "desire": "Sauver ceux qu’on peut. Son tri exige d’en condamner d’autres, et elle préfère ce calcul à l’absence de calcul.",
           "arc": "Justifie chaque sélection par une statistique. Un patient classé C qui revient vivant fissure son récit ; elle peut livrer ses feuilles de tri ou les brûler.",
           "faction": "FA01",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "PN17",
@@ -2953,7 +2953,7 @@
           "desire": "Prévenir le désordre en faisant confirmer la version officielle, une phrase à la fois.",
           "arc": "Ne torture pas : il attend, corrige la formulation, tamponne. Sa signature transforme un doute en catégorie C. Il croit que sans lui, les garnisons feraient pire.",
           "faction": "FA01",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "PN18",
@@ -2962,7 +2962,7 @@
           "desire": "Croire que la propagande évite la panique, et donc des morts. Ancienne infirmière, elle parle des rendements comme d’autres parlent de fièvre.",
           "arc": "Découvre que ses bulletins ont préparé les colonnes. Sa voix peut publier le dossier ou le couvrir ; elle choisit selon ce qu’on lui montre et ce qu’on protège.",
           "faction": "FA01",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "PN19",
@@ -2971,7 +2971,7 @@
           "desire": "Tenir le rendement et les vivres. Il ne se voit pas comme un bourreau mais comme un gestionnaire de pénurie.",
           "arc": "Peut livrer un registre pour sauver sa station et son personnel. Ne reconnaît aucun crime personnel : les colonnes venaient d’ailleurs.",
           "faction": "FA01",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "PN20",
@@ -2980,7 +2980,7 @@
           "desire": "Retrouver le nom de sa sœur et le faire dire à voix haute par quelqu’un qui ait le droit de parler.",
           "arc": "Témoin TE03. Garde les noms cousus dans la doublure de son manteau. Ne témoigne que si un adulte garant et un lieu sûr existent ; sinon elle marchande sa mémoire.",
           "faction": "FA03",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "PN21",
@@ -2989,7 +2989,7 @@
           "desire": "Transmettre avant de mourir et refuser d’être un échantillon dans un rapport humain.",
           "arc": "Ses souvenirs se lisent par gestes et vibrations. Une copie peut être extraite sans consentement ; elle exige que la restitution soit écrite et que le jardin survive.",
           "faction": "FA05",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "PN22",
@@ -2998,7 +2998,7 @@
           "desire": "Que quelqu’un sache ce qu’il a classé. Il n’a jamais signé une mort, seulement des transferts.",
           "arc": "Fournit l’index des destructions. Sa coopération dépend d’une garantie pour sa famille, pas d’un pardon ; il ment tant qu’il croit négocier.",
           "faction": "FA01",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "PN23",
@@ -3007,7 +3007,7 @@
           "desire": "Garder son bateau et son équipage vivants, et ne plus jamais servir de couverture à une colonne.",
           "arc": "Ancienne capitaine de secours de la génération de la Dislocation. Elle accepte de transporter des marcheurs, refuse que La Veilleuse tire. À MI16, elle choisit ce qui monte à bord ; à MI32, elle choisit où le bateau finit.",
           "faction": "FA08",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "PN24",
@@ -3016,7 +3016,7 @@
           "desire": "Que le poids soit juste, parce qu’un arrimage faux tue plus vite qu’une balle.",
           "arc": "Originaire de Kharon, il a une sœur dans une station de continuité. Il compte les caisses et les places à voix haute, et refuse de falsifier un manifeste même pour sauver quelqu’un.",
           "faction": "FA08",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "PN25",
@@ -3025,7 +3025,7 @@
           "desire": "Tenir le carnet des places : qui est monté, qui est resté, qui est mort où.",
           "arc": "Formé par Mara par radio, il n’a jamais vu un hôpital impérial. Il juge les lits, pas les intentions, et devient la mémoire civile de l’équipage.",
           "faction": "FA08",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "PN26",
@@ -3034,7 +3034,7 @@
           "desire": "Écouter assez longtemps pour entendre ce que les transmissions ne disent pas.",
           "arc": "Sourd d’une oreille, il reconstruit les messages à partir de fragments. Il fournit les écoutes qui rendent les choix possibles, et paie chaque écoute d’une exposition.",
           "faction": "FA01→FA03",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "PN27",
@@ -3043,7 +3043,7 @@
           "desire": "Prendre la place de Norn sans rendre le programme, et transformer les archives en monnaie d’échange.",
           "arc": "Propose à Sera un exil propre et une réforme sans procès. Elle n’est pas cruelle : elle est compétente, et c’est pour cela qu’elle est dangereuse.",
           "faction": "FA07",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "PN28",
@@ -3052,7 +3052,7 @@
           "desire": "Prouver que la dépendance est une sécurité et que l’autonomie tue.",
           "arc": "Peut montrer les carnets d’entretien ou les faire disparaître. Il ne croit pas au complot : il croit à la continuité comme à une assurance.",
           "faction": "FA02",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "PN29",
@@ -3061,7 +3061,7 @@
           "desire": "Sauver ses séries de mesures, puis les personnes, dans cet ordre assumé.",
           "arc": "Refuse l’évacuation sans ses cahiers. Il distingue toujours la preuve du secours et le dit à ceux qui veulent les confondre.",
           "faction": "FA11",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "PN30",
@@ -3070,7 +3070,7 @@
           "desire": "Que l’eau reste aux communes qui la pompent, sans qu’un titre impérial la leur prête.",
           "arc": "Négocie chaque pièce et chaque lot. Elle peut refuser un accord qui sépare l’eau du titre, même si le refus coûte une maison.",
           "faction": "FA03",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "PN31",
@@ -3079,7 +3079,7 @@
           "desire": "Que la mémoire de sa cité ne devienne ni un échantillon impérial ni une pièce de musée humaine.",
           "arc": "Autorise ou retire l’accès aux jardins. Il juge Leth trop liée aux humains et le dit devant elle ; son refus n’est pas une trahison.",
           "faction": "FA05",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "PN32",
@@ -3088,7 +3088,7 @@
           "desire": "Que le compte tombe juste, parce qu’un compte faux fait mourir quelqu’un d’autre.",
           "arc": "Frère cadet de Sera, il croit à l’arithmétique plus qu’à sa sœur. Il peut ouvrir un mur de fiches ou le défendre, selon ce qu’on lui montre et ce qu’on protège.",
           "faction": "FA01",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "PN33",
@@ -3097,7 +3097,7 @@
           "desire": "Que le nom des Rusk reste honorable et que son frère rentre sans avoir à renier l’uniforme.",
           "arc": "Amputée après un sauvetage de convoi, elle défend l’armée qui l’a sauvée. Elle rappelle à Ilan que la loyauté se prouve par des actes, pas par un pardon.",
           "faction": "FA01",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "PN34",
@@ -3106,7 +3106,7 @@
           "desire": "Écrire la phrase recevable, la seule qui protège la ville de la panique.",
           "arc": "Corrige les formulations sans jamais torturer. Il conserve les brouillons corrigés et peut prouver le système par sa grammaire ; il est fier de son travail et c’est ce qui le rend insupportable.",
           "faction": "FA01",
-          "status": "Conçu"
+          "status": "Prototype"
         }
       ]
     },
@@ -4942,7 +4942,7 @@
           "name": "Preuves techniques",
           "rule": "Conserver provenance et intégrité de journaux, pièces et échantillons; la quantité ne remplace pas la qualité.",
           "sources": "PT01 Vesper; PT02 Thyr; PT03/04 Kharon; PT05 Sereis.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "NA02",
@@ -4950,7 +4950,7 @@
           "name": "Témoignages protégés",
           "rule": "Un témoignage vaut par ses faits vérifiables et son consentement; préserver la personne est un objectif distinct.",
           "sources": "TE01 Leth; TE02 Aline; personnels des dispensaires et ateliers.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "NA03",
@@ -4958,7 +4958,7 @@
           "name": "Chaîne politique",
           "rule": "Relier commande, délégation, financement et exécutant; aucune unique archive ne suffit seule.",
           "sources": "PO01 Ilex; PO02 Méridien; PO03 Orthe.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "NA04",
@@ -4966,7 +4966,7 @@
           "name": "Confiance de Tess",
           "rule": "Suit prise de risque de l’équipage, usage de ses découvertes et conversion du matériel en secours.",
           "sources": "MI04, MI14–MI16, CT08, CT15.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "NA05",
@@ -4974,7 +4974,7 @@
           "name": "Confiance d’Ilan",
           "rule": "Suit transparence avec l’équipage, traitement des captifs et respect de ses proches sur Orthe.",
           "sources": "MI12, MI16, MI20, MI27, MI31.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "NA06",
@@ -4998,7 +4998,7 @@
           "name": "Position de Holt",
           "rule": "Évolue avec preuves accessibles et capacité de Sera à protéger, sans garantir sa défection.",
           "sources": "MI03, MI12, MI16, MI31.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "NA09",
@@ -5006,7 +5006,7 @@
           "name": "Équipage",
           "rule": "Membres présents, blessés, retenus ou partis changent les capacités et les dialogues du hangar.",
           "sources": "Défection MI16, évacuation MI19 et retours de contrats.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "NA10",
@@ -5014,7 +5014,7 @@
           "name": "Services préservés",
           "rule": "Eau, filtres, énergie et réserves sont suivis par secteur; ils déterminent la viabilité de l’après-guerre.",
           "sources": "Dégâts et réparations explicitement reliés aux missions.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "NA11",
@@ -5022,7 +5022,7 @@
           "name": "Pactes tenus",
           "rule": "Les accords possèdent signataires, engagements et incidents; une faction peut rester alliée tout en contestant une décision.",
           "sources": "MI23, MI27, distribution MI28.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "NA12",
@@ -5030,7 +5030,7 @@
           "name": "Portée de diffusion",
           "rule": "Mesure qui reçoit le dossier et qui peut en vérifier les sources; une grande portée n’assure pas la sécurité des témoins.",
           "sources": "MI24 et MI32; relais et dépositaires effectivement protégés.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "FI01",
@@ -5070,7 +5070,7 @@
           "name": "Pas de verrou unique",
           "rule": "Une pièce perdue ferme des variantes mais une seconde source permet de progresser; la fin parfaite n’est jamais exigée pour terminer.",
           "sources": "Redondance PT01/PT03; MI18; témoins multiples.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "NA14",
@@ -5094,7 +5094,7 @@
           "name": "Les lieux se souviennent",
           "rule": "Montrer même rue, quai ou verger avec personnes et infrastructures transformées par les décisions.",
           "sources": "États locaux conservés; pas uniquement un texte listant des points.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "NA17",
@@ -5126,7 +5126,7 @@
           "name": "Actes, constats et rapport",
           "rule": "Suivre séparément ce que Sera fait, ce qu’elle observe et ce qu’elle déclare. Aucun texte de bilan ne dépasse les informations disponibles.",
           "sources": "MI01–MI07; contrats de mission; archive de campagne.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "NA21",
@@ -5134,7 +5134,7 @@
           "name": "Perte des sources",
           "rule": "Une copie garde sa provenance après destruction de l’original. Une source jamais lue ne révèle pas son contenu dans le débriefing.",
           "sources": "Train MI02, stations MI03, journal MI04, chaîne PT/TE/PO.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "NA22",
@@ -5150,7 +5150,7 @@
           "name": "Retour d’une conséquence",
           "rule": "Chaque conséquence majeure indique origine, retour prévu et solution alternative si elle porte une information indispensable.",
           "sources": "MI03 vers MI04, MI02 vers les routes des Brisants, contrats et épilogues.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "NA24",
@@ -5158,7 +5158,7 @@
           "name": "Fenêtre des contrats",
           "rule": "Annoncer une urgence ou un départ qui peut fermer un contrat. Le refus modifie un problème local de façon proportionnée.",
           "sources": "CT01–CT16; navigation de campagne à produire.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "NA25",
@@ -5190,7 +5190,7 @@
           "name": "Défection préparée",
           "rule": "MI16 fait perdre accès et protection impériale. Les personnes et moyens qui partent ont été rencontrés et protégés auparavant.",
           "sources": "MI12–MI16; état d’Ilan, d’Aline et des ateliers.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "NA29",
@@ -5198,7 +5198,7 @@
           "name": "Résolution et priorité",
           "rule": "Vérifier d’abord une issue jouable valide, puis dossier/diffusion, services/pactes et voie de retrait pour départager FI01–FI04.",
           "sources": "Finale MI32; aucune fin implémentée dans la 0.8.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "NA30",
@@ -5214,7 +5214,7 @@
           "name": "Services et personnes",
           "rule": "Les épilogues locaux lisent les services, les pertes et les accords propres à un lieu avant de décliner la famille de fin.",
           "sources": "Quai, dispensaire, galerie, atelier, jardin et canal déjà visités.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "NA32",
@@ -5254,7 +5254,7 @@
           "name": "Relais documentaire PT03",
           "rule": "Sans PT01, Kharon offre un recoupement industriel et un témoignage avec leur propre provenance. Ils ne reconstituent pas fictivement le journal de Vesper.",
           "sources": "MI04 vers PT03; chaîne technique décrite dans CAMPAIGN_FR.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "NA37",
@@ -5350,7 +5350,7 @@
           "name": "Quitter Nacre",
           "rule": "Le transfert vers Thyr garde les services de Nacre, ses personnes et les documents dans leurs états propres. Mara ne rejoint l’équipage que si une scène et sa décision l’établissent.",
           "sources": "Fin MI08 vers MI09; défection globale maintenue à MI16.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "NA49",
@@ -5726,7 +5726,7 @@
           "name": "DC-7 — Décret de Continuité",
           "rule": "Tout monde dont les services passent sous le seuil est placé sous tutelle de rendement. Ses habitants reçoivent des titres provisoires. La tutelle ne s’éteint que par l’extinction de la dette, jamais par le retour à l’autonomie.",
           "sources": "Vesper, Nacre, Thyr; MI01, MI05, MI26.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "NA100",
@@ -5734,7 +5734,7 @@
           "name": "OC-12 — Ordonnance des charges",
           "rule": "Trois catégories : A rendement utile, B charge récupérable, C charge non récupérable. La catégorie se transmet aux dépendants et se révise sur formulaire 12, sans recours.",
           "sources": "Bureau des Poids; MI08, MI16, MI19.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "NA101",
@@ -5742,7 +5742,7 @@
           "name": "DT-3 — Décret des titres de présence",
           "rule": "Le titre lie identité, ration et travail. Sa révocation ne déplace personne : elle rend le déplacement légal. Un sans-titre n’existe plus pour la route, le quai ou l’hôpital.",
           "sources": "MI08, MI16, MI30.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "NA102",
@@ -5750,7 +5750,7 @@
           "name": "CB-3 — Code des bouches",
           "rule": "La ration est proportionnelle au rendement. Un enfant, un vieillard ou un blessé exige un garant productif. Sans garant, la bouche est dite non productive et rattachée à une colonne.",
           "sources": "Méridien; MI25, MI28.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "NA103",
@@ -5758,7 +5758,7 @@
           "name": "R-44 — Supports de mémoire",
           "rule": "Toute archive non déclarée est un support non autorisé. Les porteurs Khelt dont le corps conserve une mémoire sont classés supports vivants et soumis à l’Institut de la Mémoire Matérielle.",
           "sources": "Ilex; MI21–MI22.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "NA104",
@@ -5766,7 +5766,7 @@
           "name": "Circulaire 9-B — Reclassement de voisinage",
           "rule": "Un sabotage non résolu entraîne le reclassement du pâté de maisons. L’enquête est remplacée par l’arithmétique : un acte, un quartier, une colonne.",
           "sources": "Vesper, Orthe; MI01, MI24, MI27.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "NA105",
@@ -5774,7 +5774,7 @@
           "name": "Instruction 27 — Calibration",
           "rule": "Les charges C peuvent servir à mesurer la tolérance thermique, chimique et mécanique des châssis. La signature d’un ingénieur vaut autorisation ; le nombre de sujets est fixé par le rendement attendu.",
           "sources": "Kharon; MI15.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "NA106",
@@ -5782,7 +5782,7 @@
           "name": "Règlement 61 — Chambres de vérité",
           "rule": "L’accusé confirme la cause officielle d’un désastre. La confirmation enregistrée vaut preuve ; le doute vaut catégorie C. Le greffier corrige la formulation jusqu’à ce qu’elle soit recevable.",
           "sources": "Sereis, Orthe; MI20, MI30.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "NA107",
@@ -5790,7 +5790,7 @@
           "name": "Formulaire 12 — Changement de catégorie",
           "rule": "Trois cases, un motif, un tampon, aucun recours. C’est le seul instant où l’administration touche une personne ; tout le reste est du transport.",
           "sources": "Tous les mondes occupés.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "NA108",
@@ -5798,7 +5798,7 @@
           "name": "Bordereau de colonne",
           "rule": "Nombre de charges, tonnage, destination, Garde, pertes en route comptées en unités. Une colonne n’a pas de passagers ; elle a un chargement et un rendement prévisionnel.",
           "sources": "MI16, MI19, MI32.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "NA109",
@@ -5806,7 +5806,7 @@
           "name": "Registre des noms confisqués",
           "rule": "À l’entrée d’une station, chaque nom est remplacé par un numéro. Les noms ne sont pas détruits : ils sont conservés dans un hangar, au cas où un ayant droit les réclamerait contre paiement.",
           "sources": "MI16, MI30, MI32.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "NA110",
@@ -5814,7 +5814,7 @@
           "name": "Registre de rendement",
           "rule": "Chaque station affiche le rendement par charge. Une baisse justifie la réduction de ration, puis le transfert des bouches non productives. La faim est présentée comme une mesure technique.",
           "sources": "MI20, MI29; NA102.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "NA111",
@@ -5822,7 +5822,7 @@
           "name": "Slogan — « La Continuité ne pardonne pas ; elle compte. »",
           "rule": "Affiché aux entrées de stations et sur les formulaires. Le verbe compter est employé à la fois comme calcul et comme énumération des personnes.",
           "sources": "Orthe; MI29–MI32.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "NA112",
@@ -5830,7 +5830,7 @@
           "name": "Slogan — « Ton nom est une dette. »",
           "rule": "Campagne du Bureau des Poids. Le nom se mérite par le rendement et se perd par la conduite. Les enfants l’apprennent avant de savoir écrire leur propre nom.",
           "sources": "Tous les mondes; MI08, MI21.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "NA113",
@@ -5838,7 +5838,7 @@
           "name": "« Une main tient le filtre »",
           "rule": "Un adulte tend un filtre à un enfant derrière une vitre. Légende : « Nous ne vous abandonnons pas. » Le filtre est vendu à crédit ; la vitre est celle d’une station de tri.",
           "sources": "Vesper, Nacre; MI01, MI08.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "NA114",
@@ -5846,7 +5846,7 @@
           "name": "Voix de la Continuité — bulletin des rendements",
           "rule": "Liste quotidienne des mondes reliés, des interruptions et des charges reclassées. Lue par Néra Sand sur un ton de météo. Les noms des morts ne sont jamais prononcés, seulement les totaux.",
           "sources": "Toutes les planètes; PN18.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "NA115",
@@ -5854,7 +5854,7 @@
           "name": "Causerie — « La pitié est un gaspillage de rations »",
           "rule": "Sand explique qu’une compassion non comptée met en danger le monde entier. Elle cite des chiffres exacts et une famille qu’elle dit avoir sauvée.",
           "sources": "Méridien; MI25, MI28.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "NA116",
@@ -5862,7 +5862,7 @@
           "name": "Leçon de calcul des charges",
           "rule": "Les enfants comptent les unités d’un convoi : si douze charges consomment trois rations, combien en reste-t-il pour la garnison ? Le corrigé est affiché au tableau.",
           "sources": "Orthe; MI29.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "NA117",
@@ -5870,7 +5870,7 @@
           "name": "Leçon de la Dislocation",
           "rule": "La Dislocation est enseignée comme la faute des autonomies. L’Empire est la seule continuité possible ; douter est un privilège de monde relié.",
           "sources": "Orthe; MI30.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "NA118",
@@ -5878,7 +5878,7 @@
           "name": "Nell Ash — « J’ai cousu les noms »",
           "rule": "« Ils nous ont appelés 4-17. J’ai cousu les noms dans la doublure. Le fil a tenu mieux qu’eux. » Le témoignage nomme des personnes, pas seulement un système.",
           "sources": "MI32; PN20; TE03.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "NA119",
@@ -5886,7 +5886,7 @@
           "name": "Tava — « Ils ont brûlé le jardin, pas la saison »",
           "rule": "« Ce que je porte ne s’éteint pas avec moi, mais il s’éteint si personne ne l’écoute. » La restitution et la copie sont deux actes distincts.",
           "sources": "MI22; PN21; TE04.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "NA120",
@@ -5894,7 +5894,7 @@
           "name": "Deni Vorel — « Je n’ai jamais signé une mort »",
           "rule": "« J’ai signé des transferts. Le tampon ne dit pas où l’on arrive. » Un archiviste complice peut fournir l’index sans devenir innocent.",
           "sources": "MI30; PN22.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "NA121",
@@ -5902,7 +5902,7 @@
           "name": "Ouvrier de Kharon — « La pièce revenait toujours »",
           "rule": "« On la remettait. On ne demandait pas où elle allait. » La chaîne industrielle est faite de gestes répétés, pas de vocations criminelles.",
           "sources": "MI13–MI15.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "NA122",
@@ -5910,7 +5910,7 @@
           "name": "« Le compte des absents »",
           "rule": "Comptine de station. Les enfants y glissent les numéros de ceux qui ne sont pas revenus. La chanter est interdit ; la savoir par cœur est une preuve de séjour.",
           "sources": "MI32; NA109.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "NA123",
@@ -5918,7 +5918,7 @@
           "name": "« La relève »",
           "rule": "Chant de garnison sur la fatigue et la propreté des machines. Les soldats le chantent sans écouter les paroles ; les civils l’entendent comme une horloge.",
           "sources": "MI27, MI31.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "NA124",
@@ -5926,7 +5926,7 @@
           "name": "« Ne pas employer le mot déportation »",
           "rule": "Le mot officiel est transfert de rendement. Colonne est préféré à convoi, station à camp, charge à personne. Le Directoire vérifie la formulation des rapports avant diffusion.",
           "sources": "Directoire; NA99–NA108.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "NA125",
@@ -5934,7 +5934,7 @@
           "name": "« Le témoin est une charge »",
           "rule": "Un témoin vivant coûte plus qu’un dossier. Le Directoire ordonne la disparition d’Aline et de quiconque peut relier les signatures aux colonnes.",
           "sources": "MI16; FA07.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "NA126",
@@ -5942,7 +5942,7 @@
           "name": "Ordre de semis",
           "rule": "Un échec de récolte programmé, présenté comme sécheresse. La date précède la demande d’aide de plusieurs semaines ; le rendement attendu est calculé avant le semis.",
           "sources": "PT02, PT05; MI18, MI26.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "NA127",
@@ -5950,7 +5950,7 @@
           "name": "Délégation signée",
           "rule": "Une seule signature autorise une opération sans nommer son objet. La chaîne passe par trois bureaux : poids, dettes, continuité. Chacun peut affirmer n’avoir signé qu’un principe.",
           "sources": "PO03; MI30.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "NA128",
@@ -5958,7 +5958,7 @@
           "name": "Confirmation de continuité",
           "rule": "Avant de quitter un monde, la garnison fait signer aux notables une déclaration de continuité rétablie. Les absents ne signent pas ; leur absence est comptée comme accord tacite.",
           "sources": "MI08, MI27, MI32.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "NA129",
@@ -5966,7 +5966,7 @@
           "name": "Station de continuité",
           "rule": "Hangar de tri, atelier, infirmerie de fortune, hangar aux noms. Le rendement s’affiche à l’entrée ; les numéros remplacent les noms à la porte. Ce n’est pas un lieu secret : il a une adresse postale.",
           "sources": "MI16, MI19, MI32.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "NA130",
@@ -5974,7 +5974,7 @@
           "name": "Bureau des charges",
           "rule": "Un mur de fiches, un nom par fiche, classées par rue et par rendement. Détruire le mur libère du classement et efface des droits à la ration ; copier le mur conserve les deux.",
           "sources": "MI30, MI32.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "NA131",
@@ -5982,7 +5982,7 @@
           "name": "Les Semeurs",
           "rule": "Avant les comptes, dix-neuf mondes furent semés : atmosphères, sols, eaux et filtres posés par des ingénieurs dont on ne connaît ni le nom ni la fin. Leurs machines fonctionnent encore ; personne ne sait les refaire entièrement. L’Empire les appelle « les Absents » et se présente comme leur seul héritier légitime.",
           "sources": "PL01–PL08 ; MI10, MI21 ; NA132.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "NA132",
@@ -5990,7 +5990,7 @@
           "name": "La Ligne",
           "rule": "Les dix-neuf mondes étaient reliés par une chaîne de relais qui transporte la voix et le texte, jamais la matière. Les personnes et les preuves voyagent par remorqueur, en jours ou en semaines. Toute archive physique vaut donc plus qu’une transmission : on coupe un relais, pas un coffre.",
           "sources": "MI12, MI18, MI24 ; SY138.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "NA133",
@@ -5998,7 +5998,7 @@
           "name": "La Dislocation",
           "rule": "Onze mondes cessèrent de respirer en onze mois. Aucun décompte fiable n’existe : les registres ont brûlé avec les mondes, et l’Empire n’a jamais publié de bilan. L’école impériale parle d’une faute des autonomies ; trois versions circulent, et la campagne n’en tranche aucune avant l’acte IV.",
           "sources": "NA117 ; PL05 ; MI26 ; NA169.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "NA134",
@@ -6006,7 +6006,7 @@
           "name": "L’Acte de Relève",
           "rule": "Orthe, seul monde dont le régulateur et les chantiers survécurent, proposa secours et tutelle aux huit mondes restants. L’acte fut signé par des notables sans quorum et ratifié par un Conseil de Relève qui ne se réunit plus que pour valider. DC-7 en découle : la dette ne s’éteint pas.",
           "sources": "NA99 ; FA01 ; FA07 ; MI32.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "NA135",
@@ -6014,7 +6014,7 @@
           "name": "Les guerres de recompte",
           "rule": "Entre EC 8 et EC 21, trois mondes refusèrent le recensement. La Cohorte des Serments fut créée pour les reprendre sans mobiliser l’armée régulière : des pilotes d’élite, une logistique privilégiée, des unités sans insigne de garnison. La doctrine du contre-pilotage vient de là.",
           "sources": "FA09 ; PN13 ; MI20, MI31.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "NA136",
@@ -6022,7 +6022,7 @@
           "name": "La fondation de PALINODE",
           "rule": "En EC 24, une panne de pompe à Nacre précéda de trois semaines une demande de secours. Elle avait été réglée par un calendrier d’entretien. Le Directoire appela le procédé PALINODE, d’après une vieille chanson de relève : « ce qui revient pour dire la même chose ». Le programme n’a jamais été voté ; il a été constaté.",
           "sources": "NA126 ; MI05, MI06, MI26 ; FA07.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "NA137",
@@ -6030,7 +6030,7 @@
           "name": "L’année des recomptes",
           "rule": "Tous les dix ans, les huit mondes reliés envoient leurs registres à Orthe pour recompte. EC 61 est une année de recompte : les quotas se resserrent, les catégories se révisent, les colonnes se remplissent. La campagne commence neuf jours avant la clôture.",
           "sources": "MI01, MI08, MI30 ; SY136.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "NA138",
@@ -6038,7 +6038,7 @@
           "name": "L’ordre de cendre",
           "rule": "L’annexe C du DC-7 ordonne, après « continuité rétablie », la réduction en cendre des supports non autorisés. Les soldats l’appellent l’ordre de cendre. Il ne figure pas dans les briefings : il est déjà dans le dossier, à la dernière page, et il suffit de l’exécuter. La campagne porte ce nom parce que l’équipage finit par le prononcer.",
           "sources": "NA99, NA103, NA159 ; MI22, MI30 ; VI34.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "NA139",
@@ -6046,7 +6046,7 @@
           "name": "EC 61 — repères datés",
           "rule": "EC 0 : Acte de Relève. EC 3 : tutelle de Vesper. EC 8 : Cohorte. EC 12 : révolte des Recomptes. EC 19 : hiver des registres. EC 23 : premier ordre de cendre à Ilex. EC 24 : PALINODE. EC 31 : premiers essais de calibration. EC 39 : instruction 27. EC 44 : recompte des absents. EC 52 : Norn préfète. EC 58 : Cales-Basses scellées. EC 61 : la campagne, de la clôture du recompte au dégel.",
           "sources": "NA133–NA138 ; MI01–MI32.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "NA140",
@@ -6054,7 +6054,7 @@
           "name": "Dix mois et cinq jours de relève",
           "rule": "L’année dure 365 jours : dix mois de 36 jours et cinq jours de relève, hors mois, consacrés aux comptes et aux morts. Les mois portent Semaille, Pluie, Compte, Poids, Veille, Cendre, Relève, Sel, Fonte, Sceau. Une date s’écrit « 12 Compte EC 61 ». Les missions consignent leur jour ; un fait daté ne se réécrit pas.",
           "sources": "NA139 ; tous les dossiers ; SY141.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "NA141",
@@ -6062,7 +6062,7 @@
           "name": "La Veillée",
           "rule": "On veille un mort une nuit, sans discours. On pose près du corps un objet de son métier : un filtre, une clé, un outil, un jeton de quai. À l’aube, on dit son nom une fois. L’Empire a remplacé la veillée par une déclaration de continuité dans les stations ; les familles la font quand même, en silence, dans les couloirs.",
           "sources": "MI19, MI22, MI32 ; NA128.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "NA142",
@@ -6070,7 +6070,7 @@
           "name": "Le fil",
           "rule": "Chez les Khelt, un nom se tisse : chaque fil porte une voix, une date, une dette. Le fil ne s’écrit pas, il se tend entre deux personnes et se transmet par contact. Copier un fil sans accord est un vol ; le brûler est un meurtre différé. Les noms cousus des stations humaines viennent d’un malentendu : un enfant a vu un fil et l’a imité avec une aiguille.",
           "sources": "PN21 ; NA122 ; MI22.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "NA143",
@@ -6078,7 +6078,7 @@
           "name": "Le parler de relève",
           "rule": "La langue officielle préfère le passif, le numéro et le délai : « la fiche a été révisée », « le douze est au traitement », « la continuité est rétablie ». Elle ne ment pas : elle retire l’agent. Les habitants répondent par des phrases courtes qui ne nomment personne non plus, mais pour une autre raison.",
           "sources": "NA99–NA130 ; VI31.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "NA144",
@@ -6086,7 +6086,7 @@
           "name": "Le khelt",
           "rule": "Le khelt se parle par résonances : une phrase est un accord, un nombre est un intervalle. Les traducteurs impériaux entendent des mots là où il y a des durées, et rendent « évacuation » pour un avertissement qui disait « la saison se déplace ». Aucune restitution française n’est une transcription : le codex le dit, jamais une réplique.",
           "sources": "MI11 ; PN06, PN31 ; SY108.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "NA145",
@@ -6094,7 +6094,7 @@
           "name": "La ration, la créance et le lot",
           "rule": "Trois unités gouvernent la vie matérielle : la ration (ce qu’une bouche reçoit), la créance (ce qu’un secours coûte) et le lot (ce qu’un atelier peut consommer). Il n’existe pas de monnaie commune, seulement des droits et des dettes. Un monde peut donc être riche en eau et insolvable en air.",
           "sources": "NA102 ; SY137 ; MI25, MI28.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "NA146",
@@ -6102,7 +6102,7 @@
           "name": "Le prix d’un pas",
           "rule": "Un marcheur consomme du carburant, des cartouches, des kits et des pièces propriétaires. Chaque pas use des semelles que seul Orison fabrique. L’armée tient un compte par machine, et ce compte explique pourquoi une réparation de guerre n’est jamais gratuite. Refuser un ordre, c’est aussi refuser son approvisionnement.",
           "sources": "SY40 ; MI16 ; PN28.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "NA147",
@@ -6110,7 +6110,7 @@
           "name": "Les terraformes",
           "rule": "Trois familles d’installations : l’air (filtres, épurateurs), l’eau (pompes, digues, canaux) et le sol (semences, symbiontes, régulateurs thermiques). Elles tiennent mal ensemble : couper l’eau compromet le sol, forcer l’air épuise les filtres. Un terraforme n’est pas une machine unique mais un réseau dont personne ne possède le plan complet.",
           "sources": "MI04, MI06, MI10, MI26 ; FA02.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "NA148",
@@ -6118,7 +6118,7 @@
           "name": "Le marcheur",
           "rule": "Les routes des mondes sinistrés ne portent plus les véhicules lourds. Le marcheur franchit une conduite, monte un escalier, enjambe un chenal et pose son pied là où une roue s’enliserait. Il est aussi un objet administratif : un numéro de châssis, une fiche de dette, un propriétaire. Sa masse est une décision politique.",
           "sources": "WK01–WK12 ; VI30 ; MI01, MI30.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "NA149",
@@ -6126,7 +6126,7 @@
           "name": "La calibration",
           "rule": "Un châssis neuf doit prouver sa tolérance à la chaleur, aux agents chimiques et aux chocs. Les bancs existent depuis EC 31. À partir de l’instruction 27, les sujets ne sont plus des instruments mais des catégories C, désignées par un numéro de fiche. La même installation produit un certificat et un charnier ; le jeu ne montre que le certificat, et laisse le registre.",
           "sources": "NA105 ; MI15, MI29 ; PN09.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "NA150",
@@ -6134,7 +6134,7 @@
           "name": "Orthe, la capitale en terrasses",
           "rule": "Orthe s’élève par paliers : le Parvis des Sceaux, où siège le Conseil de Relève ; les Ateliers enterrés, où l’on fabrique les châssis ; le Mur des charges, où le Bureau des Poids tient une fiche par nom ; les Escaliers, où vivent ceux qui servent le centre ; la Gare des relèves, d’où partent les ordres. On monte par des escaliers mécaniques qui tombent souvent en panne.",
           "sources": "PL08 ; MI29–MI32 ; NA130.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "NA151",
@@ -6142,7 +6142,7 @@
           "name": "Les Cales-Basses",
           "rule": "Sous Vesper, les galeries abandonnées forment un quartier sans adresse : les Cales-Basses. On y accède par des regards d’aération et des descenderies que le Bureau des Poids ne recense pas. L’air y est filtré par des bricolages de mineurs ; une rue des Cales n’a ni eau ni convoi, mais elle a des noms que personne n’écrit ailleurs.",
           "sources": "PL01 ; MI01, MI03 ; PN14.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "NA152",
@@ -6150,7 +6150,7 @@
           "name": "Aval et la digue",
           "rule": "Aval est la dernière ville avant la mer ouverte : deux portes, un bassin, un quai où l’on écrit les noms à la craie à chaque marée haute. Derrière, la digue des Trois-Vannes tient l’archipel. Une maison d’Aval vaut ce que vaut son titre ; le quai, lui, ne demande rien à personne.",
           "sources": "PL02 ; MI06–MI08 ; PN07.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "NA153",
@@ -6158,7 +6158,7 @@
           "name": "La Septième Rive",
           "rule": "La Septième Rive est une cité-jardin de Thyr, bâtie sur trois colonnes vivantes et reliée au sol par des racines porteuses. Les Khelt y tiennent un jardin de mémoire et un atelier d’accord. Leth y a sa place, pas son autorité : la cité parle par délégation et ne délègue pas deux fois la même voix.",
           "sources": "PL03 ; MI11 ; PN06.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "NA154",
@@ -6166,7 +6166,7 @@
           "name": "La banquise de Sereis",
           "rule": "Trois observatoires, une piste de glace et des caves où l’on conserve les registres au froid. Les Veilleurs y tiennent la météo de tout le bassin depuis avant la Dislocation. La glace garde les dates mieux que le papier ; c’est pourquoi l’Empire y envoie des équipes de purge et pourquoi le dégel est une catastrophe documentaire.",
           "sources": "PL05 ; MI17–MI20 ; FA11.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "NA155",
@@ -6174,7 +6174,7 @@
           "name": "Les jardins d’Ilex",
           "rule": "Les jardins de mémoire sont des architectures basses, accordées à la résonance d’une cité. Chaque jardin porte un registre vivant : des porteurs, des cristaux, des fils tendus. L’Institut les classe en friches non déclarées ; les Tisserands les entretiennent sans autorisation depuis deux siècles.",
           "sources": "PL06 ; MI21–MI24 ; PN21, PN31.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "NA156",
@@ -6182,7 +6182,7 @@
           "name": "Le Grenier de Méridien",
           "rule": "Le Grenier n’est pas un bâtiment mais un réseau de silos, de canaux et de portes d’écluse. Celui qui tient les portes tient la ration de quatre villes. Les Gardiens du Sillon y font régner un ordre qui n’est ni impérial ni rebelle : il est affamé.",
           "sources": "PL07 ; MI25–MI28 ; PN11.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "NA157",
@@ -6190,7 +6190,7 @@
           "name": "La Onzième",
           "rule": "Les enfants chantent la Onzième, le dernier des onze mondes perdus, dont le relais répondrait encore certaines nuits. Les techniciens disent que c’est un écho de la Ligne. Les Veilleurs disent que c’est une station automatique qui n’a jamais reçu l’ordre de s’arrêter. Personne ne tranche, et le jeu ne le fera pas.",
           "sources": "NA133, NA167 ; PL05 ; FA11.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "NA158",
@@ -6198,7 +6198,7 @@
           "name": "Ce que la cendre ne dit pas",
           "rule": "On dit dans les stations que la cendre garde les noms qu’on brûle, et qu’un nom réduit en cendre revient dans la bouche de celui qui l’a lu. L’Empire dément : la cendre ne témoigne pas. Les deux phrases vivent dans le même couloir, et le joueur les entend sans arbitrage.",
           "sources": "NA138, NA168 ; MI22, MI32.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "NA159",
@@ -6206,7 +6206,7 @@
           "name": "Annexe C du DC-7",
           "rule": "« Après constat de continuité rétablie, les supports non autorisés seront réduits en cendre. La cendre ne témoigne pas. Le bureau local conservera l’heure et le poids. » Trois phrases, une signature de bureau, aucun nom. C’est le seul document de la liasse qui donne son titre au jeu.",
           "sources": "NA99, NA138 ; MI22, MI30.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "NA160",
@@ -6214,7 +6214,7 @@
           "name": "Ordre de relève",
           "rule": "Un formulaire d’une page : monde, secteur, objet de la relève, unités engagées, heure d’ouverture, heure de clôture, « pertes en route tolérées ». L’objet n’est pas décrit. Sera en porte un carnet de vingt-sept ; le vingt-huitième est celui de la campagne.",
           "sources": "NA108 ; MI01 ; SY136.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "NA161",
@@ -6222,7 +6222,7 @@
           "name": "Inventaire de bord de La Veilleuse",
           "rule": "Huit noms, deux berceaux de marcheur, quarante tonnes de pièces, une cale d’eau, un carnet de places. L’inventaire est affiché dans le couloir et mis à jour à chaque départ : ce qui monte est nommé, ce qui reste est compté. C’est la seule archive que l’équipage tient lui-même.",
           "sources": "NA09 ; PN23–PN26 ; MI16.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "NA162",
@@ -6230,7 +6230,7 @@
           "name": "Hela Brunt — « nous étions un bateau de secours »",
           "rule": "« On nous a donnés aux secours en EC 4. On nous a repris en EC 30 pour porter des marcheurs. Je n’ai pas changé de métier : j’ai changé de clients. » La maîtresse du bord refuse que La Veilleuse tire ; elle accepte qu’elle transporte.",
           "sources": "PN23 ; NA161 ; MI16.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "NA163",
@@ -6238,7 +6238,7 @@
           "name": "Gan Vey — « le guichet ne ment pas »",
           "rule": "« Tu crois que je classe des gens. Je lis des fiches. Une fiche dit l’eau, le rendement, la distance au quai. Si je la corrige, quelqu’un d’autre mange moins. Dis-moi laquelle. » Le frère de Sera travaille au Bureau des Poids et croit à l’arithmétique plus qu’à sa sœur.",
           "sources": "PN32 ; PN15 ; MI30.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "NA164",
@@ -6246,7 +6246,7 @@
           "name": "Ove Sarn — « la neige garde mieux que nous »",
           "rule": "« J’ai vu trois hivers sans fonte. J’ai noté. Quand ils sont venus, ils ont demandé mes cahiers, pas mes morts. » Le veilleur de Sereis refuse l’évacuation sans ses registres et distingue toujours la preuve du secours.",
           "sources": "PN29 ; MI18 ; FA11.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "NA165",
@@ -6254,7 +6254,7 @@
           "name": "Petra Noll — « l’eau ne se réquisitionne pas »",
           "rule": "« Une pompe n’appartient pas à celui qui la répare. Elle appartient à ceux qui boivent. » L’ingénieure des communes de Nacre négocie chaque pièce et ne signe aucun accord qui sépare l’eau du titre.",
           "sources": "PN30 ; MI06 ; FA03.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "NA166",
@@ -6262,7 +6262,7 @@
           "name": "« Le pas de cendre »",
           "rule": "Chant de marche : « Un pas, un poids ; deux pas, un compte ; trois pas, une rue ; quatre pas, personne. » Les pilotes la reprennent pour tenir la cadence. Les civils l’entendent comme un décompte.",
           "sources": "NA123 ; MI01, MI29 ; VI34.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "NA167",
@@ -6270,7 +6270,7 @@
           "name": "« La Onzième »",
           "rule": "Comptine : « Onze ont fermé, huit ont payé, la onzième répond, la onzième attend. » Interdite dans les écoles reliées ; reprise par les enfants des stations, qui remplacent le numéro par un prénom.",
           "sources": "NA122, NA157 ; MI19, MI32.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "NA168",
@@ -6278,7 +6278,7 @@
           "name": "« Ne pas laisser de traces »",
           "rule": "« Une opération laisse trois traces : les corps, les papiers, les témoins. Les corps sont un problème local. Les papiers et les témoins sont un problème de continuité. Réduire, classer, transférer, dans cet ordre. » Note du Directoire, sans en-tête, jointe à l’annexe C.",
           "sources": "NA138, NA159 ; FA07 ; MI16.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "NA169",
@@ -6286,7 +6286,7 @@
           "name": "Registre des désynchronisations",
           "rule": "Le registre des relais de la Ligne, tenu de aR 40 à aR 0, porte des reports d’entretien signés par le consortium ancêtre d’Orison. Les onze désynchronisations de la Dislocation suivent de onze mois une révision refusée pour défaut de paiement. La catastrophe fondatrice est un calcul, comme PALINODE.",
           "sources": "NA133 ; MI24, MI26 ; NA127.",
-          "status": "Conçu"
+          "status": "Prototype"
         },
         {
           "id": "NA170",
@@ -6294,7 +6294,7 @@
           "name": "Le premier ordre de cendre",
           "rule": "EC 23, cité de la Cinquième Rive, Ilex. Le rapport de relève tient en deux pages : « continuité rétablie, supports réduits, aucune perte déclarée ». En marge, une main a écrit : « ils comptaient par douze ; nous avons brûlé le douze. » C’est la première fois que l’annexe C s’applique à des personnes et non à des papiers.",
           "sources": "NA138, NA159 ; MI21, MI22 ; PN31.",
-          "status": "Conçu"
+          "status": "Prototype"
         }
       ]
     },
@@ -10317,6 +10317,22 @@
           "expected": "La personne hésite entre vivres et pièces sans se croire bloquée.",
           "priority": "P1",
           "status": "À produire"
+        },
+        {
+          "id": "QA306",
+          "area": "Bibliothèque",
+          "scenario": "Faire chercher à cinq personnes qui a signé l’annexe C et ce qu’est devenu Holt.",
+          "expected": "Chacune trouve la fiche sans aide.",
+          "priority": "P1",
+          "status": "À produire"
+        },
+        {
+          "id": "QA307",
+          "area": "Avance du dépôt",
+          "scenario": "Observer une première partie jusqu’à Kharon.",
+          "expected": "La personne peut dire qui était garant avant d’avoir signé.",
+          "priority": "P1",
+          "status": "À produire"
         }
       ]
     },
@@ -12111,6 +12127,78 @@
           "implemented": "Plus de vingt réparations n’empêchent plus la sauvegarde.",
           "limits": "Le registre garde les vingt dernières lignes.",
           "path": "src/campaign.mjs",
+          "status": "Prototype"
+        },
+        {
+          "id": "PX187",
+          "link": "NA99",
+          "name": "Bibliothèque de bord",
+          "implemented": "72 documents, repères, lieux et voix, ouverts par les rapports. Aucune fiche fermée ne donne son nom.",
+          "limits": "Textes non relus par une autre personne. La plupart des documents n’ont pas d’objet à trouver en mission.",
+          "path": "src/codex.mjs",
+          "status": "Prototype"
+        },
+        {
+          "id": "PX188",
+          "link": "PN01",
+          "name": "Fiches des personnes",
+          "implemented": "34 personnes ; leur sort est lu dans les rapports.",
+          "limits": "Dix n’ont aucune scène et sont connues par leurs papiers. Pas de voix enregistrée.",
+          "path": "src/codex.mjs",
+          "status": "Prototype"
+        },
+        {
+          "id": "PX189",
+          "link": "AS10",
+          "name": "Portraits dans le jeu",
+          "implemented": "Quatorze portraits déjà produits, quatre expressions, choisies selon le sort de la personne.",
+          "limits": "Les autres personnes n’ont pas de portrait.",
+          "path": "src/codex.mjs",
+          "status": "Prototype"
+        },
+        {
+          "id": "PX190",
+          "link": "SY137",
+          "name": "Avances du dépôt",
+          "implemented": "Trois lots prêtés, garant nommé avant signature, remboursement, contestation ou saisie, avec effet après la rupture.",
+          "limits": "Une avance par monde ; le garant n’apparaît pas en mission.",
+          "path": "src/voyage.mjs",
+          "status": "Prototype"
+        },
+        {
+          "id": "PX191",
+          "link": "SY136",
+          "name": "Titre au débarquement",
+          "implemented": "Papiers copiés, absents ou Mur détruit : le temps et le coût d’un débarquement changent.",
+          "limits": "Les catégories A, B et C ne filtrent pas encore une rue.",
+          "path": "src/voyage.mjs",
+          "status": "Prototype"
+        },
+        {
+          "id": "PX192",
+          "link": "SY138",
+          "name": "Restitution au jardin",
+          "implemented": "Copies, porteurs et accord écrit de MI22 ; le dossier de Tava peut être rendu à Ilex.",
+          "limits": "Le jardin ne change pas à l’écran après la restitution.",
+          "path": "src/voyage.mjs",
+          "status": "Prototype"
+        },
+        {
+          "id": "PX193",
+          "link": "SY139",
+          "name": "Confirmation distinguée",
+          "implemented": "Le journal sépare confirmation dictée, aveu et témoignage. La chambre de MI20 peut être ouverte, scellée ou perdue.",
+          "limits": "Le joueur n’est jamais jugé lui-même.",
+          "path": "src/facts.mjs",
+          "status": "Prototype"
+        },
+        {
+          "id": "PX194",
+          "link": "NA24",
+          "name": "Règles de campagne relues",
+          "implemented": "Fenêtres de contrats, sources perdues, retours de conséquences, services, pactes, défection et fins sont lus par des tests automatiques.",
+          "limits": "Leur compréhension par une personne n’est pas établie.",
+          "path": "tests/",
           "status": "Prototype"
         }
       ]

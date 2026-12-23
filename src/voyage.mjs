@@ -23,6 +23,30 @@ const EMPTY = () => ({ ammo: 0, kit: 0 });
 /** Who can take someone in, by world, once the reports say they still can. */
 const HOSTS = Object.freeze({ PL04: ['kharon', 'l’atelier des Mains Noires'], PL05: ['sereis', 'l’observatoire de Sereis'], PL06: ['ilex', 'les jardins d’Ilex'], PL07: ['meridien', 'les canaux du Sillon'], PL08: ['orthe', 'les ateliers d’Orthe'] });
 
+/**
+ * Protection debts (SY137). Before the break, a depot lends three lots at once and writes down who stands surety.
+ * Repay four before leaving that world, or spend a day proving the claim false with a document of that world. Otherwise the surety pays.
+ */
+export const ADVANCE = Object.freeze({ lent: 3, due: 4 });
+const SURETIES = Object.freeze({
+  PL01: ['douze semaines de travail aux Cales-Basses', c => c.MI02?.evidencePreserved, 'le registre de vente'],
+  PL02: ['le quai communal d’Aval', c => c.MI08?.registryCopied, 'le registre du quai'],
+  PL03: ['une récolte des deux hameaux', c => c.MI10?.pt02Acquired, 'le prélèvement du champ'],
+  PL04: ['les congés de l’atelier des Mains Noires', c => c.MI13?.pt03Acquired, 'les pièces marquées'],
+});
+const worldOf = after => MISSIONS[at(after)]?.planetId, lastOn = planetId => MISSIONS.reduce((n, m, i) => m.planetId === planetId ? i : n, -1);
+export const debtsOf = campaign => (campaign.voyage?.debts || []).map(debt => {
+  const planetId = worldOf(debt.after), [surety, proof, paper] = SURETIES[planetId], left = Object.keys(campaign.completed).length - 1 > lastOn(planetId) || Boolean(campaign.completed.MI16);
+  return { ...debt, planetId, planet: MISSIONS[at(debt.after)].planet, surety, paper, state: debt.settled ?? (left ? 'called' : 'open'), provable: Boolean(proof(campaign.completed)) };
+});
+/** The advance a depot offers here, or null. One per world, never after the break. */
+export function advanceHere(campaign) {
+  const window = voyageWindow(campaign); if (!window || campaign.depots.sealed || campaign.completed.MI16 || !SURETIES[window.planetId] || debtsOf(campaign).some(d => d.planetId === window.planetId)) return null;
+  return { planetId: window.planetId, planet: window.planet, surety: SURETIES[window.planetId][0] };
+}
+/** People remember who paid. Debts called on a world the ship had already left when `index` was the last report. */
+const calledBy = (campaign, index) => (campaign.voyage.debts || []).filter(d => !d.settled && (index > lastOn(worldOf(d.after)) || index >= at('MI16'))).length;
+
 /** Opens the logbook of a dossier. What was already offered to an older one keeps no deadline. */
 export function openVoyage(campaign) {
   if (campaign.voyage) return campaign;
@@ -57,6 +81,7 @@ export function contractStanding(campaign, id) {
 }
 export function hostHere(campaign) {
   const window = voyageWindow(campaign), host = window && HOSTS[window.planetId]; if (!host) return null;
+  if (debtsOf(campaign).some(d => d.planetId === window.planetId && d.state === 'called')) return null;
   const dossier = dossierOf(campaign.completed);
   return dossier.alliances.includes(host[0]) || host[0] === 'sereis' && dossier.services.sereis ? { id: host[0], name: host[1], planetId: window.planetId } : null;
 }
@@ -67,6 +92,15 @@ export const seatsOf = campaign => {
 export const aboard = campaign => campaign.ship.cargo.filter(entry => !(campaign.voyage?.entrusted || []).some(item => item.ref === entry.id));
 /** Imperial depots serve at once. After the break, only friends sell at a fair price, and scrap takes longer to find. */
 export const storePrice = campaign => campaign.depots.sealed && !hostHere(campaign) ? 2 : 1;
+const wary = (campaign, index) => index >= at('MI16') && calledBy(campaign, index) > 0;
+/** After the break, someone who has already paid for your parts shows you fewer of them. */
+export const salvageLots = campaign => campaign.voyage && wary(campaign, Object.keys(campaign.completed).length - 1) ? 1 : SALVAGE_PARTS;
+/** What it takes to land someone (SY136). A title opens the gate; without one it is done at night; with the wall burnt nobody checks, and nobody feeds them. */
+export function landing(completed, entry) {
+  if (entry.kind === 'evidence') return { days: 1, parts: 0, why: '' };
+  if (completed.MI30?.wall === 'destroyed') return { days: 1, parts: 1, why: 'Plus de fiche : personne ne contrôle, personne ne nourrit.' };
+  return completed.MI16?.columnCopied || completed.MI30?.wall === 'copied' ? { days: 1, parts: 0, why: '' } : { days: 2, parts: 0, why: 'Sans titre, il faut passer de nuit.' };
+}
 export const salvageDays = campaign => !campaign.depots.sealed ? 1 : hostHere(campaign) ? 2 : 3;
 
 const refuse = (campaign, message) => ({ ok: false, campaign, message }), days = n => `${n} jour${n > 1 ? 's' : ''}`;
@@ -84,18 +118,37 @@ export function buyStore(campaign, id) {
 }
 export function salvage(campaign) {
   const refusal = closed(campaign); if (refusal) return refuse(campaign, refusal);
-  const window = voyageWindow(campaign), cost = salvageDays(campaign);
+  const window = voyageWindow(campaign), cost = salvageDays(campaign), found = salvageLots(campaign);
   if (!window) return refuse(campaign, 'Aucune date ne vous attend.');
   if (window.groundLeft < cost) return refuse(campaign, `Il faut ${days(cost)} sur place, il en reste ${window.groundLeft}.`);
-  return change(campaign, `${days(cost)} passé${cost > 1 ? 's' : ''} à chercher. ${SALVAGE_PARTS} lots de plus à l’atelier.`, next => { next.resources.parts += SALVAGE_PARTS; next.voyage.stops.push({ after: window.after, kind: 'salvage', ref: null, days: cost }); });
+  return change(campaign, `${days(cost)} passé${cost > 1 ? 's' : ''} à chercher. ${found} lot${found > 1 ? 's' : ''} de plus à l’atelier.${found < SALVAGE_PARTS ? ' On sait qui a payé les précédents.' : ''}`, next => { next.resources.parts += found; next.voyage.stops.push({ after: window.after, kind: 'salvage', ref: found < SALVAGE_PARTS ? 'wary' : null, days: cost }); });
 }
 export function entrust(campaign, ref) {
   const refusal = closed(campaign); if (refusal) return refuse(campaign, refusal);
   const window = voyageWindow(campaign), host = hostHere(campaign), entry = aboard(campaign).find(item => item.id === ref);
   if (!entry) return refuse(campaign, 'Rien de tel à bord.');
   if (!host) return refuse(campaign, 'Personne ici ne peut en répondre.');
-  if (window.groundLeft < 1) return refuse(campaign, 'Le départ est aujourd’hui.');
-  return change(campaign, `${entry.name} : débarqué, confié à ${host.name}. ${entry.slots} place${entry.slots > 1 ? 's' : ''} libre${entry.slots > 1 ? 's' : ''}.`, next => { next.voyage.entrusted.push({ ref, to: host.id, after: window.after }); next.voyage.stops.push({ after: window.after, kind: 'entrust', ref, days: 1 }); });
+  const cost = landing(campaign.completed, entry);
+  if (window.groundLeft < cost.days) return refuse(campaign, `Il faut ${days(cost.days)} sur place, il en reste ${window.groundLeft}.`);
+  if (campaign.resources.parts < cost.parts) return refuse(campaign, 'Il faut laisser un lot pour sa ration.');
+  return change(campaign, `${entry.name} : débarqué, confié à ${host.name}. ${entry.slots} place${entry.slots > 1 ? 's' : ''} libre${entry.slots > 1 ? 's' : ''}.`, next => { next.resources.parts -= cost.parts; next.voyage.entrusted.push({ ref, to: host.id, after: window.after }); next.voyage.stops.push({ after: window.after, kind: 'entrust', ref, days: cost.days }); });
+}
+export function takeAdvance(campaign) {
+  const refusal = closed(campaign); if (refusal) return refuse(campaign, refusal);
+  const offer = advanceHere(campaign), window = voyageWindow(campaign); if (!offer) return refuse(campaign, 'Aucune avance ici.');
+  return change(campaign, `${ADVANCE.lent} lots livrés. En garantie : ${offer.surety}. ${ADVANCE.due} lots à rendre avant de quitter ${offer.planet}.`, next => { next.resources.parts += ADVANCE.lent; (next.voyage.debts ??= []).push({ after: window.after, settled: null, at: null }); });
+}
+export function settleDebt(campaign, way) {
+  const refusal = closed(campaign); if (refusal) return refuse(campaign, refusal);
+  const window = voyageWindow(campaign), index = debtsOf(campaign).findIndex(d => d.state === 'open'), debt = debtsOf(campaign)[index];
+  if (!debt || !['paid', 'contested'].includes(way)) return refuse(campaign, 'Aucune créance ouverte.');
+  if (way === 'paid' && campaign.resources.parts < ADVANCE.due) return refuse(campaign, `Il faut ${ADVANCE.due} lots.`);
+  if (way === 'contested' && !debt.provable) return refuse(campaign, `Sans ${debt.paper}, ce serait votre parole contre un tampon.`);
+  if (way === 'contested' && window.groundLeft < 1) return refuse(campaign, 'Il ne reste aucun jour au guichet.');
+  return change(campaign, way === 'paid' ? `${ADVANCE.due} lots rendus. La garantie est levée : ${debt.surety}.` : `Un jour au guichet, avec ${debt.paper}. La créance est annulée : ${debt.surety}.`, next => {
+    Object.assign(next.voyage.debts[index], { settled: way, at: window.after });
+    if (way === 'paid') next.resources.parts -= ADVANCE.due; else next.voyage.stops.push({ after: window.after, kind: 'contest', ref: debt.planetId, days: 1 });
+  });
 }
 /** Writes one day of yard work into the logbook. Empty when the work can be done. */
 export function yardProblem(campaign) { const window = voyageWindow(campaign); return window && window.yardLeft < 1 ? 'Il ne reste aucun jour d’atelier avant la prochaine date.' : ''; }
@@ -108,11 +161,11 @@ export function loadStores(campaign, restart) {
 }
 export const unloadStores = campaign => { if (campaign.voyage) campaign.voyage.loaded = EMPTY(); };
 export const readStores = stores => { const value = { ammo: stores?.ammo ?? 0, kit: stores?.kit ?? 0 }; return Object.values(value).every(n => Number.isInteger(n) && n >= 0 && n <= STORE_LIMIT) && value.ammo + value.kit ? value : null; };
-export const salvagedParts = campaign => (campaign.voyage?.stops || []).filter(stop => stop.kind === 'salvage').length * SALVAGE_PARTS;
+export const salvagedParts = campaign => (campaign.voyage?.stops || []).filter(stop => stop.kind === 'salvage').reduce((n, stop) => n + (stop.ref ? 1 : SALVAGE_PARTS), 0) + (campaign.voyage?.debts || []).length * ADVANCE.lent;
 
 export function validateVoyage(campaign, need) {
   const { voyage } = campaign, done = Object.keys(campaign.completed).length, keys = (o, list) => o && typeof o === 'object' && Object.keys(o).sort().join() === [...list].sort().join();
-  need(keys(voyage, ['since', 'stops', 'stores', 'loaded', 'entrusted']) && Array.isArray(voyage.stops) && Array.isArray(voyage.entrusted), 'carnet de route');
+  need(keys(voyage, ['since', 'stops', 'stores', 'loaded', 'entrusted', ...(own(voyage, 'debts') ? ['debts'] : [])]) && Array.isArray(voyage.stops) && Array.isArray(voyage.entrusted), 'carnet de route');
   need(Number.isInteger(voyage.since) && voyage.since >= 0 && voyage.since <= done && voyage.stops.length <= 200, 'ouverture du carnet de route');
   for (const key of ['stores', 'loaded']) need(keys(voyage[key], ['ammo', 'kit']) && Object.values(voyage[key]).every(n => Number.isInteger(n) && n >= 0 && n <= STORE_LIMIT), 'vivres de bord');
   let last = Math.max(0, voyage.since - 1); const spent = {}, land = {};
@@ -124,12 +177,23 @@ export function validateVoyage(campaign, need) {
     if (stop.kind !== 'repair') { land[last] = spent[last]; need(land[last] <= window.ground, 'étape après le départ'); }
     need(spent[last] <= window.gap, 'jours dépensés deux fois');
     if (stop.kind === 'contract') need(own(campaign.contracts, stop.ref) && stop.days === CONTRACT_DAYS[stop.ref] && CONTRACTS.find(c => c.id === stop.ref).planetId === window.planetId && at(sortieRules(stop.ref).after) <= last, 'contrat hors de sa date');
-    else if (stop.kind === 'entrust') need(stop.days === 1 && voyage.entrusted.some(item => item.ref === stop.ref && item.after === stop.after), 'débarquement sans trace');
+    else if (stop.kind === 'entrust') need(voyage.entrusted.some(item => item.ref === stop.ref && item.after === stop.after), 'débarquement sans trace');
+    else if (stop.kind === 'contest') need(stop.days === 1 && (voyage.debts || []).some(d => d.settled === 'contested' && d.at === stop.after && worldOf(d.after) === stop.ref), 'contestation sans créance');
     else need(['repair', 'salvage'].includes(stop.kind) && stop.days <= 3, 'étape inconnue');
+    if (stop.kind === 'salvage') need(stop.ref === (wary(campaign, last) ? 'wary' : null), 'recherche mal comptée');
+    if (stop.kind === 'entrust') { const until = Object.fromEntries(Object.entries(campaign.completed).filter(([id]) => at(id) <= last)), entry = campaign.ship.cargo.find(item => item.id === stop.ref); need(entry && stop.days === landing(until, entry).days, 'débarquement mal compté'); }
   }
   for (const id of Object.keys(campaign.contracts)) {
     const dated = !CONTRACTS.find(c => c.id === id)?.trial && at(sortieRules(id)?.after) >= voyage.since, count = voyage.stops.filter(stop => stop.kind === 'contract' && stop.ref === id).length;
     need(count === (dated ? 1 : 0), `date du contrat ${id}`);
+  }
+  if (own(voyage, 'debts')) {
+    need(Array.isArray(voyage.debts) && new Set(voyage.debts.map(d => worldOf(d?.after))).size === voyage.debts.length, 'créances');
+    for (const d of voyage.debts) {
+      need(keys(d, ['after', 'settled', 'at']) && own(campaign.completed, d.after) && at(d.after) < at('MI16') && SURETIES[worldOf(d.after)] && [null, 'paid', 'contested'].includes(d.settled), 'créance inconnue');
+      need(d.settled === null ? d.at === null : own(campaign.completed, d.at) && at(d.at) >= at(d.after) && worldOf(d.at) === worldOf(d.after) && at(d.at) < at('MI16'), 'créance réglée hors de son monde');
+      if (d.settled === 'contested') need(SURETIES[worldOf(d.after)][1](campaign.completed) && voyage.stops.filter(stop => stop.kind === 'contest' && stop.after === d.at).length === 1, 'contestation sans pièce');
+    }
   }
   const dossier = dossierOf(campaign.completed);
   need(new Set(voyage.entrusted.map(item => item.ref)).size === voyage.entrusted.length, 'débarquement répété');

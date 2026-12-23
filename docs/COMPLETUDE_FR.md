@@ -52,7 +52,7 @@ La 0.16.1 satisfait la **conception narrative** de ce périmètre, pas sa produc
 | Véhicules | 18 | quelques-uns | conduite, amphibie, convois |
 | Faune / flore | 24 / 24 | décoratif | interactions écologiques, dangers, filtration |
 | Fins | 4 familles (`FI01`–`FI04`) | 4 (prototype) | réception humaine |
-| Codex | `SY140` | 1 (prototype) | réception humaine, dialogues qui citent le journal, texte localisé |
+| Codex | `SY140` | prototype : journal des faits et bibliothèque de 106 fiches ([détail](BIBLIOTHEQUE_V036.md)) | réception humaine, dialogues qui citent le journal, texte localisé |
 | Calendrier et dates | `SY141` | prototype : jours, saisons, contrats qui ferment ([détail](ROUTE_V035.md)) | détours libres, essai humain |
 | Cargaison de bord | `SY142` | prototype : seize places, choix de MI16, vivres, personnes confiées | second berceau, réserve d’eau |
 | Factions | 12 | 4 actives dans la campagne | les huit autres à mettre en scène |
