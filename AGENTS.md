@@ -479,6 +479,11 @@ Le jeu s’appelle **ORDRE DE CENDRE**. Signature : **Chaque pas laisse une trac
 - `docs/RADIO_V041.md` décrit la tranche. `src/radio-voice.mjs` tire le locuteur de la phrase (`Nom, précision : « … »`) et l’expression de l’état simulé ; il n’écrit rien.
 - Un personnage nouveau à portrait s’ajoute dans `PORTRAITS`. Sans portrait, seul le nom s’affiche ; ne jamais prêter un visage.
 
+## Impacts, débris et flammes — 0.42
+
+- `docs/IMPACTS_V042.md` décrit la tranche. Éclats, débris et feux vivent dans `src/combat-traces.mjs`, avec des listes bornées. Une nouvelle planète exige son entrée `GROUND_CHIPS`.
+- Le feu dessiné ne blesse pas et n’éclaire pas : le garder bas, court et seulement sur une machine détruite. Aucun sang.
+
 ## Outils de développement IA
 
 Ce dépôt peut utiliser [Spec Kit](https://github.com/github/spec-kit),

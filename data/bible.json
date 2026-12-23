@@ -3,7 +3,7 @@
     "title": "ORDRE DE CENDRE",
     "tagline": "Chaque pas laisse une trace.",
     "codename": "ImperiumMarch",
-    "version": "0.41.0",
+    "version": "0.42.0",
     "date": "2026-12-23",
     "language": "fr-FR",
     "owner": "Darknigthmare",
@@ -17,7 +17,7 @@
     "balanceDisclaimer": "Dimensions, charges et valeurs de gameplay décrites ici sont des hypothèses à calibrer.",
     "qualityDisclaimer": "AAA est une ambition de qualité, pas une description du niveau de finition du prototype.",
     "sheetCount": 20,
-    "recordCount": 1305,
+    "recordCount": 1306,
     "release": {
       "playableCampaignMissions": [
         "MI01",
@@ -6433,19 +6433,19 @@
           "id": "AS11",
           "category": "Infanterie",
           "deliverable": "Escouades impériales",
-          "spec": "Silhouettes par rôle, déplacement, couverture, tir, blessure, reddition et évacuation. Réception partielle 0.15.2 : fusilier, tireur de précision et lancier génériques, chacun sur douze cellules peintes dont huit de marche, avec arme séparée. Aucun insigne ni variante impériale complète. Les tenues de faction, actions et cycles finaux restent à produire. Réception partielle 0.19 : la série actions-unites couvre EN01–EN40 à quatre poses, dont soixante-deux nouvelles dérivées des sprites peints. Elles ne sont pas reliées au jeu ; cycles finaux ouverts.",
+          "spec": "Silhouettes par rôle, déplacement, couverture, tir, blessure, reddition et évacuation. Réception partielle 0.15.2 : fusilier, tireur de précision et lancier génériques, chacun sur douze cellules peintes dont huit de marche, avec arme séparée. Aucun insigne ni variante impériale complète. Les tenues de faction, actions et cycles finaux restent à produire. Réception partielle 0.19 : la série actions-unites couvre EN01–EN40 à quatre poses, dont soixante-deux nouvelles dérivées des sprites peints. Elles ne sont pas reliées au jeu ; cycles finaux ouverts. Relu en 0.42 : livré au stade prototype, voir docs/IMPACTS_V042.md. Rendu final et réception humaine ouverts.",
           "acceptance": "Les rôles sont reconnaissables sans lecture du nom.",
           "priority": "P0",
-          "status": "À produire"
+          "status": "Prototype"
         },
         {
           "id": "AS12",
           "category": "Infanterie",
           "deliverable": "Rebelles et pirates",
-          "spec": "Variété de protections et outils; différences de doctrine visibles sans uniformiser tous les civils. Réception partielle 0.15.2 : trois rôles combattants génériques et une tenue civile peinte, sans logo de faction. Les variantes rebelles et pirates, leur provenance, leur doctrine visuelle et les cycles finaux restent à produire. Réception partielle 0.19 : les unités rebelles et pirates du catalogue possèdent quatre poses d’action, hors jeu ; cycles finaux et doctrine en mouvement ouverts.",
+          "spec": "Variété de protections et outils; différences de doctrine visibles sans uniformiser tous les civils. Réception partielle 0.15.2 : trois rôles combattants génériques et une tenue civile peinte, sans logo de faction. Les variantes rebelles et pirates, leur provenance, leur doctrine visuelle et les cycles finaux restent à produire. Réception partielle 0.19 : les unités rebelles et pirates du catalogue possèdent quatre poses d’action, hors jeu ; cycles finaux et doctrine en mouvement ouverts. Relu en 0.42 : livré au stade prototype, voir docs/IMPACTS_V042.md. Rendu final et réception humaine ouverts.",
           "acceptance": "Cohérence d’équipement avec provenance et biome.",
           "priority": "P1",
-          "status": "À produire"
+          "status": "Prototype"
         },
         {
           "id": "AS13",
@@ -6478,10 +6478,10 @@
           "id": "AS16",
           "category": "Décors",
           "deliverable": "Kit Vesper",
-          "spec": "Ciel, montagnes, industrie, rues, sols, galeries, végétation, ruines et jonctions. Les six atlas/38 cellules de bâtiments et matériel 0.15.7 et les trois atlas/16 cellules de sols, décors et viaduc 0.15.8 sont conservés. 0.15.11 ajoute un atlas/deux cellules pour le silo et la cheminée du second plan industriel. L’atelier réutilise maintenance, sans nouvelle cellule. Emplacements, hauteurs, parallaxe et fumée historiques conservés ; aucune collision ni population ajoutée. Kit final complet et réception humaine restent ouverts.",
+          "spec": "Ciel, montagnes, industrie, rues, sols, galeries, végétation, ruines et jonctions. Les six atlas/38 cellules de bâtiments et matériel 0.15.7 et les trois atlas/16 cellules de sols, décors et viaduc 0.15.8 sont conservés. 0.15.11 ajoute un atlas/deux cellules pour le silo et la cheminée du second plan industriel. L’atelier réutilise maintenance, sans nouvelle cellule. Emplacements, hauteurs, parallaxe et fumée historiques conservés ; aucune collision ni population ajoutée. Kit final complet et réception humaine restent ouverts. Relu en 0.42 : livré au stade prototype, voir docs/IMPACTS_V042.md. Rendu final et réception humaine ouverts.",
           "acceptance": "Répétitions masquées, sol continu et plans de collision identifiables.",
           "priority": "P0",
-          "status": "À produire"
+          "status": "Prototype"
         },
         {
           "id": "AS17",
@@ -6514,10 +6514,10 @@
           "id": "AS20",
           "category": "Décors",
           "deliverable": "Kits Ilex, Méridien, Orthe",
-          "spec": "Jardins résonants, agriculture habitée, centre impérial et transitions périphérie/capitale.",
+          "spec": "Jardins résonants, agriculture habitée, centre impérial et transitions périphérie/capitale. Relu en 0.42 : livré au stade prototype, voir docs/IMPACTS_V042.md. Rendu final et réception humaine ouverts.",
           "acceptance": "Les lieux racontent économie, population et conflit sans dépendre de panneaux explicatifs.",
           "priority": "P1",
-          "status": "À produire"
+          "status": "Prototype"
         },
         {
           "id": "AS21",
@@ -6532,10 +6532,10 @@
           "id": "AS22",
           "category": "FX",
           "deliverable": "Combat et destruction",
-          "spec": "Impacts selon matériau, ricochets, poussière, flammes, fumées, débris et traces de pieds. Les douze cellules de fumée/poussière 0.15.10 restent acquises. Réception partielle 0.15.11 : douze cellules pour les étincelles et petites particules de détonation, quatre phases de flash primaire et six de purge. Les textures restent dans les segments, cercles et noyau historiques ; le halo reste procédural. Émissions, positions, alpha, durées et chaleur conservées, avec mouvement réduit et repli vectoriel. Aucun impact par matériau, flash de dégâts ou effet ennemi nouveau. Ricochets, flammes, débris, traces persistantes et réception humaine restent ouverts ; statut À produire inchangé. Réception partielle 0.19 : empreintes de pas, impacts de balles et cratères sur le sol nu, ricochets sur les blindages. Présentation bornée, hors sauvegarde. Impacts propres à chaque matériau, flammes et débris restent ouverts.",
+          "spec": "Impacts selon matériau, ricochets, poussière, flammes, fumées, débris et traces de pieds. Les douze cellules de fumée/poussière 0.15.10 restent acquises. Réception partielle 0.15.11 : douze cellules pour les étincelles et petites particules de détonation, quatre phases de flash primaire et six de purge. Les textures restent dans les segments, cercles et noyau historiques ; le halo reste procédural. Émissions, positions, alpha, durées et chaleur conservées, avec mouvement réduit et repli vectoriel. Aucun impact par matériau, flash de dégâts ou effet ennemi nouveau. Ricochets, flammes, débris, traces persistantes et réception humaine restent ouverts ; statut À produire inchangé. Réception partielle 0.19 : empreintes de pas, impacts de balles et cratères sur le sol nu, ricochets sur les blindages. Présentation bornée, hors sauvegarde. Impacts propres à chaque matériau, flammes et débris restent ouverts. Relu en 0.42 : livré au stade prototype, voir docs/IMPACTS_V042.md. Rendu final et réception humaine ouverts.",
           "acceptance": "Priorité à la lecture des menaces; budget de particules et réduction possibles.",
           "priority": "P0",
-          "status": "À produire"
+          "status": "Prototype"
         },
         {
           "id": "AS23",
@@ -6622,10 +6622,10 @@
           "id": "AS32",
           "category": "Vesper",
           "deliverable": "Décors définitifs des émetteurs de MI03",
-          "spec": "Lot peint et modulaire pour station militaire, dispensaire et maisons : gaines, antennes, fenêtres et états de dommages. Le rendu procédural actuel sert de référence fonctionnelle. 0.15.7 ajoute quinze cellules peintes pour les trois bâtiments : émission active ou coupée, avec ou sans dégâts, et destruction. Inspection, protection des gaines et habitants restent simulés; aucune identité n’est recréée par une ruine. Finition et réception humaine restent ouvertes.",
+          "spec": "Lot peint et modulaire pour station militaire, dispensaire et maisons : gaines, antennes, fenêtres et états de dommages. Le rendu procédural actuel sert de référence fonctionnelle. 0.15.7 ajoute quinze cellules peintes pour les trois bâtiments : émission active ou coupée, avec ou sans dégâts, et destruction. Inspection, protection des gaines et habitants restent simulés; aucune identité n’est recréée par une ruine. Finition et réception humaine restent ouvertes. Relu en 0.42 : livré au stade prototype, voir docs/IMPACTS_V042.md. Rendu final et réception humaine ouverts.",
           "acceptance": "La qualification devient visible après inspection; bâtiment coupé, endommagé et détruit restent distinguables.",
           "priority": "P1",
-          "status": "À produire"
+          "status": "Prototype"
         },
         {
           "id": "AS33",
@@ -6811,10 +6811,10 @@
           "id": "AS53",
           "category": "Personnages",
           "deliverable": "Techniciens au panneau",
-          "spec": "Deux techniciens lisibles selon leur rôle. 0.15.8 fournit un atlas de huit cellules : arrêt, quatre poses de marche, intervention, mise à couvert et perte. Les deux personnes partagent l’apparence du rôle et gardent leurs trajets et états existants. Gestes détaillés, contact des mains et réception humaine restent à produire.",
+          "spec": "Deux techniciens lisibles selon leur rôle. 0.15.8 fournit un atlas de huit cellules : arrêt, quatre poses de marche, intervention, mise à couvert et perte. Les deux personnes partagent l’apparence du rôle et gardent leurs trajets et états existants. Gestes détaillés, contact des mains et réception humaine restent à produire. Relu en 0.42 : livré au stade prototype, voir docs/IMPACTS_V042.md. Rendu final et réception humaine ouverts.",
           "acceptance": "Les mains atteignent le point de travail. Aucun personnage vivant rendu pour un intervenant perdu; les silhouettes ne masquent pas les zones de visée.",
           "priority": "P1",
-          "status": "À produire"
+          "status": "Prototype"
         },
         {
           "id": "AS54",
@@ -6829,10 +6829,10 @@
           "id": "AS55",
           "category": "Personnages",
           "deliverable": "Mara au chantier",
-          "spec": "Portrait et mise en scène de médecin liés à une présence ou une liaison explicitement établie, avec variantes de constat selon maisons et habitants. 0.15.9 fournit six cellules de silhouette pour Mara : arrêt, quatre poses de marche et perte de référence exclue du rendu. Sa présence peinte est limitée à l’actrice aval-mara de MI08 après son départ réel. MI06 et MI07 restent radiophoniques. Portrait, expressions, jeu d’acteur et réception humaine restent ouverts.",
+          "spec": "Portrait et mise en scène de médecin liés à une présence ou une liaison explicitement établie, avec variantes de constat selon maisons et habitants. 0.15.9 fournit six cellules de silhouette pour Mara : arrêt, quatre poses de marche et perte de référence exclue du rendu. Sa présence peinte est limitée à l’actrice aval-mara de MI08 après son départ réel. MI06 et MI07 restent radiophoniques. Portrait, expressions, jeu d’acteur et réception humaine restent ouverts. Relu en 0.42 : livré au stade prototype, voir docs/IMPACTS_V042.md. Rendu final et réception humaine ouverts.",
           "acceptance": "Aucune image ne suggère un recrutement ou une présence sous les tirs si le prototype ne simule qu’un contact à distance.",
           "priority": "P1",
-          "status": "À produire"
+          "status": "Prototype"
         },
         {
           "id": "AS56",
@@ -6856,10 +6856,10 @@
           "id": "AS58",
           "category": "Personnages",
           "deliverable": "Patients et personnel sanitaire",
-          "spec": "Quatre patients, une conductrice et un soignant distincts des habitants de la digue. Les douze cellules de personnel et huit cellules de patients 0.15.8 restent disponibles. 0.15.9 ajoute six cellules sanitaires génériques pour les agrégats staff sans originalId de MI08 : arrêt et quatre poses de marche au rendu, perte de référence. Le personnel identifié conserve ses apparences. Aucun passé individuel n’est reconstitué. Soins animés et réception humaine restent ouverts.",
+          "spec": "Quatre patients, une conductrice et un soignant distincts des habitants de la digue. Les douze cellules de personnel et huit cellules de patients 0.15.8 restent disponibles. 0.15.9 ajoute six cellules sanitaires génériques pour les agrégats staff sans originalId de MI08 : arrêt et quatre poses de marche au rendu, perte de référence. Le personnel identifié conserve ses apparences. Aucun passé individuel n’est reconstitué. Soins animés et réception humaine restent ouverts. Relu en 0.42 : livré au stade prototype, voir docs/IMPACTS_V042.md. Rendu final et réception humaine ouverts.",
           "acceptance": "Origine et présence lisibles; aucun personnage final revendiqué à partir d’un compteur agrégé.",
           "priority": "P1",
-          "status": "À produire"
+          "status": "Prototype"
         },
         {
           "id": "AS59",
@@ -7510,11 +7510,11 @@
         {
           "id": "PR64",
           "workstream": "Relations locales",
-          "deliverable": "Scènes de Vann et Mara, conditions de retour et fenêtre de CT03/CT04.",
+          "deliverable": "Scènes de Vann et Mara, conditions de retour et fenêtre de CT03/CT04. Relu en 0.42 : livré au stade prototype, voir docs/IMPACTS_V042.md. Rendu final et réception humaine ouverts.",
           "depends": "NA41; NA45; NA48; CT03; CT04",
           "acceptance": "Chaque réplique nomme un acte connu. Aucun service militaire rendu ne donne automatiquement confiance, témoignage ou recrutement.",
           "priority": "P1",
-          "status": "À produire"
+          "status": "Prototype"
         },
         {
           "id": "PR65",
@@ -7564,11 +7564,11 @@
         {
           "id": "PR70",
           "workstream": "Mara — mise en scène",
-          "deliverable": "Scène de constat, voix et variantes locales, avec source de connaissance et lieu de parole explicites. Une silhouette peinte de Mara est disponible en 0.15.9 pour sa présence simulée en MI08. Ses contacts de MI06/MI07 restent radio. Portrait, expressions, voix et réception de la mise en scène restent ouverts.",
+          "deliverable": "Scène de constat, voix et variantes locales, avec source de connaissance et lieu de parole explicites. Une silhouette peinte de Mara est disponible en 0.15.9 pour sa présence simulée en MI08. Ses contacts de MI06/MI07 restent radio. Portrait, expressions, voix et réception de la mise en scène restent ouverts. Relu en 0.42 : livré au stade prototype, voir docs/IMPACTS_V042.md. Rendu final et réception humaine ouverts.",
           "depends": "PN07; NA45; NA51; AS55",
           "acceptance": "Mara ne promet pas une alliance en remerciant une évacuation; une maison perdue conserve une réplique adaptée même sans mort.",
           "priority": "P1",
-          "status": "À produire"
+          "status": "Prototype"
         },
         {
           "id": "PR71",
@@ -12348,6 +12348,15 @@
           "implemented": "Nom du locuteur, portrait et expression tirée de la scène simulée.",
           "limits": "Quatorze portraits ; les autres voix gardent leur nom seul.",
           "path": "src/radio-voice.mjs",
+          "status": "Prototype"
+        },
+        {
+          "id": "PX208",
+          "link": "AS22",
+          "name": "Impacts par matière, débris et feux",
+          "implemented": "Huit sols, murs, tissus et blindages répondent différemment ; débris et feux brefs.",
+          "limits": "Présentation bornée, sans danger ni lumière simulés.",
+          "path": "src/combat-traces.mjs",
           "status": "Prototype"
         }
       ]
