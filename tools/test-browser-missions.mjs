@@ -16,8 +16,10 @@ import { CAMPAIGN_MISSIONS } from '../src/content.mjs';
 const { chromium } = createRequire(import.meta.url)('playwright');
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..'), args = process.argv.slice(2), option = (name, fallback) => { const i = args.indexOf(name); return i < 0 ? fallback : args.splice(i, 2)[1]; };
 const port = Number(option('--port', 4194)), out = resolve(root, option('--out', 'test-results/browser-missions')), wanted = args.length ? args : ['MI11', 'MI12', 'MI13', 'MI14'];
+/** OP02 has no dossier: it is won, then played again from its own report with the transport left behind. */
 /** The dossier each run starts from, the pilot, and a moment worth interrupting. */
 const RUNS = {
+  op02: { operation: true, pilot: 'operation-driver.mjs#pilotOperation', choice: 'defy' },
   MI01: { fixture: null, next: 'MI02', pilot: 'mi01-driver.mjs#pilotMI01', choice: 'defy', interrupt: s => s.campaign.passageSecured && !s.convoy.arrived },
   MI02: { fixture: 'campaign-v1-mi01', next: 'MI02', pilot: 'mi02-driver.mjs#pilotMI02', choice: 'defy', interrupt: s => s.train.moving && s.train.harpoons.every(h => h.released) },
   MI11: { fixture: 'campaign-v10-mi10', pilot: 'mi11-driver.mjs#pilotMI11', choice: 'defy', interrupt: s => s.voice.leth.testimonyStarted && !s.voice.leth.testimonyRecorded && s.voice.leth.progress > .2 },
@@ -46,7 +48,7 @@ async function play(browser, id) {
   const shot = name => page.screenshot({ path: resolve(out, `${id.toLowerCase()}-${name}.png`) }), click = async selector => { log.gestures.clicks++; await page.locator(selector).click(); };
   const game = () => page.evaluate(() => window.__IMPERIUM_TEST__.snapshot().game), dossier = () => page.evaluate(() => window.__IMPERIUM_TEST__.snapshot().campaign), adopt = (s, now) => { for (const key of Object.keys(s)) if (!(key in now)) delete s[key]; return Object.assign(s, now); };
   const down = new Set(), hold = async (action, on) => { if (on === down.has(action)) return; on ? down.add(action) : down.delete(action); log.gestures.keys += on; await page.keyboard[on ? 'down' : 'up'](KEYS[action]); };
-  let firing = false, interrupted = false, box, last = '';
+  let firing = false, interrupted = Boolean(run.operation), box, last = '';
   const trigger = async on => { if (on === firing) return; firing = on; log.gestures.clicks += on; await page.mouse[on ? 'down' : 'up'](); }, release = async () => { for (const action of [...down]) await hold(action, false); await trigger(false); };
   const importFile = async (name, text) => { const chooser = page.waitForEvent('filechooser'); await click('#campaign-import'); await (await chooser).setFiles({ name, mimeType: 'application/json', buffer: Buffer.from(text) }); await click('#campaign-confirm-import'); };
   const exportFile = async () => { const download = page.waitForEvent('download'); await click('#campaign-export'); return readFile(await (await download).path(), 'utf8'); };
@@ -77,20 +79,30 @@ async function play(browser, id) {
   };
   const pilot = await pilotFor(run.pilot), started = Date.now();
   await page.goto(`http://127.0.0.1:${port}/index.html?test=1`); await page.locator('#view-campaign').waitFor({ state: 'visible' });
-  await click('.nav-item[data-view="settings"]'); await page.locator('#graphics').selectOption('classic'); await click('.nav-item[data-view="campaign"]'); // No graphics card here.
+  await click('.nav-item[data-view="settings"]'); await page.locator('#graphics').selectOption('classic'); if (run.operation) await page.locator('#difficulty').selectOption('story'); await click('.nav-item[data-view="campaign"]'); // No graphics card here.
+  if (run.operation) { await click('.nav-item[data-view="hangar"]'); await click('[data-walker="WK09"]'); }
   let reports = 0;
-  if (run.fixture) {
+  if (run.operation) log.checks.push('Opération indépendante, sans dossier');
+  else if (run.fixture) {
     let original = run.text ?? await readFile(resolve(root, 'tests/fixtures', `${run.fixture}.json`), 'utf8'); const wrapped = JSON.parse(original); if (!wrapped.format) original = JSON.stringify(wrapped.completed); // The oldest evidence files hold two dossiers.
     await importFile(`${run.fixture}.json`, original); reports = Object.keys((await dossier()).completed).length; log.checks.push(`Dossier ${JSON.parse(original).version ? `v${JSON.parse(original).version} ` : ''}importé par le sélecteur de fichier : ${reports} rapports conservés`);
   } else log.checks.push('Dossier neuf, sans import');
-  await openChapter(id); await click('#campaign-deploy'); await shot('briefing'); await click('#launch'); await page.waitForFunction(id => window.__IMPERIUM_TEST__.snapshot().game?.missionId === id, id); box = await page.locator('#game-canvas').boundingBox();
+  if (run.operation) { await click('.nav-item[data-view="operations"]'); await click(`[data-mission="${id}"]`); await click('#deploy'); } else { await openChapter(id); await click('#campaign-deploy'); } await shot('briefing'); await click('#launch'); await page.waitForFunction(id => window.__IMPERIUM_TEST__.snapshot().game?.missionId === id, id); box = await page.locator('#game-canvas').boundingBox();
   let state; try { state = await pilot(await game(), { choice: run.choice }); } catch (error) {
     await shot('echec'); const page_ = await page.evaluate(() => { const { game, paused, inGame, view } = window.__IMPERIUM_TEST__.snapshot(); return { elapsed: game?.elapsed, status: game?.status, decision: game?.decision, paused, inGame, view, open: [...document.querySelectorAll('dialog[open]')].map(d => d.id), focus: document.activeElement?.id }; });
     console.error(id, JSON.stringify(page_), log.errors, JSON.stringify(log.checks)); throw error;
   }
   await release();
   log.simulated = Number(state.elapsed.toFixed(2)); log.real = Number(((Date.now() - started) / 1000).toFixed(1)); log.status = state.status; assert.equal(state.status, 'won', `${id} : ${state.status}`); assert.ok(interrupted, 'interruption jamais atteinte');
-  await page.locator('#result-dialog').waitFor({ state: 'visible' }); await shot('bilan'); await click('#result-menu'); const after = await dossier(); assert.equal(after.completed[id].choice, run.choice); assert.equal(Object.keys(after.completed).length, reports + 1);
+  await page.locator('#result-dialog').waitFor({ state: 'visible' }); await shot('bilan');
+  if (run.operation) {
+    const report = () => page.locator('#result-stats').innerText(), kept = () => page.evaluate(() => localStorage.getItem('imperium.records.v1')), won = await report(), record = await kept(); assert.match(won, /47 \/ 47[\s\S]*ont atteint le bac/); assert.equal(JSON.parse(record)[id].completed, true); log.checks.push('Transport arrivé : victoire, 47 familles au bac, opération classée');
+    await click('#replay'); if (await page.locator('#briefing-dialog').isVisible()) await click('#launch'); await page.waitForFunction(() => window.__IMPERIUM_TEST__.snapshot().game?.status === 'playing'); let left = await game();
+    while (left.status === 'playing') { await hold('right', left.player.x < 1800); await hold('brace', left.player.x >= 1800); await page.waitForTimeout(400); left = await game(); if (left.elapsed > 400) throw new Error('le transport abandonné n’est pas détruit'); }
+    await release(); assert.equal(left.status, 'lost'); await page.locator('#result-dialog').waitFor({ state: 'visible' }); await shot('perte'); assert.equal(left.convoy.hp, 0, left.outcome); assert.ok(left.player.hull > 0); assert.match(await report(), /0 \/ 47[\s\S]*à bord/); assert.equal(await kept(), record);
+    log.checks.push(`Transport abandonné : échec à ${left.elapsed.toFixed(1)} s, marcheur encore debout, 0 famille au bac, réussite précédente inchangée`); assert.deepEqual(log.errors, []); await context.close(); return log;
+  }
+  await click('#result-menu'); const after = await dossier(); assert.equal(after.completed[id].choice, run.choice); assert.equal(Object.keys(after.completed).length, reports + 1);
   const file = await exportFile(); parseCampaign(file); await importFile('retour.json', file); assert.deepEqual(await dossier(), after); log.checks.push('Rapport classé, dossier exporté, réimporté et identique'); for (const other of Object.values(RUNS)) if (other.before === id) other.text = file;
   if (run.next) { // Opened by the report, or played again: the filed dossier stays as it is.
     await openChapter(run.next); await click('#campaign-deploy'); await click('#launch'); await page.waitForFunction(id => { const { game } = window.__IMPERIUM_TEST__.snapshot(); return game?.missionId === id && game.elapsed > 2; }, run.next);

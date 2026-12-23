@@ -534,6 +534,11 @@ Le jeu s’appelle **ORDRE DE CENDRE**. Signature : **Chaque pas laisse une trac
 - `docs/FLUIDITE_V050.md` décrit la tranche. `ResolutionGovernor` réduit la taille de l’image, jamais celle des textes HTML ; les effets partent avant la netteté. Plancher : 0,7 pixel réel, pour garder les panneaux du décor lisibles.
 - Rien dans la simulation ne lit la taille de l’image. Dessiner en coordonnées de scène, jamais en pixels du canvas.
 
+## Le dernier bac — 0.51
+
+- `docs/OP02_V051.md` décrit la tranche. Le bilan d’OP02 compte les 47 familles du manifeste d’un bloc, selon l’arrivée réelle du transport ; ne jamais en déduire un nombre de personnes.
+- `npm run check:missions-browser -- op02` joue la réussite puis l’abandon dans Chromium.
+
 ## Outils de développement IA
 
 Ce dépôt peut utiliser [Spec Kit](https://github.com/github/spec-kit),

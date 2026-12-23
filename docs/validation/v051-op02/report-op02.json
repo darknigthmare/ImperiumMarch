@@ -1,0 +1,38 @@
+{
+  "type": "real-browser-missions",
+  "completed": true,
+  "date": "2026-12-23",
+  "environment": {
+    "browser": "Chromium 159.0.8154.112",
+    "headless": true,
+    "platform": "linux",
+    "viewport": "1280 × 720",
+    "input": "clavier, souris, boutons et fichiers émis par Playwright"
+  },
+  "runs": [
+    {
+      "mission": "op02",
+      "choice": "defy",
+      "gestures": {
+        "keys": 92,
+        "clicks": 27,
+        "pointer": 123
+      },
+      "checks": [
+        "Opération indépendante, sans dossier",
+        "Décision « defy » prise au bouton ; Espace et Entrée n’avaient rien choisi",
+        "Transport arrivé : victoire, 47 familles au bac, opération classée",
+        "Transport abandonné : échec à 100.4 s, marcheur encore debout, 0 famille au bac, réussite précédente inchangée"
+      ],
+      "errors": [],
+      "simulated": 104.67,
+      "real": 112.8,
+      "status": "won"
+    }
+  ],
+  "limitations": [
+    "Aucune personne ne joue : compréhension, plaisir et difficulté ne sont pas évalués.",
+    "Navigateur sans écran ni carte graphique ; qualité graphique « Classique », aucune mesure de performance.",
+    "Le son n’est pas écouté."
+  ]
+}

@@ -3,7 +3,7 @@
     "title": "ORDRE DE CENDRE",
     "tagline": "Chaque pas laisse une trace.",
     "codename": "ImperiumMarch",
-    "version": "0.50.0",
+    "version": "0.51.0",
     "date": "2026-12-23",
     "language": "fr-FR",
     "owner": "Darknigthmare",
@@ -7978,9 +7978,9 @@
           "id": "QA13",
           "area": "OP02",
           "scenario": "Protéger le convoi jusqu’à la fin puis rejouer en le laissant détruire.",
-          "expected": "Victoire et échec distincts; survivants et bilan corrects. Réception partielle 0.9 : victoire et perte du transport contrôlées; les 47 familles du récit ne possèdent pas de recensement individuel. Aucun nombre de personnes ou sort des occupants n’en est déduit. Preuve : docs/validation/v09-backlog-audit.json.",
+          "expected": "Victoire et échec distincts; survivants et bilan corrects. Réception partielle 0.9 : victoire et perte du transport contrôlées; les 47 familles du récit ne possèdent pas de recensement individuel. Aucun nombre de personnes ou sort des occupants n’en est déduit. Preuve : docs/validation/v09-backlog-audit.json. Réception 0.51 : victoire puis perte du transport jouées dans Chromium ; le bilan indique le sort des 47 familles, sans en déduire un nombre de personnes. Preuve : docs/validation/v051-op02/report-op02.json.",
           "priority": "P0",
-          "status": "À produire"
+          "status": "Vérifié"
         },
         {
           "id": "QA14",

@@ -1127,6 +1127,10 @@ function showResult() {
   } else if (campaignMission) {
     decisionText = game.decision.choice === 'defy' ? 'Le signalement des Cales-Basses est joint au bordereau. Le quartier attend toujours des filtres.' : game.decision.choice === 'obey' ? 'La livraison prévue est consignée. Les Cales-Basses restent absentes du bordereau.' : 'Le bordereau reste ouvert.';
   } else decisionText = game.decision.choice === 'defy' ? 'Ordre contesté — une preuve est passée de l’autre côté.' : game.decision.choice === 'obey' ? 'Ordre exécuté — le rapport officiel fait foi.' : 'Aucune décision transmise.';
+  if (game.missionId === 'op02') { // The manifest speaks of families, never of a number of people.
+    const c = game.convoy; stats[3][0] = 'PERTES CIVILES SUR LA ROUTE'; stats.push(['FAMILLES AU BAC', c.arrived ? '47 / 47' : '0 / 47']);
+    decisionText += c.arrived ? ' Les quarante-sept familles ont atteint le bac.' : c.hp <= 0 ? ' Le transport a été détruit avec les quarante-sept familles à bord.' : ' Le transport n’a pas atteint le bac ; les familles sont restées à bord.';
+  }
   if (game.engagement?.overlay) stats.push(...groundsStats(groundsReceipt(game)));
   $('result-stats').innerHTML = stats.map(([label, value]) => `<div class="result-stat"><small>${label}</small><strong>${value}</strong></div>`).join('') + `<div class="result-stat wide"><small>${game.mission.exercise ? 'CE QU’ILS SONT DEVENUS' : 'DÉCISION CONSIGNÉE'}</small><strong>${decisionText}</strong></div>`;
   // The end of the campaign is not scored: only what held and what was missing.
