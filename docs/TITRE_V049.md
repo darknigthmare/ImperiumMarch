@@ -13,6 +13,10 @@ La peinture ne change pas ; elle s’anime par-dessus : fumée des cheminées, l
 
 La musique lisait un mauvais nom pour l’état de la coque : elle se tend maintenant bien quand celle-ci est basse et qu’un ennemi est proche.
 
+## Texte
+
+Sur téléphone debout, le titre de mission était coupé à gauche ; il est recentré. `npm run check:text` regarde maintenant l’écran pendant que ce titre est affiché.
+
 ## Limites
 
 Jugé sur captures et par essais automatiques. La sensation en jeu demande une personne.
