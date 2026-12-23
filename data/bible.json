@@ -9922,17 +9922,17 @@
           "id": "QA256",
           "area": "Atteignabilité des fins",
           "scenario": "Privilégier l’extraction, conserver les preuves et nommer les personnes sauvées sans prendre le centre.",
-          "expected": "FI04 est sélectionnée ; le programme survit ailleurs, la vérité reste non diffusée et les personnes sauvées sont nommées.",
+          "expected": "FI04 est sélectionnée ; le programme survit ailleurs, la vérité reste non diffusée et les personnes sauvées sont nommées. Exécuté en 0.44 : partie jouée jusqu’à FI04, fiche de fin avec les noms de ceux qui ont traversé (tests/sorties-chain.test.mjs).",
           "priority": "P0",
-          "status": "À produire"
+          "status": "Vérifié"
         },
         {
           "id": "QA257",
           "area": "Atteignabilité des fins",
           "scenario": "Depuis un dossier v14 migré, chercher au moins un chemin valide vers chacune des quatre familles, puis compter les épilogues par lieu.",
-          "expected": "Quatre chemins valides au minimum, aucun dépendant d’une source détruite ou d’un choix déjà fermé ; sept lieux par famille, vingt-huit au total.",
+          "expected": "Quatre chemins valides au minimum, aucun dépendant d’une source détruite ou d’un choix déjà fermé ; sept lieux par famille, vingt-huit au total. Exécuté en 0.44 : quatre parties jouées par commandes publiques depuis le dossier v14 migré, vingt-huit épilogues distincts (tests/sorties-chain.test.mjs).",
           "priority": "P0",
-          "status": "À produire"
+          "status": "Vérifié"
         },
         {
           "id": "QA258",

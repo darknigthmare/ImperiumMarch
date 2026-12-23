@@ -15,7 +15,7 @@ import { RELAY_COMMAND_EXCERPT } from './relay-simulation.mjs';
 import { foundrySummary } from './foundry-renderer.mjs';
 import { workshopSummary } from './workshop-renderer.mjs';
 import { SORTIE_IDS } from './sorties/index.mjs';
-import { nameOf } from './sorties/kit.mjs';
+import { CROSSED, LOST, namesOf } from './sorties/kit.mjs';
 import { factsOf, renderFacts } from './facts.mjs';
 import { CODEX_GROUPS, FACES, renderCodex } from './codex.mjs';
 import { moodOf, speakerOf } from './radio-voice.mjs';
@@ -452,8 +452,8 @@ function renderCampaignUI() {
   $('campaign-open-workshop').hidden = !receipt; $('campaign-scene').hidden = !SCENE_MISSIONS.includes(receipt?.missionId);
   if (receipt) {
     const facts = campaignReceiptFacts(receipt), closing = sortieRules(receipt.missionId)?.ui.closing?.(receipt);
-    const names = closing ? SORTIE_IDS.filter(id => campaign.completed[id]).flatMap(id => Object.entries(campaign.completed[id].roster.people).filter(([, seen]) => seen.destroyed).map(([person]) => nameOf(id, campaign.completed[id].sortieContext, person))).filter(Boolean) : [];
-    const ending = closing ? `<div class="campaign-ending"><p class="eyebrow">CE QUI RESTE</p><h3>${escapeHTML(closing.title)}</h3><ol>${closing.places.map(({ place, text }) => `<li><strong>${escapeHTML(place)}</strong><p>${escapeHTML(text)}</p></li>`).join('')}</ol>${[['Ce qui a tenu', closing.account.held], ['Ce qui a manqué', closing.account.missing]].filter(([, items]) => items.length).map(([title, items]) => `<h4>${title}</h4><ul class="ending-account">${items.map(item => `<li>${escapeHTML(item)}</li>`).join('')}</ul>`).join('')}<p class="ending-cost">${escapeHTML(closing.cost)}</p><p class="ending-names"><strong>Noms perdus depuis la rupture</strong> ${escapeHTML(names.length ? `${names.join(' ; ')}.` : 'aucun au dossier.')}</p></div>` : '';
+    const names = closing ? namesOf(campaign.completed, SORTIE_IDS, LOST) : [], crossed = closing ? namesOf(campaign.completed, SORTIE_IDS, CROSSED) : [];
+    const ending = closing ? `<div class="campaign-ending"><p class="eyebrow">CE QUI RESTE</p><h3>${escapeHTML(closing.title)}</h3><ol>${closing.places.map(({ place, text }) => `<li><strong>${escapeHTML(place)}</strong><p>${escapeHTML(text)}</p></li>`).join('')}</ol>${[['Ce qui a tenu', closing.account.held], ['Ce qui a manqué', closing.account.missing]].filter(([, items]) => items.length).map(([title, items]) => `<h4>${title}</h4><ul class="ending-account">${items.map(item => `<li>${escapeHTML(item)}</li>`).join('')}</ul>`).join('')}<p class="ending-cost">${escapeHTML(closing.cost)}</p><p class="ending-names"><strong>Ceux qui ont traversé</strong> ${escapeHTML(crossed.length ? `${crossed.join(' ; ')}.` : 'personne au dossier.')}</p><p class="ending-names"><strong>Noms perdus depuis la rupture</strong> ${escapeHTML(names.length ? `${names.join(' ; ')}.` : 'aucun au dossier.')}</p></div>` : '';
     $('campaign-debrief').innerHTML = `${ending}<div class="debrief-heading"><p class="eyebrow">${receipt.missionId} / RAPPORT CONSERVÉ</p><h3>${escapeHTML(receipt.missionName)}</h3></div><div class="debrief-facts">${facts.map(([name, value]) => `<span>${name}<strong>${escapeHTML(value)}</strong></span>`).join('')}</div><div class="crew-lines"><blockquote><span>TESS ARDAN</span>${escapeHTML(receipt.tessLine)}</blockquote><blockquote><span>SAMI PELL</span>${escapeHTML(receipt.samiLine)}</blockquote></div>`;
   }
   renderCampaignStatus();

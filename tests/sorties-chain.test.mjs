@@ -3,6 +3,8 @@ import assert from 'node:assert/strict';
 import { SORTIE_IDS } from '../src/simulation.mjs';
 import { shipLedger, seatsUsed, SHIP_SEATS } from '../src/sorties/ledger.mjs';
 import { serializeCampaign, beginCampaignMission } from '../src/campaign.mjs';
+import { sortieRules } from '../src/sorties/engine.mjs';
+import { CROSSED, LOST, namesOf } from '../src/sorties/kit.mjs';
 import { checkFacts } from './helpers/facts-check.mjs';
 import { campaignBefore, playInCampaign } from './helpers/sortie-campaign.mjs';
 
@@ -22,4 +24,13 @@ for (const choice of ['obey', 'defy']) test(`the shared sorties chain from the h
     const replay = beginCampaignMission(result.campaign, { missionId, walkerId: 'WK01', seed: 3 }); assert.equal(replay.replay, true);
     checkFacts(result.campaign); campaign = result.campaign;
   }
+});
+test('QA257 QA256: from the historic dossier, one road leads to each of the four endings (roads)', () => {
+  const eve = campaignBefore('MI32'), seen = {};
+  for (const [id, choice, pilot] of [['FI01', 'defy', {}], ['FI02', 'defy', { send: /^send-kharon/ }], ['FI03', 'obey', {}], ['FI04', 'defy', { send: /^never/ }]]) {
+    const { campaign, applied } = playInCampaign(eve, 'MI32', { choice, pilot }), receipt = campaign.completed.MI32; assert.equal(applied, true); assert.equal(receipt.ending, id);
+    const { places, title, cost } = sortieRules('MI32').ui.closing(receipt); assert.equal(places.length, 7); for (const { place, text } of places) { assert.ok(!Object.values(seen).flat().includes(`${place} ${text}`)); (seen[id] ||= []).push(`${place} ${text}`); }
+    if (id === 'FI04') { assert.equal(title, 'Ceux qui ont traversé'); assert.match(cost, /Le programme continue ailleurs.*dans la soute/); assert.equal(receipt.depositaries.length, 0); const saved = namesOf(campaign.completed, SORTIE_IDS, CROSSED), lost = namesOf(campaign.completed, SORTIE_IDS, LOST); assert.ok(saved.includes('Nadim Noor, seize ans') && saved.includes('Tava, porteuse'), saved.join()); assert.ok(saved.every(name => !lost.includes(name))); }
+  }
+  assert.equal(Object.values(seen).flat().length, 28);
 });

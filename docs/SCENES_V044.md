@@ -8,6 +8,10 @@ Les moments importants se voient maintenant dans les décors du jeu, avec le mê
 
 Suivant, Passer ou Échap. Le temps de lecture suit la longueur du texte. Avec la réduction des mouvements, la caméra ne bouge pas et rien n’avance seul. « Revoir la scène » est sur la fiche de la mission.
 
+## Les quatre fins, jouées
+
+Depuis le dossier historique de MI14, une partie va jusqu’à la veille de MI32, puis quatre routes mènent chacune à une fin différente (QA257). La fiche de fin nomme ceux qui ont traversé et ceux qui sont morts, d’après les rapports (QA256). QA254 reste ouvert : FI02 est jouée, mais pas avec des services détruits et des alliances rompues.
+
 ## Limites
 
 Nacre, Thyr et Kharon montrent un contrat s’il a été rempli, sinon seulement leur terrain : les missions MI01 à MI14 ne gardent pas l’état complet du lieu. Aucune animation de visage, aucune voix. Rythme et émotion à juger par des humains.

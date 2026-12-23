@@ -32,3 +32,11 @@ const people = (rules, r) => rules.people(r.sortieContext).filter(p => !p.crew).
   const seen = r.roster.people[p.id]; return [p.name, seen.destroyed ? SITUATION.lost : rules.situations?.[seen.state] || SITUATION[seen.state]];
 });
 export const nameOf = (id, context, personId) => sortieRules(id).people(context).find(p => p.id === personId)?.name;
+/** Names in the reports of these sorties whose last known state passes `test`: a later report has the last word. */
+export function namesOf(completed, ids, test) {
+  const last = new Map();
+  for (const id of ids) if (completed[id]) for (const [person, seen] of Object.entries(completed[id].roster.people)) { const name = nameOf(id, completed[id].sortieContext, person); if (name) last.set(name, last.get(name)?.destroyed ? last.get(name) : seen); }
+  return [...last].filter(([, seen]) => test(seen)).map(([name]) => name);
+}
+export const LOST = seen => seen.destroyed;
+export const CROSSED = seen => !seen.destroyed && ['safe', 'aboard', 'handed'].includes(seen.state);
