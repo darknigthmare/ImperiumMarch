@@ -56,6 +56,8 @@ import { GraphicsGovernor, GRAPHICS_SETTINGS } from './atmosphere-model.mjs';
 import { streamCore, streamPlanet, streamEverything, streamingStatus } from './streaming.mjs';
 import { CONTROL_ACTIONS, normalizeBindings, bindingLabel, remapBinding, keyboardActions, GamepadInput, defaultBindings, formatControlText, Latch, LATCH_MODES, PACES } from './controls.mjs';
 import { EXERCISES } from './exercises.mjs';
+import { createScenePlayer } from './sequence-ui.mjs';
+import { SCENE_MISSIONS, scoutCamera, sequenceFor } from './sequence.mjs';
 import { renderExerciseCards, renderAdversarySheet, exerciseStats, exerciseSummary, trimStatus, machineLine } from './exercise-ui.mjs';
 import { openVoyage, buyStore, salvage, takeAdvance, settleDebt, entrust } from './voyage.mjs';
 import { renderRoad, roadBriefing } from './voyage-ui.mjs';
@@ -217,6 +219,8 @@ function suspendForFocus() {
   if (inGame && !document.querySelector('dialog[open]')) pauseMission();
   audio.setPaused(true);
 }
+const scenes = createScenePlayer($, { settings: () => settings });
+let scout = null; // The ground shown with the orders.
 function closeDialogs() { all('dialog[open]').forEach(d => d.close()); }
 
 function saveCampaign({ replaceInvalid = false } = {}) {
@@ -445,7 +449,7 @@ function renderCampaignUI() {
   const w = selectedWalker();
   $('campaign-assigned-walker').textContent = `${w.designation} ${w.name.toUpperCase()}`;
   $('campaign-debrief').hidden = !receipt;
-  $('campaign-open-workshop').hidden = !receipt;
+  $('campaign-open-workshop').hidden = !receipt; $('campaign-scene').hidden = !SCENE_MISSIONS.includes(receipt?.missionId);
   if (receipt) {
     const facts = campaignReceiptFacts(receipt), closing = sortieRules(receipt.missionId)?.ui.closing?.(receipt);
     const names = closing ? SORTIE_IDS.filter(id => campaign.completed[id]).flatMap(id => Object.entries(campaign.completed[id].roster.people).filter(([, seen]) => seen.destroyed).map(([person]) => nameOf(id, campaign.completed[id].sortieContext, person))).filter(Boolean) : [];
@@ -548,6 +552,7 @@ function renderWorkshop() {
   $('workshop-active-note').hidden = !active;
 }
 
+$('campaign-scene').addEventListener('click', () => scenes.play(sequenceFor(campaign.completed[selectedCampaignId], campaign), () => $('campaign-scene').focus()));
 $('campaign-open-workshop').addEventListener('click', () => showView('hangar'));
 $('campaign-deploy').addEventListener('click', () => {
   if (campaignBlocked) return;
@@ -916,7 +921,14 @@ function showBriefing() {
   $('briefing-walker').textContent = `${w.designation} ${w.name}`;
   $('briefing-assist').textContent = settings.assist ? 'Marche assistée' : 'Appuis manuels';
   $('briefing-difficulty').textContent = DIFFICULTIES[settings.difficulty].label;
+  scout = scoutGround(m, w); $('briefing-view').hidden = !scout;
   closeDialogs(); $('briefing-dialog').showModal(); audio.unlock();
+}
+/** The mission as it will begin, never saved: starting it for real is a separate act. */
+function scoutGround(m, w) {
+  const options = { missionId: m.id, walkerId: w.id, difficulty: settings.difficulty, restart: true, replay: pendingReplay };
+  const begun = pendingMode === 'campaign' ? beginCampaignMission(campaign, options) : pendingMode === 'contract' ? beginContract(campaign, options) : { ok: true, game: createGame(options) };
+  return begun.ok ? { state: begun.game, time: 0 } : null;
 }
 $('deploy').addEventListener('click', () => { pendingMode = 'operations'; pendingReplay = false; showBriefing(); });
 all('[data-close]').forEach(el => el.addEventListener('click', () => $(el.dataset.close).close()));
@@ -1088,19 +1100,20 @@ function showResult() {
   $('next-operation').hidden = !won;
   $('next-operation').innerHTML = campaignMission ? 'RETOUR À L’ATELIER <span>→</span>' : 'OPÉRATION SUIVANTE <span>→</span>';
   $('replay').textContent = campaignMission ? won ? 'Rejouer sans modifier le dossier' : contractRun ? 'Recommencer le contrat' : 'Recommencer la mission' : 'Rejouer l’opération';
+  let filed = null; // The signed report this very run produced.
   if (won && campaignMission) {
     const result = contractRun ? finishContract(campaign, game) : finishCampaignMission(campaign, game, { replay: campaignReplay });
     if (result.ok) { campaign = result.campaign; if (result.applied) { if (!contractRun) selectedCampaignId = nextCampaignMissionId(campaign) || game.missionId; saveCampaign(); } }
     if (campaignReplay && contractRun && !campaign.contracts[game.missionId]) $('result-outcome').textContent += ` ${result.message}`;
     else if (campaignReplay) $('result-outcome').textContent += ' Relecture terminée. Votre dossier de campagne conserve la première réussite.';
     else if (!result.ok) $('result-outcome').textContent += ` Le rapport n’a pas été classé : ${result.message}`;
-    const receipt = result.receipt;
+    const receipt = filed = result.receipt;
     if (receipt && !campaignReplay) $('result-stats').innerHTML += `<div class="result-stat wide"><small>TESS / RETOUR À L’ATELIER</small><strong>${escapeHTML(receipt.tessLine)}</strong></div><div class="result-stat wide"><small>SAMI / CONVOI</small><strong>${escapeHTML(receipt.samiLine)}</strong></div>${receipt.ilanLine ? `<div class="result-stat wide"><small>ILAN / JOURNAL DE BORD</small><strong>${escapeHTML(receipt.ilanLine)}</strong></div>` : ''}`;
   } else if (won) {
     records[game.missionId] = { completed: true, walker: game.walker.name, time: game.elapsed, evidence: game.stats.evidence, collateral: game.stats.collateral, choice: game.decision.choice, kills: game.stats.kills };
     persist('imperium.records.v1', records);
   }
-  $('result-dialog').showModal();
+  scenes.play(campaignReplay ? [] : sequenceFor(filed, campaign), () => { if (!$('result-dialog').open) $('result-dialog').showModal(); });
 }
 
 let lastObjectives = '';
@@ -1281,6 +1294,7 @@ window.addEventListener('keydown', e => {
   if (['INPUT', 'SELECT', 'TEXTAREA'].includes(document.activeElement?.tagName)) return;
   if (['Enter','Space'].includes(e.code) && ['BUTTON','A','SUMMARY'].includes(document.activeElement?.tagName)) return;
   if (settings.bindings.fullscreen.includes(e.code) && !e.repeat) { e.preventDefault(); fullscreen(); return; }
+  if (scenes.active) { if (e.code === 'Escape' && !e.repeat) { e.preventDefault(); scenes.end(); } return; }
   if (!inGame || !game) return;
   if (!hasPageFocus()) { suspendForFocus(); return; }
   if (settings.bindings.pause.includes(e.code)) {
@@ -1406,7 +1420,8 @@ function frame(now) {
   const dt = Math.min((now - (lastTime || now)) / 1000, .05); lastTime = now;
   try {
     refreshGamepad();
-    if (inGame && game) {
+    if (scenes.active) scenes.frame(dt, renderer, { reducedMotion: settings.motion, softFlash: settings.softFlash, graphics: graphicsTier(now) });
+    else if (inGame && game) {
       if (!paused && game.status === 'playing' && !game.decision.active) updateGame(game, dt * PACES[settings.pace], input());
       if (!paused && activeMode === 'campaign' && !campaignReplay) {
         const fuelChanged = game.missionId === 'MI06' && game.campaign.fuelSpent !== campaign.checkpoint?.campaign.fuelSpent;
@@ -1420,6 +1435,9 @@ function frame(now) {
       $('mission-intro').classList.toggle('visible', game.elapsed > .4 && game.elapsed < 4.6);
       if (game.decision.active) showDecision();
       if (game.status !== 'playing') showResult();
+    } else if (scout && $('briefing-dialog').open) {
+      scout.time += dt; renderer.render(scout.state, { reducedMotion: settings.motion, graphics: graphicsTier(now), shot: { x: scoutCamera(scout.state, scout.time, settings.motion) } });
+      const view = $('briefing-view'); view.getContext('2d').drawImage(renderer.canvas, 0, 0, view.width, view.height);
     } else if (view === 'hangar') hangarRenderer.renderHangar(selectedWalker(), settings.motion ? 0 : now / 1000, selectedKit());
   } catch (error) {
     console.error('Rendering stopped safely:', error); paused = true; audio.setPaused(true);

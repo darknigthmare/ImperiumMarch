@@ -3,7 +3,7 @@
     "title": "ORDRE DE CENDRE",
     "tagline": "Chaque pas laisse une trace.",
     "codename": "ImperiumMarch",
-    "version": "0.43.0",
+    "version": "0.44.0",
     "date": "2026-12-23",
     "language": "fr-FR",
     "owner": "Darknigthmare",
@@ -17,7 +17,7 @@
     "balanceDisclaimer": "Dimensions, charges et valeurs de gameplay décrites ici sont des hypothèses à calibrer.",
     "qualityDisclaimer": "AAA est une ambition de qualité, pas une description du niveau de finition du prototype.",
     "sheetCount": 20,
-    "recordCount": 1307,
+    "recordCount": 1308,
     "release": {
       "playableCampaignMissions": [
         "MI01",
@@ -6586,10 +6586,10 @@
           "id": "AS28",
           "category": "Cinématiques",
           "deliverable": "Séquences en moteur",
-          "spec": "Briefing, défection, confrontation et épilogues; compositions réutilisant les décors jouables.",
+          "spec": "Briefing, défection, confrontation et épilogues; compositions réutilisant les décors jouables. Relu en 0.44 : briefing, défection, confrontations et épilogues joués dans le moteur (docs/SCENES_V044.md). Voix et réception humaine ouvertes.",
           "acceptance": "Pas de séparation de qualité brutale entre cinématique et gameplay.",
           "priority": "P2",
-          "status": "À produire"
+          "status": "Prototype"
         },
         {
           "id": "AS29",
@@ -12366,6 +12366,15 @@
           "implemented": "Chaque écran relu dans un navigateur sur cinq cadres ; HUD en colonne debout, jauges entre les pouces couché.",
           "limits": "Tactile émulé ; langues non externalisées.",
           "path": "tools/audit-text.mjs",
+          "status": "Prototype"
+        },
+        {
+          "id": "PX210",
+          "link": "AS28",
+          "name": "Scènes dans les vrais décors",
+          "implemented": "Reconnaissance au briefing, trois ruptures et sept épilogues tirés des rapports classés.",
+          "limits": "Lecture seule ; Nacre, Thyr et Kharon sans état complet.",
+          "path": "src/sequence.mjs",
           "status": "Prototype"
         }
       ]

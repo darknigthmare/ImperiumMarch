@@ -490,6 +490,13 @@ Le jeu s’appelle **ORDRE DE CENDRE**. Signature : **Chaque pas laisse une trac
 - Aucun texte sous 11 px. Les nombres affichés passent par `src/locale.mjs`.
 - Sur téléphone debout, `#hud` est une colonne sous l’image : un nouvel encadré de mission est une `section` de `.objectives-panel`, rien d’autre.
 
+## Scènes dans le moteur — 0.44
+
+- `docs/SCENES_V044.md` décrit la tranche. `src/sequence.mjs` rejoue l’état d’un rapport classé dans le vrai décor ; `src/sequence-ui.mjs` l’affiche. Rien n’est écrit dans le dossier.
+- Une scène ne montre et ne dit que ce que le rapport contient. Un lieu sans rapport montre son terrain vide.
+- `options.shot` place la caméra du renderer et retire marcheur, repères et instruments.
+- Une relecture ne joue pas de scène : le rapport classé n’est pas le sien.
+
 ## Outils de développement IA
 
 Ce dépôt peut utiliser [Spec Kit](https://github.com/github/spec-kit),

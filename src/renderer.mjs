@@ -220,7 +220,9 @@ export class Renderer {
     this.combatReducedMotion = Boolean(options.reducedMotion); this.softFlash = Boolean(options.softFlash);
     let c = this.ctx;
     const targetCamera = clamp(s.player.x - W * 0.33 + ((s.walker.mast || 0) + lookAhead(s)) * s.player.facing, 0, s.mission.length - W + 100);
-    if (this.lastGame !== s) { this.cameraX = targetCamera; this.lastGame = s; }
+    const shot = options.shot; // A scene places the camera itself and leaves out the walker and the instruments.
+    if (shot) { this.cameraX = shot.x; this.lastGame = null; }
+    else if (this.lastGame !== s) { this.cameraX = targetCamera; this.lastGame = s; }
     else this.cameraX = mix(this.cameraX, targetCamera, options.reducedMotion ? 1 : 0.12);
     const t = options.reducedMotion ? 0 : s.elapsed;
     const view = this.cameraX, tilt = this.tilt = s.sortie ? trialTilt(s) : null;
@@ -263,7 +265,7 @@ export class Renderer {
     if (s.engagement) { drawSoil(this, s, t); drawField(this, s); drawVehicleGround(this, s); drawEngagementSites(this, s, t); drawNature(this, s, t); drawEngagementRigs(this, s, t); drawEngagementPeople(this, s, t); }
     for (const r of s.relays) if (this.visible(r.x, 150)) this.drawRelay(r, s);
     if (!s.train && !s.industrial && !s.dike && !s.ambulance && !s.departure && !s.livingRoute && !s.chemical && !s.voice && !s.relay && !s.foundry && !s.workshop && !s.sortie && !s.engagement) this.drawEvidence(s, t);
-    this.drawExtraction(s, t);
+    if (!shot) this.drawExtraction(s, t);
     for (const item of s.pickups) if (!item.collected && this.visible(item.x, 100)) this.drawSupply(item, t);
     const visibleEnemies = s.enemies.filter(e => !e.dead && this.visible(e.x, 200) && (!s.engagement || unitPresent(s, e)) && (e.id !== 'holt-observer' || s.network?.scrutinyTriggered) && (e.id !== 'private-hauler' || !s.industrial?.retreatEscaped) && (!e.id.startsWith('seizure-drone-') || s.ambulance?.raidTriggered) && (!e.id.startsWith('aval-control-drone-') || s.departure?.alert.triggered) && (!e.id.startsWith('thyr-sniper-') || s.livingRoute?.alert.triggered) && (!e.id.startsWith('chemical-private-') || s.chemical?.alert.ready) && (!e.id.startsWith('voice-private-') || s.voice?.alert.ready) && (!e.id.startsWith('foundry-private-') || s.foundry?.alert.ready) && (e.id !== 'workshop-security-1' || s.workshop?.alert.ready) && (!s.sortie || sortieForcePresent(s, e)));
     for (const e of visibleEnemies) if (s.engagement && e.mode !== undefined) drawAdversaryTell(this, s, e); else this.drawTelegraph(e, s, t);
@@ -271,11 +273,11 @@ export class Renderer {
     if (s.convoy && this.visible(s.convoy.x, 200)) this.drawConvoy(s.convoy, t);
     if (s.train) this.drawTrain(s, t);
     for (const e of visibleEnemies) if (e.kind !== 'air' && e.id !== 'workshop-security-1') this.drawEnemy(e, s, t);
-    this.drawShadow(s.player.x, s.player.groundY, s.walker.width * 0.75, 15);
-    drawWalker(c, s.player, s.walker, t, { reducedMotion: this.combatReducedMotion, softFlash: this.softFlash, traces: Boolean(options.graphics), ground: x => groundUnder(s, x) });
-    if (s.loadout) drawMountedArm(c, s.player, s.loadout.arm);
+    if (!shot) this.drawShadow(s.player.x, s.player.groundY, s.walker.width * 0.75, 15);
+    if (!shot) drawWalker(c, s.player, s.walker, t, { reducedMotion: this.combatReducedMotion, softFlash: this.softFlash, traces: Boolean(options.graphics), ground: x => groundUnder(s, x) });
+    if (s.loadout && !shot) drawMountedArm(c, s.player, s.loadout.arm);
     if (options.graphics) drawAirTraces(this.ctx, s, { reducedMotion: this.combatReducedMotion });
-    this.drawRadiator(s, t);
+    if (!shot) this.drawRadiator(s, t);
     if (s.dike) { this.drawDikeControls(s, t); this.drawDikePeople(s, t); }
     if (s.ambulance) { this.drawAmbulanceVehicle(s, t); this.drawAmbulancePeople(s, t); }
     if (s.departure) { this.drawDepartureBoats(s, t); this.drawDeparturePeople(s, t); }
@@ -299,6 +301,7 @@ export class Renderer {
       air.composite(); enterWorld();
     }
     if (options.graphics && !tilt) { c.save(); c.translate(this.cameraX, 0); drawLevelFront(c, s, this.cameraX); c.restore(); }
+    if (shot) { c.restore(); this.cameraX = view; this.drawAtmosphere(s, t); return; }
     if (s.train) this.drawTrainLabels(s);
     if (s.network) this.drawNetworkLabels(s);
     if (s.industrial) this.drawIndustrialLabels(s);

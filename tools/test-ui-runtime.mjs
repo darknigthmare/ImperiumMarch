@@ -247,6 +247,17 @@ await check('the ending names what held and what was missing, without a mark', a
   const html = h.ids.get('campaign-debrief').innerHTML; assert.match(html, /Ce qui a tenu/); assert.match(html, /On vit encore de ses propres pompes à [A-Z]/); assert.doesNotMatch(html, /undefined|\[object/); assert.equal(html.match(/<li><strong>/g).length, 7);
 });
 
+await check('the last scene can be seen again from the dossier, ends by itself and writes nothing', async () => {
+  const h = harness(new Map([[CAMPAIGN_SAVE_KEY, readFileSync(resolve(root, 'tests/fixtures/campaign-v16-mi32.json'), 'utf8')]])), before = JSON.stringify(h.snapshot().campaign); await h.data('view', 'campaign'); await h.data('chapter', 'MI17'); assert.equal(h.ids.get('campaign-scene').hidden, true);
+  await h.data('chapter', 'MI32'); await h.click('campaign-scene'); assert.equal(h.ids.get('menu').hidden, true); const places = new Set(); for (let i = 0; i < 9000 && !h.ids.get('scene').hidden; i++) { places.add(h.ids.get('scene-place').textContent); h.frames(1); }
+  assert.equal(places.size, 9); assert.ok(places.has('Verger de Thyr') && places.has('Les communes debout')); assert.equal(h.ids.get('scene').hidden, true); assert.equal(h.ids.get('menu').hidden, false); assert.equal(h.ids.get('game-screen').hidden, true); assert.equal(JSON.stringify(h.snapshot().campaign), before);
+});
+
+await check('the orders show the ground without starting the mission', async () => {
+  const h = harness(), before = JSON.stringify(h.snapshot().campaign); await h.data('chapter', 'MI01'); await h.click('campaign-deploy'); assert.equal(h.ids.get('briefing-view').hidden, false); h.frames(30); assert.equal(h.snapshot().game, null); assert.equal(JSON.stringify(h.snapshot().campaign), before);
+  await h.data('view', 'operations'); await h.click('deploy'); h.frames(5); assert.equal(h.ids.get('briefing-view').hidden, false); await h.click('launch'); h.frames(5); assert.equal(h.snapshot().game.elapsed > 0, true);
+});
+
 await check('the radio shows who speaks, with a face when there is one', async () => {
   const h = harness(); await h.data('chapter', 'MI01'); await h.click('campaign-deploy'); await h.click('launch'); const seen = [];
   for (let i = 0; i < 60 && !seen.some(v => v[2]); i++) { h.frames(30); seen.push([h.ids.get('radio-name').textContent, h.ids.get('radio-text').textContent, h.ids.get('radio-face').hidden === false && h.ids.get('radio-portrait').src]); }
@@ -2391,7 +2402,9 @@ for (const missionId of SORTIE_IDS) {
     const h = harness(new Map([[CAMPAIGN_SAVE_KEY, serializeCampaign(sortiePoint(missionId, choice, s => s.campaign.reportTransmitted && s.extraction.active && Math.abs(s.player.x - s.extraction.x) >= s.extraction.radius))]]));
     await h.click('campaign-resume'); const before = h.snapshot(); await h.key('KeyD');
     voiceUIUntil(h, s => s.status === 'won', 2400, `${missionId} extraction through the keydown handler`); await h.key('KeyD', false);
-    const finished = h.snapshot().campaign, receipt = finished.completed[missionId];
+    const finished = h.snapshot().campaign, receipt = finished.completed[missionId], scene = ['MI16', 'MI20', 'MI31', 'MI32'].includes(missionId);
+    assert.equal(h.ids.get('scene').hidden, !scene); assert.equal(h.ids.get('result-dialog').open, !scene);
+    if (scene) { assert.equal(h.ids.get('scene-text').textContent, receipt[{ MI32: 'tessLine' }[missionId] || 'samiLine']); await h.click('scene-next'); assert.match(h.ids.get('scene-count').textContent, /^2 \//); h.frames(20); await h.key('Escape'); assert.equal(h.ids.get('scene').hidden, true); assert.equal(h.ids.get('result-dialog').open, true); }
     assert.equal(h.snapshot().campaignWarning, ''); assert.equal(receipt.choice, choice); assert.equal(finished.resources.parts, before.campaign.resources.parts + receipt.partsGranted);
     for (const [id, old] of Object.entries(before.campaign.completed)) assert.deepEqual(finished.completed[id], old);
     assert.ok(h.ids.get('result-stats').innerHTML.includes('ILAN / JOURNAL DE BORD'));
