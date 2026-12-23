@@ -1,5 +1,5 @@
 /** MI19 — « Les noms du convoi ». Seventeen people, twelve places, bracelets that keep talking. */
-import { done, flagged, freeSlots, alertReady, alertCleared, choiceOf } from './engine.mjs';
+import { done, flagged, alertReady, alertCleared, choiceOf } from './engine.mjs';
 import { mission, painted, plural } from './kit.mjs';
 
 const GATE = 4760, FAMILIES = [
@@ -43,7 +43,7 @@ export const MI19_RULES = mission({
     { id: 'message', at: 'mast', time: 3, label: 'Lire le journal de l’émetteur', say: 'Jun : « Le message est parti en clair, quarante minutes trop tôt. C’est quelqu’un de chez eux. Il voulait bien faire, ou il voulait autre chose. »' },
     ...FAMILIES.flatMap(f => [
       { id: `cut-${f.id}`, at: f.id, dx: -34, time: 2.5, label: `Couper le bracelet · ${f.name}`, when: s => person(s, f.id).state === 'here' && !person(s, f.id).destroyed && !done(s, 'gate'), say: `Tess : « Bracelet mort. ${f.name}, vous n’êtes plus nulle part. C’est une bonne nouvelle. »` },
-      { id: `call-${f.id}`, at: f.id, dx: 34, time: 1, label: `Faire partir ${f.name} (${f.slots} places)`, when: s => person(s, f.id).state === 'here' && !person(s, f.id).destroyed && (choiceOf(s) === 'defy' || !moved(s).length && !s.decision.resolved) && walking(s).length < 2 && !done(s, 'gate') && freeSlots(s) >= f.slots, done: (s, api) => api.walk(f.id, GATE + 90), say: SAY[f.id] }]),
+      { id: `call-${f.id}`, at: f.id, dx: 34, time: 1, label: `Faire partir ${f.name} (${f.slots} places)`, seats: f.slots, when: s => person(s, f.id).state === 'here' && !person(s, f.id).destroyed && (choiceOf(s) === 'defy' || !moved(s).length && !s.decision.resolved) && walking(s).length < 2 && !done(s, 'gate'), done: (s, api) => api.walk(f.id, GATE + 90), say: SAY[f.id] }]),
     { id: 'horn', at: 'horn', time: 6, label: 'Relancer le forage pour couvrir le signal des bracelets', done: (s, api) => api.flag('noise'), say: 'Tess : « Avec ce vacarme, les chiens n’entendent plus que lui. Nous non plus. »' },
     { id: 'decision', at: 'gate', dx: -70, decision: true, label: 'Fermer, ou tenir le portillon', when: s => moved(s).length > 0 },
     { id: 'gate', at: 'gate', time: 5, label: 'Fermer le portillon et larguer la barge', when: s => s.decision.resolved && !walking(s).length, say: s => `Milo : « ${count(s, moved(s))} places. Je lis les noms avant qu’on parte. Ceux d’en face aussi. »` },

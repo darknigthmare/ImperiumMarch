@@ -242,6 +242,11 @@ await check('the logbook spends a day, fills a seat, closes a contract, and surv
   assert.equal(h.snapshot().game.player.radiator.repairKits, 3); const again = harness(h.values); assert.deepEqual(again.snapshot().campaign.voyage, h.snapshot().campaign.voyage);
 });
 
+await check('the ending names what held and what was missing, without a mark', async () => {
+  const h = harness(new Map([[CAMPAIGN_SAVE_KEY, readFileSync(resolve(root, 'tests/fixtures/campaign-v16-mi32.json'), 'utf8')]])); await h.data('view', 'campaign'); await h.data('chapter', 'MI32');
+  const html = h.ids.get('campaign-debrief').innerHTML; assert.match(html, /Ce qui a tenu/); assert.match(html, /On vit encore de ses propres pompes à [A-Z]/); assert.doesNotMatch(html, /undefined|\[object/); assert.equal(html.match(/<li><strong>/g).length, 7);
+});
+
 await check('the library opens with the reports, turns its shelves, and writes nothing', async () => {
   const h = harness(new Map([[CAMPAIGN_SAVE_KEY, readFileSync(resolve(root, 'tests/fixtures/campaign-v16-mi32.json'), 'utf8')]])), before = JSON.stringify(h.snapshot().campaign), shelf = id => h.ids.get('archive-content').dispatch('click', { target: { closest: () => ({ dataset: { codex: id } }) } });
   await h.data('view', 'archives'); await h.data('archive', 'codex'); assert.match(h.ids.get('archive-content').innerHTML, /Sera Vey/); assert.match(h.ids.get('archive-content').innerHTML, /<img src="data:/);

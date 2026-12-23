@@ -3,7 +3,7 @@
     "title": "ORDRE DE CENDRE",
     "tagline": "Chaque pas laisse une trace.",
     "codename": "ImperiumMarch",
-    "version": "0.38.0",
+    "version": "0.39.0",
     "date": "2026-12-23",
     "language": "fr-FR",
     "owner": "Darknigthmare",
@@ -17,7 +17,7 @@
     "balanceDisclaimer": "Dimensions, charges et valeurs de gameplay décrites ici sont des hypothèses à calibrer.",
     "qualityDisclaimer": "AAA est une ambition de qualité, pas une description du niveau de finition du prototype.",
     "sheetCount": 20,
-    "recordCount": 1300,
+    "recordCount": 1302,
     "release": {
       "playableCampaignMissions": [
         "MI01",
@@ -8082,9 +8082,9 @@
           "id": "QA26",
           "area": "États narratifs",
           "scenario": "Construire combinaisons de preuves, confiance, pertes et pactes.",
-          "expected": "Quatre fins atteignables sans score de karma caché; états contradictoires détectés.",
+          "expected": "Quatre fins atteignables sans score de karma caché; états contradictoires détectés. Reçu en 0.39 par tests/bible-acceptance.test.mjs, sans essai humain.",
           "priority": "P1",
-          "status": "À produire"
+          "status": "Vérifié"
         },
         {
           "id": "QA27",
@@ -9650,65 +9650,65 @@
           "id": "QA222",
           "area": "Parcours MI14",
           "scenario": "Achever les deux conduites avec les six châssis.",
-          "expected": "Passage, automate, refroidisseur, commande, rapport et extraction restent atteignables.",
+          "expected": "Passage, automate, refroidisseur, commande, rapport et extraction restent atteignables. Reçu en 0.39 par tests/mi14-simulation.test.mjs, sans essai humain.",
           "priority": "P1",
-          "status": "À produire"
+          "status": "Vérifié"
         },
         {
           "id": "QA223",
           "area": "Piquet MI14",
           "scenario": "Demander le passage, suivre les personnes puis comparer tirs, explosions et pas.",
-          "expected": "Trajets réels, pertes persistantes et cohorte locale sans transfert des habitants de Nacre.",
+          "expected": "Trajets réels, pertes persistantes et cohorte locale sans transfert des habitants de Nacre. Reçu en 0.39 par tests/mi14-simulation.test.mjs, sans essai humain.",
           "priority": "P1",
-          "status": "À produire"
+          "status": "Vérifié"
         },
         {
           "id": "QA224",
           "area": "Automate MI14",
           "scenario": "Approcher puis viser avant et après les 5 s d’alerte.",
-          "expected": "Comportement, cible, collisions et dessin inactifs avant arrivée ; neutralisation réelle ensuite.",
+          "expected": "Comportement, cible, collisions et dessin inactifs avant arrivée ; neutralisation réelle ensuite. Reçu en 0.39 par tests/mi14-simulation.test.mjs, sans essai humain.",
           "priority": "P1",
-          "status": "À produire"
+          "status": "Vérifié"
         },
         {
           "id": "QA225",
           "area": "Froid MI14",
           "scenario": "Interrompre inspection, vanne et réparation, suspendre puis reprendre ou détruire un organe.",
-          "expected": "Durées 3/4/8 s respectées ; absence de réparation fictive ; pause et reprise exactes.",
+          "expected": "Durées 3/4/8 s respectées ; absence de réparation fictive ; pause et reprise exactes. Reçu en 0.39 par tests/mi14-simulation.test.mjs, sans essai humain.",
           "priority": "P1",
-          "status": "À produire"
+          "status": "Vérifié"
         },
         {
           "id": "QA226",
           "area": "Sources MI14",
           "scenario": "Dissocier explication et copie, perdre la source avant/après copie et comparer l’héritage PT03.",
-          "expected": "Aucune donnée reconstituée ; recoupement conditionnel et aucun nouveau PT, TE ou PO.",
+          "expected": "Aucune donnée reconstituée ; recoupement conditionnel et aucun nouveau PT, TE ou PO. Reçu en 0.39 par tests/mi14-simulation.test.mjs, sans essai humain.",
           "priority": "P1",
-          "status": "À produire"
+          "status": "Vérifié"
         },
         {
           "id": "QA227",
           "area": "Conduites MI14",
           "scenario": "Choisir les deux issues, agir sur la commande puis demander la coopération.",
-          "expected": "Le choix seul ne modifie pas l’atelier ; accès aux mécaniciens seulement après actes et survivants.",
+          "expected": "Le choix seul ne modifie pas l’atelier ; accès aux mécaniciens seulement après actes et survivants. Reçu en 0.39 par tests/mi14-simulation.test.mjs, sans essai humain.",
           "priority": "P1",
-          "status": "À produire"
+          "status": "Vérifié"
         },
         {
           "id": "QA228",
           "area": "Dossier MI14",
           "scenario": "Migrer le v13 historique, reprendre une scène, falsifier un reçu, rejouer puis relire le premier rapport.",
-          "expected": "Treize rapports préservés, imports contradictoires rejetés, reprise exacte et dotation unique.",
+          "expected": "Treize rapports préservés, imports contradictoires rejetés, reprise exacte et dotation unique. Reçu en 0.39 par tests/campaign-v14.test.mjs, sans essai humain.",
           "priority": "P1",
-          "status": "À produire"
+          "status": "Vérifié"
         },
         {
           "id": "QA229",
           "area": "Affichage MI14",
           "scenario": "Rapprocher les états dessinés, le HUD, le choix et le bilan de leurs états simulés.",
-          "expected": "Les contrôles automatiques de rendu et de DOM ont une portée explicite distincte du navigateur.",
+          "expected": "Les contrôles automatiques de rendu et de DOM ont une portée explicite distincte du navigateur. Reçu en 0.39 par tests/mi14-renderer.test.mjs, sans essai humain.",
           "priority": "P1",
-          "status": "À produire"
+          "status": "Vérifié"
         },
         {
           "id": "QA230",
@@ -9730,65 +9730,65 @@
           "id": "QA232",
           "area": "Chronologie EC 61",
           "scenario": "Comparer chaque entrée de campagne à sa date EC, à son acte et à la table des transits, de MI01 (12 Compte) à MI32 (21 Fonte).",
-          "expected": "Chaque mission porte une date unique et croissante ; aucun acte ne chevauche le suivant ; le total des transits reste 81 jours.",
+          "expected": "Chaque mission porte une date unique et croissante ; aucun acte ne chevauche le suivant ; le total des transits reste 81 jours. Reçu en 0.39 par tests/bible-acceptance.test.mjs, sans essai humain.",
           "priority": "P0",
-          "status": "À produire"
+          "status": "Vérifié"
         },
         {
           "id": "QA233",
           "area": "Chronologie EC 61",
           "scenario": "Générer des dates valides et invalides : 36 Compte, 37 Compte, un jour de relève, 0 Semaille, puis changer d’année.",
-          "expected": "Dix mois de 36 jours plus cinq jours de relève font 365 ; une date hors bornes est rejetée, jamais corrigée en silence.",
+          "expected": "Dix mois de 36 jours plus cinq jours de relève font 365 ; une date hors bornes est rejetée, jamais corrigée en silence. Reçu en 0.39 par tests/bible-acceptance.test.mjs, sans essai humain.",
           "priority": "P0",
-          "status": "À produire"
+          "status": "Vérifié"
         },
         {
           "id": "QA234",
           "area": "Chronologie EC 61",
           "scenario": "Recalculer les huit liaisons de l’anneau puis un trajet non voisin, par exemple Vesper–Orthe.",
-          "expected": "L’anneau totalise 84 jours ; un trajet non voisin passe par Orthe et ne peut pas être plus court que la liaison déclarée.",
+          "expected": "L’anneau totalise 84 jours ; un trajet non voisin passe par Orthe et ne peut pas être plus court que la liaison déclarée. Reçu en 0.39 par tests/bible-acceptance.test.mjs, sans essai humain.",
           "priority": "P0",
-          "status": "À produire"
+          "status": "Vérifié"
         },
         {
           "id": "QA235",
           "area": "Chronologie EC 61",
           "scenario": "Vérifier les effets saisonniers annoncés contre la date réelle : marée de Nacre, glace de Sereis, récolte de Méridien, chaleur de Kharon.",
-          "expected": "Un effet annoncé s’applique à la date prévue et pas avant ; une mission hors saison ne le reçoit pas.",
+          "expected": "Un effet annoncé s’applique à la date prévue et pas avant ; une mission hors saison ne le reçoit pas. Reçu en 0.39 par tests/bible-acceptance.test.mjs, sans essai humain.",
           "priority": "P1",
-          "status": "À produire"
+          "status": "Vérifié"
         },
         {
           "id": "QA236",
           "area": "Chronologie EC 61",
           "scenario": "Faire traverser une date consignée par export, import, migration v14 et relecture, puis comparer le journal.",
-          "expected": "Aucune date consignée n’est réécrite ; une relecture ajoute ses faits sans modifier ceux du dossier officiel.",
+          "expected": "Aucune date consignée n’est réécrite ; une relecture ajoute ses faits sans modifier ceux du dossier officiel. Reçu en 0.39 par tests/bible-acceptance.test.mjs, sans essai humain.",
           "priority": "P0",
-          "status": "À produire"
+          "status": "Vérifié"
         },
         {
           "id": "QA237",
           "area": "Journal des faits SY140",
           "scenario": "Lire un document, subir une perte, entendre une rumeur, puis ouvrir le journal hors mission.",
-          "expected": "Chaque entrée renvoie à un fait simulé ou à un document lu ; une rumeur reste marquée rumeur ; rien n’est complété par déduction.",
+          "expected": "Chaque entrée renvoie à un fait simulé ou à un document lu ; une rumeur reste marquée rumeur ; rien n’est complété par déduction. Reçu en 0.39 par tests/facts.test.mjs, sans essai humain.",
           "priority": "P0",
-          "status": "À produire"
+          "status": "Vérifié"
         },
         {
           "id": "QA238",
           "area": "Journal des faits SY140",
           "scenario": "Détruire un original avant toute lecture, puis détruire un original après copie, et comparer les deux journaux.",
-          "expected": "Avant copie, seule une entrée de perte existe ; après copie, la copie demeure et l’original détruit ne la remplace pas.",
+          "expected": "Avant copie, seule une entrée de perte existe ; après copie, la copie demeure et l’original détruit ne la remplace pas. Reçu en 0.39 par tests/facts.test.mjs, sans essai humain.",
           "priority": "P0",
-          "status": "À produire"
+          "status": "Vérifié"
         },
         {
           "id": "QA239",
           "area": "Journal des faits SY140",
           "scenario": "Ouvrir une entrée et vérifier lieu, date EC, source, auteur ou support, et état : copie, original ou constat.",
-          "expected": "Aucune entrée sans ces champs ; deux sources distinctes restent deux entrées et ne sont jamais fusionnées.",
+          "expected": "Aucune entrée sans ces champs ; deux sources distinctes restent deux entrées et ne sont jamais fusionnées. Reçu en 0.39 par tests/facts.test.mjs, sans essai humain.",
           "priority": "P1",
-          "status": "À produire"
+          "status": "Vérifié"
         },
         {
           "id": "QA240",
@@ -9802,25 +9802,25 @@
           "id": "QA241",
           "area": "Journal des faits SY140",
           "scenario": "Consulter le journal en pause, en mission et hors mission, puis exporter, recharger et comparer.",
-          "expected": "La consultation ne mute aucun état ; les entrées et leur ordre survivent à l’export et au rechargement.",
+          "expected": "La consultation ne mute aucun état ; les entrées et leur ordre survivent à l’export et au rechargement. Reçu en 0.39 par tests/bible-acceptance.test.mjs, sans essai humain.",
           "priority": "P1",
-          "status": "À produire"
+          "status": "Vérifié"
         },
         {
           "id": "QA242",
           "area": "Journal des faits SY140",
           "scenario": "Comparer les entrées de deux parties ayant acquis les mêmes faits dans un ordre différent.",
-          "expected": "Le contenu et la provenance sont identiques ; seul l’ordre d’acquisition diffère, et il est conservé comme tel.",
+          "expected": "Le contenu et la provenance sont identiques ; seul l’ordre d’acquisition diffère, et il est conservé comme tel. Reçu en 0.39 par tests/bible-acceptance.test.mjs, sans essai humain.",
           "priority": "P1",
-          "status": "À produire"
+          "status": "Vérifié"
         },
         {
           "id": "QA243",
           "area": "Cargaison SY142",
           "scenario": "Charger caisses et personnes dans plusieurs ordres, puis comparer le manifeste au poids réellement embarqué.",
-          "expected": "Chaque caisse montée retire une place, chaque personne embarquée retire une caisse ; le total est réconcilié après chaque chargement.",
+          "expected": "Chaque caisse montée retire une place, chaque personne embarquée retire une caisse ; le total est réconcilié après chaque chargement. Reçu en 0.39 par tests/bible-acceptance.test.mjs, sans essai humain.",
           "priority": "P0",
-          "status": "À produire"
+          "status": "Vérifié"
         },
         {
           "id": "QA244",
@@ -9834,9 +9834,9 @@
           "id": "QA245",
           "area": "Cargaison SY142",
           "scenario": "Interrompre un chargement par défaite, fermeture ou arrachement, puis reprendre la sortie.",
-          "expected": "Ce qui est réellement monté reste monté ; rien n’est dupliqué ni restitué par la reprise.",
+          "expected": "Ce qui est réellement monté reste monté ; rien n’est dupliqué ni restitué par la reprise. Reçu en 0.39 par tests/bible-acceptance.test.mjs, sans essai humain.",
           "priority": "P0",
-          "status": "À produire"
+          "status": "Vérifié"
         },
         {
           "id": "QA246",
@@ -9858,33 +9858,33 @@
           "id": "QA248",
           "area": "Résolution SY143",
           "scenario": "Rejouer deux fois la même fin depuis le même dossier et comparer famille, épilogues et reçu.",
-          "expected": "Même famille, mêmes épilogues, même reçu ; aucun tirage aléatoire ni dépendance à l’ordre de consultation.",
+          "expected": "Même famille, mêmes épilogues, même reçu ; aucun tirage aléatoire ni dépendance à l’ordre de consultation. Reçu en 0.39 par tests/bible-acceptance.test.mjs, sans essai humain.",
           "priority": "P0",
-          "status": "À produire"
+          "status": "Vérifié"
         },
         {
           "id": "QA249",
           "area": "Résolution SY143",
           "scenario": "Atteindre la dernière mission en retirant une condition requise : preuve, service, pacte ou témoin protégé.",
-          "expected": "La famille correspondante n’est pas sélectionnée ; le reçu nomme précisément la condition manquante.",
+          "expected": "La famille correspondante n’est pas sélectionnée ; le reçu nomme précisément la condition manquante. Reçu en 0.39 par tests/bible-acceptance.test.mjs, sans essai humain.",
           "priority": "P0",
-          "status": "À produire"
+          "status": "Vérifié"
         },
         {
           "id": "QA250",
           "area": "Résolution SY143",
           "scenario": "Comparer deux dossiers proches : dossier complet avec réseaux détruits, puis centre pris avec dossier incomplet.",
-          "expected": "Le premier donne FI02, le second FI03 ; aucune cinquième fin n’est créée pour une défaite, qui reste une reprise jouable.",
+          "expected": "Le premier donne FI02, le second FI03 ; aucune cinquième fin n’est créée pour une défaite, qui reste une reprise jouable. Reçu en 0.39 par tests/bible-acceptance.test.mjs, sans essai humain.",
           "priority": "P0",
-          "status": "À produire"
+          "status": "Vérifié"
         },
         {
           "id": "QA251",
           "area": "Résolution SY143",
           "scenario": "Parcourir les sept lieux de chaque famille et confronter chaque épilogue au journal.",
-          "expected": "Vingt-huit épilogues atteignables ; aucun ne contredit un fait consigné ; les pertes restent nommées.",
+          "expected": "Vingt-huit épilogues atteignables ; aucun ne contredit un fait consigné ; les pertes restent nommées. Reçu en 0.39 par tests/bible-acceptance.test.mjs, sans essai humain.",
           "priority": "P1",
-          "status": "À produire"
+          "status": "Vérifié"
         },
         {
           "id": "QA252",
@@ -9898,9 +9898,9 @@
           "id": "QA253",
           "area": "Atteignabilité des fins",
           "scenario": "Parcourir la campagne avec dossier triangulé, coalition tenue et services préservés jusqu’à MI32.",
-          "expected": "FI01 est sélectionnée avec ses sept épilogues ; le coût annoncé — saison d’air perdue, aucun pardon officiel — est présent.",
+          "expected": "FI01 est sélectionnée avec ses sept épilogues ; le coût annoncé — saison d’air perdue, aucun pardon officiel — est présent. Reçu en 0.39 par tests/bible-acceptance.test.mjs, sans essai humain.",
           "priority": "P0",
-          "status": "À produire"
+          "status": "Vérifié"
         },
         {
           "id": "QA254",
@@ -9914,9 +9914,9 @@
           "id": "QA255",
           "area": "Atteignabilité des fins",
           "scenario": "Renverser le commandement en laissant la chaîne politique incomplète, puis laisser une autorité de remplacement reprendre la continuité.",
-          "expected": "FI03 est sélectionnée ; les guichets persistent avec un vocabulaire neuf et la dépendance demeure.",
+          "expected": "FI03 est sélectionnée ; les guichets persistent avec un vocabulaire neuf et la dépendance demeure. Reçu en 0.39 par tests/bible-acceptance.test.mjs, sans essai humain.",
           "priority": "P0",
-          "status": "À produire"
+          "status": "Vérifié"
         },
         {
           "id": "QA256",
@@ -9938,17 +9938,17 @@
           "id": "QA258",
           "area": "Capacité MI16",
           "scenario": "Compter les places de La Veilleuse, puis charger une caisse de preuve, une personne valide, un brancard et une caisse de pièces en vérifiant le total après chaque opération.",
-          "expected": "20 places moins 4 réservées font 16 allouables ; une preuve coûte 2 places, une personne 1, un brancard 2 et une pièce 1 ; le total ne dépasse jamais 16.",
+          "expected": "20 places moins 4 réservées font 16 allouables ; une preuve coûte 2 places, une personne 1, un brancard 2 et une pièce 1 ; le total ne dépasse jamais 16. Reçu en 0.39 par tests/bible-acceptance.test.mjs, sans essai humain.",
           "priority": "P0",
-          "status": "À produire"
+          "status": "Vérifié"
         },
         {
           "id": "QA259",
           "area": "Capacité MI16",
           "scenario": "Saturer les 16 places dans plusieurs ordres — preuves d’abord, personnes d’abord, puis mixte — et comparer le compte au manifeste affiché.",
-          "expected": "Le coût dépend du type et non de l’ordre ; le total est réconcilié après chaque chargement ; l’écart entre places annoncées et places réelles est nul.",
+          "expected": "Le coût dépend du type et non de l’ordre ; le total est réconcilié après chaque chargement ; l’écart entre places annoncées et places réelles est nul. Reçu en 0.39 par tests/bible-acceptance.test.mjs, sans essai humain.",
           "priority": "P0",
-          "status": "À produire"
+          "status": "Vérifié"
         },
         {
           "id": "QA260",
@@ -9970,9 +9970,9 @@
           "id": "QA262",
           "area": "Arrimage interrompu",
           "scenario": "Interrompre l’arrimage d’une caisse par un tir, une chute ou un déplacement du joueur, puis reprendre l’opération.",
-          "expected": "Le travail interrompu ne crédite aucune place et ne consomme aucun matériel ; la caisse reste au quai dans son état antérieur ; seule une opération achevée est comptée.",
+          "expected": "Le travail interrompu ne crédite aucune place et ne consomme aucun matériel ; la caisse reste au quai dans son état antérieur ; seule une opération achevée est comptée. Reçu en 0.39 par tests/bible-acceptance.test.mjs, sans essai humain.",
           "priority": "P0",
-          "status": "À produire"
+          "status": "Vérifié"
         },
         {
           "id": "QA263",
@@ -10002,17 +10002,17 @@
           "id": "QA266",
           "area": "Rapport bloquant",
           "scenario": "Déclarer la continuité rétablie en taisant un mort ou une caisse laissée à quai, puis relire le reçu.",
-          "expected": "Le rapport ne modifie ni les morts ni les caisses ; le reçu conserve crewLost et leftBehindProofs tels quels, même sous un libellé favorable.",
+          "expected": "Le rapport ne modifie ni les morts ni les caisses ; le reçu conserve crewLost et leftBehindProofs tels quels, même sous un libellé favorable. Reçu en 0.39 par tests/bible-acceptance.test.mjs, sans essai humain.",
           "priority": "P0",
-          "status": "À produire"
+          "status": "Vérifié"
         },
         {
           "id": "QA267",
           "area": "PO04 conditionnelle",
           "scenario": "Accomplir deux écoutes de Jun, copier le bordereau, puis certifier la clause 3 avant de quitter Kharon.",
-          "expected": "PO04 n’existe qu’avec les trois actes datés et sourcés ; chaque acte manquant laisse un constat, jamais une pièce partielle promue.",
+          "expected": "PO04 n’existe qu’avec les trois actes datés et sourcés ; chaque acte manquant laisse un constat, jamais une pièce partielle promue. Reçu en 0.39 par tests/bible-acceptance.test.mjs, sans essai humain.",
           "priority": "P0",
-          "status": "À produire"
+          "status": "Vérifié"
         },
         {
           "id": "QA268",
@@ -10042,17 +10042,17 @@
           "id": "QA271",
           "area": "Défection MI16",
           "scenario": "Valider un reçu defy complet, puis provoquer une défaite après avoir choisi defy sans reçu.",
-          "expected": "defected et depots.sealed passent à vrai seulement sur un reçu valide ; une défaite laisse la campagne inchangée et lastFailure sans champ de victoire.",
+          "expected": "defected et depots.sealed passent à vrai seulement sur un reçu valide ; une défaite laisse la campagne inchangée et lastFailure sans champ de victoire. Reçu en 0.39 par tests/bible-acceptance.test.mjs, sans essai humain.",
           "priority": "P0",
-          "status": "À produire"
+          "status": "Vérifié"
         },
         {
           "id": "QA272",
           "area": "Défection MI16",
           "scenario": "Terminer MI16 en obey puis en defy, et comparer resources.parts, la dotation et les preuves.",
-          "expected": "obey accorde la dotation une seule fois ; defy n’accorde aucune dotation impériale ; une relecture ne redonne ni l’une ni l’autre.",
+          "expected": "obey accorde la dotation une seule fois ; defy n’accorde aucune dotation impériale ; une relecture ne redonne ni l’une ni l’autre. Reçu en 0.39 par tests/bible-acceptance.test.mjs, sans essai humain.",
           "priority": "P0",
-          "status": "À produire"
+          "status": "Vérifié"
         },
         {
           "id": "QA273",
@@ -10066,25 +10066,25 @@
           "id": "QA274",
           "area": "Persistance cargaison MI16",
           "scenario": "Gagner MI16 avec deux preuves, trois personnes et un brancard, puis lire la cale et recalculer les places.",
-          "expected": "ship.cargo contient exactement ce qui est arrivé ; free égale 16 moins la somme des slots ; aucun doublon d’id ni champ free stocké.",
+          "expected": "ship.cargo contient exactement ce qui est arrivé ; free égale 16 moins la somme des slots ; aucun doublon d’id ni champ free stocké. Reçu en 0.39 par tests/bible-acceptance.test.mjs, sans essai humain.",
           "priority": "P0",
-          "status": "À produire"
+          "status": "Vérifié"
         },
         {
           "id": "QA275",
           "area": "Persistance cargaison MI16",
           "scenario": "Comparer une victoire obey et une victoire defy, puis vérifier les preuves dans la cale et dans les fins.",
-          "expected": "obey sort les preuves de la cale et libère leurs places ; defy les conserve ; aucune preuve laissée, détruite ou remise n’est recréée.",
+          "expected": "obey sort les preuves de la cale et libère leurs places ; defy les conserve ; aucune preuve laissée, détruite ou remise n’est recréée. Reçu en 0.39 par tests/bible-acceptance.test.mjs, sans essai humain.",
           "priority": "P0",
-          "status": "À produire"
+          "status": "Vérifié"
         },
         {
           "id": "QA276",
           "area": "Persistance cargaison MI16",
           "scenario": "Échouer à MI16 par abandon, puis rejouer la mission, puis relire une victoire déjà obtenue.",
-          "expected": "La défaite laisse la cale au checkpoint de début ; la relecture laisse la cale identique ; aucune seconde cargaison, aucun doublon, aucune place recréée.",
+          "expected": "La défaite laisse la cale au checkpoint de début ; la relecture laisse la cale identique ; aucune seconde cargaison, aucun doublon, aucune place recréée. Reçu en 0.39 par tests/bible-acceptance.test.mjs, sans essai humain.",
           "priority": "P0",
-          "status": "À produire"
+          "status": "Vérifié"
         },
         {
           "id": "QA277",
@@ -12304,6 +12304,24 @@
           "implemented": "Sa fiche lit les pertes de MI06, MI07, MI08 et CT03 ; sa réponse radio change en MI07.",
           "limits": "Elle ne revient pas en scène après Nacre.",
           "path": "src/codex.mjs",
+          "status": "Prototype"
+        },
+        {
+          "id": "PX204",
+          "link": "SY143",
+          "name": "Ce qui a tenu, ce qui a manqué",
+          "implemented": "L’écran de fin nomme chaque condition remplie ou absente, en mots, avec les lieux.",
+          "limits": "Les chiffres du rapport restent dans le tableau des faits au-dessus.",
+          "path": "src/sorties/endings.mjs",
+          "status": "Prototype"
+        },
+        {
+          "id": "PX205",
+          "link": "SY142",
+          "name": "Refus de la soute",
+          "implemented": "Une soute pleine dit combien de places il faut et combien il en reste, dans toutes les sorties.",
+          "limits": "Le tri entre place réservée et place prise n’est pas détaillé.",
+          "path": "src/sorties/engine.mjs",
           "status": "Prototype"
         }
       ]

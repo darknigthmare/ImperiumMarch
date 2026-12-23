@@ -39,6 +39,23 @@ export function endingId(axes) {
   return axes.deposits >= 2 && axes.network && axes.services >= 3 && axes.alliances >= 2 && axes.witnessesLost <= 3 ? 'FI01' : 'FI02';
 }
 
+const LANDS = { nacre: 'Nacre', thyr: 'Thyr', kharon: 'Kharon', sereis: 'Sereis', ilex: 'Ilex', meridien: 'Méridien', orthe: 'Orthe' }, named = ids => ids.map(id => LANDS[id]).join(', ');
+/** Which conditions of the best ending held and which did not, in words. No total, no mark. */
+export function endingAccount(dossier, axes) {
+  const kept = Object.keys(dossier.services).filter(id => dossier.services[id]), gone = Object.keys(dossier.services).filter(id => !dossier.services[id]);
+  const rows = [
+    [axes.technical >= 2, 'Deux pièces techniques se recoupent.', 'Il manque une pièce technique pour recouper l’autre.'],
+    [axes.testimonial >= 1, 'Quelqu’un a témoigné et l’a permis.', 'Personne n’a témoigné.'],
+    [axes.political >= 2, 'Deux ordres signés existent encore.', dossier.political.length >= 2 ? 'Les ordres signés ont été rendus et brûlés.' : 'Il manque un ordre signé.'],
+    [axes.deposits >= 2, 'Deux dépositaires au moins ont le dossier.', axes.deposits ? 'Un seul dépositaire a le dossier.' : 'Personne d’autre que vous n’a le dossier.'],
+    [axes.network, 'L’air et l’eau d’Orthe marchent.', 'L’air et l’eau d’Orthe sont coupés.'],
+    [axes.services >= 3, `On vit encore de ses propres pompes à ${named(kept)}.`, `Les services n’ont pas tenu à ${named(gone)}.`],
+    [axes.alliances >= 2, `Des gens se sont engagés : ${named(dossier.alliances)}.`, dossier.alliances.length ? `Une seule alliance tient : ${named(dossier.alliances)}.` : 'Personne ne s’est engagé avec vous.'],
+    [axes.witnessesLost <= 3, 'Les témoins ont été protégés.', 'Trop de témoins sont morts.'],
+  ];
+  return { held: rows.filter(r => r[0]).map(r => r[1]), missing: rows.filter(r => !r[0]).map(r => r[2]) };
+}
+
 export const ENDINGS = Object.freeze({
   FI01: { title: 'Les communes debout', cost: 'Les mondes les plus pauvres perdent une saison d’air. L’équipage ne reçoit aucun pardon officiel. Personne n’en demande.' },
   FI02: { title: 'La vérité sous les décombres', cost: 'Tout est prouvé. Une fois par an, on lit les noms dans une salle où il fait froid, parce que la chaufferie n’a pas été reconstruite.' },

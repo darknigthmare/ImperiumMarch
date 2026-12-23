@@ -461,6 +461,13 @@ Le jeu s’appelle **ORDRE DE CENDRE**. Signature : **Chaque pas laisse une trac
 - Une fiche n'annonce un effet que si une règle existante l'applique (dépôts, hôtes).
 - Les noms des habitants de MI06 sont du texte radio. Ne pas les ajouter au rapport ni aux corps simulés.
 
+## Recette de la bible — 0.39
+
+- `docs/RECETTE_V039.md` décrit la tranche. `tests/bible-acceptance.test.mjs` exécute les critères QA automatisables ; le titre du test porte leurs numéros.
+- Une fiche QA ne passe à « Vérifié » que si son texte est rempli au mot près. Un comportement voisin reste « À produire », avec sa raison dans le document.
+- Une action qui prend des places le déclare par `seats`, jamais par `freeSlots` dans `when` : c’est ce qui permet d’afficher le refus.
+- L’écran de fin nomme les conditions (`endingAccount`) ; il ne donne ni total ni note.
+
 ## Outils de développement IA
 
 Ce dépôt peut utiliser [Spec Kit](https://github.com/github/spec-kit),

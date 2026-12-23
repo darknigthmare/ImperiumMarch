@@ -1,5 +1,5 @@
 /** MI26 — « Les comptes de la pluie ». Guns and civil pumps share one current; every disaster has a contract. */
-import { done, flagged, freeSlots, hasLoad, alertReady, choiceOf } from './engine.mjs';
+import { done, flagged, hasLoad, alertReady, choiceOf } from './engine.mjs';
 import { mission, painted, plural, countDone } from './kit.mjs';
 
 const WALLS = [{ x: 2380, name: 'Sécheresse de Thyr', what: 'dette de pluie, onze ans' }, { x: 2780, name: 'Crue de Nacre', what: 'digue facturée deux fois' }, { x: 3180, name: 'Gel de Kharon', what: 'chaleur vendue au degré' }];
@@ -36,12 +36,12 @@ export const MI26_RULES = mission({
     { id: 'read', at: 'oda', time: 3, label: 'Demander à Oda ce qu’elle signe', when: s => !s.sortie.people.oda.destroyed, say: 'Oda : « Quarante par jour. Je les lis. Tout le monde croit que je ne les lis pas, c’est plus simple pour tout le monde. »' },
     { id: 'decision', at: wid(1), decision: true, label: 'Décider du sort des contrats' },
     ...WALLS.flatMap((w, i) => [
-      { id: `copy-${i + 1}`, at: wid(i), time: 5, minTime: 5, label: `Copier « ${w.name} » (1 place)`, when: s => choiceOf(s) === 'defy' && open(s).includes(i) && freeSlots(s) >= 1, done: (s, api) => api.load(`copy-${i + 1}`), say: `Sami : « ${w.name} : ${w.what}. Signé avant la catastrophe. Avant. »` },
+      { id: `copy-${i + 1}`, at: wid(i), time: 5, minTime: 5, label: `Copier « ${w.name} » (1 place)`, seats: 1, when: s => choiceOf(s) === 'defy' && open(s).includes(i), done: (s, api) => api.load(`copy-${i + 1}`), say: `Sami : « ${w.name} : ${w.what}. Signé avant la catastrophe. Avant. »` },
       { id: `burn-${i + 1}`, at: wid(i), time: 2, label: `Brûler « ${w.name} »`, when: s => choiceOf(s) === 'obey' && open(s).includes(i), done: (s, api) => api.flag(`ash-${i + 1}`), say: ['Jo : « Onze ans. Ça brûle bien, onze ans. »', 'Teo : « Il y avait les titres d’eau derrière. Même tiroir. Je voulais le dire. »', 'Tess : « Un degré, deux degrés, trois. J’en ai payé, de ceux-là. »'][i] },
     ]),
     { id: 'sign', at: 'oda', dx: -30, time: 3, needs: ['read'], label: 'Faire certifier les copies par Oda', when: s => !s.sortie.people.oda.destroyed && s.sortie.people.oda.state === 'here' && countDone(s, ['copy-1', 'copy-2', 'copy-3']) >= 2, say: 'Oda : « Copie conforme. C’est la première fois que c’est vrai. »' },
-    { id: 'board-oda', at: 'oda', dx: 40, time: 2, label: 'Emmener Oda (1 place)', when: s => s.decision.resolved && s.sortie.people.oda.state === 'here' && !s.sortie.people.oda.destroyed && freeSlots(s) >= 1, done: (s, api) => api.board('oda'), say: 'Oda : « Mon manteau est au troisième. Tant pis pour mon manteau. »' },
-    { id: 'board-teo', at: 'teo', time: 2, label: 'Emmener Teo (1 place)', when: s => s.decision.resolved && s.sortie.people.teo.state === 'here' && !s.sortie.people.teo.destroyed && freeSlots(s) >= 1, done: (s, api) => api.board('teo'), say: 'Teo : « Je n’ai rien lu. Je vous jure que je n’ai rien lu. C’est grave ? »' },
+    { id: 'board-oda', at: 'oda', dx: 40, time: 2, label: 'Emmener Oda (1 place)', seats: 1, when: s => s.decision.resolved && s.sortie.people.oda.state === 'here' && !s.sortie.people.oda.destroyed, done: (s, api) => api.board('oda'), say: 'Oda : « Mon manteau est au troisième. Tant pis pour mon manteau. »' },
+    { id: 'board-teo', at: 'teo', time: 2, label: 'Emmener Teo (1 place)', seats: 1, when: s => s.decision.resolved && s.sortie.people.teo.state === 'here' && !s.sortie.people.teo.destroyed, done: (s, api) => api.board('teo'), say: 'Teo : « Je n’ai rien lu. Je vous jure que je n’ai rien lu. C’est grave ? »' },
     { id: 'report', at: 4700, time: 3, label: 'Fermer les comptes', when: s => s.decision.resolved && !open(s).length || s.decision.resolved && choiceOf(s) === 'defy' && countDone(s, ['copy-1', 'copy-2', 'copy-3']) > 0, say: s => flagged(s, 'dry') ? 'Jo : « L’eau est coupée à quatre rues. J’ai quatre rues au téléphone. Une par une. »' : 'Jo : « L’eau coule encore. Je le note, on ne le note jamais. »' },
   ],
   tick(s, dt, api) {

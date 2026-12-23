@@ -1,7 +1,7 @@
 /** MI32 — « Après le fracas ». Three sites, one clock. What is really done here selects the ending. */
 import { done, flagged, alertReady, choiceOf } from './engine.mjs';
 import { mission, painted, plural, countDone } from './kit.mjs';
-import { ENDINGS, dossierOf, endingAxes, endingId, epilogues } from './endings.mjs';
+import { ENDINGS, dossierOf, endingAccount, endingAxes, endingId, epilogues } from './endings.mjs';
 
 const TARGETS = [{ id: 'kharon', name: 'les ateliers de Kharon', x: 2860 }, { id: 'ilex', name: 'la cité d’Ilex', x: 3060 }, { id: 'meridien', name: 'le conseil de Méridien', x: 3260 }];
 const sent = s => countDone(s, TARGETS.map(t => `send-${t.id}`)), stopped = s => done(s, 'isolate') || done(s, 'cut'), wiped = s => flagged(s, 'purged');
@@ -56,6 +56,6 @@ export const MI32_RULES = mission({
   rows: f => [['FIN', ENDINGS[f.ending].title], ['DÉPOSITAIRES', `${f.depositaries.length} / 3`], ['ÉVACUÉS', `${f.evacuated} / 4 000`], ['PURGE', { isolated: 'Isolée', cut: 'Tout coupé', bargained: 'Négociée', fired: 'Exécutée', running: 'En cours' }[f.purge]], ['DOSSIER', `${f.axes.technical} techniques · ${f.axes.testimonial} témoignages · ${f.axes.political} ordres`], ['NELL ASH', f.te03Acquired ? 'A parlé, avec un garant' : 'N’a pas parlé']],
   archiveTitle: 'Après le fracas', archiveState: r => ENDINGS[r.ending].title,
   story: r => [...epilogues(r.ending, r.sortieContext, { network: r.networkKept }).map(e => `${e.place} — ${e.text}`), ENDINGS[r.ending].cost],
-  ui: { closing: r => ({ ...ENDINGS[r.ending], places: epilogues(r.ending, r.sortieContext, { network: r.networkKept }) }) },
+  ui: { closing: r => ({ ...ENDINGS[r.ending], places: epilogues(r.ending, r.sortieContext, { network: r.networkKept }), account: endingAccount(r.sortieContext, r.axes) }) },
   consequences: f => ({ suspicion: 0, parts: 0, trust: { sami: f.depositaries.length * 2, tess: f.purge === 'isolated' ? 5 : -1, ilan: f.evacuated > 2000 ? 5 : 1 } }),
 });

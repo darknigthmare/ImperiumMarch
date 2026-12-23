@@ -1,5 +1,5 @@
 /** CT16 — « Les archives de ceux d’en bas ». Housing registers: dull, heavy, and the only proof that anyone lived there. */
-import { done, flagged, choiceOf, hasLoad, freeSlots } from './engine.mjs';
+import { done, flagged, choiceOf, hasLoad } from './engine.mjs';
 import { contract, painted } from './kit.mjs';
 
 const BOOKS = [{ id: 'quay', name: 'Quai des Tanneurs', x: 2060, homes: 214 }, { id: 'stairs', name: 'Escaliers du Bas', x: 2340, homes: 168 }, { id: 'yards', name: 'Cours intérieures', x: 2620, homes: 305 }];
@@ -27,7 +27,7 @@ export const CT16_RULES = contract({
     { id: 'decision', at: 'gate', dx: 90, needs: ['gate'], decision: true, label: 'Décider pour les originaux' },
     { id: 'clerk', at: 'clerk', time: 3, needs: ['gate'], label: 'Parler au commis de nuit', when: s => !s.sortie.people.clerk.destroyed && !flagged(s, 'burning'), say: 'Ansel Rook : « Je ne peux pas l’arrêter. Je peux regarder ailleurs pendant que vous l’arrêtez. La manette rouge. Je regarde ailleurs. »' },
     { id: 'halt', at: 'furnace', time: s => done(s, 'clerk') ? 3 : 9, label: 'Couper la purge', needs: ['gate'], when: s => !s.sortie.parts.furnace.destroyed && !flagged(s, 'burning'), say: 'Tess : « Coupée. Ça sent le papier chaud. Pas brûlé. Chaud. »' },
-    ...BOOKS.map(b => ({ id: b.id, at: b.id, time: 4, label: `Emporter : ${b.name} (${b.homes} logements)`, when: s => choiceOf(s) === 'obey' && !s.sortie.parts[b.id].destroyed && freeSlots(s) >= 1, done: (s, api) => api.load(b.id) })),
+    ...BOOKS.map(b => ({ id: b.id, at: b.id, time: 4, label: `Emporter : ${b.name} (${b.homes} logements)`, seats: 1, when: s => choiceOf(s) === 'obey' && !s.sortie.parts[b.id].destroyed, done: (s, api) => api.load(b.id) })),
     ...BOOKS.map(b => ({ id: `copy-${b.id}`, at: b.id, time: 9, label: `Copier : ${b.name} (${b.homes} logements)`, when: s => choiceOf(s) === 'defy' && !s.sortie.parts[b.id].destroyed })),
     { id: 'report', at: 3060, time: 3, label: 'Remettre les registres au collectif', when: s => s.decision.resolved && !left(s).length, say: s => kept(s).length === 3 ? choiceOf(s) === 'defy' ? 'Maud Kerr : « L’original chez eux, la copie chez nous. S’ils changent une ligne, on la lira à voix haute. Dans la rue. »' : 'Maud Kerr : « Ils sont lourds. C’est bien. On se passera les volumes, un étage chacun. »' : kept(s).length ? 'Maud Kerr : « Et les autres ? Il faut que je monte leur dire. Je monte leur dire. »' : 'Maud Kerr : « Rien ? Alors on n’a qu’à rester assis chez nous, tous, et qu’ils viennent compter. »' },
   ],

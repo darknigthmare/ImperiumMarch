@@ -1,5 +1,5 @@
 /** CT06 — « Les lettres sous la racine ». A house listed as empty, a demolition team on time, three hiding places. */
-import { done, flagged, choiceOf, hasLoad, freeSlots } from './engine.mjs';
+import { done, flagged, choiceOf, hasLoad } from './engine.mjs';
 import { contract, painted } from './kit.mjs';
 
 const CACHES = [{ id: 'letters', x: 1760, name: 'Les lettres', art: 'pt01', spot: 'SOUS LE LIT', time: 4 }, { id: 'photos', x: 2060, name: 'La boîte à portraits', art: 'pt03', spot: 'DERRIÈRE LE POÊLE', time: 5 }, { id: 'map', x: 2360, name: 'Le carnet du passage', art: 'te01', spot: 'SOUS LA RACINE', time: 8 }];
@@ -28,7 +28,7 @@ export const CT06_RULES = contract({
     { id: 'talk', at: 'isa', time: 3, label: 'Demander où chercher', when: s => !s.sortie.people.isa.destroyed, say: 'Isa : « Les lettres sous le lit. Les portraits derrière le poêle. Et sous la racine, le carnet de mon mari. Il ne disait pas ce que c’était. Il disait : pas maintenant. »' },
     { id: 'notice', at: 'permit', time: 2, label: 'Lire l’avis', when: s => !s.sortie.parts.permit.destroyed, say: 'Sami : « “Bâtiment sans occupant, sans contenu, sans objection.” Il manque la signature d’un officier. La tienne irait très bien. »' },
     { id: 'decision', at: 1560, needs: ['notice'], decision: true, label: 'Répondre au contremaître' },
-    ...CACHES.map(c => ({ id: c.id, at: c.id, time: c.time, label: c.id === 'map' ? 'Soulever la racine' : `Prendre ${c.name.toLowerCase()}`, when: s => !house(s).destroyed && freeSlots(s) >= 1 && done(s, 'notice'), done: (s, api) => api.load(c.id),
+    ...CACHES.map(c => ({ id: c.id, at: c.id, time: c.time, label: c.id === 'map' ? 'Soulever la racine' : `Prendre ${c.name.toLowerCase()}`, seats: 1, when: s => !house(s).destroyed && done(s, 'notice'), done: (s, api) => api.load(c.id),
       say: { letters: 'Tess : « Un paquet, ficelé. Il y a du sable dedans. Du sable de la mer. Ici. »', photos: 'Tess : « Des gens assis. Des gens debout derrière des gens assis. Il y a des noms au dos. Beaucoup de noms. »', map: 'Tess : « Un carnet. Des croix, des distances en pas. Ce n’est pas un souvenir, ça. C’est un chemin. »' }[c.id] })),
     { id: 'report', at: s => s.sortie.people.isa.destroyed ? 700 : 960, time: 3, label: s => s.sortie.people.isa.destroyed ? 'Laisser ce qui reste aux voisins' : 'Rendre à Isa ce qui est à elle', when: s => s.decision.resolved && (!left(s).length || house(s).destroyed), say: s => s.sortie.people.isa.destroyed ? 'Sami : « Ses voisins prendront tout. Ils disent qu’ils savent où le mettre. »' : got(s).length === 3 ? 'Isa : « Les trois. Vous… Attendez, je m’assieds. Le carnet, gardez-le. Pas maintenant, c’est maintenant. »' : got(s).length ? 'Isa : « Merci. Non, ne dites rien. Merci. »' : 'Isa : « Ce n’est pas grave. Je me souviens de l’écriture. »' },
   ],

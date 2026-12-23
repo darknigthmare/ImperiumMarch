@@ -1,5 +1,5 @@
 /** MI17 — « Sans balise amie ». Six places on the rack, three plates of ice, one storm. */
-import { done, flagged, freeSlots, hasLoad, sortieSlots, choiceOf } from './engine.mjs';
+import { done, flagged, hasLoad, sortieSlots, choiceOf } from './engine.mjs';
 import { mission, painted, plural } from './kit.mjs';
 
 const PLATES = [2300, 2900, 3500], CREST = [2050, 2350, 3700, 4000];
@@ -60,7 +60,7 @@ export const MI17_RULES = mission({
     { id: 'crest', at: 1450, time: 3, label: 'Prendre la crête : pas de sondage, vue sur toute la banquise', when: s => s.player.x < 1560 && !done(s, 'probe-1'), done: (s, api) => api.flag('crest'), say: 'Ilan : « On nous verra de loin. Au moins, on ne passera pas au travers. »' },
     ...PLATES.map((x, i) => ({ id: `probe-${i + 1}`, at: `probe-${i + 1}`, time: 4, label: `Sonder la plaque ${i + 1}`, when: s => !flagged(s, 'crest') && !s.sortie.parts[`plate-${i + 1}`].destroyed, say: ['Ilan : « Quarante centimètres à gauche, rien à droite. Marche à gauche. »', 'Ilan : « Elle chante. C’est bon signe. C’est quand elle se tait qu’il faut courir. »', 'Ilan : « Celle-là a déjà porté un camion. Pas longtemps. »'][i] })),
     { id: 'decision', at: 4300, decision: true, label: 'Six personnes, six places prises : décider' },
-    ...PEOPLE.map(p => ({ id: `board-${p.id}`, at: p.id, time: p.slots === 2 ? 4 : 1.5, label: `Faire monter ${p.name.split(',')[0]} (${p.slots || 1} place${p.slots ? 's' : ''})`, when: s => choiceOf(s) === 'defy' && person(s, p.id).state === 'here' && !person(s, p.id).destroyed && freeSlots(s) >= (p.slots || 1), done: (s, api) => api.board(p.id), say: SAY[p.id] })),
+    ...PEOPLE.map(p => ({ id: `board-${p.id}`, at: p.id, time: p.slots === 2 ? 4 : 1.5, label: `Faire monter ${p.name.split(',')[0]} (${p.slots || 1} place${p.slots ? 's' : ''})`, seats: p.slots || 1, when: s => choiceOf(s) === 'defy' && person(s, p.id).state === 'here' && !person(s, p.id).destroyed, done: (s, api) => api.board(p.id), say: SAY[p.id] })),
     ...[[RATIONS, 4120, 'rations'], [FUELS, 4320, 'carburant']].flatMap(([list, x, word]) => list.map((id, i) => ({ id: `drop-${id}`, at: x, time: 1.5, needs: i ? [`drop-${list[i - 1]}`] : [], label: `Laisser une caisse de ${word} (${i + 1} sur 3)`, when: s => choiceOf(s) === 'defy' && hasLoad(s, id), done: (s, api) => api.unload(id) }))),
     { id: 'tarp', at: 4830, time: 3, label: 'Monter un coupe-vent avec une caisse de rations (abrite deux personnes)', when: s => s.decision.resolved && left(s).length > 0 && kept(s, RATIONS) > 0 && !cold(s),
       done(s, api) { api.unload([...RATIONS].reverse().find(id => hasLoad(s, id))); api.flag('tarp'); }, say: 'Tess : « Deux personnes derrière, serrées. Pas trois. J’ai essayé trois. »' },

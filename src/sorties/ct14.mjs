@@ -1,5 +1,5 @@
 /** CT14 — « Le champ des machines mortes ». Engines to lift, seed sacks one must not step on, and one engine that still runs. */
-import { done, choiceOf, hasLoad, freeSlots, flagged } from './engine.mjs';
+import { done, choiceOf, hasLoad, flagged } from './engine.mjs';
 import { contract, painted } from './kit.mjs';
 
 const DEAD = [1500, 2080, 2660], SEEDS = [1790, 2360, 2920], ENGINES = [1, 2, 3, 4];
@@ -28,9 +28,9 @@ export const CT14_RULES = contract({
   jobs: () => [
     { id: 'talk', at: 'marta', time: 3, label: 'Demander où sont les sacs', when: s => !s.sortie.people.marta.destroyed, say: 'Marta Sill : « Un entre chaque machine. On les a mis là parce que personne ne regarde entre les choses mortes. Levez les pieds. »' },
     { id: 'jam', at: 'relay', time: 5, label: 'Couper le relais des drones', when: s => !s.sortie.parts.relay.destroyed, done: (s, api) => api.flag('jammed'), say: 'Tess : « Coupé. Ils voleront en rond en attendant un ordre. J’en connais d’autres. »' },
-    ...DEAD.map((_, i) => ({ id: `engine-${i + 1}`, at: `reaper-${i + 1}`, time: 5, label: `Lever le moteur ${i + 1} (1 place)`, when: s => !s.sortie.parts[`reaper-${i + 1}`].destroyed && freeSlots(s) >= 1, done: (s, api) => api.load(`engine-${i + 1}`), say: ['Tess : « Premier. Des nids dedans. Vides. J’ai regardé. »', 'Tess : « Deuxième. Celui-là, on le fait démarrer ce soir. »', 'Tess : « Troisième. On touche presque le sol. Attention aux sacs. »'][i] })),
+    ...DEAD.map((_, i) => ({ id: `engine-${i + 1}`, at: `reaper-${i + 1}`, time: 5, label: `Lever le moteur ${i + 1} (1 place)`, seats: 1, when: s => !s.sortie.parts[`reaper-${i + 1}`].destroyed, done: (s, api) => api.load(`engine-${i + 1}`), say: ['Tess : « Premier. Des nids dedans. Vides. J’ai regardé. »', 'Tess : « Deuxième. Celui-là, on le fait démarrer ce soir. »', 'Tess : « Troisième. On touche presque le sol. Attention aux sacs. »'][i] })),
     { id: 'decision', at: 'neighbour', dx: -140, decision: true, label: 'Décider pour la batteuse du voisin' },
-    { id: 'engine-4', at: 'neighbour', time: 5, label: 'Prendre le moteur qui tourne (1 place)', when: s => choiceOf(s) === 'obey' && !s.sortie.parts.neighbour.destroyed && freeSlots(s) >= 1, done: (s, api) => api.load('engine-4'), say: 'Tess : « Il était chaud. Il y avait un chiffon posé dessus, plié. »' },
+    { id: 'engine-4', at: 'neighbour', time: 5, label: 'Prendre le moteur qui tourne (1 place)', seats: 1, when: s => choiceOf(s) === 'obey' && !s.sortie.parts.neighbour.destroyed, done: (s, api) => api.load('engine-4'), say: 'Tess : « Il était chaud. Il y avait un chiffon posé dessus, plié. »' },
     { id: 'note', at: 'neighbour', time: 3, label: 'Laisser un mot au voisin', when: s => choiceOf(s) === 'defy' && !s.sortie.parts.neighbour.destroyed, say: 'Sami : « “Votre moteur est bon. La coopérative cherche des bras. Signé : quelqu’un qui aurait pu.” J’enlève la dernière phrase ? … Je la laisse. »' },
     { id: 'report', at: 'barn', dx: -90, time: 4, label: 'Poser les moteurs dans la grange', when: s => s.decision.resolved && [1, 2, 3].every(n => hasLoad(s, `engine-${n}`) || s.sortie.parts[`reaper-${n}`].destroyed) && (hasLoad(s, 'engine-4') || done(s, 'note') || s.sortie.parts.neighbour.destroyed), say: s => `Marta Sill : « ${taken(s)} moteurs. Et ${seed(s)} sacs sur trois. ${seed(s) === 3 ? 'Vous dansez, avec cette chose ? On dirait que vous dansez.' : 'Bon. On sèmera plus large. Ça se voit moins.'} »` },
   ],

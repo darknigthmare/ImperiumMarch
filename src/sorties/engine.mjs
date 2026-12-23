@@ -185,7 +185,9 @@ const text = (value, s) => typeof value === 'function' ? value(s) : value;
 export const jobDuration = (s, job) => text(job.time, s);
 /** Prerequisites are named, so that the validator can compare their dates. */
 const needsMet = (s, job) => (job.needs || []).every(id => done(s, id));
-export function sortieJobs(s) {
+export function sortieJobs(s) { return openJobs(s).filter(job => !job.seats || freeSlots(s) >= job.seats); }
+/** `seats` is what the job takes in the hold; a job that only lacks seats is still named, with its count. */
+function openJobs(s) {
   if (s.status !== 'playing' && s.status !== undefined) return [];
   return allJobs(rulesOf(s), s.campaign.context).filter(job => (job.decision ? !s.decision.resolved : !done(s, job.id)) && needsMet(s, job) && (!job.when || job.when(s)))
     .map(job => ({ ...job, x: placeOf(s, job), work: s.sortie.jobs[job.id] || null, text: text(job.label, s) + (job.decision ? '' : ` — ${jobDuration(s, job)} s`) }));
@@ -196,6 +198,8 @@ const activeJob = s => sortieJobs(s).find(job => job.work?.working);
 export function sortieInteraction(s) {
   const job = activeJob(s) || nearestJob(s);
   if (job) return job.work?.working ? `${job.text} · ${Math.floor(job.work.progress * 100)} %` : `E · ${job.text}`;
+  const full = openJobs(s).filter(item => item.seats > freeSlots(s) && Math.abs(item.x - s.player.x) <= s.mission.sortie.interactionRadius).sort((a, b) => Math.abs(a.x - s.player.x) - Math.abs(b.x - s.player.x))[0];
+  if (full) return `PLUS DE PLACE · il en faut ${full.seats}, il en reste ${Math.max(0, freeSlots(s))}`;
   return rulesOf(s).idleHint?.(s) || '';
 }
 export function interactSortie(s, runtime) {
