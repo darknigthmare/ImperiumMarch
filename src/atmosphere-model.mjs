@@ -128,6 +128,7 @@ export class GraphicsGovernor {
   reset() { this.level = 0; this.restart(); }
   restart() { this.count = this.total = this.slow = this.stalled = 0; }
   get tier() { return AUTO_ORDER[this.level]; }
+  get lowest() { return this.level === AUTO_ORDER.length - 1; }
   /** milliseconds: real interval between two drawn frames. Counting slow frames, rather than
    * averaging them, keeps one decoding hitch from lowering the whole mission. */
   sample(milliseconds) {
@@ -141,5 +142,26 @@ export class GraphicsGovernor {
       this.restart();
     }
     return this.tier;
+  }
+}
+
+/**
+ * Size of the picture against the size asked by the screen. It shrinks while thirty pictures a second are out of reach
+ * and grows back when they are easy. Each growth that fails doubles the wait before the next, so the picture does not swing.
+ */
+export const SCALES = Object.freeze([1, .85, .7, .55]);
+export class ResolutionGovernor {
+  constructor() { this.reset(); }
+  reset() { this.level = 0; this.wait = 12000; this.calm = 0; this.grown = false; this.restart(); }
+  restart() { this.count = this.total = this.slow = 0; }
+  get scale() { return SCALES[this.level]; }
+  sample(milliseconds) {
+    if (!(milliseconds > 0) || milliseconds > 4000) { this.restart(); return this.scale; }
+    this.count++; this.total += milliseconds; if (milliseconds > 36) this.slow++;
+    if (this.count < 8 || this.total < 1500) return this.scale;
+    if (this.slow > this.count * .4) { if (this.grown) this.wait = Math.min(this.wait * 2, 192000); this.level = Math.min(this.level + 1, SCALES.length - 1); this.calm = 0; this.grown = false; }
+    else if (this.slow < this.count * .06 && this.level) { this.calm += this.total; if (this.calm >= this.wait) { this.level--; this.calm = 0; this.grown = true; } }
+    else this.calm = 0;
+    this.restart(); return this.scale;
   }
 }

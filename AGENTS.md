@@ -529,6 +529,11 @@ Le jeu s’appelle **ORDRE DE CENDRE**. Signature : **Chaque pas laisse une trac
 - `docs/TITRE_V049.md` décrit la tranche. `src/title-scene.mjs` pose fumée, feux et braises sur `key-art.png` sans le modifier ; ses positions sont dans les pixels de cette image. Changer l’image exige de les relever de nouveau.
 - `src/combat-feel.mjs` lit les compteurs et l’événement `hit` ; le bord éclairé montre le côté du point d’impact, jamais la position d’un tireur caché.
 
+## Fluidité — 0.50
+
+- `docs/FLUIDITE_V050.md` décrit la tranche. `ResolutionGovernor` réduit la taille de l’image, jamais celle des textes HTML ; les effets partent avant la netteté. Plancher : 0,7 pixel réel, pour garder les panneaux du décor lisibles.
+- Rien dans la simulation ne lit la taille de l’image. Dessiner en coordonnées de scène, jamais en pixels du canvas.
+
 ## Outils de développement IA
 
 Ce dépôt peut utiliser [Spec Kit](https://github.com/github/spec-kit),

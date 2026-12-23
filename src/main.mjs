@@ -55,7 +55,7 @@ import { paintedWalkerFxStatus } from './painted-walker-fx.mjs';
 import { paintedVesperSceneryStatus } from './painted-vesper-scenery.mjs';
 import { soundCaption } from './audio.mjs';
 import { SoundStage } from './soundscape.mjs';
-import { GraphicsGovernor, GRAPHICS_SETTINGS } from './atmosphere-model.mjs';
+import { GraphicsGovernor, ResolutionGovernor, GRAPHICS_SETTINGS } from './atmosphere-model.mjs';
 import { streamCore, streamPlanet, streamEverything, streamingStatus } from './streaming.mjs';
 import { CONTROL_ACTIONS, normalizeBindings, bindingLabel, remapBinding, keyboardActions, GamepadInput, defaultBindings, formatControlText, Latch, LATCH_MODES, PACES } from './controls.mjs';
 import { EXERCISES } from './exercises.mjs';
@@ -73,7 +73,7 @@ import { corpsChassis } from './walker-corps.mjs';
 const $ = id => document.getElementById(id);
 const all = selector => [...document.querySelectorAll(selector)];
 const clamp = (n, a, b) => Math.max(a, Math.min(b, n));
-const defaults = { difficulty: 'normal', assist: true, shake: true, motion: matchMedia('(prefers-reduced-motion: reduce)').matches, contrast: false, softFlash: false, soundText: false, latch: 'hold', pace: 'full', hints: 'auto', volume: 55, music: 80, graphics: 'auto', walkerId: 'WK01', missionId: 'op01' };
+const defaults = { difficulty: 'normal', assist: true, shake: true, motion: matchMedia('(prefers-reduced-motion: reduce)').matches, contrast: false, softFlash: false, soundText: false, latch: 'hold', pace: 'full', hints: 'auto', sharp: 'auto', volume: 55, music: 80, graphics: 'auto', walkerId: 'WK01', missionId: 'op01' };
 function load(key, fallback) { try { const v = JSON.parse(localStorage.getItem(key)); return v && typeof v === 'object' && !Array.isArray(v) ? v : fallback; } catch { return fallback; } }
 const saved = load('imperium.settings.v1', {});
 const settings = { ...defaults, bindings: normalizeBindings(saved.bindings) };
@@ -82,6 +82,7 @@ if (Object.hasOwn(DIFFICULTIES, saved.difficulty)) settings.difficulty = saved.d
 if (LATCH_MODES.includes(saved.latch)) settings.latch = saved.latch;
 if (Object.hasOwn(PACES, saved.pace)) settings.pace = saved.pace;
 if (['auto', 'always'].includes(saved.hints)) settings.hints = saved.hints;
+if (['auto', 'full'].includes(saved.sharp)) settings.sharp = saved.sharp;
 if (GRAPHICS_SETTINGS.includes(saved.graphics)) settings.graphics = saved.graphics;
 for (const key of ['volume', 'music']) if (Number.isFinite(saved[key])) settings[key] = clamp(saved[key], 0, 100);
 if (PLAYABLE_WALKERS.some(w => w.id === saved.walkerId)) settings.walkerId = saved.walkerId;
@@ -874,7 +875,7 @@ function applySettings() {
   $('difficulty').value = settings.difficulty;
   for (const key of ['assist', 'shake', 'motion', 'contrast', 'softFlash', 'soundText']) $(key).checked = settings[key];
   for (const key of ['volume', 'music']) $(key).value = settings[key];
-  for (const key of ['graphics', 'latch', 'pace', 'hints']) $(key).value = settings[key];
+  for (const key of ['graphics', 'latch', 'pace', 'hints', 'sharp']) $(key).value = settings[key];
   latch.reset();
   document.body.classList.toggle('reduced-motion', settings.motion);
   document.body.classList.toggle('high-contrast', settings.contrast);
@@ -883,7 +884,7 @@ function applySettings() {
   renderBindings();
   if (game?.status === 'playing') commandGame(game, 'assist', settings.assist);
 }
-const LISTS = ['difficulty', 'graphics', 'latch', 'pace', 'hints'];
+const LISTS = ['difficulty', 'graphics', 'latch', 'pace', 'hints', 'sharp'];
 for (const key of [...LISTS, 'assist', 'shake', 'motion', 'contrast', 'softFlash', 'soundText', 'volume', 'music']) $(key).addEventListener('input', () => { settings[key] = LISTS.includes(key) ? $(key).value : ['volume', 'music'].includes(key) ? Number($(key).value) : $(key).checked; applySettings(); saveSettings(); });
 
 function showBriefing() {
@@ -1442,14 +1443,15 @@ function syncThermalHUD() {
   $('weapon-lock').textContent = p.overheated ? 'ARMEMENT VERROUILLÉ · REPRISE SOUS 48 %' : p.venting ? 'VENTILATION · TIR SUSPENDU' : 'ARMEMENT DISPONIBLE';
   $('weapon-lock').classList.toggle('thermal-locked', p.overheated || p.venting);
 }
-const governor = new GraphicsGovernor();
+const governor = new GraphicsGovernor(), sharpness = new ResolutionGovernor();
 let lastDrawnAt = 0;
 /** Only consecutive mission frames measure rendering; menus and pauses reset the sample. */
 function graphicsTier(now) {
-  if (settings.graphics !== 'auto') return settings.graphics;
-  const interval = lastDrawnAt && !paused ? now - lastDrawnAt : 0;
-  lastDrawnAt = now;
-  return governor.sample(interval);
+  const interval = lastDrawnAt && !paused ? now - lastDrawnAt : 0, chosen = settings.graphics !== 'auto';
+  lastDrawnAt = now; const tier = chosen ? settings.graphics : governor.sample(interval);
+  // Effects go first; the picture only shrinks when they are already gone, or when the player chose them.
+  if (settings.sharp === 'full') sharpness.reset(); else if (chosen || governor.lowest) sharpness.sample(interval);
+  renderer.resolution = sharpness.scale; return tier;
 }
 function frame(now) {
   const dt = Math.min((now - (lastTime || now)) / 1000, .05); lastTime = now;

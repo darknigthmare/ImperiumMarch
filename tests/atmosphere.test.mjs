@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { atmosphereAt, lightningAt, skyMask, GraphicsGovernor, GRAPHICS_TIERS, CLIMATES } from '../src/atmosphere-model.mjs';
+import { atmosphereAt, lightningAt, skyMask, GraphicsGovernor, ResolutionGovernor, GRAPHICS_TIERS, CLIMATES } from '../src/atmosphere-model.mjs';
 import { skyReference, GpuAtmosphere } from '../src/gpu-atmosphere.mjs';
 import { sceneLights } from '../src/scene-atmosphere.mjs';
 import { PLANET_LOTS, streamPlanet, streamingStatus } from '../src/streaming.mjs';
@@ -78,4 +78,11 @@ test('deployment releases other planets and a return trip loads them again', asy
   const count = requests.length; await streamPlanet('PL02', { loadImage }); assert.equal(requests.length, count);
   await streamPlanet('PL04', { exclusive: true, loadImage }); await streamPlanet('PL01', { exclusive: true, loadImage });
   assert.ok(requests.length > count); assert.ok(streamingStatus().includes('vesper')); assert.ok(!streamingStatus().includes('nacre'));
+});
+
+test('la netteté baisse par paliers, remonte au calme et n’oscille pas', () => {
+  const g = new ResolutionGovernor(), run = (ms, seconds) => { for (let t = 0; t < seconds * 1000; t += ms) g.sample(ms); return g.scale; };
+  assert.equal(run(16.7, 30), 1); assert.equal(run(33.3, 30), 1); g.reset(); assert.equal(run(60, 1.6), .85); assert.equal(run(60, 10), .55); // Never smaller.
+  assert.equal(run(16.7, 11), .55); assert.equal(run(16.7, 3), .7); run(60, 2); assert.equal(g.scale, .55); assert.equal(run(16.7, 20), .55); assert.equal(run(16.7, 6), .7);
+  g.sample(9000); assert.equal(g.scale, .7); g.reset(); assert.equal(g.scale, 1); for (let i = 0; i < 400; i++) g.sample(i % 40 ? 16.7 : 300); assert.equal(g.scale, 1); // A decoding hitch is not a slow machine.
 });

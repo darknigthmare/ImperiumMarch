@@ -3,7 +3,7 @@
     "title": "ORDRE DE CENDRE",
     "tagline": "Chaque pas laisse une trace.",
     "codename": "ImperiumMarch",
-    "version": "0.49.0",
+    "version": "0.50.0",
     "date": "2026-12-23",
     "language": "fr-FR",
     "owner": "Darknigthmare",
@@ -17,7 +17,7 @@
     "balanceDisclaimer": "Dimensions, charges et valeurs de gameplay décrites ici sont des hypothèses à calibrer.",
     "qualityDisclaimer": "AAA est une ambition de qualité, pas une description du niveau de finition du prototype.",
     "sheetCount": 20,
-    "recordCount": 1317,
+    "recordCount": 1318,
     "release": {
       "playableCampaignMissions": [
         "MI01",
@@ -12456,6 +12456,15 @@
           "implemented": "Marque au viseur pour un tir qui touche ; bord éclairé du côté de l’impact reçu.",
           "limits": "Ressenti non jugé par une personne.",
           "path": "src/combat-feel.mjs",
+          "status": "Prototype"
+        },
+        {
+          "id": "PX220",
+          "link": "SY01",
+          "name": "Netteté adaptative",
+          "implemented": "La taille du décor suit la fluidité réelle, avec un plancher lisible et un réglage pour la garder entière.",
+          "limits": "95 % des images sous 47 ms sans carte graphique, au lieu de 33 ; carte réelle non mesurée.",
+          "path": "src/atmosphere-model.mjs",
           "status": "Prototype"
         }
       ]

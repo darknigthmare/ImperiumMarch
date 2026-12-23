@@ -210,7 +210,8 @@ export class Renderer {
 
   prepare(width, height) {
     this.width = width; this.height = height;
-    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    // Never under seven tenths of a real pixel : signs in the scene have to stay readable.
+    const screen = Math.min(2, window.devicePixelRatio || 1), dpr = Math.max(Math.min(.7, screen), screen * (this.resolution || 1));
     if (this.canvas.width !== Math.round(width * dpr) || this.canvas.height !== Math.round(height * dpr)) {
       this.canvas.width = Math.round(width * dpr); this.canvas.height = Math.round(height * dpr);
     }
