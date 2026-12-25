@@ -25,14 +25,14 @@ La 0.16.1 satisfait la **conception narrative** de ce périmètre, pas sa produc
 
 | Élément | État | Preuve |
 | --- | --- | --- |
-| Campagne MI01–MI14 | **Prototype** jouable, dossier v14, reprises et migrations | `src/campaign.mjs`, fixtures v1–v14, `npm test` |
+| Campagne MI01–MI32 et fins FI01–FI04 | **Prototype** jouable, dossier v15, reprises et migrations | `src/campaign.mjs`, fixtures v1–v14, `npm test` |
 | Sept châssis assignables (dont WK14) | **Prototype** ; six avec rendu peint, WK14 vectoriel | `PLAYABLE_WALKERS`, `tests/sentinelle.test.mjs` |
 | Trois opérations indépendantes OP01–OP03 | **Prototype** | onglet Prototype |
 | Combat : tir, roquettes, ancrage, chaleur, radiateur, kits, réserves | **Prototype** | `src/simulation.mjs`, tests |
 | Interface, pause, manette de mission, remap clavier | **Prototype** ; menus manette et matériel réel non reçus | `npm run check:ui-runtime` |
 | 95 atlas peints / 700 cellules, 4 panoramas | **Prototype** avec repli vectoriel | manifestes et réceptions Canvas |
 | Bible : 1 157 fiches, 20 onglets de conception, 133 critères initiaux | **Conçu** et partiellement **Vérifié** selon les fiches | `data/bible.json` |
-| Critères QA de la tranche (`QA232–QA257`) | **À produire** : aucun exécuté | chronologie EC 61, journal `SY140`, cargaison `SY142`, résolution `SY143`, quatre fins |
+| Critères QA de la tranche (`QA232–QA257`) | **À produire** ; une partie est couverte par des tests automatiques depuis la 0.27 ([détail](JOURNAL_V027.md)) | chronologie EC 61, journal `SY140`, cargaison `SY142`, résolution `SY143`, quatre fins |
 | Export XLSX | **En retard** : non reconstruit depuis 0.15.11 | `docs/ORDRE_DE_CENDRE_Bible.xlsx` |
 | Chronique, canon, campagne, épreuves | **Conçu**, non implémenté | `CHRONIQUE_DES_MONDES.md`, `CANON_EMPIRE.md` |
 
@@ -42,21 +42,21 @@ La 0.16.1 satisfait la **conception narrative** de ce périmètre, pas sa produc
 
 | Domaine | Conçu | Livré | Manque |
 | --- | ---: | ---: | --- |
-| Missions de campagne | 32 | 14 | 18 missions MI15–MI32 (dialogues, niveaux, états, réceptions) |
-| Contrats de campagne | 16 | 0 | `CT01`–`CT16` : accès, fenêtres, conséquences |
-| Épreuves de châssis | 8 | 0 | `CT17`–`CT24` ; sept châssis `WK13`, `WK15`–`WK20` sans marche ni tir |
-| Châssis | 12 (`WK01`–`WK12`) + `WK14` | 6 jouables peints + `WK14` vectoriel | aptitudes de tunnel, secours, amphibie, franchissement |
-| Armes | 18 familles | 1 famille déclinée (`AR01`) | recul, dispersion, munitions spéciales, composants |
-| Modules | 16 | partiels (radiateur, kits, caisses) | nacelles, brouilleurs, plaques, treuils |
-| Ennemis | 40 | sous-ensemble | composants localisés, doctrines d’escouade, reddition |
-| Véhicules | 18 | quelques-uns | conduite, amphibie, convois |
-| Faune / flore | 24 / 24 | décoratif | interactions écologiques, dangers, filtration |
-| Fins | 4 familles (`FI01`–`FI04`) | 0 | calcul `SY143`, épilogues, écrans de fin |
-| Codex | `SY140` | 0 | interface, déblocage par faits, texte localisé |
-| Calendrier et dates | `SY141` | 0 | affichage, saisons, effets de terrain |
-| Cargaison de bord | `SY142` | 0 | capacité, réconciliation, choix de MI16/MI17 |
-| Factions | 12 | 4 actives dans la campagne | les huit autres à mettre en scène |
-| Personnages | 34 | 8 avec présence réelle | 26 fiches à incarner |
+| Missions de campagne | 32 | 32 (prototype) | réception humaine, équilibrage, voix |
+| Contrats de campagne | 16 | 16 (prototype) | réception humaine, équilibrage |
+| Épreuves de châssis | 8 | 8 (prototype) | réception humaine, équilibrage |
+| Châssis | 20 (`WK01`–`WK20`) | 20 jouables | aptitudes de tunnel et de secours, réception humaine |
+| Armes | 18 familles | 18 (prototype, [détail](EQUIPEMENT_V028.md)) | réception humaine, équilibrage |
+| Modules | 16 | 16 (prototype) | réception humaine, équilibrage |
+| Ennemis | 40 | 40 (prototype, [détail](ADVERSAIRES_V029.md)) | plupart dans les reconstitutions, peu dans la campagne |
+| Véhicules | 18 | 18 (prototype, [détail](VEHICULES_V030.md)) | conduite par le joueur : hors périmètre |
+| Faune / flore | 24 / 24 | 24 / 24 (prototype, [détail](BIOTOPE_V031.md)) | réception humaine |
+| Fins | 4 familles (`FI01`–`FI04`) | 4 (prototype) | réception humaine |
+| Codex | `SY140` | prototype : journal des faits et bibliothèque de 106 fiches ([détail](BIBLIOTHEQUE_V036.md)) | réception humaine, dialogues qui citent le journal, texte localisé |
+| Calendrier et dates | `SY141` | prototype : jours, saisons, contrats qui ferment ([détail](ROUTE_V035.md)) | détours libres, essai humain |
+| Cargaison de bord | `SY142` | prototype : seize places, choix de MI16, vivres, personnes confiées | second berceau, réserve d’eau |
+| Factions | 12 | 12 (prototype, [détail](PUISSANCES_V038.md)) | réception humaine |
+| Personnages | 34 | 34 fiches, une vingtaine en scène | voix, portraits manquants |
 | Documents et voix | 170 entrées de narration | quelques textes de mission | dialogues, radio, documents lisibles en jeu |
 
 **Ne pas lire ce tableau comme un pourcentage.** Une mission conçue n’est pas une mission à moitié faite : elle n’a ni niveau, ni timing, ni réception.

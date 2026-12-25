@@ -1,6 +1,7 @@
 /** Cerbère's own modular atlas. No playable walker ID is borrowed.
  * Its legacy leg rig remains presentation-only: it does not create simulated
  * feet, contacts, hitboxes, component health or saved animation data. */
+import { shadedSprite } from './painted-tint.mjs';
 import { PAINTED_CERBERE_LAYOUT } from './painted-cerbere-layout.mjs';
 import { drawProductionPart, productionLegPose } from './production-assets.mjs';
 import { cerbereWeaponPose } from './cerbere-weapon-pose.mjs';
@@ -74,14 +75,15 @@ export function drawPaintedCerberePart(ctx, options = {}) {
     ctx.imageSmoothingEnabled = true; ctx.translate(x, y); if (rotation) ctx.rotate(rotation);
     const upright = options.part === 'turret' && Math.cos(rotation) < 0 ? -1 : 1;
     ctx.scale(width / nominal[0] * (options.facing === -1 ? -1 : 1), height / nominal[1] * upright);
-    if (options.back) ctx.filter = `${typeof ctx.filter === 'string' && ctx.filter !== 'none' ? `${ctx.filter} ` : ''}brightness(0.7)`;
+    const shade = options.back && shadedSprite(ctx, image, frame.source, frame.target);
+    if (options.back && !shade) ctx.filter = `${typeof ctx.filter === 'string' && ctx.filter !== 'none' ? `${ctx.filter} ` : ''}brightness(0.7)`;
     if (options.part === 'lower') {
       // The ankle shoe covers the terminal ring. Clip the distal half before
       // optical correction, keeping its canonical endpoint exactly x=100.
       ctx.beginPath(); ctx.rect(-200, -300, 300, 600); ctx.clip();
     }
     if (frame.rotation) ctx.rotate(frame.rotation);
-    ctx.drawImage(image, ...frame.source, ...frame.target);
+    if (shade) ctx.drawImage(shade, ...frame.target); else ctx.drawImage(image, ...frame.source, ...frame.target);
     return true;
   } catch { image = null; state = { state: 'failed' }; return false; }
   finally { ctx.restore(); }

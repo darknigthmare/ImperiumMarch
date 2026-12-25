@@ -1,0 +1,104 @@
+{
+ "schema": 1,
+ "title": "Emblèmes des douze factions",
+ "tool": "tools/build-bible-remainders.py",
+ "note": "Pochoirs vectoriels originaux. Aucun symbole historique réel.",
+ "items": [
+  {
+   "id": "FA01",
+   "name": "Empire d’Orthe",
+   "meaning": "Trois colonnes de charge sous une ligne unique : la route, la ration, le registre.",
+   "color": "#c9a24a",
+   "file": "fa01.svg",
+   "sha256": "983bfec437df8b4e66a94bc31ae873f25cc457f334e2866f6ca452afc9531fc0"
+  },
+  {
+   "id": "FA02",
+   "name": "Consortium Orison",
+   "meaning": "Un filtre à quatre passes dans son boîtier fermé.",
+   "color": "#d98a3a",
+   "file": "fa02.svg",
+   "sha256": "3a5f4e9027d416b4de12cfeb6add18f2ad89bcdf41f678610a390ff144a27ba5"
+  },
+  {
+   "id": "FA03",
+   "name": "Ligue des Rives",
+   "meaning": "Deux rives, un passage tenu entre elles.",
+   "color": "#6fa7a0",
+   "file": "fa03.svg",
+   "sha256": "2a07c52476cfe4bf545fc45848287d3b587ad3c7f563537dc06755799a646b87"
+  },
+  {
+   "id": "FA04",
+   "name": "Flotte des Brisants",
+   "meaning": "Un croc de récupération et son câble rompu.",
+   "color": "#b9553f",
+   "file": "fa04.svg",
+   "sha256": "0bf92297ec8965f4738974cfd9e09b0b11624d79c1305c66b7f07ddfecdf7b37"
+  },
+  {
+   "id": "FA05",
+   "name": "Accords Khelt",
+   "meaning": "Douze résonances autour d’un vide laissé libre.",
+   "color": "#a78fc9",
+   "file": "fa05.svg",
+   "sha256": "07e75c8ba2fa953e50833831ad5522a4e0de50e449633d674aee1a0936eb07a5"
+  },
+  {
+   "id": "FA06",
+   "name": "Gardiens du Sillon",
+   "meaning": "Des sillons qui mènent à une même vanne.",
+   "color": "#b7a045",
+   "file": "fa06.svg",
+   "sha256": "7abf9fa70c0784be22e35ee8759b2c59b5c46d3013206292ae5e3815803c4ccf"
+  },
+  {
+   "id": "FA07",
+   "name": "Directoire de la Continuité",
+   "meaning": "Une fiche dont la ligne utile a été retirée.",
+   "color": "#8f959b",
+   "file": "fa07.svg",
+   "sha256": "45dabc18e193407e101ef36b89db48377ee4d75eaa2bc52024cc9a8ca71d21c9"
+  },
+  {
+   "id": "FA08",
+   "name": "Compagnies de secours libres",
+   "meaning": "Une civière portée à deux, sans croix ni drapeau.",
+   "color": "#d8d3c2",
+   "file": "fa08.svg",
+   "sha256": "c8d28f99e748c519a1737150b1e25c53d7d335403c51969bfc52d976f115be06"
+  },
+  {
+   "id": "FA09",
+   "name": "Cohorte des Serments",
+   "meaning": "Quatre plaques d’épaule rivées à la même barre.",
+   "color": "#b5594f",
+   "file": "fa09.svg",
+   "sha256": "c566af49863dee64d22dcc79e5681474ad03b054a3826000ff001d63ea562fb2"
+  },
+  {
+   "id": "FA10",
+   "name": "Bureau des Recomptes",
+   "meaning": "Un compte barré, puis repris juste à côté.",
+   "color": "#9aa88a",
+   "file": "fa10.svg",
+   "sha256": "9f912dc9e91d33b339e8488c5e8ef30a28552a2e394c785f4101ef0f4e1bb049"
+  },
+  {
+   "id": "FA11",
+   "name": "Veilleurs de Sereis",
+   "meaning": "La graduation d’un cahier de glace et l’heure du relevé.",
+   "color": "#8fb8cf",
+   "file": "fa11.svg",
+   "sha256": "4a40e9b006ef8de7005284a366b6a4ca058a5578b7541d5fc932c8950c47c1c6"
+  },
+  {
+   "id": "FA12",
+   "name": "Tisserands d’Ilex",
+   "meaning": "Un tissage dont un fil reste volontairement libre.",
+   "color": "#c58fae",
+   "file": "fa12.svg",
+   "sha256": "55be942900ca6619f55b861257c9ca0a9d493a928d924138e5ca8f27082c9c45"
+  }
+ ]
+}

@@ -101,3 +101,6 @@ export function drawPaintedRouteAsset(ctx,options={}) {
     return false;
   } finally { ctx.restore(); }
 }
+
+/** One authored cell, with its decoded sheet, for scenes that stand it on the ground themselves. */
+export const cellOfRoute = (atlas, name) => { const image = images.get(atlas), cell = PAINTED_ROUTE_LAYOUT[atlas]?.frames[name]; return cell ? { image, source: cell.source } : null; };

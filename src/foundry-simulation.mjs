@@ -211,7 +211,7 @@ function advance(s, work, dt, duration, valid, completed, preserve = false) {
 function updateThermal(s, dt, runtime) {
   const d = s.foundry, cfg = s.mission.foundry, heat = d.thermal, p = s.player;
   heat.contacts = [];
-  const ambient = dt * .045; p.heat = Math.min(100, p.heat + ambient); heat.ambientAdded += ambient;
+  const ambient = dt * .045; p.heat = Math.min(100, p.heat + ambient * (s.walker.sealed || 1)); heat.ambientAdded += ambient;
   for (const [i, bridge] of d.bridges.entries()) {
     const cycle = (s.elapsed + i * 3) % (cfg.steamWarning + cfg.steamJet + cfg.steamRest);
     bridge.steam.cycle = cycle;
@@ -222,10 +222,10 @@ function updateThermal(s, dt, runtime) {
       if (surface.bridgeId !== bridge.id || !foot.contact || Math.abs(foot.y - surface.groundY) > 3) continue;
       heat.contacts.push(foot.id ?? `${foot.group}:${foot.x.toFixed(2)}`);
       const amount = Math.max(0, bridge.temperature - 38) * .026 * dt / p.feet.length;
-      p.heat = Math.min(100, p.heat + amount); heat.conductionAdded += amount;
+      p.heat = Math.min(100, p.heat + amount * (s.walker.sealed || 1)); heat.conductionAdded += amount;
     }
     if (bridge.steam.phase === 'jet' && Math.abs(p.x - bridge.steam.x) < 135) {
-      const amount = dt * 6; p.heat = Math.min(100, p.heat + amount); heat.steamAdded += amount;
+      const amount = dt * 6; p.heat = Math.min(100, p.heat + amount * (s.walker.sealed || 1)); heat.steamAdded += amount;
     }
     if (!d.carrier.destroyed) {
       const contacts = d.carrier.wheels.filter(wheel => wheel.contact && wheel.bridgeId === bridge.id).length;

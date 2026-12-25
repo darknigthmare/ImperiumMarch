@@ -1,0 +1,486 @@
+{
+ "schema": 1,
+ "title": "Scènes clés des contrats CT01–CT24",
+ "tool": "tools/build-contract-scenes.py",
+ "note": "Compositions réalisées avec les images peintes du projet. Ce sont des visuels de conception, pas des captures.",
+ "items": [
+  {
+   "id": "CT01",
+   "title": "Un compresseur pour douze étages",
+   "planet": "PL01",
+   "file": "ct01.webp",
+   "size": [
+    1280,
+    720
+   ],
+   "sha256": "446387f151db402c0d5c20297f1b6e9ceab539fca52bd5b71ec1677c8122e36b",
+   "sources": [
+    "assets/painted/chronicles/are-quarry.webp",
+    "assets/painted/combat/convoy.png",
+    "assets/painted/kharon-scenery/props.png",
+    "assets/painted/mi14/worker.png",
+    "assets/painted/nacre-sites/hydraulics.png",
+    "assets/painted/vesper-scenery/props.png",
+    "assets/production/marches-peintes/wk05.png"
+   ]
+  },
+  {
+   "id": "CT02",
+   "title": "Le wagon sans numéro",
+   "planet": "PL01",
+   "file": "ct02.webp",
+   "size": [
+    1280,
+    720
+   ],
+   "sha256": "ba59fd92ca47fdc015339618af511d740d33e5ede24e8d05cef457234da29bae",
+   "sources": [
+    "assets/art/vesper-panorama.png",
+    "assets/painted/combat/civilian.png",
+    "assets/painted/field-props/props.png",
+    "assets/painted/transport/wagons.png",
+    "assets/painted/vesper-scenery/terrain.png",
+    "assets/painted/vesper-scenery/viaduct.png",
+    "assets/production/marches-peintes/wk01.png"
+   ]
+  },
+  {
+   "id": "CT03",
+   "title": "Quand la cloche ne sonne plus",
+   "planet": "PL02",
+   "file": "ct03.webp",
+   "size": [
+    1280,
+    720
+   ],
+   "sha256": "e2e90bb234c8c2582329a1fe63c4693d445a411814d2d232186b6ee4f20bcc88",
+   "sources": [
+    "assets/painted/chronicles/are-dike-front.webp",
+    "assets/painted/chronicles/are-dike-high.webp",
+    "assets/painted/combat/skimmer.png",
+    "assets/painted/field-props/props.png",
+    "assets/production/actions-unites/sprites/en12-03.png",
+    "assets/production/marches-peintes/wk02.png"
+   ]
+  },
+  {
+   "id": "CT04",
+   "title": "La part du capitaine",
+   "planet": "PL02",
+   "file": "ct04.webp",
+   "size": [
+    1280,
+    720
+   ],
+   "sha256": "29233da6dbf50cd8e7b43427eb29174cf1100e5edb0dec65d26898c1e9bb947d",
+   "sources": [
+    "assets/painted/combat/civilian.png",
+    "assets/painted/nacre/ferry.png",
+    "assets/painted/worlds/nacre.png",
+    "assets/production/catalogue-peint/vehicules-ve03.png",
+    "assets/production/marches-catalogue/wk07.webp"
+   ]
+  },
+  {
+   "id": "CT05",
+   "title": "Le passage des longues-dorses",
+   "planet": "PL03",
+   "file": "ct05.webp",
+   "size": [
+    1280,
+    720
+   ],
+   "sha256": "cf569a80e873f0c6ee1af68f99fa61e99d2e4cd5bb895b9a6630ce229549b452",
+   "sources": [
+    "assets/painted/thyr-scenery/props.png",
+    "assets/painted/thyr-scenery/terrain.png",
+    "assets/painted/thyr/column.png",
+    "assets/painted/thyr/leth.png",
+    "assets/painted/thyr/longuedorse-adult.png",
+    "assets/painted/thyr/longuedorse-young.png",
+    "assets/painted/thyr/rootwatcher.png",
+    "assets/painted/voice/instruments.png",
+    "assets/painted/worlds/thyr.png",
+    "assets/production/marches-peintes/wk09.png"
+   ]
+  },
+  {
+   "id": "CT06",
+   "title": "Les lettres sous la racine",
+   "planet": "PL03",
+   "file": "ct06.webp",
+   "size": [
+    1280,
+    720
+   ],
+   "sha256": "5edf250d1e1aefcb6873e63ebf186e92e9e30d40b66990a9cc8160d731599262",
+   "sources": [
+    "assets/painted/chemical/homes.png",
+    "assets/painted/chronicles/are-grove-front.webp",
+    "assets/painted/chronicles/are-grove.webp",
+    "assets/painted/combat/civilian.png",
+    "assets/painted/hangar/chest.png",
+    "assets/painted/thyr-scenery/props.png",
+    "assets/production/marches-catalogue/wk08.webp"
+   ]
+  },
+  {
+   "id": "CT07",
+   "title": "Vingt minutes de froid",
+   "planet": "PL04",
+   "file": "ct07.webp",
+   "size": [
+    1280,
+    720
+   ],
+   "sha256": "39bb6f4f4f16226a1c0caef885cda8bf18df2cc560e036ea2c79595182b622ac",
+   "sources": [
+    "assets/painted/chemical/valves.png",
+    "assets/painted/chronicles/are-workshop-front.webp",
+    "assets/painted/chronicles/are-workshop.webp",
+    "assets/painted/mi14/cooler.png",
+    "assets/painted/mi14/worker-mechanic.png",
+    "assets/production/marches-peintes/wk10.png"
+   ]
+  },
+  {
+   "id": "CT08",
+   "title": "La machine du père",
+   "planet": "PL04",
+   "file": "ct08.webp",
+   "size": [
+    1280,
+    720
+   ],
+   "sha256": "01c5aeda22f7f7568bf4f99482271ec7e6da46100fb565615230b752f2be5345",
+   "sources": [
+    "assets/painted/field-props/props.png",
+    "assets/painted/foundry-sites/cranes.png",
+    "assets/painted/kharon-scenery/terrain.png",
+    "assets/painted/mi14/worker-mechanic.png",
+    "assets/painted/worlds/kharon.png",
+    "assets/production/marches-catalogue/wk16.webp",
+    "assets/production/marches-peintes/wk05.png"
+   ]
+  },
+  {
+   "id": "CT09",
+   "title": "Le feu derrière la neige",
+   "planet": "PL05",
+   "file": "ct09.webp",
+   "size": [
+    1280,
+    720
+   ],
+   "sha256": "a0d713f654b66271d8c67328bf12f5f6a56e3490845a357fdb9c59cd2c3a6665",
+   "sources": [
+    "assets/painted/combat/civilian.png",
+    "assets/painted/kharon-scenery/terrain.png",
+    "assets/painted/nacre/equipment.png",
+    "assets/production/catalogue-peint/decor-pl05.png",
+    "assets/production/catalogue-peint/panorama-pl05.png",
+    "assets/production/marches-peintes/wk01.png"
+   ]
+  },
+  {
+   "id": "CT10",
+   "title": "Le pont qui craque",
+   "planet": "PL05",
+   "file": "ct10.webp",
+   "size": [
+    1280,
+    720
+   ],
+   "sha256": "b848774cab0424ae411cf320473ccd26d890dba38c93c9dd24c98546063906de",
+   "sources": [
+    "assets/painted/chronicles/are-lock-intact.webp",
+    "assets/painted/combat/civilian.png",
+    "assets/painted/combat/convoy.png",
+    "assets/painted/kharon-scenery/terrain.png",
+    "assets/painted/nacre/ambulance.png",
+    "assets/painted/vesper-scenery/viaduct.png",
+    "assets/production/catalogue-peint/decor-pl05.png",
+    "assets/production/marches-catalogue/wk11.webp"
+   ]
+  },
+  {
+   "id": "CT11",
+   "title": "Le jardin des voix faibles",
+   "planet": "PL06",
+   "file": "ct11.webp",
+   "size": [
+    1280,
+    720
+   ],
+   "sha256": "ebdc519908a1d1475febed1ab7872411f296f29270590933874e48c52fdf478e",
+   "sources": [
+    "assets/painted/thyr-scenery/terrain.png",
+    "assets/painted/thyr/leth.png",
+    "assets/production/actions-unites/sprites/en14-02.png",
+    "assets/production/catalogue-peint/biotope-pl06.png",
+    "assets/production/catalogue-peint/decor-pl06.png",
+    "assets/production/catalogue-peint/panorama-pl06.png",
+    "assets/production/marches-catalogue/wk17.webp"
+   ]
+  },
+  {
+   "id": "CT12",
+   "title": "Les prisonniers du ravin",
+   "planet": "PL06",
+   "file": "ct12.webp",
+   "size": [
+    1280,
+    720
+   ],
+   "sha256": "da3d4deb4ce08634c3383d8bfe1e9be6e0dc4646c17760006a1d6e52ef09f1af",
+   "sources": [
+    "assets/painted/chronicles/are-canyon-front.webp",
+    "assets/painted/chronicles/are-canyon.webp",
+    "assets/production/actions-unites/sprites/en01-01.png",
+    "assets/production/actions-unites/sprites/en25-01.png",
+    "assets/production/actions-unites/sprites/en25-02.png",
+    "assets/production/actions-unites/sprites/en28-02.png",
+    "assets/production/marches-peintes/wk09.png"
+   ]
+  },
+  {
+   "id": "CT13",
+   "title": "Une pompe pour deux rives",
+   "planet": "PL07",
+   "file": "ct13.webp",
+   "size": [
+    1280,
+    720
+   ],
+   "sha256": "0db2e576dcd150aac82d402c9d86f564565523bf2aacc9111593b28c0371ea96",
+   "sources": [
+    "assets/painted/combat/civilian.png",
+    "assets/painted/nacre-sites/hydraulics.png",
+    "assets/painted/thyr-scenery/terrain.png",
+    "assets/production/actions-unites/sprites/en12-02.png",
+    "assets/production/actions-unites/sprites/en29-01.png",
+    "assets/production/catalogue-peint/decor-pl07.png",
+    "assets/production/catalogue-peint/panorama-pl07.png",
+    "assets/production/marches-catalogue/wk12.webp"
+   ]
+  },
+  {
+   "id": "CT14",
+   "title": "Le champ des machines mortes",
+   "planet": "PL07",
+   "file": "ct14.webp",
+   "size": [
+    1280,
+    720
+   ],
+   "sha256": "43fafb918bf85da3640ca048ffc11a0f13bdf82298aa0651cb00548c469dfd1b",
+   "sources": [
+    "assets/painted/mi14/worker-mechanic.png",
+    "assets/painted/thyr-scenery/terrain.png",
+    "assets/painted/transport/cargo.png",
+    "assets/production/actions-unites/sprites/en10-01.png",
+    "assets/production/actions-unites/sprites/en10-02.png",
+    "assets/production/actions-unites/sprites/en10-04.png",
+    "assets/production/catalogue-peint/decor-pl07.png",
+    "assets/production/catalogue-peint/panorama-pl07.png",
+    "assets/production/catalogue-peint/vehicules-ve09.png",
+    "assets/production/marches-catalogue/wk04.webp"
+   ]
+  },
+  {
+   "id": "CT15",
+   "title": "L’atelier reste ouvert",
+   "planet": "PL08",
+   "file": "ct15.webp",
+   "size": [
+    1280,
+    720
+   ],
+   "sha256": "cf6cc454c275e1fcd41f33aa8d78a94251bbfa6227b4a3b6a10af3ae31f78443",
+   "sources": [
+    "assets/painted/combat/civilian.png",
+    "assets/painted/kharon-scenery/terrain.png",
+    "assets/painted/vesper/outposts.png",
+    "assets/production/actions-unites/sprites/en12-01.png",
+    "assets/production/catalogue-peint/decor-pl08.png",
+    "assets/production/catalogue-peint/panorama-pl08.png",
+    "assets/production/marches-peintes/wk05.png"
+   ]
+  },
+  {
+   "id": "CT16",
+   "title": "Les archives de ceux d’en bas",
+   "planet": "PL08",
+   "file": "ct16.webp",
+   "size": [
+    1280,
+    720
+   ],
+   "sha256": "70b6c56468732487109083179e0136c1b0833c9de7af383fd84e491f0823e388",
+   "sources": [
+    "assets/painted/combat/civilian.png",
+    "assets/painted/foundry-sites/consoles.png",
+    "assets/painted/kharon-scenery/terrain.png",
+    "assets/painted/transport/cargo.png",
+    "assets/production/actions-unites/sprites/en31-01.png",
+    "assets/production/actions-unites/sprites/en31-03.png",
+    "assets/production/catalogue-peint/decor-pl08.png",
+    "assets/production/catalogue-peint/panorama-pl08.png",
+    "assets/production/marches-peintes/wk02.png"
+   ]
+  },
+  {
+   "id": "CT17",
+   "title": "L’épreuve du guet",
+   "planet": "PL01",
+   "file": "ct17.webp",
+   "size": [
+    1280,
+    720
+   ],
+   "sha256": "2d168500d68157514d21339a2cfef4dfe37b718f151257b3c101273343b2cb8d",
+   "sources": [
+    "assets/art/vesper-panorama.png",
+    "assets/painted/route/barrier.png",
+    "assets/painted/vesper-scenery/terrain.png",
+    "assets/painted/vesper/housing.png",
+    "assets/production/actions-unites/sprites/en01-01.png",
+    "assets/production/actions-unites/sprites/en39-02.png",
+    "assets/production/marches-catalogue/wk13.webp"
+   ]
+  },
+  {
+   "id": "CT18",
+   "title": "Le carrefour des trois conduites",
+   "planet": "PL01",
+   "file": "ct18.webp",
+   "size": [
+    1280,
+    720
+   ],
+   "sha256": "78ea06fbb674e2fd7f67fc1cb309d0c83f43bc8b07e0221af4ea97bda85df0f2",
+   "sources": [
+    "assets/art/vesper-panorama.png",
+    "assets/painted/combat/civilian.png",
+    "assets/painted/vesper-scenery/terrain.png",
+    "assets/painted/vesper/civilworks.png",
+    "assets/painted/vesper/military.png",
+    "assets/production/actions-unites/sprites/en38-02.png",
+    "assets/production/marches-peintes/wk14.png"
+   ]
+  },
+  {
+   "id": "CT19",
+   "title": "La hauteur du guet",
+   "planet": "PL03",
+   "file": "ct19.webp",
+   "size": [
+    1280,
+    720
+   ],
+   "sha256": "df1286b9553b4d0104c6852d46c4be693b6d8e2578d02e623bea9bd916ae320b",
+   "sources": [
+    "assets/painted/combat/civilian.png",
+    "assets/painted/combat/convoy.png",
+    "assets/painted/thyr-scenery/props.png",
+    "assets/painted/thyr-scenery/terrain.png",
+    "assets/painted/vesper-scenery/viaduct.png",
+    "assets/painted/worlds/thyr.png",
+    "assets/production/marches-catalogue/wk15.webp"
+   ]
+  },
+  {
+   "id": "CT20",
+   "title": "La soute de douze",
+   "planet": "PL04",
+   "file": "ct20.webp",
+   "size": [
+    1280,
+    720
+   ],
+   "sha256": "deb078eb03a4163a5b4ff9c96456a05ab892b00f8c9446faadeb5949af1d5188",
+   "sources": [
+    "assets/painted/foundry-sites/thermal.png",
+    "assets/painted/foundry-sites/valves.png",
+    "assets/painted/kharon-scenery/terrain.png",
+    "assets/painted/mi14/worker.png",
+    "assets/painted/transport/cargo.png",
+    "assets/painted/worlds/kharon.png",
+    "assets/production/marches-catalogue/wk16.webp"
+   ]
+  },
+  {
+   "id": "CT21",
+   "title": "La paroi des Tisserands",
+   "planet": "PL06",
+   "file": "ct21.webp",
+   "size": [
+    1280,
+    720
+   ],
+   "sha256": "8848a8aa77aee50415b777bb890e989a30f2e307214b4619ef9dd633e168b89c",
+   "sources": [
+    "assets/painted/thyr-scenery/terrain.png",
+    "assets/production/catalogue-peint/decor-pl06.png",
+    "assets/production/catalogue-peint/panorama-pl06.png",
+    "assets/production/marches-catalogue/wk17.webp"
+   ]
+  },
+  {
+   "id": "CT22",
+   "title": "La batterie derrière la digue",
+   "planet": "PL05",
+   "file": "ct22.webp",
+   "size": [
+    1280,
+    720
+   ],
+   "sha256": "ef9febd74a796f7dec3bb257322e64d08d0d9554c1802880591c1fac0ca2a66f",
+   "sources": [
+    "assets/painted/kharon-scenery/terrain.png",
+    "assets/painted/nacre-sites/barriers.png",
+    "assets/painted/nacre-sites/houses.png",
+    "assets/production/catalogue-peint/decor-pl05.png",
+    "assets/production/catalogue-peint/panorama-pl05.png",
+    "assets/production/marches-catalogue/wk18.webp"
+   ]
+  },
+  {
+   "id": "CT23",
+   "title": "La porte de la Continuité",
+   "planet": "PL08",
+   "file": "ct23.webp",
+   "size": [
+    1280,
+    720
+   ],
+   "sha256": "8daf2ce123d5b05c82d5fa234efcc7511ad667d9ba0da3d3d45d32141550e98f",
+   "sources": [
+    "assets/painted/chronicles/are-court.webp",
+    "assets/painted/combat/civilian.png",
+    "assets/painted/kharon-scenery/terrain.png",
+    "assets/production/actions-unites/sprites/en40-03.png",
+    "assets/production/catalogue-peint/decor-pl08.png",
+    "assets/production/marches-catalogue/wk19.webp"
+   ]
+  },
+  {
+   "id": "CT24",
+   "title": "Les douze de la rampe",
+   "planet": "PL02",
+   "file": "ct24.webp",
+   "size": [
+    1280,
+    720
+   ],
+   "sha256": "3c18537dd31f23fb242162924e5a7b54d58abab6bd5e16ca8539c45882aacdbf",
+   "sources": [
+    "assets/painted/combat/civilian.png",
+    "assets/painted/nacre-scenery/terrain.png",
+    "assets/painted/nacre-sites/shelters.png",
+    "assets/painted/worlds/nacre.png",
+    "assets/production/marches-catalogue/wk20.webp"
+   ]
+  }
+ ]
+}

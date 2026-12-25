@@ -1,4 +1,12 @@
-import { terrainAt, radiatorBounds, channelSurfaceAt, departureGateBounds, departureWindow } from './simulation.mjs';
+import { drawEngagementRigs, drawVehicleGround, drawEngagementSites, drawEngagementPeople, drawAdversary, drawAdversaryTell, drawEngagementFront, drawEngagementLabels, drawEngagementHud } from './engagement-renderer.mjs';
+import { unitPresent } from './engagement-simulation.mjs';
+import { drawSoil, drawSoilFront, drawSoilLabels } from './soil-renderer.mjs';
+import { drawField, drawFieldFront, drawFieldLabels } from './field-renderer.mjs';
+import { lookAhead } from './machine-simulation.mjs';
+import { drawNature, drawNatureFront, drawNatureLabels } from './biotope-renderer.mjs';
+import { drawMountedArm, drawArmsWorld, drawArmsSmoke, drawArmShot, drawArmsHud } from './arms-renderer.mjs';
+import { sortieForcePresent } from './sorties/engine.mjs';
+import { groundUnder, terrainAt, radiatorBounds, channelSurfaceAt, departureGateBounds, departureWindow } from './simulation.mjs';
 import { drawProductionPart, productionLegPose } from './production-assets.mjs';
 import { drawPaintedWalkerPart, isPaintedWalkerPartReady } from './painted-walkers.mjs';
 import { drawLivingRouteSite, drawLivingRouteActors, drawLivingRouteLabels } from './thyr-renderer.mjs';
@@ -6,9 +14,12 @@ import { drawChemicalSite, drawChemicalLabels } from './chemical-renderer.mjs';
 import { drawVoiceSite, drawVoiceActor, drawVoiceLabels } from './voice-renderer.mjs';
 import { drawRelaySite, drawRelayActor, drawRelayLabels } from './relay-renderer.mjs';
 import { drawFoundrySite, drawFoundryCarrier, drawFoundryInstrument } from './foundry-renderer.mjs';
+import { drawTrialSky, drawTrialBack, drawTrialGround, drawTrialFront, drawTrialLabels, trialTilt, tiltAnchor } from './trial-renderer.mjs';
+import { drawSortieBackdrop, drawSortieSite, drawSortieActors, drawSortieLabels, drawSortieInstrument, drawSortieMarkers, drawSortieForce, sortieForceName, sortieIndoors } from './sortie-renderer.mjs';
 import { drawWorkshopSite, drawWorkshopActors, drawWorkshopLabels, drawWorkshopInstrument } from './workshop-renderer.mjs';
 import { WALKERS } from './content.mjs';
 import { drawPaintedHangarPart } from './painted-hangar.mjs';
+import { drawFarGround, drawFarLife, drawFarProp, farEdge, farHorizon, farSoil } from './far-worlds.mjs';
 import { drawPaintedWorld, worldPanoramaProjection } from './painted-worlds.mjs';
 import { drawPaintedCombatEnemy, drawPaintedCombatCivilian, drawPaintedCombatConvoy, drawCombatWeapon, combatMotion } from './painted-combat.mjs';
 import { ENEMY_WEAPON_RIGS, enemyWeaponPose } from './enemy-weapon-pose.mjs';
@@ -18,11 +29,16 @@ import { drawCerbere } from './painted-cerbere.mjs';
 import { drawPaintedVesperPart, drawPaintedVesperWinch, drawPaintedVesperTurbine, drawPaintedVesperGroundStrip, vesperNetworkState } from './painted-vesper.mjs';
 import { drawPaintedVesperTerrain, drawPaintedVesperDeck, drawPaintedVesperBrace, drawPaintedVesperSceneryPart, vesperGroundProp } from './painted-vesper-scenery.mjs';
 import { drawPaintedTrainCar, trainCouplerPose } from './painted-transport.mjs';
+import { careMotion, drawCareLights, drawCareStep, stepLift } from './care-motion.mjs';
+import { dikeMotion, drawBasinSurface, drawPanelLoad, drawPipeFlow, drawShelterDoor, drawWorkGesture } from './dike-motion.mjs';
+import { cablePoints, derailPose, drawRailEffects, railMotion, railStroke } from './rail-motion.mjs';
 import { drawPaintedNacreBoat, drawPaintedNacreAmbulance, drawPaintedNacreEquipment } from './painted-nacre.mjs';
 import { drawPaintedNacrePerson } from './painted-nacre-people.mjs';
 import { drawPaintedNacreCivilian } from './painted-nacre-civilians.mjs';
 import { drawPaintedNacreTerrain, drawPaintedNacreSceneryPart, nacreGroundProp } from './painted-nacre-scenery.mjs';
 import { drawPaintedThyrTerrain, drawPaintedThyrSceneryPart, thyrGroundProp } from './painted-thyr-scenery.mjs';
+import { drawLevelFar, drawLevelSet, drawLevelFront } from './level-design.mjs';
+import { observeFeel, drawHitMark, drawBlows } from './combat-feel.mjs';
 import { drawPaintedKharonTerrain, drawPaintedKharonSceneryPart, kharonGroundProp } from './painted-kharon-scenery.mjs';
 import { drawPaintedParticle, drawPaintedSmokePuff } from './painted-particles.mjs';
 import { drawPaintedProjectile } from './painted-projectiles.mjs';
@@ -30,6 +46,9 @@ import { drawPaintedImpactParticle } from './painted-particle-impacts.mjs';
 import { drawPaintedFieldProp } from './painted-field-props.mjs';
 import { drawPaintedVesperIndustryPart, drawPaintedVesperIndustryMaintenance } from './painted-vesper-industry.mjs';
 import { drawPaintedMuzzleFlash, drawPaintedVentPuff } from './painted-walker-fx.mjs';
+import { SceneAtmosphere } from './scene-atmosphere.mjs';
+import { drawAirTraces, drawGroundTraces, gunRecoil } from './combat-traces.mjs';
+import { leaned, walkerMotion } from './walker-motion.mjs';
 import { drawPaintedNacreSitePart, drawPaintedNacreSiteGate, drawPaintedNacreSiteGateControl,
   drawPaintedNacreSitePump, drawPaintedNacreSiteValve, drawPaintedNacreSiteLatch, drawPaintedNacreSiteWinch,
   drawPaintedNacreSiteDeck, drawPaintedNacreSiteDepartureRamp, nacreSiteDamageState } from './painted-nacre-sites.mjs';
@@ -85,9 +104,15 @@ function drawWalkerPart(c, options) {
   return drawPaintedWalkerPart(c, options) || drawProductionPart(c, options);
 }
 
-function drawLeg(c, p, walker, f, back) {
-  const pose = productionLegPose(p, walker, f), [hx, hy] = pose.hip, [kx, ky] = pose.knee;
-  const thickness = walker.legs === 2 ? 23 : 18, state = f.health < 45 ? 'damaged' : p.braced ? 'braced' : 'normal';
+function ram(c, x1, y1, x2, y2, back) {
+  const mx = mix(x1, x2, .56), my = mix(y1, y2, .56);
+  line(c, x1, y1, x2, y2, back ? '#4d585a' : '#8f9891', 2.6);
+  line(c, x1, y1, mx, my, '#12191c', 6.4); line(c, x1, y1 - .8, mx, my - .8, back ? '#2c3639' : '#46524f', 3.4);
+}
+function drawLeg(c, p, walker, f, back, motion) {
+  const tilt = motion.foot(f), still = productionLegPose(p, walker, f);
+  const pose = tilt || motion.lean ? productionLegPose(p, walker, f, { hip: leaned(p, motion.lean, still.hip), ankle: [f.x + Math.sin(tilt) * 8, f.y - Math.cos(tilt) * 8] }) : still, [hx, hy] = pose.hip, [kx, ky] = pose.knee;
+  const thickness = walker.limb || (walker.legs === 2 ? 23 : 18), state = f.health < 45 ? 'damaged' : p.braced ? 'braced' : 'normal';
   // Painted plates already include their mechanical body. The old thick offset
   // underlays only support vector parts; keeping them behind the PNGs creates
   // detached dark bars and extends them below the true soles. Real hydraulic
@@ -103,24 +128,42 @@ function drawLeg(c, p, walker, f, back) {
       rotation: Math.atan2(end[1] - start[1], end[0] - start[0]), back, state });
   }
   const ox = back ? -8 : 9;
-  line(c, hx + ox, hy + 12, mix(kx, f.x, .3) + ox, mix(ky, f.y, .3), '#101a1d', 8);
-  line(c, hx + ox, hy + 12, kx + ox, ky + 9, back ? '#667377' : '#c6c9bd', 4);
-  line(c, kx + ox, ky + 9, mix(kx, f.x, .3) + ox, mix(ky, f.y, .3), '#48595b', 6);
+  if (canPaint && isPaintedWalkerPartReady({ walkerId: walker.id, part: 'upper', state })) {
+    // One ram per segment: a cased cylinder, then its polished rod, fixed on the limb and not beyond it.
+    ram(c, mix(hx, kx, .14), mix(hy, ky, .14) + thickness * .55, mix(hx, kx, .86), mix(hy, ky, .86) + thickness * .3, back);
+    ram(c, mix(kx, f.x, .16) + ox * .5, mix(ky, f.y, .16), mix(kx, f.x, .72) + ox * .3, mix(ky, f.y, .72), back);
+  } else {
+    line(c, hx + ox, hy + 12, mix(kx, f.x, .3) + ox, mix(ky, f.y, .3), '#101a1d', 8);
+    line(c, hx + ox, hy + 12, kx + ox, ky + 9, back ? '#667377' : '#c6c9bd', 4);
+    line(c, kx + ox, ky + 9, mix(kx, f.x, .3) + ox, mix(ky, f.y, .3), '#48595b', 6);
+  }
   for (const [part, x, y, scale] of [['hip', hx, hy, 1.24], ['knee', kx, ky, 1.3]])
     drawWalkerPart(c, { walkerId: walker.id, part, x, y, width: thickness * scale, height: thickness * scale, back, state });
-  drawWalkerPart(c, { walkerId: walker.id, part: 'foot', x: f.x, y: f.y, back, state });
+  drawWalkerPart(c, { walkerId: walker.id, part: 'foot', x: f.x, y: f.y, rotation: tilt, back, state });
+}
+
+/** The empty box drops under the breech, a full one comes up. It is drawn behind the gun, on the gun's own axis. */
+function drawMagazine(c, p, { leaving, drop }) {
+  const angle = p.aimAngle || 0;
+  c.save(); c.translate(p.x + 9, p.y + 8); c.rotate(angle); if (Math.cos(angle) < 0) c.scale(1, -1);
+  c.globalAlpha *= 1 - drop * .95; c.translate(12, 9 + drop * 30); if (leaving) c.rotate(drop * .35);
+  plate(c, [[-9, 0], [9, 0], [8, 21], [-8, 21]], '#7d7f70', '#39423f'); line(c, -8, 6, 8, 6, '#ba8d52', 2.5); line(c, -7, 16, 7, 16, '#202d2e', 1.5);
+  c.restore();
 }
 
 export function drawWalker(c, p, walker, t, options = {}) {
+  const motion = walkerMotion(p, walker, { elapsed: t, ground: options.ground, reducedMotion: options.reducedMotion || !options.traces, hangar: options.hangar });
+  const recoil = (options.traces ? gunRecoil(p, walker, options) : 0) + motion.stroke, [hullX, hullY] = leaned(p, motion.lean, [p.x, p.y]);
   c.save();
-  for (const f of p.feet.filter(f => f.side === 'back')) drawLeg(c, p, walker, f, true);
-  drawWalkerPart(c, { walkerId: walker.id, part: 'hull', x: p.x, y: p.y, width: p.width, height: p.height,
+  for (const f of p.feet.filter(f => f.side === 'back')) drawLeg(c, p, walker, f, true, motion);
+  drawWalkerPart(c, { walkerId: walker.id, part: 'hull', x: hullX, y: hullY, rotation: motion.lean, width: p.width, height: p.height,
     facing: p.facing || 1, state: p.hull / p.maxHull < .45 ? 'damaged' : p.braced ? 'braced' : 'normal' });
-  for (const f of p.feet.filter(f => f.side !== 'back')) drawLeg(c, p, walker, f, false);
-  drawWalkerPart(c, { walkerId: walker.id, part: 'turret', x: p.x + 9, y: p.y + 8, rotation: p.aimAngle || 0 });
+  for (const f of p.feet.filter(f => f.side !== 'back')) drawLeg(c, p, walker, f, false, motion);
+  if (motion.magazine) drawMagazine(c, p, motion.magazine);
+  drawWalkerPart(c, { walkerId: walker.id, part: 'turret', x: p.x + 9 - Math.cos(p.aimAngle || 0) * recoil, y: p.y + 8 - Math.sin(p.aimAngle || 0) * recoil, rotation: p.aimAngle || 0 });
   if (p.fireCooldown > .1 && !options.hangar) {
     const barrel = walker.legs === 4 ? 105 : walker.legs === 6 ? 94 : 85;
-    c.save(); c.translate(p.x + 9, p.y + 8); c.rotate(p.aimAngle || 0);
+    c.save(); c.translate(p.x + 9, p.y + 8); c.rotate(p.aimAngle || 0); if (options.softFlash) c.globalAlpha *= .35;
     glow(c, barrel + 15, 0, 42, '#ffd58766');
     if (!drawPaintedMuzzleFlash(c, { fireCooldown: p.fireCooldown, fireRate: walker.fireRate,
       muzzleX: barrel + 7, hangar: options.hangar, reducedMotion: options.reducedMotion }))
@@ -152,36 +195,70 @@ export class Renderer {
 
   worldPoint(clientX, clientY) {
     const r = this.canvas.getBoundingClientRect();
-    return { x: (clientX - r.left) / r.width * this.width + this.cameraX, y: (clientY - r.top) / r.height * this.height };
+    const x = (clientX - r.left) / r.width * this.width, y = (clientY - r.top) / r.height * this.height;
+    return this.tilt ? this.fromScreen(x, y) : { x: x + this.cameraX, y };
+  }
+
+  /** The climb of CT21 is seen upright: these two are exact inverses of the transform used by enterWorld. */
+  toScreen(x, y) {
+    const v = this.tilt; if (!v) return [x - this.cameraX, y];
+    const dx = x - v.x, dy = y - v.y, cos = Math.cos(v.angle), sin = Math.sin(v.angle); return [v.sx + dx * cos - dy * sin, v.sy + dx * sin + dy * cos];
+  }
+  fromScreen(x, y) {
+    const v = this.tilt, dx = x - v.sx, dy = y - v.sy, cos = Math.cos(v.angle), sin = Math.sin(v.angle); return { x: v.x + dx * cos + dy * sin, y: v.y - dx * sin + dy * cos };
   }
 
   prepare(width, height) {
     this.width = width; this.height = height;
-    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    // Never under seven tenths of a real pixel : signs in the scene have to stay readable.
+    const screen = Math.min(2, window.devicePixelRatio || 1), dpr = Math.max(Math.min(.7, screen), screen * (this.resolution || 1));
     if (this.canvas.width !== Math.round(width * dpr) || this.canvas.height !== Math.round(height * dpr)) {
       this.canvas.width = Math.round(width * dpr); this.canvas.height = Math.round(height * dpr);
     }
+    if (this.screen) { this.ctx = this.screen; this.screen = null; } // A lit frame was interrupted.
     this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     this.ctx.lineCap = 'round'; this.ctx.lineJoin = 'round';
   }
 
   render(s, options = {}) {
     this.prepare(W, H);
-    this.combatReducedMotion = Boolean(options.reducedMotion);
-    const c = this.ctx;
-    const targetCamera = clamp(s.player.x - W * 0.33, 0, s.mission.length - W + 100);
-    if (this.lastGame !== s) { this.cameraX = targetCamera; this.lastGame = s; }
+    this.combatReducedMotion = Boolean(options.reducedMotion); this.softFlash = Boolean(options.softFlash); this.routeTop = Boolean(options.routeTop);
+    let c = this.ctx;
+    const targetCamera = clamp(s.player.x - W * 0.33 + ((s.walker.mast || 0) + lookAhead(s)) * s.player.facing, 0, s.mission.length - W + 100);
+    const shot = options.shot; // A scene places the camera itself and leaves out the walker and the instruments.
+    if (shot) { this.cameraX = shot.x; this.lastGame = null; }
+    else if (this.lastGame !== s) { this.cameraX = targetCamera; this.lastGame = s; }
     else this.cameraX = mix(this.cameraX, targetCamera, options.reducedMotion ? 1 : 0.12);
     const t = options.reducedMotion ? 0 : s.elapsed;
+    const view = this.cameraX, tilt = this.tilt = s.sortie ? trialTilt(s) : null;
+    if (tilt) { [tilt.sx, tilt.sy] = tiltAnchor(tilt, view); this.cameraX = mix(view, 0, tilt.k); } // The horizon does not slide while the walker climbs.
     c.clearRect(0, 0, W, H);
+    const air = options.graphics && options.graphics !== 'classic' ? (this.atmosphere ||= new SceneAtmosphere(this)) : null;
+    air?.begin(s, options);
     this.drawBackground(s, t);
-    c.save();
-    if (options.shake !== false && !options.reducedMotion && s.cameraShake > 0.01) c.translate(Math.sin(t * 127) * s.cameraShake * 6, Math.cos(t * 97) * s.cameraShake * 4);
-    c.translate(-this.cameraX, 0);
+    air?.drawFar();
+    if (tilt) drawTrialSky(c, tilt);
+    // The game always passes a graphics setting; reception tools without one keep the historical framing.
+    if (options.graphics && !tilt) { drawLevelFar(c, s, this.cameraX); if (!s.engagement?.nature) drawFarLife(c, s.planetId, { cameraX: this.cameraX, time: t, still: this.combatReducedMotion }); }
+    const shake = options.shake !== false && !options.reducedMotion && s.cameraShake > 0.01;
+    const enterWorld = () => {
+      this.ctx.save();
+      if (shake) this.ctx.translate(Math.sin(t * 127) * s.cameraShake * 6, Math.cos(t * 97) * s.cameraShake * 4);
+      if (tilt) { this.ctx.translate(tilt.sx, tilt.sy); this.ctx.rotate(tilt.angle); this.ctx.translate(-tilt.x, -tilt.y); } else this.ctx.translate(-this.cameraX, 0);
+    };
+    if (tilt) this.cameraX = tilt.x - W / 2; // Visibility tests now centre on the walker.
+    // With light enabled, solid matter is drawn on its own layer: its alpha is the occluder.
+    if (air?.lit) { this.screen = c; c = this.ctx = air.sceneLayer(); }
+    enterWorld();
+    if (options.graphics) drawLevelSet(this.ctx, s, this.cameraX);
+    if (s.sortie) { drawSortieBackdrop(this, s, t); drawTrialBack(this, s, t); }
     this.drawTerrain(s, t);
+    if (s.sortie) drawTrialGround(this, s, t);
+    if (options.graphics) drawGroundTraces(this.ctx, s, this.cameraX, W);
     if (s.campaign) this.drawCampaignLandmarks(s, t);
     if (s.channel) this.drawChannel(s, t);
-    if (s.dike) this.drawDike(s, t);
+    const dike = s.dike && options.graphics ? dikeMotion(s, options) : null;
+    if (s.dike) this.drawDike(s, t, dike);
     if (s.ambulance) this.drawAmbulanceSite(s, t);
     if (s.departure) this.drawDepartureSite(s, t);
     if (s.livingRoute) drawLivingRouteSite(this, s, t);
@@ -190,31 +267,47 @@ export class Renderer {
     if (s.relay) drawRelaySite(this, s, t);
     if (s.foundry) drawFoundrySite(this, s, t);
     if (s.workshop) drawWorkshopSite(this, s, t);
+    if (s.sortie) drawSortieSite(this, s, t);
+    if (s.engagement) { drawSoil(this, s, t); drawField(this, s); drawVehicleGround(this, s); drawEngagementSites(this, s, t); drawNature(this, s, t); drawEngagementRigs(this, s, t); drawEngagementPeople(this, s, t); }
     for (const r of s.relays) if (this.visible(r.x, 150)) this.drawRelay(r, s);
-    if (!s.train && !s.industrial && !s.dike && !s.ambulance && !s.departure && !s.livingRoute && !s.chemical && !s.voice && !s.relay && !s.foundry && !s.workshop) this.drawEvidence(s, t);
-    this.drawExtraction(s, t);
+    if (!s.train && !s.industrial && !s.dike && !s.ambulance && !s.departure && !s.livingRoute && !s.chemical && !s.voice && !s.relay && !s.foundry && !s.workshop && !s.sortie && !s.engagement) this.drawEvidence(s, t);
+    if (!shot) this.drawExtraction(s, t);
     for (const item of s.pickups) if (!item.collected && this.visible(item.x, 100)) this.drawSupply(item, t);
-    const visibleEnemies = s.enemies.filter(e => !e.dead && this.visible(e.x, 200) && (e.id !== 'holt-observer' || s.network?.scrutinyTriggered) && (e.id !== 'private-hauler' || !s.industrial?.retreatEscaped) && (!e.id.startsWith('seizure-drone-') || s.ambulance?.raidTriggered) && (!e.id.startsWith('aval-control-drone-') || s.departure?.alert.triggered) && (!e.id.startsWith('thyr-sniper-') || s.livingRoute?.alert.triggered) && (!e.id.startsWith('chemical-private-') || s.chemical?.alert.ready) && (!e.id.startsWith('voice-private-') || s.voice?.alert.ready) && (!e.id.startsWith('foundry-private-') || s.foundry?.alert.ready) && (e.id !== 'workshop-security-1' || s.workshop?.alert.ready));
-    for (const e of visibleEnemies) this.drawTelegraph(e, s, t);
+    const visibleEnemies = s.enemies.filter(e => !e.dead && this.visible(e.x, 200) && (!s.engagement || unitPresent(s, e)) && (e.id !== 'holt-observer' || s.network?.scrutinyTriggered) && (e.id !== 'private-hauler' || !s.industrial?.retreatEscaped) && (!e.id.startsWith('seizure-drone-') || s.ambulance?.raidTriggered) && (!e.id.startsWith('aval-control-drone-') || s.departure?.alert.triggered) && (!e.id.startsWith('thyr-sniper-') || s.livingRoute?.alert.triggered) && (!e.id.startsWith('chemical-private-') || s.chemical?.alert.ready) && (!e.id.startsWith('voice-private-') || s.voice?.alert.ready) && (!e.id.startsWith('foundry-private-') || s.foundry?.alert.ready) && (e.id !== 'workshop-security-1' || s.workshop?.alert.ready) && (!s.sortie || sortieForcePresent(s, e)));
+    for (const e of visibleEnemies) if (s.engagement && e.mode !== undefined) drawAdversaryTell(this, s, e); else this.drawTelegraph(e, s, t);
     for (const civilian of s.civilians) if (civilian.alive && !civilian.safe && this.visible(civilian.x, 100)) this.drawHuman(civilian, t, true);
     if (s.convoy && this.visible(s.convoy.x, 200)) this.drawConvoy(s.convoy, t);
-    if (s.train) this.drawTrain(s, t);
+    if (s.train) this.drawTrain(s, t, options.graphics ? railMotion(s, options) : null, shot?.derail ?? null);
     for (const e of visibleEnemies) if (e.kind !== 'air' && e.id !== 'workshop-security-1') this.drawEnemy(e, s, t);
-    this.drawShadow(s.player.x, s.player.groundY, s.walker.width * 0.75, 15);
-    drawWalker(c, s.player, s.walker, t, { reducedMotion: this.combatReducedMotion });
-    this.drawRadiator(s, t);
-    if (s.dike) { this.drawDikeControls(s, t); this.drawDikePeople(s, t); }
-    if (s.ambulance) { this.drawAmbulanceVehicle(s, t); this.drawAmbulancePeople(s, t); }
+    if (!shot) this.drawShadow(s.player.x, s.player.groundY, s.walker.width * 0.75, 15);
+    if (!shot) drawWalker(c, s.player, s.walker, t, { reducedMotion: this.combatReducedMotion, softFlash: this.softFlash, traces: Boolean(options.graphics), ground: x => groundUnder(s, x) });
+    if (s.loadout && !shot) drawMountedArm(c, s.player, s.loadout.arm);
+    if (options.graphics) drawAirTraces(this.ctx, s, { reducedMotion: this.combatReducedMotion });
+    if (!shot) this.drawRadiator(s, t);
+    if (s.dike) { this.drawDikeControls(s, t); if (dike) { drawPipeFlow(c, s, dike); if (this.visible(s.dike.panel.x, 300)) drawPanelLoad(c, s, dike); } this.drawDikePeople(s, t, dike); }
+    if (s.ambulance) { const care = options.graphics ? careMotion(s, options) : null; this.drawAmbulanceVehicle(s, t, care); if (care) { drawCareStep(c, s, care); drawCareLights(c, s, care); } this.drawAmbulancePeople(s, t, care); }
     if (s.departure) { this.drawDepartureBoats(s, t); this.drawDeparturePeople(s, t); }
     if (s.livingRoute) drawLivingRouteActors(this, s, t);
     if (s.voice) drawVoiceActor(this, s);
     if (s.relay) drawRelayActor(this, s, t);
     if (s.foundry) drawFoundryCarrier(this, s, t);
     if (s.workshop) drawWorkshopActors(this, s, t);
+    if (s.sortie) drawSortieActors(this, s, t);
     for (const e of visibleEnemies) if (e.kind === 'air') this.drawEnemy(e, s, t);
+    if (s.loadout) drawArmsWorld(this, s, t);
     this.drawShots(s);
     this.drawParticles(s);
-    this.drawForeground(s, t);
+    if (s.loadout) drawArmsSmoke(this, s, t);
+    if (s.sortie) drawTrialFront(this, s, t);
+    if (s.engagement) { drawSoilFront(this, s); drawFieldFront(this, s); drawNatureFront(this, s, t); drawEngagementFront(this, s, t); }
+    if (!tilt && s.missionId !== 'CT19') this.drawForeground(s, t); // No fern grows under an arch.
+    if (air) {
+      c.restore();
+      if (this.screen) { c = this.ctx = this.screen; this.screen = null; }
+      air.composite(); enterWorld();
+    }
+    if (options.graphics && !tilt) { c.save(); c.translate(this.cameraX, 0); drawLevelFront(c, s, this.cameraX); c.restore(); }
+    if (shot) { c.restore(); this.cameraX = view; this.drawAtmosphere(s, t); return; }
     if (s.train) this.drawTrainLabels(s);
     if (s.network) this.drawNetworkLabels(s);
     if (s.industrial) this.drawIndustrialLabels(s);
@@ -227,14 +320,22 @@ export class Renderer {
     if (s.voice) drawVoiceLabels(this, s);
     if (s.relay) drawRelayLabels(this, s);
     if (s.workshop) drawWorkshopLabels(this, s);
+    if (s.engagement) { drawSoilLabels(this, s); drawFieldLabels(this, s); drawEngagementLabels(this, s); drawNatureLabels(this, s); }
+    if (s.sortie && !tilt) { drawSortieLabels(this, s); drawTrialLabels(this, s); }
     c.restore();
+    if (tilt) drawTrialLabels(this, s, (x, y) => this.toScreen(x, y));
+    this.cameraX = view;
     this.drawAtmosphere(s, t);
+    const feel = options.graphics ? observeFeel(s) : null; if (feel) drawBlows(this.ctx, feel.blows, W, H, this.softFlash);
     this.drawMarkers(s);
+    if (s.loadout && !tilt) drawArmsHud(this, s, W);
+    if (s.engagement) drawEngagementHud(this, s);
     if (s.channel && options.tideInstrument !== false) this.drawChannelTide(s);
     if (s.departure && options.departureInstrument !== false) this.drawDepartureInstrument(s);
     if (s.foundry && options.foundryInstrument !== false) drawFoundryInstrument(this, s);
     if (s.workshop && options.workshopInstrument !== false) drawWorkshopInstrument(this, s);
-    if (options.pointer?.visible) this.drawReticle(options.pointer, s);
+    if (s.sortie && options.sortieInstrument !== false) drawSortieInstrument(this, s);
+    if (options.pointer?.visible) this.drawReticle(options.pointer, s, feel);
     if (s.interaction && options.interactionPrompt !== false) this.drawInteraction(s);
   }
 
@@ -568,11 +669,11 @@ export class Renderer {
     }
   }
 
-  drawAmbulanceVehicle(s, t) {
+  drawAmbulanceVehicle(s, t, care = null) {
     const c = this.ctx, a = s.ambulance, v = a.vehicle, x = v.x, y = v.y;
     if (!this.visible(x, 240)) return;
     this.drawShadow(x, terrainAt(x, s.planetId), 112, 11);
-    const paintedAmbulance = drawPaintedNacreAmbulance(c, v, { groundY: terrainAt(x, s.planetId), reducedMotion: this.combatReducedMotion });
+    const paintedAmbulance = drawPaintedNacreAmbulance(c, v, { groundY: terrainAt(x, s.planetId), reducedMotion: this.combatReducedMotion, dip: care?.dip });
     if (!paintedAmbulance) {
     if (v.destroyed) {
       poly(c, [[x - 90, y + 54], [x - 84, y - 5], [x - 55, y + 8], [x - 23, y - 20], [x + 12, y + 15], [x + 48, y - 12], [x + 84, y + 10], [x + 89, y + 54]], '#485d58', '#9f9c7d', 3);
@@ -652,8 +753,8 @@ export class Renderer {
     }
   }
 
-  drawAmbulancePeople(s, t) {
-    const c = this.ctx, a = s.ambulance;
+  drawAmbulancePeople(s, t, care = null) {
+    const c = this.ctx, a = s.ambulance, onStep = (person, draw) => { const lift = care ? stepLift(person, a.vehicle) : 0; if (!lift) return draw(); c.save(); c.translate(0, -lift); const drawn = draw(); c.restore(); return drawn; };
     for (const person of a.staff) {
       if (!this.visible(person.x, 60) || person.safe || person.phase === 'aboard') continue;
       if (!person.alive) {
@@ -661,8 +762,8 @@ export class Renderer {
           line(c, person.x - 11, person.y + 14, person.x + 12, person.y + 14, '#9b9b81', 4);
         continue;
       }
-      if (!drawPaintedNacrePerson(c, person, { time: s.elapsed, reducedMotion: this.combatReducedMotion,
-        shadow: (...args) => this.drawShadow(...args) })) this.drawHuman(person, t, true, null);
+      if (!onStep(person, () => drawPaintedNacrePerson(c, person, { time: s.elapsed, reducedMotion: this.combatReducedMotion,
+        shadow: (...args) => this.drawShadow(...args) }))) this.drawHuman(person, t, true, null);
       const offset = person.role === 'driver' ? 0 : 14;
       label(c, person.role === 'driver' ? 'CONDUCTRICE' : 'SOIGNANT', person.x, person.y - person.h / 2 - 16 - offset, 8, '#c0dacc', 'center');
       if (person.hp < person.maxHp) { c.fillStyle = '#d0b18a'; c.fillRect(person.x - 13, person.y - person.h / 2 - 8, 26 * person.hp / person.maxHp, 3); }
@@ -675,7 +776,7 @@ export class Renderer {
           line(c, x - 13, y + 9, x + 13, y + 9, '#91947b', 5);
         continue;
       }
-      if (drawPaintedNacrePerson(c, person, { role: 'patient', time: s.elapsed, reducedMotion: this.combatReducedMotion })) continue;
+      if (onStep(person, () => drawPaintedNacrePerson(c, person, { role: 'patient', time: s.elapsed, reducedMotion: this.combatReducedMotion }))) continue;
       line(c, x - 15, y + 5, x + 15, y + 5, '#bdc9a8', 4);
       for (const side of [-1, 1]) circle(c, x + side * 9, y + 10, 3, '#1b343c', '#a9bc9d', 1);
       c.fillStyle = '#82a99a'; c.fillRect(x - 9, y - 4, 19, 9);
@@ -724,7 +825,7 @@ export class Renderer {
     }
   }
 
-  drawDike(s, t) {
+  drawDike(s, t, motion = null) {
     const c = this.ctx, site = s.dike, facts = s.campaign, settings = s.mission.dike;
     const mint = '#aad8c2', ochre = '#e7c48c';
     const shelterX = settings.shelterX, shelterGround = terrainAt(shelterX, s.planetId);
@@ -737,6 +838,7 @@ export class Renderer {
       line(c, shelterX - 24, shelterGround - 74, shelterX - 24, shelterGround, mint, 3);
       c.fillStyle = mint; c.fillRect(shelterX + 36, shelterGround - 86, 8, 24); c.fillRect(shelterX + 28, shelterGround - 78, 24, 8);
       }
+      if (motion) drawShelterDoor(c, shelterX, shelterGround, motion);
       label(c, 'ABRI DU QUAI OUEST', shelterX, shelterGround - 138, 11, '#c5e1ce', 'center');
       label(c, `${facts.residentsSafe} / ${facts.residentsTotal} ARRIVÉS`, shelterX, shelterGround - 122, 10, mint, 'center');
       label(c, 'MARA · RADIO', shelterX - 47, shelterGround - 18, 7, '#b3cabc', 'center');
@@ -779,6 +881,7 @@ export class Renderer {
       line(c, house.x - half - 11, markY - 6, house.x - half - 11, markY + 6, '#eef0d8', 2);
       c.fillStyle = '#33748399'; c.fillRect(house.x - half - 8, waterY, house.w + 16, Math.max(0, ground - waterY));
       line(c, house.x - half - 8, waterY, house.x + half + 8, waterY, '#aad9d2bb', 2);
+      if (motion) drawBasinSurface(c, s, house, motion);
       for (let x = house.x - half + 5; x < house.x + half; x += 39) line(c, x, waterY + 6, x + 19, waterY + 6, '#b4ded54d', 1);
       // The service lane remains on its actual terrain contact line in front of the basin.
       line(c, house.x - half - 18, ground + 2, house.x + half + 18, ground + 2, '#c8c9ab', 5);
@@ -807,7 +910,7 @@ export class Renderer {
       const supportGround = terrainAt(panel.supportX, s.planetId);
       label(c, 'ZONE D’APPUI', panel.supportX, supportGround + 35, 10, panel.supported ? mint : '#cabb8d', 'center');
       const paintedPanel = drawPaintedNacreSitePart(c, { part: 'panel', state: nacreSiteDamageState(panel),
-        x: panel.x, y: panel.y, width: panel.w, height: panel.h });
+        x: panel.x + (motion?.shake || 0), y: panel.y, width: panel.w, height: panel.h });
       if (!paintedPanel) {
       if (!panel.destroyed) {
         const half = panel.w / 2, top = panel.y - panel.h / 2;
@@ -895,7 +998,7 @@ export class Renderer {
     }
   }
 
-  drawDikePeople(s, t) {
+  drawDikePeople(s, t, motion = null) {
     // People keep their simulated positions but draw in the service lane, in front of walker legs.
     for (const person of [...s.dike.residents, ...s.dike.technicians]) {
       if (!this.visible(person.x, 60) || person.safe || person.phase === 'home') continue;
@@ -908,7 +1011,7 @@ export class Renderer {
         circle(this.ctx, person.x + 12, groundY - 5, 4, '#a69678');
         continue;
       }
-      this.drawDikePerson(person, t, technician, s.elapsed);
+      this.drawDikePerson(person, t, technician, s.elapsed); if (motion && technician) drawWorkGesture(this.ctx, s, person, motion);
     }
   }
 
@@ -1111,7 +1214,10 @@ export class Renderer {
     const sky = c.createLinearGradient(0, 0, 0, 720);
     sky.addColorStop(0, s.mission.sky[0]); sky.addColorStop(0.54, s.mission.sky[1]); sky.addColorStop(1, s.mission.sky[2]);
     c.fillStyle = sky; c.fillRect(0, 0, W, H);
-    const worldPainted = drawPaintedWorld(c, { planetId: planet, cameraX: cam, worldLength: s.mission.length,
+    const horizon = farHorizon(planet), farPose = horizon && worldPanoramaProjection({ imageWidth: horizon.naturalWidth || horizon.width, imageHeight: horizon.naturalHeight || horizon.height,
+      cameraX: cam, worldLength: s.mission.length, width: W, height: 740, reducedMotion: this.combatReducedMotion });
+    if (farPose) c.drawImage(horizon, farPose.x, farPose.y, farPose.width, farPose.height);
+    const worldPainted = Boolean(farPose) || drawPaintedWorld(c, { planetId: planet, cameraX: cam, worldLength: s.mission.length,
       width: W, height: 740, reducedMotion: this.combatReducedMotion });
     const vesperPose = planet === 'PL01' && this.panoramaReady
       ? worldPanoramaProjection({ imageWidth: this.panorama.width, imageHeight: this.panorama.height,
@@ -1292,28 +1398,28 @@ export class Renderer {
     if (s.train) { this.drawRailViaduct(s, t); return; }
     const c = this.ctx, start = Math.floor((this.cameraX - 100) / 20) * 20, end = this.cameraX + W + 100;
     const pts = [[start, H + 30]];
-    for (let x = start; x <= end; x += 20) pts.push([x, terrainAt(x, s.planetId)]);
+    for (let x = start; x <= end; x += 20) pts.push([x, groundUnder(s, x)]);
     pts.push([end, H + 30]);
-    const colors = s.planetId === 'PL04' ? ['#756258', '#302d32'] : s.planetId === 'PL03' ? ['#607159', '#233b35'] : s.planetId === 'PL02' ? ['#7f8c82', '#263c40'] : ['#a99576', '#3a4846'];
+    const colors = farSoil(s.planetId) || (s.planetId === 'PL04' ? ['#756258', '#302d32'] : s.planetId === 'PL03' ? ['#607159', '#233b35'] : s.planetId === 'PL02' ? ['#7f8c82', '#263c40'] : ['#a99576', '#3a4846']);
     const soil = c.createLinearGradient(0, 650, 0, 900); soil.addColorStop(0, colors[0]); soil.addColorStop(0.35, colors[1]); soil.addColorStop(1, '#10252d');
     poly(c, pts, soil);
-    const groundOptions = { from: start, to: end, groundAt: x => terrainAt(x, s.planetId) };
+    const groundOptions = { from: start, to: end, groundAt: x => groundUnder(s, x) };
     const paintedGround = s.planetId === 'PL01' ? drawPaintedVesperTerrain(c, groundOptions)
       : s.planetId === 'PL02' ? drawPaintedNacreTerrain(c, groundOptions)
         : s.planetId === 'PL03' ? drawPaintedThyrTerrain(c, groundOptions)
-          : s.planetId === 'PL04' ? drawPaintedKharonTerrain(c, groundOptions) : false;
-    c.beginPath(); for (let x = start; x <= end; x += 14) { const y = terrainAt(x, s.planetId); if (x === start) c.moveTo(x, y); else c.lineTo(x, y); }
-    c.strokeStyle = s.planetId === 'PL03' ? '#a8ac78' : '#d9bf8e'; c.lineWidth = 2; c.stroke();
+          : s.planetId === 'PL04' ? drawPaintedKharonTerrain(c, groundOptions) : drawFarGround(c, s.planetId, groundOptions);
+    c.beginPath(); for (let x = start; x <= end; x += 14) { const y = groundUnder(s, x); if (x === start) c.moveTo(x, y); else c.lineTo(x, y); }
+    c.strokeStyle = farEdge(s.planetId) || (s.planetId === 'PL03' ? '#a8ac78' : '#d9bf8e'); c.lineWidth = 2; c.stroke();
     // Geologic layers are anchored in the world, so texture never swims with the camera.
     for (let k = Math.floor(start / 83); k < end / 83; k++) {
-      const x = k * 83 + hash(k * 2) * 25, ground = terrainAt(x, s.planetId);
+      const x = k * 83 + hash(k * 2) * 25, ground = groundUnder(s, x);
       if (!paintedGround) {
         line(c, x, ground + 35 + hash(k * 13) * 20, x + 40 + hash(k) * 45, ground + 42 + hash(k * 13) * 20, '#132a2e44', 2);
         const ry = ground + 15 + hash(k * 3) * 130;
         poly(c, [[x + 8, ry], [x + 23, ry - 3], [x + 32, ry + 4], [x + 17, ry + 8]], '#afad8a17');
       }
-      if (k % 3 === 0) {
-        const atGround = { x: x + 16, y: terrainAt(x + 16, s.planetId) };
+      if (k % 3 === 0 && !(s.sortie && sortieIndoors(s, x))) {
+        const atGround = { x: x + 16, y: groundUnder(s, x + 16) };
         const paintedProp = s.planetId === 'PL01'
           ? drawPaintedVesperSceneryPart(c, { part: vesperGroundProp(k / 3), ...atGround })
           : s.planetId === 'PL02'
@@ -1321,20 +1427,20 @@ export class Renderer {
             : s.planetId === 'PL03'
               ? drawPaintedThyrSceneryPart(c, { part: thyrGroundProp(k / 3), ...atGround })
               : s.planetId === 'PL04'
-                ? drawPaintedKharonSceneryPart(c, { part: kharonGroundProp(k / 3), ...atGround }) : false;
+                ? drawPaintedKharonSceneryPart(c, { part: kharonGroundProp(k / 3), ...atGround }) : drawFarProp(c, s.planetId, k / 3, atGround.x, atGround.y);
         if (!paintedProp) poly(c, [[x, ground], [x + 8, ground - 9], [x + 22, ground - 11], [x + 32, ground - 1]], '#65756a', '#c0b88e55', 1);
       }
     }
     if (s.planetId === 'PL02') {
       for (let k = Math.floor(start / 145); k < end / 145; k++) {
-        const x = k * 145, y = terrainAt(x, s.planetId);
+        const x = k * 145, y = groundUnder(s, x);
         line(c, x, y + 4, x, y + 83, '#152d36', 3); line(c, x + 2, y + 5, x + 2, y + 80, '#a5af9c33', 1);
-        line(c, x, y + 72, x + 143, terrainAt(x + 143, s.planetId) + 72, '#18323b', 2);
+        line(c, x, y + 72, x + 143, groundUnder(s, x + 143) + 72, '#18323b', 2);
         for (let i = 0; i < 6; i++) line(c, x + 20 + i * 20, y + 18, x + 12 + i * 20, y + 27, '#bdb98d55', 3);
       }
     } else if (s.planetId === 'PL03') {
       for (let k = Math.floor(start / 95); k < end / 95; k++) {
-        const x = k * 95, y = terrainAt(x, s.planetId);
+        const x = k * 95, y = groundUnder(s, x);
         for (let j = 0; j < 4; j++) {
           const xx = x + j * 12; line(c, xx, y - 1, xx + Math.sin(k + j) * 10, y - 13 - hash(j + k) * 19, '#7b9461', 2);
         }
@@ -1375,7 +1481,7 @@ export class Renderer {
 
   drawEnemy(e, s, t) {
     const c = this.ctx;
-    const painted = drawPaintedCombatEnemy(c, e, { time: t, reducedMotion: this.combatReducedMotion,
+    const painted = s.engagement && drawAdversary(this, s, e, t) || s.sortie && drawSortieForce(this, s, e, t) || drawPaintedCombatEnemy(c, e, { time: t, reducedMotion: this.combatReducedMotion,
       shadow: (x, y, width, height) => this.drawShadow(x, y, width, height) });
     if (!painted) {
     if (e.kind === 'infantry') this.drawHuman(e, t);
@@ -1431,7 +1537,7 @@ export class Renderer {
     } else if (e.kind === 'walker') {
       const ground = terrainAt(e.x, s.planetId);
       drawCerbere(c, e, { ground, time: t, reducedMotion: this.combatReducedMotion });
-      label(c, e.phase === 'standdown' ? 'CERBÈRE · REPLI AUTORISÉ' : 'CERBÈRE', e.x, ground - 265, 13, e.phase === 'standdown' ? '#a6c3aa' : '#f2ad83', 'center');
+      label(c, e.phase === 'standdown' ? `${sortieForceName(s, e) || 'CERBÈRE'} · ${s.sortie ? 'FEU SUSPENDU' : 'REPLI AUTORISÉ'}` : sortieForceName(s, e) || 'CERBÈRE', e.x, ground - 265, 13, e.phase === 'standdown' ? '#a6c3aa' : '#f2ad83', 'center');
     }
     if (e.kind !== 'infantry') drawCombatWeapon(c, e);
     }
@@ -1523,7 +1629,7 @@ export class Renderer {
   }
 
   drawExtraction(s, t) {
-    const e = s.extraction, c = this.ctx;
+    const e = { ...s.extraction, y: groundUnder(s, s.extraction.x) }, c = this.ctx;
     if (!this.visible(e.x, 250)) return;
     const color = e.active ? '#acd3b1' : '#9ca897';
     for (const side of [-1, 1]) {
@@ -1537,7 +1643,7 @@ export class Renderer {
   }
 
   drawCampaignLandmarks(s, t) {
-    if (s.channel || s.dike || s.ambulance || s.departure || s.livingRoute || s.chemical || s.voice || s.relay || s.foundry || s.workshop) return;
+    if (s.channel || s.dike || s.ambulance || s.departure || s.livingRoute || s.chemical || s.voice || s.relay || s.foundry || s.workshop || s.sortie || s.engagement) return;
     if (s.train) { this.drawRailHarpoons(s, t); return; }
     if (s.network) { this.drawNetworkStations(s, t); return; }
     if (s.industrial) { this.drawIndustrialStation(s, t); return; }
@@ -1949,12 +2055,13 @@ export class Renderer {
     }
   }
 
-  drawTrain(s, t) {
+  drawTrain(s, t, motion = null, derail = null) {
     const c = this.ctx, train = s.train, state = s.campaign;
+    if (motion) for (const [i, harpoon] of train.harpoons.entries()) if (motion.cables[i] > 0 && this.visible(harpoon.x, 260)) railStroke(c, cablePoints(harpoon, motion.cables[i], s.planetId), '#a8946f', 2);
     const cars = [...train.wagons].sort((a, b) => a.x - b.x);
     for (const [index, wagon] of cars.entries()) {
       const next = cars[index + 1] || train;
-      if (this.visible(wagon.x, 400)) {
+      if (this.visible(wagon.x, 400) && !(derail > .3)) {
         const options = { painted: typeof c.drawImage === 'function' };
         const from = trainCouplerPose(wagon, train, state, 1, options), to = trainCouplerPose(next, train, state, -1, options);
         line(c, from.x, from.y, to.x, to.y, '#293e40', from.painted || to.painted ? 5 : 8);
@@ -1963,7 +2070,11 @@ export class Renderer {
     }
     for (const car of [...cars, train]) {
       if (!this.visible(car.x, 260)) continue;
-      if (drawPaintedTrainCar(c, car, train, state, { reducedMotion: this.combatReducedMotion })) continue;
+      const lie = derail === null ? null : derailPose(car, train, derail);
+      if (lie) { c.save(); c.translate(car.x + lie.dx, car.y + lie.dy); c.rotate(lie.angle); c.translate(-car.x, -car.y); }
+      const painted = drawPaintedTrainCar(c, car, train, state, { reducedMotion: this.combatReducedMotion, door: motion?.door, time: motion && !motion.still ? t : null });
+      if (lie) c.restore();
+      if (painted) continue;
       const locomotive = car === train, occupied = car.kind === 'hostages' || car.id === 'hostages' || car.offset === -352;
       const half = car.w / 2, roof = -car.h / 2, bottom = car.h / 2;
       const integrity = clamp(car.hp / car.maxHp, 0, 1);
@@ -2006,6 +2117,7 @@ export class Renderer {
       }
       c.restore();
     }
+    if (motion) drawRailEffects(c, s, motion, { derail, softFlash: this.softFlash });
   }
 
   drawTrainLabels(s) {
@@ -2059,6 +2171,7 @@ export class Renderer {
     for (const p of s.projectiles) {
       if (!this.visible(p.x, 100)) continue;
       const friendly = p.team === 'player';
+      if (p.kind && drawArmShot(c, p)) continue;
       if (p.type === 'rocket') {
         for (let i = 0; i < p.trail.length; i++) {
           const point = p.trail[i], age = 1 - i / p.trail.length;
@@ -2136,14 +2249,15 @@ export class Renderer {
       c.strokeStyle = '#b5664c66'; c.lineWidth = 4; c.strokeRect(3, 3, W - 6, H - 6);
     }
     // Tactical route: one restrained line, objectives and vehicle retain their real world positions.
-    const bx = 600, by = 853, bw = 400, toX = (v) => bx + clamp(v / s.mission.length, 0, 1) * bw;
-    line(c, bx, by, bx + bw, by, '#8da29740', 2);
+    const bx = 600, by = this.routeTop ? 50 : 853, bw = 400, toX = (v) => bx + clamp(v / s.mission.length, 0, 1) * bw;
+    if (this.routeTop) { c.fillStyle = '#0c1719c4'; c.beginPath(); c.roundRect(bx - 26, by - 26, bw + 104, 44, 6); c.fill(); }
+    line(c, bx, by, bx + bw, by, this.routeTop ? '#a9bcb0b0' : '#8da29740', 2);
     for (const r of s.relays) circle(c, toX(r.x), by, 3, r.destroyed ? '#607d72' : '#c59464');
     if (s.campaign && s.mission.passage) {
       circle(c, toX(s.mission.passage.stationX), by, 4, s.campaign.passageSecured ? '#91bea8' : '#d4ae73');
       line(c, toX(s.mission.passage.pipeFrom), by + 5, toX(s.mission.passage.pipeTo), by + 5, s.campaign.pipeIntact ? '#afb68a' : '#d88e6b', 3);
     }
-    if (!s.livingRoute && !s.chemical && !s.voice && !s.relay && !s.foundry && !s.workshop) { const ex = toX(s.evidence.x); poly(c, [[ex, by - 5], [ex + 4, by], [ex, by + 5], [ex - 4, by]], s.evidence.collected ? '#91bea8' : '#e6c284'); }
+    if (!s.livingRoute && !s.chemical && !s.voice && !s.relay && !s.foundry && !s.workshop && !s.sortie && !s.engagement) { const ex = toX(s.evidence.x); poly(c, [[ex, by - 5], [ex + 4, by], [ex, by + 5], [ex - 4, by]], s.evidence.collected ? '#91bea8' : '#e6c284'); }
     if (s.convoy) { c.fillStyle = '#91d2c4'; c.fillRect(toX(s.convoy.x) - 3, by - 3, 6, 6); }
     if (s.train) {
       for (const h of s.train.harpoons) circle(c, toX(h.x), by, 4, h.released ? '#91bea8' : '#d4ae73');
@@ -2232,23 +2346,26 @@ export class Renderer {
         if (unit) circle(c, toX(unit.x), by + 7, 3, unit.dead ? '#82948a' : '#d88e73');
       }
     }
+    if (s.sortie) drawSortieMarkers(c, s, toX, by);
     const px = toX(s.player.x); poly(c, [[px, by - 8], [px + 5, by - 15], [px - 5, by - 15]], '#e2c893');
     const exitX = toX(s.extraction.x); line(c, exitX, by - 7, exitX, by + 7, s.extraction.active ? '#c6dfb1' : '#657b73', 2);
+    const done = `${Math.min(100, Math.round(s.player.x / s.mission.length * 100))} %`;
+    if (this.routeTop) { label(c, done, bx + bw + 66, by + 5, 14, '#dfe6d3', 'right'); return; }
     label(c, 'ROUTE OPÉRATIONNELLE', bx, by + 24, 9, '#899b92');
-    label(c, `${Math.min(100, Math.round(s.player.x / s.mission.length * 100))} %`, bx + bw, by + 24, 10, '#a9b8a4', 'right');
+    label(c, done, bx + bw, by + 24, 10, '#a9b8a4', 'right');
   }
 
-  drawReticle(pointer, s) {
+  drawReticle(pointer, s, feel = null) {
     const c = this.ctx;
     // Accept client coordinates or already-converted logical screen coordinates.
     let x = pointer.x, y = pointer.y;
-    if (pointer.clientX !== undefined) { const p = this.worldPoint(pointer.clientX, pointer.clientY); x = p.x - this.cameraX; y = p.y; }
+    if (pointer.clientX !== undefined) { const p = this.worldPoint(pointer.clientX, pointer.clientY); [x, y] = this.toScreen(p.x, p.y); }
     if (!Number.isFinite(x) || !Number.isFinite(y)) return;
-    if (pointer.world) x -= this.cameraX;
+    if (pointer.world) [x, y] = this.toScreen(x, y);
     const color = s.player.overheated || s.player.venting ? '#e99b75' : '#e3cc9d';
     circle(c, x, y, 13, null, color, 1);
     for (const a of [0, Math.PI / 2, Math.PI, Math.PI * 1.5]) line(c, x + Math.cos(a) * 18, y + Math.sin(a) * 18, x + Math.cos(a) * 24, y + Math.sin(a) * 24, color, 1.5);
-    circle(c, x, y, 1.6, color);
+    circle(c, x, y, 1.6, color); if (feel) drawHitMark(c, x, y, feel);
   }
 
   drawInteraction(s) {
@@ -2261,7 +2378,7 @@ export class Renderer {
     label(c, s.interaction, x, y + 2, 13, '#ead3a6', 'center');
   }
 
-  renderHangar(walker, time = 0) {
+  renderHangar(walker, time = 0, kit = null) {
     this.prepare(960, 480); this.cameraX = 0;
     const c = this.ctx, t = time;
     c.clearRect(0, 0, 960, 480);
@@ -2292,17 +2409,18 @@ export class Renderer {
       }
     }
     // Keep one scale for the fleet: height is a meaningful chassis choice.
-    const scale = Math.min(1.5, 326 / (Math.max(...WALKERS.map(w => w.height)) + 82));
+    const scale = Math.min(1.5, 326 / (Math.max(walker.height, ...WALKERS.map(w => w.height)) + 82));
     const centre = 485, floor = 407;
     this.drawShadow(centre, floor, 205, 22);
     glow(c, centre, floor - 100, 260, '#b0bea016');
     c.save(); c.translate(centre, floor); c.scale(scale, scale);
     const offsets = walker.footOffsets || (walker.legs === 2 ? [-40, 40] : walker.legs === 4 ? [-71, 71, -89, 89] : [-88, 0, 88, -105, 5, 105]);
     const bob = Math.sin(t * 0.8) * 0.8;
-    const p = { x: 0, y: -walker.height + bob, width: walker.width, height: walker.legs === 2 ? 70 : 62,
+    const p = { x: 0, y: -walker.height + bob, width: walker.width, height: walker.bodyHeight || (walker.legs === 2 ? 70 : 62),
       aimAngle: -0.045 + Math.sin(t * 0.3) * 0.02, heat: 0, flash: 0,
       feet: offsets.map((o, i) => ({ x: o, y: 0, homeOffset: o, side: i < walker.legs / 2 ? 'back' : 'front', health: 100, phase: 'stance', contact: true })) };
     drawWalker(c, p, walker, t, { hangar: true });
+    if (kit) drawMountedArm(c, p, kit.arm);
     c.restore();
     // Small scale cues: service platforms, tool cases and a single crew silhouette.
     if (!drawPaintedHangarPart(c, 'chest')) {

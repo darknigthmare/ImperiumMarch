@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { stripV15 } from './helpers/strip-v15.mjs';
 import { readFileSync } from 'node:fs';
 import { WALKERS } from '../src/content.mjs';
 import { commandGame, updateGame } from '../src/simulation.mjs';
@@ -48,7 +49,7 @@ test('authentic public v5 dossiers migrate without rewriting MI01–MI05 or cred
     assert.equal(migrated.version, CAMPAIGN_SAVE_VERSION);
     assert.equal(migrated.world.nacre.fuelSpent, 0);
     assert.equal(migrated.world.nacre.dike.residentsTotal, 0);
-    const previousShape = clone(migrated);
+    const previousShape = stripV15(migrated);
     previousShape.version = 5;
     delete previousShape.world.kharon; delete previousShape.world.thyr; delete previousShape.world.nacre.departure;
     delete previousShape.world.nacre.ambulance; delete previousShape.world.nacre.dike; delete previousShape.world.nacre.fuelSpent;

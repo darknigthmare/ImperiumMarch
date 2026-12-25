@@ -1,0 +1,23 @@
+{
+  "type": "real-browser-reception",
+  "completed": true,
+  "date": "2026-12-23",
+  "environment": {
+    "browser": "Chromium 159.0.8154.112",
+    "headless": true,
+    "platform": "linux"
+  },
+  "criteria": {
+    "QA09": {
+      "result": "passed",
+      "notes": [
+        "Touche tenue pendant le changement de taille, aux deux bords : gauche 1280 × 720, gauche 900 × 600, gauche 1600 × 1000, gauche 640 × 700, droite 1280 × 720, droite 900 × 600, droite 1600 × 1000, droite 640 × 700 ; caméra dans le monde, visée au bon point, aucun pixel vide, commandes dans la fenêtre"
+      ]
+    }
+  },
+  "limitations": [
+    "Navigateur sans écran ni carte graphique, qualité « Classique ».",
+    "Signal audio mesuré, pas écouté.",
+    "Clavier et souris émis par Playwright, aucun matériel réel."
+  ]
+}

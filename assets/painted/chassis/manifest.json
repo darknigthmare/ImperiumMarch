@@ -1,0 +1,138 @@
+{
+  "schema": 1,
+  "title": "Treize châssis du catalogue — pièces articulées",
+  "indexer": "tools/build-chassis-sprites.py",
+  "note": "Copies WebP des planches peintes du catalogue ; les PNG d’origine restent inchangés. Aucune nouvelle peinture.",
+  "files": [
+    {
+      "key": "WK03",
+      "name": "Héron",
+      "path": "assets/painted/chassis/wk03.webp",
+      "bytes": 327042,
+      "sha256": "5e5ffad9c02b848481b50b39699ea3237f424575b09125192e6aa2779adbb336",
+      "original": "assets/production/catalogue-peint/rig-wk03.png",
+      "originalSha256": "3697fa09c1fe102cba26cef6380dcfa16036ac63aac5d131a5d6d3270188a564",
+      "frames": 16
+    },
+    {
+      "key": "WK04",
+      "name": "Linceul",
+      "path": "assets/painted/chassis/wk04.webp",
+      "bytes": 305626,
+      "sha256": "280e2914c0d517dd1bc6a6a3afef38138edccebe58a4ae444ad4da67a1d2c38d",
+      "original": "assets/production/catalogue-peint/rig-wk04.png",
+      "originalSha256": "e3cb45628215b8da40a369ce7072a7872c2ccf1650cc1f4501be015d8390ac7b",
+      "frames": 16
+    },
+    {
+      "key": "WK07",
+      "name": "Loutre",
+      "path": "assets/painted/chassis/wk07.webp",
+      "bytes": 325458,
+      "sha256": "da74e4e19be2042bd5b82a1e98497831116b08fcacdac65713ee2c4c2d76266f",
+      "original": "assets/production/catalogue-peint/rig-wk07.png",
+      "originalSha256": "cbe3276ac36b7f71c7690b8d8c1cbcde7e35ab4f3ffeb2ce1c5fd3bcd66ebb2b",
+      "frames": 16
+    },
+    {
+      "key": "WK08",
+      "name": "Cataphracte",
+      "path": "assets/painted/chassis/wk08.webp",
+      "bytes": 338028,
+      "sha256": "ae2b43f0dc90a4ecb79e6b6d980ec4f5bd065d37828f2b379dc43d77b8d89ace",
+      "original": "assets/production/catalogue-peint/rig-wk08.png",
+      "originalSha256": "ccc1f6019a61748ec6a9a195e47e3ea81142e67e444ad8a85b1c20e9ecc12150",
+      "frames": 16
+    },
+    {
+      "key": "WK11",
+      "name": "Mégalithe",
+      "path": "assets/painted/chassis/wk11.webp",
+      "bytes": 327564,
+      "sha256": "b0fb09fbdd27f2a6c6698bb45a763875a640be092597d58bffd768655b16ae91",
+      "original": "assets/production/catalogue-peint/rig-wk11.png",
+      "originalSha256": "779b027b3bd9b7a1313fd6e5979b1a1ebe6a2d1c42328e0dde0af07b97ed6c1c",
+      "frames": 16
+    },
+    {
+      "key": "WK12",
+      "name": "Noria",
+      "path": "assets/painted/chassis/wk12.webp",
+      "bytes": 314278,
+      "sha256": "c35508bc550cce77a293d74bdb4aee87773320df6839024c91c069517f5cb14d",
+      "original": "assets/production/catalogue-peint/rig-wk12.png",
+      "originalSha256": "e2e937973abe640a4b573ffdd3b902560400d9ca3657edc39d1fbe3e421acee5",
+      "frames": 16
+    },
+    {
+      "key": "WK13",
+      "name": "Chacal",
+      "path": "assets/painted/chassis/wk13.webp",
+      "bytes": 307150,
+      "sha256": "1e8e7c6eac276630502f8aca5a0774621cb81deab269cc1d9c0b18c6d66be447",
+      "original": "assets/production/catalogue-peint/rig-wk13.png",
+      "originalSha256": "af5f1d1f8418172b7d62d1ceac9c910c9410c8b1e4e635829253306fec990273",
+      "frames": 16
+    },
+    {
+      "key": "WK15",
+      "name": "Cormoran",
+      "path": "assets/painted/chassis/wk15.webp",
+      "bytes": 326340,
+      "sha256": "8551ff38b160c302d644e87e1bf1fd11c4a9d86dee158e619dd508bc45922600",
+      "original": "assets/production/catalogue-peint/rig-wk15.png",
+      "originalSha256": "d6612082b12a2a0c3150ba6c5d08a652082c25dbac3f76c3f0c7d8c0bc3496ac",
+      "frames": 16
+    },
+    {
+      "key": "WK16",
+      "name": "Bison",
+      "path": "assets/painted/chassis/wk16.webp",
+      "bytes": 334222,
+      "sha256": "e872d74ebadf1e80dc0f6b73e63b60d934b418fe00ab4ebb3b02e5dbfda0bbbf",
+      "original": "assets/production/catalogue-peint/rig-wk16.png",
+      "originalSha256": "21d7522c2e59d14bff13321a46009bf003b2ab2ea7269d8a88ae306dcbf61f46",
+      "frames": 16
+    },
+    {
+      "key": "WK17",
+      "name": "Tisserand",
+      "path": "assets/painted/chassis/wk17.webp",
+      "bytes": 345266,
+      "sha256": "d6e406044f227a7648b703ac919143cc407b9cfbb31af6e4db04aa6c0d9fa0e6",
+      "original": "assets/production/catalogue-peint/rig-wk17.png",
+      "originalSha256": "a1dbb308e7f392ca65986facc7bf1f04a288993aafc36f4954f0303ffdf356cc",
+      "frames": 16
+    },
+    {
+      "key": "WK18",
+      "name": "Baliste",
+      "path": "assets/painted/chassis/wk18.webp",
+      "bytes": 321746,
+      "sha256": "c1f6cff87526381df02d3116d49f645b0d6c2cc1c4b784b993c907ef8ac30e88",
+      "original": "assets/production/catalogue-peint/rig-wk18.png",
+      "originalSha256": "1575ce87bf43f7f02876d9639576d085ef12f01011f14eb5175b32dd335829a8",
+      "frames": 16
+    },
+    {
+      "key": "WK19",
+      "name": "Broyeur",
+      "path": "assets/painted/chassis/wk19.webp",
+      "bytes": 308486,
+      "sha256": "a01c555f7911c2741ae93ab45c1ab36fe2cb2b7481c98a657131d2d70dda9b7e",
+      "original": "assets/production/catalogue-peint/rig-wk19.png",
+      "originalSha256": "383084b490f50aab921f21899c6e677a2f295b21cb7359620ce9075c94853134",
+      "frames": 16
+    },
+    {
+      "key": "WK20",
+      "name": "Mulet",
+      "path": "assets/painted/chassis/wk20.webp",
+      "bytes": 305864,
+      "sha256": "82af695947d0fa554858a5705da45452f87602c10e9cd6cd8daca7828ccedede",
+      "original": "assets/production/catalogue-peint/rig-wk20.png",
+      "originalSha256": "6956a942c82038c1a3f3fac0d810945e06f241fabdb223cd02206c48772b58c8",
+      "frames": 16
+    }
+  ]
+}

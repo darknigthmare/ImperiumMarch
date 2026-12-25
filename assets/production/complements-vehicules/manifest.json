@@ -1,0 +1,238 @@
+{
+ "schema": 1,
+ "title": "Compléments du parc de véhicules et autocanons",
+ "tool": "tools/build-bible-remainders.py",
+ "note": "Extraits des atlas déjà employés par le jeu, réunis sous leur identifiant de bible.",
+ "items": [
+  {
+   "id": "VE01",
+   "name": "Fourgon Cendre",
+   "states": [
+    {
+     "id": "intact",
+     "file": "ve01-intact.webp",
+     "size": [
+      491,
+      258
+     ],
+     "sha256": "79d0f39b9846a10e63389a89b77a397ea976e3a52102a051e9d44438ea5f2527",
+     "source": "assets/painted/combat/convoy.png"
+    },
+    {
+     "id": "endommage",
+     "file": "ve01-endommage.webp",
+     "size": [
+      488,
+      258
+     ],
+     "sha256": "eef9a9f998e0028b5dd882e095963c0a34cde61a0ba255b14274a3c611a04c36",
+     "source": "assets/painted/combat/convoy.png"
+    },
+    {
+     "id": "epave",
+     "file": "ve01-epave.webp",
+     "size": [
+      490,
+      256
+     ],
+     "sha256": "592c3bc704647035e72042841dfd58cb61b5af2eab920e2642b6fb053bf5753b",
+     "source": "assets/painted/combat/convoy.png"
+    }
+   ]
+  },
+  {
+   "id": "VE02",
+   "name": "Ambulance Quai",
+   "states": [
+    {
+     "id": "intact",
+     "file": "ve02-intact.webp",
+     "size": [
+      720,
+      313
+     ],
+     "sha256": "ceb7659e349731e079b15c813ef5fc246a172a0e70a4e771ab935ccf0f07c559",
+     "source": "assets/painted/nacre/ambulance.png"
+    },
+    {
+     "id": "endommage",
+     "file": "ve02-endommage.webp",
+     "size": [
+      720,
+      314
+     ],
+     "sha256": "44637b16cffa8ad9b35e7175977ea6f99edada1e99c2f744020107e6b4ab5355",
+     "source": "assets/painted/nacre/ambulance.png"
+    },
+    {
+     "id": "epave",
+     "file": "ve02-epave.webp",
+     "size": [
+      720,
+      322
+     ],
+     "sha256": "781a73af6869406de53cc5738f8248bb59fa21c02118996b8cf8ef16a417c8de",
+     "source": "assets/painted/nacre/ambulance.png"
+    }
+   ]
+  },
+  {
+   "id": "VE07",
+   "name": "Patin Corne",
+   "states": [
+    {
+     "id": "intact",
+     "file": "ve07-intact.webp",
+     "size": [
+      486,
+      187
+     ],
+     "sha256": "25ea2551d8aebd04c0d1905ebbae489b5af75943f453280d674ab3ac2f4e0823",
+     "source": "assets/painted/combat/skimmer.png"
+    },
+    {
+     "id": "endommage",
+     "file": "ve07-endommage.webp",
+     "size": [
+      486,
+      188
+     ],
+     "sha256": "8823824153684819b00da653655722a95f789f81f7c6baa5b53b8be3a9163fa2",
+     "source": "assets/painted/combat/skimmer.png"
+    },
+    {
+     "id": "epave",
+     "file": "ve07-epave.webp",
+     "size": [
+      486,
+      188
+     ],
+     "sha256": "423ec7a25756a01550587326188753b8c1009fef6169549f953cc2e075bbfc3b",
+     "source": "assets/painted/combat/skimmer.png"
+    }
+   ]
+  },
+  {
+   "id": "VE17",
+   "name": "Train Fret-Est",
+   "states": [
+    {
+     "id": "locomotive",
+     "file": "ve17-locomotive.webp",
+     "size": [
+      729,
+      242
+     ],
+     "sha256": "cc276b01b28937e67ad8df5cd7b10cb3f09150a656bda41052dbe2c78e3366d5",
+     "source": "assets/painted/transport/locomotive.png"
+    },
+    {
+     "id": "locomotive-endommagee",
+     "file": "ve17-locomotive-endommagee.webp",
+     "size": [
+      728,
+      242
+     ],
+     "sha256": "dd9b57eb38a9062423e8d9e440bde0ebb928ce8bb01b375d917bf73e91b6e4df",
+     "source": "assets/painted/transport/locomotive.png"
+    },
+    {
+     "id": "locomotive-epave",
+     "file": "ve17-locomotive-epave.webp",
+     "size": [
+      728,
+      235
+     ],
+     "sha256": "9d76a8695c05fe8864a97d4508472f798172158552b315f9db62a360760ee935",
+     "source": "assets/painted/transport/locomotive.png"
+    },
+    {
+     "id": "wagon-minerai",
+     "file": "ve17-wagon-minerai.webp",
+     "size": [
+      414,
+      199
+     ],
+     "sha256": "aed07e6fa76eace9d71267d16bc338ac0d35295f0657ca8693dbf8f1df87360a",
+     "source": "assets/painted/transport/wagons.png"
+    },
+    {
+     "id": "wagon-voyageurs",
+     "file": "ve17-wagon-voyageurs.webp",
+     "size": [
+      421,
+      188
+     ],
+     "sha256": "58ff6b9470c4ee73616c91852283768e25e40b3687e282faceb9c6545fcfda15",
+     "source": "assets/painted/transport/wagons.png"
+    }
+   ]
+  },
+  {
+   "id": "AR01",
+   "name": "Autocanons Touraille",
+   "states": [
+    {
+     "id": "canon-wk01",
+     "file": "ar01-canon-wk01.webp",
+     "size": [
+      285,
+      89
+     ],
+     "sha256": "9454672909e17391e749abc757c634410117054e3b2986232bf466fb3c098904",
+     "source": "assets/painted/walkers/wk01.png"
+    },
+    {
+     "id": "canon-wk02",
+     "file": "ar01-canon-wk02.webp",
+     "size": [
+      293,
+      113
+     ],
+     "sha256": "39d05ad0d1526a4a2d9ca2c8012928311223928df57c1a8054a2536871a50540",
+     "source": "assets/painted/walkers/wk02.png"
+    },
+    {
+     "id": "canon-wk05",
+     "file": "ar01-canon-wk05.webp",
+     "size": [
+      302,
+      110
+     ],
+     "sha256": "2fe49f37fe44e7eb03241895be5abf5de0f93fe260023fb7db9697240593fd43",
+     "source": "assets/painted/walkers/wk05.png"
+    },
+    {
+     "id": "canon-wk06",
+     "file": "ar01-canon-wk06.webp",
+     "size": [
+      300,
+      99
+     ],
+     "sha256": "d2d7790a6baff7ad0eedd170f9815ccb2a04c8ef317d295047ebecc9bb0179f1",
+     "source": "assets/painted/walkers/wk06.png"
+    },
+    {
+     "id": "canon-wk09",
+     "file": "ar01-canon-wk09.webp",
+     "size": [
+      298,
+      108
+     ],
+     "sha256": "52f140259d5da1ed76cbc23914b73815d9cec13850a161f331216584e759b094",
+     "source": "assets/painted/walkers/wk09.png"
+    },
+    {
+     "id": "canon-wk10",
+     "file": "ar01-canon-wk10.webp",
+     "size": [
+      289,
+      117
+     ],
+     "sha256": "4835bce21ea5147f1d057b9aa71d767486ed680ce577f6f919b408a96be75091",
+     "source": "assets/painted/walkers/wk10.png"
+    }
+   ]
+  }
+ ]
+}

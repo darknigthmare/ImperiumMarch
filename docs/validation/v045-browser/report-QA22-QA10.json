@@ -1,0 +1,32 @@
+{
+  "type": "real-browser-reception",
+  "completed": true,
+  "date": "2026-12-23",
+  "environment": {
+    "browser": "Chromium 159.0.8154.112",
+    "headless": true,
+    "platform": "linux"
+  },
+  "criteria": {
+    "QA22": {
+      "result": "passed",
+      "notes": [
+        "Page ouverte sans geste : aucun contexte audio créé",
+        "Volume 55 : signal présent, crête 0.159 sans saturation",
+        "Volume 0 : signal nul en marche",
+        "Volume 80 : signal revenu, crête 0.230"
+      ]
+    },
+    "QA10": {
+      "result": "passed",
+      "notes": [
+        "OP02, escorte en route et 1 projectile(s) en vol : état identique après 3 s de pause ; 0.20 s simulées et 0 projectile(s) nouveau(x) à la reprise"
+      ]
+    }
+  },
+  "limitations": [
+    "Navigateur sans écran ni carte graphique, qualité « Classique ».",
+    "Signal audio mesuré, pas écouté.",
+    "Clavier et souris émis par Playwright, aucun matériel réel."
+  ]
+}

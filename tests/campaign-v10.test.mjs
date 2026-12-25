@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { stripV15 } from './helpers/strip-v15.mjs';
 import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import {
@@ -53,14 +54,14 @@ function editReceipt(save, edit) {
 }
 
 test('v9 migration preserves both native exports and adds only empty chemical and voice dossiers', () => {
-  assert.equal(CAMPAIGN_SAVE_VERSION, 14);
+  assert.equal(CAMPAIGN_SAVE_VERSION, 16);
   assert.equal(fixtureBytes.length, 246853);
   assert.equal(hash(fixtureBytes), 'd5f6f49a02e8fb40f5bf830c7fcb40c5e2677dff3e2b0e0dbb7ea1a48ce42084');
   assert.equal(history.provenance.sourceRevision, '4846d0270b2976877f9b202848bfde6d2127fb1d');
   assert.equal(history.provenance.sourceTree, 'ef7b912c27fa672f1930c980ee529c165e3f77ec');
   assert.equal(history.provenance.verifiedHistoricBlobs, 1099);
   for (const variant of ['live', 'completed']) {
-    const original = history[variant], migrated = after(variant), previous = clone(migrated);
+    const original = history[variant], migrated = after(variant), previous = stripV15(migrated);
     previous.version = 9; delete previous.world.kharon; delete previous.world.thyr.relay; delete previous.world.thyr.chemical; delete previous.world.thyr.voice;
     assert.deepEqual(previous, original, variant);
     assert.deepEqual(migrated.world.thyr.chemical, createChemicalDossier());

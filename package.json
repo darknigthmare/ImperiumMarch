@@ -1,6 +1,6 @@
 {
   "name": "imperium-march",
-  "version": "0.16.0",
+  "version": "0.51.0",
   "private": true,
   "description": "Ordre de Cendre — prototype jouable de combat de marcheurs 2D et bible de conception.",
   "type": "module",
@@ -11,6 +11,12 @@
     "build:web": "node tools/build-web.mjs",
     "test": "node --test tests/*.test.mjs",
     "check": "node tools/check-project.mjs",
+    "check:missions-browser": "node tools/test-browser-missions.mjs",
+    "check:reception-browser": "node tools/test-browser-reception.mjs",
+    "check:all-chassis": "node tools/test-all-chassis.mjs",
+    "check:load": "node tools/measure-load.mjs",
+    "check:sound": "node tools/measure-sound.mjs",
+    "check:text": "node tools/audit-text.mjs",
     "check:ui": "node tools/test-ui.mjs",
     "check:ui-runtime": "node tools/test-ui-runtime.mjs",
     "check:assets-render": "node tools/test-assets-render.mjs",
@@ -41,6 +47,7 @@
     "check:kharon-scenery": "node tools/test-painted-kharon-scenery.mjs",
     "check:particles": "node tools/test-painted-particles.mjs",
     "check:particle-impacts": "node tools/test-painted-particle-impacts.mjs",
+    "check:sorties": "node tools/test-sorties-render.mjs",
     "check:walker-fx": "node tools/test-painted-walker-fx.mjs",
     "check:vesper-industry": "node tools/test-painted-vesper-industry.mjs"
   },

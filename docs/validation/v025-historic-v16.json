@@ -1,0 +1,18 @@
+{
+  "version": "0.25.0",
+  "purpose": "Verify that the 0.25 contracts open on an unchanged v16 dossier of the immutable 0.24 code.",
+  "sourceCommit": "361949672530646eb1c392598fbc63c7678b59e0",
+  "sourceKind": "Prepared campaign export produced by public commands (simulation drivers MI15 to MI32) in a detached worktree of the source commit, from campaign-v14-mi14.json. Not a native browser export.",
+  "regeneratedWithCurrentModules": false,
+  "fixtures": [
+    {
+      "fixturePath": "tests/fixtures/campaign-v16-mi32.json",
+      "bytes": 235860,
+      "sha256": "f5380ddafe4e323acd74aff99e7b983251636e2ddf535f38ef53370bc1b23e0b",
+      "reports": 32,
+      "state": "completed MI32 (WK09), no contract"
+    }
+  ],
+  "migrationContract": "None: the save format stays v16. Reading and writing the file keeps it byte-identical.",
+  "testFile": "tests/contracts.test.mjs"
+}

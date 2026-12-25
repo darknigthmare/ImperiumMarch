@@ -2,6 +2,7 @@
  * One geometry stream feeds both Canvas and SVG exports. No DOM, images, Path2D, game-state writes or contact generation.
  * Coordinates are game-world units. x/y is a mechanical pivot, not the top left of an illustration.
  */
+import { CATALOGUE_WALKERS } from './chassis.mjs';
 const PA_TAU = Math.PI * 2;
 const paClamp = (v,a,b) => Math.max(a,Math.min(b,v));
 export const PRODUCTION_RIGS = {
@@ -182,11 +183,20 @@ export function sentinellePartGeometry({part='hull',back=false,state='normal',pr
   return {id:`WK14-${part}-${back?'far':'near'}-${state}`,walkerId:'WK14',part,state,size,pivot:[0,0],bounds,shapes:d.shapes};
 }
 
+/** Vector stand-in of a catalogue chassis while its painted sheet is loading, or if it never decodes. */
+const CATALOGUE_RIGS=Object.fromEntries(CATALOGUE_WALKERS.map(w=>[w.id,w]));
+function catalogueHull(d,rig,p,state){
+  const w=rig.width/2,h=rig.bodyHeight/2;
+  plate(d,[[-w,-h*.4],[-w*.78,-h],[w*.5,-h],[w,-h*.3],[w*.9,h*.6],[w*.5,h],[-w*.8,h],[-w,h*.5]],p);
+  plate(d,[[w*.42,-h*.82],[w*.86,-h*.22],[w*.8,h*.1],[w*.4,h*.05]],p,p.mid,p.edge);d.poly([[w*.48,-h*.66],[w*.76,-h*.24],[w*.72,0],[w*.46,-h*.02]],p.glass,p.dark,2);
+  grille(d,-w*.86,-h*.2,w*.34,h*.7,p,5);d.rect(-w*.3,-h*.12,w*.6,4,p.accent);d.text(rig.designation,-w*.1,h*.55,9,p.light);
+  if(state==='damaged'||state==='hit')scars(d,-w*.3,-h*.3,26,20,p);
+}
 export function productionPartGeometry({walkerId='WK01',part='hull',back=false,state='normal',progress=0}={}){
   if(walkerId==='WK14')return sentinellePartGeometry({part,back,state,progress});
-  const rig=PRODUCTION_RIGS[walkerId];if(!rig)throw new RangeError(`Unknown production rig: ${walkerId}`);
+  const rig=PRODUCTION_RIGS[walkerId]||CATALOGUE_RIGS[walkerId];if(!rig)throw new RangeError(`Unknown production rig: ${walkerId}`);
   const d=painter(),p=palette(rig,back);let size,bounds;
-  if(part==='hull'){hullGeometry(d,rig,p,state);size=[rig.width,rig.bodyHeight];bounds=[-rig.width*.7,-86,rig.width*1.4,136];}
+  if(part==='hull'){(CATALOGUE_RIGS[walkerId]?catalogueHull:hullGeometry)(d,rig,p,state);size=[rig.width,rig.bodyHeight];bounds=[-rig.width*.7,-86,rig.width*1.4,136];}
   else if(part==='upper'||part==='lower'){limbGeometry(d,part,rig,p,state);size=[100,24];bounds=[-3,-16,106,32];}
   else if(part==='foot'){footGeometry(d,rig,p,state);size=[rig.footWidth,18];bounds=[-rig.footWidth/2-2,-21,rig.footWidth+4,24];}
   else if(part==='radiator'){radiatorGeometry(d,rig,p,state,progress);size=[22,rig.bodyHeight*.65];bounds=[-13,-rig.bodyHeight*.325-3,26,rig.bodyHeight*.65+6];}
@@ -346,13 +356,13 @@ export function productionComponentGeometry({part='beacon',state='normal',progre
 
 /** Derive visible joints from authoritative feet, exactly as the existing inverse-kinematics renderer.
  * This helper never moves a foot, changes a contact or introduces a new collision. */
-export function productionLegPose(player,walker,foot){
-  const hip=[player.x+foot.homeOffset*(walker.legs===2?.37:.68),player.y+player.height/2-9];
+export function productionLegPose(player,walker,foot,{hip:from,ankle:to}={}){
+  const hip=from||[player.x+foot.homeOffset*(walker.legs===2?.37:.68),player.y+player.height/2-9];
   const upper=walker.height*.62,lower=walker.height*.64,dx=foot.x-hip[0],dy=foot.y-hip[1];
   const reach=Math.max(2,Math.min(Math.hypot(dx,dy),upper+lower-2));
   const a=Math.acos(paClamp((upper*upper+reach*reach-lower*lower)/(2*upper*reach),-1,1)),base=Math.atan2(dy,dx),bend=walker.legs===2?-1:foot.homeOffset<0?1:-1;
   const knee=[hip[0]+Math.cos(base+a*bend)*upper,hip[1]+Math.sin(base+a*bend)*upper];
-  return{hip,knee,ankle:[foot.x,foot.y-8],contact:[foot.x,foot.y],upper,lower};
+  return{hip,knee,ankle:to||[foot.x,foot.y-8],contact:[foot.x,foot.y],upper,lower};
 }
 export function productionWalkerParts(player,walker,{includeRadiator=true}={}){
   const parts=[],walkerId=walker.id,add=(part,options)=>parts.push({walkerId,part,...options});

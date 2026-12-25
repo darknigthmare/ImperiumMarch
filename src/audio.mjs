@@ -53,6 +53,15 @@ export const SOUND_CUES = {
   'gate-lock': cue('Verrou d’écluse effectivement engagé', ['AS50','AS54'], [toneLayer(105,35,.5,.26),noiseLayer(.17,.23,1700),toneLayer(710,280,.17,.09,.1,'metal')]),
 };
 
+/** The cue an event plays: one rule for the ear and for the written captions. */
+export function cueOf(eventOrType, game = null) { const id = typeof eventOrType === 'string' ? eventOrType : eventOrType?.soundCue || eventOrType?.type; return id === 'step' && game?.planetId === 'PL02' ? 'step-wet' : id === 'step' && game?.planetId === 'PL03' ? 'step-fibre' : id; }
+const UNWRITTEN = new Set(['radio', 'objective', 'decision', 'victory', 'defeat', 'step', 'step-wet', 'step-fibre', 'shot', 'rocket']);
+/** What a player without sound would miss: the cue in words and the side it comes from. Our own steps and shots are seen. */
+export function soundCaption(event, game) {
+  const id = cueOf(event, game), cue = SOUND_CUES[id]; if (!cue || UNWRITTEN.has(id)) return null;
+  const gap = Number.isFinite(event.x) ? event.x - game.player.x : 0, side = Math.abs(gap) < 160 ? '' : gap < 0 ? '◀ ' : ' ▶';
+  return { id, danger: cue.priority === 'danger', text: gap < -160 ? `${side}${cue.caption}` : `${cue.caption}${side}` };
+}
 /** Eight different seamless environmental beds; no speech or licensed recordings. */
 export const PLANET_SOUNDS = {
   PL01: { name:'Vesper',title:'Cendre, conduite et ateliers lointains',seed:1847,color:'dust',noise:.16,low:43,bell:317,pulse:5 },
@@ -181,7 +190,7 @@ export class AudioEngine {
     if(definition.priority==='danger'||id==='radio')for(const [key,level]of [['ambience',.8],['music',.23]]){const voice=this.loops.get(key);if(!voice)continue;const t=this.context.currentTime,gain=voice.gain.gain;gain.cancelScheduledValues(t);gain.setTargetAtTime(level*.42,t,.03);gain.setTargetAtTime(level,t+Math.max(.7,definition.duration),.3);}
     return true;
   }
-  event(eventOrType,game=null){let id=typeof eventOrType==='string'?eventOrType:eventOrType?.soundCue||eventOrType?.type;if(id==='step'&&game?.planetId==='PL02')id='step-wet';if(id==='step'&&game?.planetId==='PL03')id='step-fibre';return this.playCue(id,{variant:game?.stats?.steps||0});}
+  event(eventOrType,game=null){const id=cueOf(eventOrType,game);return this.playCue(id,{variant:game?.stats?.steps||0});}
   update(game){if(!game)return [];const key=`${game.missionId}:${game.seed}`,elapsed=game.elapsed||0,next=collectAudioFacts(game);if(key!==this.gameKey||elapsed<this.elapsed)this.facts=null;const changes=diffAudioFacts(this.facts,next);this.facts=next;this.elapsed=elapsed;this.gameKey=key;this.lastCues=changes;if(this.ready)for(const change of changes)this.playCue(change.cue);return changes;}
   tone(freq,end,length,level=.5,type='sine',delay=0){if(!this.ready)return;const data=renderLayers([toneLayer(freq,end,length,level,0,type)],length+.025,{sampleRate:this.context.sampleRate}),buffer=this.context.createBuffer(1,data.length,this.context.sampleRate);buffer.getChannelData(0).set(data);this.playBuffer(buffer,{delay});}
   hiss(length,level=.3,cutoff=800,delay=0){if(!this.ready)return;const data=renderLayers([noiseLayer(length,level,cutoff)],length+.025,{sampleRate:this.context.sampleRate}),buffer=this.context.createBuffer(1,data.length,this.context.sampleRate);buffer.getChannelData(0).set(data);this.playBuffer(buffer,{delay});}

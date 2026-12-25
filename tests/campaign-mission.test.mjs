@@ -1,6 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { SORTIE_IDS, CONTRACT_IDS } from '../src/simulation.mjs';
 import { WALKERS, MISSIONS, CAMPAIGN_MISSIONS, ALL_MISSIONS } from '../src/content.mjs';
+import { EXERCISE_IDS } from '../src/exercises.mjs';
 import { createGame, updateGame, commandGame, terrainAt } from '../src/simulation.mjs';
 
 function advance(s, seconds, input = {}) {
@@ -47,8 +49,8 @@ function pilot(s, { route = 'secured', choice = 'defy', stopAt = null, maxFrames
 
 test('MI01 is a separate campaign mission and does not replace the three operations', () => {
   assert.deepEqual(MISSIONS.map(m => m.id), ['op01', 'op02', 'op03']);
-  assert.deepEqual(CAMPAIGN_MISSIONS.map(m => m.id), ['MI01', 'MI02', 'MI03', 'MI04', 'MI05', 'MI06', 'MI07', 'MI08', 'MI09', 'MI10', 'MI11', 'MI12', 'MI13', 'MI14']);
-  assert.equal(ALL_MISSIONS.length, 17);
+  assert.deepEqual(CAMPAIGN_MISSIONS.map(m => m.id), ['MI01', 'MI02', 'MI03', 'MI04', 'MI05', 'MI06', 'MI07', 'MI08', 'MI09', 'MI10', 'MI11', 'MI12', 'MI13', 'MI14', ...SORTIE_IDS]);
+  assert.equal(ALL_MISSIONS.length, 17 + SORTIE_IDS.length + CONTRACT_IDS.length + EXERCISE_IDS.length);
   const s = createGame({ missionId: 'MI01' });
   assert.equal(s.missionId, 'MI01');
   assert.equal(s.campaign.missionId, 'MI01');

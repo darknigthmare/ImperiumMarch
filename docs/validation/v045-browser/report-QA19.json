@@ -1,0 +1,24 @@
+{
+  "type": "real-browser-reception",
+  "completed": true,
+  "date": "2026-12-23",
+  "environment": {
+    "browser": "Chromium 159.0.8154.112",
+    "headless": true,
+    "platform": "linux"
+  },
+  "criteria": {
+    "QA19": {
+      "result": "passed",
+      "notes": [
+        "D et tir tenus, puis touche Tab : aucune action tenue au retour",
+        "D et tir tenus, puis autre onglet : pause, aucune action tenue au retour"
+      ]
+    }
+  },
+  "limitations": [
+    "Navigateur sans écran ni carte graphique, qualité « Classique ».",
+    "Signal audio mesuré, pas écouté.",
+    "Clavier et souris émis par Playwright, aucun matériel réel."
+  ]
+}

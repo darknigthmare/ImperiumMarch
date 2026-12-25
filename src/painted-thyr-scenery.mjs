@@ -139,3 +139,6 @@ export function drawPaintedThyrTerrain(ctx, { from, to, groundAt, bottom = 930 }
   finally { ctx.restore(); }
 }
 
+
+/** Decoded sheet for the level kit, which cuts its structures from the same painted materials. */
+export const paintedThyrSceneryImage = key => images.get(key) || null;

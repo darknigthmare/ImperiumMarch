@@ -12,7 +12,8 @@ import { PAINTED_WALKER_URLS, PAINTED_WALKER_FRAME_NAMES, PAINTED_WALKER_MUZZLES
 import { loadPaintedCombat, paintedCombatStatus } from '../src/painted-combat.mjs';
 import { loadPaintedSprites, paintedSpriteStatus } from '../src/painted-sprites.mjs';
 import { Renderer, drawWalker } from '../src/renderer.mjs';
-import { PLAYABLE_WALKERS as WALKERS } from '../src/content.mjs';
+import { PLAYABLE_WALKERS } from '../src/content.mjs';
+const WALKERS = PLAYABLE_WALKERS.filter(walker => !walker.unlock); // The catalogue chassis have their own lot and their own tests.
 import { createGame, updateGame, terrainAt, radiatorBounds } from '../src/simulation.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');

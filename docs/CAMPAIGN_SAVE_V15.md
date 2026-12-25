@@ -2,7 +2,7 @@
 
 **Version du jeu 0.16.0 · tranche documentaire 0.16.2 · 20 novembre 2026**
 
-*Spécification de migration. **Aucun code n’est écrit, `src/` n’est pas modifié.** Le dossier courant reste **v14**, la campagne jouable reste **MI01–MI14**, et MI16 reste **Conçu**. Ce document décrit ce que la migration v14→v15 devra faire, ce qu’elle ne pourra jamais faire, et comment le prouver.*
+*Réalisé en 0.20 : la migration v14→v15 est dans `src/campaign.mjs` et testée par `tests/campaign-v15.test.mjs`. Trois écarts avec la spécification ci-dessous : le dossier `world.kharon.withdrawal` n'existe pas (le rapport de mission porte ces faits), `authority.defected: false` est ajouté, et aucun drapeau d'activation n'est nécessaire. MI16 reste à produire.*
 
 Références : [MI16 — tranche verticale](MI16_TRANCHE_VERTICALE.md) §11 et §12, [dossier v14](CAMPAIGN_SAVE_V14.md), `AGENTS.md` (fixtures historiques), `QA258`–`QA277`.
 

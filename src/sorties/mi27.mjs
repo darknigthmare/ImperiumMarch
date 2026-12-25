@@ -1,0 +1,59 @@
+/** MI27 — « Une ville ne se prend pas ». Twelve unarmed soldiers, one street, and what they did last week. */
+import { done, flagged, alertReady, choiceOf } from './engine.mjs';
+import { mission, painted, plural } from './kit.mjs';
+
+const GROUPS = ['g1', 'g2', 'g3'], END = 5060, STREET = [1960, 3960], person = (s, id) => s.sortie.people[id];
+const exposedGroup = s => GROUPS.map(id => person(s, id)).find(p => !p.destroyed && p.state === 'walking') || null;
+const settled = s => GROUPS.every(id => person(s, id).destroyed || person(s, id).state === 'safe');
+
+export const MI27_RULES = mission({
+  id: 'MI27', seated: [], escortRange: 640,
+  context: ({ completed = {} } = {}) => ({ pact: completed.MI23?.pact ?? 'none', dry: completed.MI26?.dry === true, hanged: completed.MI23?.prisoner === 'hanged' }),
+  locked: 'Fermez les comptes de Méridien avant de négocier avec sa garnison.', unlocked: 'La garnison de Sillon-Ville veut sortir. La ville veut savoir pourquoi elle la laisserait faire.',
+  decisionLabel: f => f.circularRead ? 'Circulaire 9-B lue dans la rue' : f.choiceMade === 'defy' ? 'Lecture décidée' : 'Circulaire tue',
+  opening: ({ campaign: { context } }) => context.hanged ? 'Capitaine Orsk : « J’ai vu l’image d’Ilex. Le caporal, la corde. Donnez-moi une raison de poser mes armes, une seule. »' : 'Capitaine Orsk : « Douze hommes. On pose tout, on sort par l’est, personne ne nous touche. C’est ce que vous avez dit. »',
+  parts: [
+    painted('gate', 3080, 172, 86, 340, ['mi27-1', 'mi27-2', 'mi27-3'], 'BARRIÈRE DE LA CASERNE'), painted('arms', 3360, 90, 48, 240, ['crate'], 'ARMES DE LA GARNISON', 'stack'),
+    { id: 'street-1', x: STREET[0], w: 230, h: 48, hp: 400, wall: true, art: 'crowd', job: 'none', label: 'RUE DES BRIQUES' }, { id: 'street-2', x: STREET[1], w: 230, h: 48, hp: 400, wall: true, art: 'crowd', job: 'none', label: 'PLACE DU LAVOIR' },
+    painted('barn', END + 80, 230, 170, 500, ['pl07-3'], 'POINT CONVENU', 'none'),
+  ],
+  people: () => [...GROUPS.map((id, i) => ({ id, name: ['Première section', 'Deuxième section', 'Section des cuisines'][i], x: 3500 + i * 90, slots: 4, group: 4, state: 'here' })), { id: 'orsk', name: 'Capitaine Brann Orsk', x: 3240, slots: 1, state: 'here' }],
+  flags: ['stones', 'told'], gauges: { anger: { start: 20, min: 0, max: 100 } },
+  alerts: [
+    { id: 'cell', delay: 6, units: [['rifle', 1420, 'radical'], ['rifle', 1300, 'radical'], ['rocket', 1180, 'radical']], when: s => GROUPS.some(id => person(s, id).departedAt !== null), reason: 'street', warning: 'Jun : « La cellule d’Ilex. Ou ses cousins. Ils ont une caméra, encore. »', arrival: 'Sœur Kella : « Ceux-là ne parlent pas pour nous. Je sais, je l’ai déjà dit la dernière fois. »', cleared: 'La cellule recule.' },
+    { id: 'commissar', delay: 8, units: [['buggy', 5560, 'commissar', 'COMMISSAIRE DES POIDS'], ['rifle', 5680], ['drone', 5460]], when: s => GROUPS.filter(id => person(s, id).departedAt !== null).length >= 2, reason: 'desertion', warning: 'Haut-parleur : « Désertion collective. Les familles seront recomptées. »', arrival: 'Orsk : « Il a la liste de mes hommes. Il a la liste de leurs mères. »', cleared: 'Le registre de la désertion n’aura pas de tampon.' },
+  ],
+  stoodDown: (s, id) => id === 'cell' && done(s, 'vouch'),
+  jobs: () => [
+    { id: 'ask', at: 1960, time: 3, label: 'Écouter la rue', say: 'Femme aux Briques : « Mardi dernier ils ont vidé le numéro 9. Onze personnes. Circulaire 9-B. Le cuisinier tenait la porte. Demandez-lui. »' },
+    { id: 'decision', at: 'orsk', dx: -40, decision: true, needs: ['ask'], label: 'Parler de la circulaire 9-B avec Orsk', when: s => !person(s, 'orsk').destroyed },
+    { id: 'stack', at: 'arms', time: 3, label: 'Faire poser les armes', when: s => s.decision.resolved && !s.sortie.parts.arms.destroyed, say: 'Tess : « Quarante fusils, une broche à rôtir. Ils ont rendu la broche aussi. »' },
+    { id: 'read', at: 'orsk', dx: -40, time: 6, label: 'Faire lire la circulaire à voix haute', when: s => choiceOf(s) === 'defy' && !person(s, 'orsk').destroyed && person(s, 'orsk').state === 'here', done: (s, api) => { api.flag('told'); api.gauge('anger', s.sortie.gauges.anger + 22); }, say: 'Orsk : « "Article 9-B. Le logement est rendu disponible." J’ai signé. Onze noms. Je peux les dire, je les ai. »' },
+    { id: 'gate', at: 'gate', time: 3, label: 'Lever la barrière', when: s => done(s, 'stack') && (choiceOf(s) === 'obey' || done(s, 'read') || person(s, 'orsk').destroyed), say: 'Sami : « Levée. Marche lentement. Tout le monde te regarde les pieds. »' },
+    ...GROUPS.map((id, i) => ({ id: `out-${id}`, at: id, time: 1.5, label: `Faire sortir : ${['première section', 'deuxième section', 'section des cuisines'][i]}`, when: s => (done(s, 'gate') || s.sortie.parts.gate.destroyed) && person(s, id).state === 'here' && !person(s, id).destroyed && !exposedGroup(s), done: (s, api) => api.walk(id, END), say: ['Caporale : « Mains visibles. On ne court pas. Si quelqu’un crache, on ne s’essuie pas. »', 'Soldat : « C’est ma rue, ça. J’habite au 14. J’habitais. »', 'Cuisinier : « Je tenais la porte. C’est vrai. Je passe en dernier. »'][i] })),
+    { id: 'calm', at: 3960, time: 4, label: 'Parler à la place du Lavoir', when: s => done(s, 'gate') || s.sortie.parts.gate.destroyed, done: (s, api) => api.gauge('anger', s.sortie.gauges.anger - (flagged(s, 'told') ? 45 : 20)), say: s => flagged(s, 'told') ? 'Jo : « Ils l’ont dit. À voix haute. Laissez-les passer, on a leurs noms et ils ont les nôtres. »' : 'Jo : « Laissez-les passer. S’il vous plaît. Non, je ne sais pas ce qu’ils ont fait. Si. Je sais. »' },
+    { id: 'vouch', at: 1960, dx: 60, time: 3, needs: ['read'], label: 'Montrer à la cellule le procès-verbal signé', when: s => alertReady(s, 'cell'), say: 'Sœur Kella : « Il y aura un procès. Avec des chaises. Rentrez chez vous, et éteignez-moi ça. »' },
+    { id: 'orsk', at: 'orsk', dx: 40, time: 2, label: 'Conduire Orsk au point convenu', when: s => settled(s) && person(s, 'orsk').state === 'here' && !person(s, 'orsk').destroyed && !GROUPS.every(id => person(s, id).state === 'here'), done: (s, api) => api.walk('orsk', END - 60), say: s => flagged(s, 'told') ? 'Orsk : « On me jugera. Bien. Bien. Je préfère savoir où m’asseoir. »' : 'Orsk : « Vous n’avez rien dit. Je devrais vous remercier. »' },
+    { id: 'report', at: 'barn', dx: -120, time: 3, label: 'Compter les sortis', when: s => settled(s) && person(s, 'orsk').state !== 'here', say: s => { const n = GROUPS.filter(id => person(s, id).state === 'safe').length * 4; return n === 12 ? 'Sami : « Douze sur douze. La ville est debout, la caserne est vide. Ça s’appelle comment, ça ? »' : `Sami : « ${n} sur douze. »`; } },
+    { id: 'late', at: 3240, time: 2, label: 'Constater la mort d’Orsk', when: s => person(s, 'orsk').destroyed && settled(s), done: () => {}, say: 'Sami : « Il avait les onze noms dans la tête. J’en ai noté sept. »' },
+  ],
+  tick(s, dt, api) {
+    if (done(s, 'report') || !(done(s, 'gate') || s.sortie.parts.gate.destroyed)) return;
+    const out = exposedGroup(s), near = out && Math.abs(out.x - s.player.x) < 520, anger = s.sortie.gauges.anger + dt * (out ? (near ? .45 : 2.4) * (flagged(s, 'told') ? .5 : 1) : -.5);
+    api.gauge('anger', anger); if (anger < 100) return;
+    api.flag('stones'); api.gauge('anger', 45); if (out) { api.lose(out.id); api.radio('Milo : « Les pierres. Ils étaient à genoux. J’ai couru, j’étais trop loin, ils étaient à genoux. »'); }
+  },
+  facts: s => { const n = test => GROUPS.filter(id => test(person(s, id))).length * 4; return { garrisonTotal: 12, garrisonOut: n(p => p.state === 'safe'), garrisonLost: n(p => p.destroyed), circularRead: flagged(s, 'told'), stones: flagged(s, 'stones'), anger: Math.round(s.sortie.gauges.anger), captain: person(s, 'orsk').destroyed ? 'dead' : person(s, 'orsk').state === 'safe' ? flagged(s, 'told') ? 'trial' : 'free' : 'barracks', armsStacked: done(s, 'stack'), accordKept: n(p => p.state === 'safe') === 12 }; },
+  objectives: s => { const f = s.campaign; return [['ask', 'Écouter la rue puis Orsk', s.decision.resolved], ['out', 'Conduire les trois sections au point convenu', GROUPS.filter(id => person(s, id).arrivedAt !== null || person(s, id).destroyed).length, 3], ['report', 'Compter les sortis', f.reportTransmitted]]; },
+  lines: s => { const f = s.campaign; return [`RUE ${f.anger > 74 ? '— RAPPROCHEZ-VOUS' : f.anger > 45 ? 'TENDUE' : 'CALME'} · ${f.anger} %`, `${f.garrisonOut} SORTIS · ${12 - f.garrisonOut - f.garrisonLost} DEDANS OU EN ROUTE · ${f.garrisonLost} MORTS`, f.circularRead ? 'CIRCULAIRE 9-B LUE' : 'CIRCULAIRE 9-B NON LUE']; },
+  decisionBody: () => 'Mardi dernier, cette garnison a appliqué la circulaire 9-B au numéro 9 : onze personnes. Orsk le sait, la rue le sait, vous le savez. Le faire lire à voix haute mettra la rue en colère maintenant, et Orsk devant un tribunal ensuite. Se taire ouvre la barrière tout de suite, avec douze hommes que la ville reconnaît un par un.',
+  check(s, need) { const j = s.sortie.jobs; need(s.sortie.flags.told === j.read.completedAt, 'lecture sans date'); for (const id of GROUPS) need(person(s, id).departedAt === j[`out-${id}`].completedAt, 'section sortie sans ordre'); need(s.sortie.gauges.anger < 100, 'colère sans suite'); },
+  crew: f => ({ tess: 'Tess : « J’ai gardé la broche. Non. J’ai rendu la broche à la rue. »', sami: f.circularRead ? 'Sami : « Onze noms, dits par celui qui a signé. Je n’avais jamais eu ça. »' : 'Sami : « On savait. On a levé la barrière et on savait. »', ilan: f.accordKept ? 'Ilan : « Ils ont dormi dans une grange. Vivants. J’ai demandé à la caporale ce que ça faisait. Elle a dit : mal aux pieds. »' : 'Ilan : « On leur avait dit que personne ne les toucherait. C’est moi qui l’avais dit, à la radio, avec ma voix. »' }),
+  order: { status: 'Sillon-Ville, Méridien. Garnison encerclée par ses voisins.', description: 'Douze soldats acceptent de sortir désarmés. La semaine dernière, ils ont vidé le numéro 9 de la rue des Briques. Entre leur caserne et le point convenu, il y a la ville.', task: 'Écouter la rue, faire poser les armes, accompagner chaque section jusqu’à la grange.', caution: 'La colère monte plus vite quand vous êtes loin d’une section en marche. Ne marchez pas sur elle. À 100 %, les pierres partent.' },
+  briefing: campaign => campaign?.completed?.MI26?.dry ? 'Quatre rues sont sans eau depuis hier. Elles sont toutes à leurs fenêtres.' : 'L’eau coule en ville. Ça compte, ce matin.',
+  outcomeText: f => `${f.garrisonOut} soldats sur 12 sont sortis, ${f.garrisonLost} sont morts. ${f.circularRead ? 'La circulaire 9-B a été lue par celui qui l’a appliquée.' : 'La circulaire 9-B n’a pas été lue.'} ${{ trial: 'Orsk attend son procès.', free: 'Orsk est libre.', dead: 'Orsk est mort.', barracks: 'Orsk est resté à la caserne.' }[f.captain]}`,
+  rows: f => [['SORTIS', `${f.garrisonOut} / 12`], ['MORTS', String(f.garrisonLost)], ['CIRCULAIRE 9-B', f.circularRead ? 'Lue dans la rue' : 'Tue'], ['CAPITAINE ORSK', { trial: 'En attente de procès', free: 'Libre', dead: 'Mort', barracks: 'À la caserne' }[f.captain]], ['ACCORD', f.accordKept ? 'Tenu' : 'Rompu']],
+  archiveTitle: 'La sortie de Sillon-Ville', archiveState: r => r.accordKept ? 'Accord tenu' : `${r.garrisonOut} sur 12`, peopleCaption: 'La garnison', situations: { safe: 'Au point convenu', here: 'Resté à la caserne' },
+  story: r => [r.circularRead ? 'Orsk, rue des Briques : « Article 9-B. Le logement est rendu disponible. J’ai signé. » Puis onze noms.' : 'La rue des Briques n’a rien entendu qu’elle ne savait déjà.', 'Registre de la grange : « Douze couvertures prêtées. Rendre propres. »'],
+  consequences: f => ({ suspicion: 4, parts: f.armsStacked ? 3 : 1, trust: { ilan: f.accordKept ? 8 : -2 * f.garrisonLost, sami: f.circularRead ? 4 : -3 } }),
+});

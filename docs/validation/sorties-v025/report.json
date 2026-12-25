@@ -1,0 +1,185 @@
+{
+  "type": "Canvas rendering of the shared sorties along public-command runs",
+  "browserExecuted": false,
+  "humanPlaytestPerformed": false,
+  "missions": {
+    "CT09": {
+      "withoutImages": 22,
+      "withImages": 45
+    },
+    "CT10": {
+      "withoutImages": 16,
+      "withImages": 51
+    },
+    "CT11": {
+      "withoutImages": 18,
+      "withImages": 44
+    },
+    "CT12": {
+      "withoutImages": 13,
+      "withImages": 40
+    },
+    "CT13": {
+      "withoutImages": 10,
+      "withImages": 41
+    },
+    "CT14": {
+      "withoutImages": 13,
+      "withImages": 29
+    },
+    "CT15": {
+      "withoutImages": 28,
+      "withImages": 61
+    },
+    "CT16": {
+      "withoutImages": 16,
+      "withImages": 40
+    }
+  },
+  "views": [
+    {
+      "file": "CT09-021s.jpg",
+      "elapsed": 21.08,
+      "x": 1561,
+      "sha256": "71eea304df6aaab7b31885ad943aea45a210799156e1db3bd83247f738c887ed"
+    },
+    {
+      "file": "CT09-069s.jpg",
+      "elapsed": 69.35,
+      "x": 2890,
+      "sha256": "476b803a74b2e476001f8dbc3d8f72ae37e09a0e871a20d42c0a9a1637ce267b"
+    },
+    {
+      "file": "CT09-118s.jpg",
+      "elapsed": 117.62,
+      "x": 2244,
+      "sha256": "5a7851d2f769bdddc3212a5a270c1ea9d767e2abc6d2819f5f3507842a73dbbc"
+    },
+    {
+      "file": "CT10-021s.jpg",
+      "elapsed": 21.08,
+      "x": 1716,
+      "sha256": "01e0b03d16bb73f84ee493c3f98d29c3002e20d69c733c8a9c93a438fd043625"
+    },
+    {
+      "file": "CT10-069s.jpg",
+      "elapsed": 69.35,
+      "x": 2212,
+      "sha256": "a73bcd1347d62cb4b3cbadb636b2c193bb51d8b8a8df90a37d7ed4e7dd946b9a"
+    },
+    {
+      "file": "CT10-118s.jpg",
+      "elapsed": 117.62,
+      "x": 2238,
+      "sha256": "457215a02b112770afcf73f4407ab906e6c2cb1f5614ca3fd85b429639fb2d3f"
+    },
+    {
+      "file": "CT11-021s.jpg",
+      "elapsed": 21.08,
+      "x": 1497,
+      "sha256": "349f9c51ac68ba35169687dc17895664361a8b0eccd8d5906d61a1c21f3afa1a"
+    },
+    {
+      "file": "CT11-069s.jpg",
+      "elapsed": 69.35,
+      "x": 2425,
+      "sha256": "a20211c8a21e0ea2e890db789f376a41fe9acb76c201e49f9a382207741e2423"
+    },
+    {
+      "file": "CT11-118s.jpg",
+      "elapsed": 117.62,
+      "x": 2648,
+      "sha256": "ff13cde7543ff6fd52ca3a7487cd71e1010d54fbbf93824c8634b72a26003908"
+    },
+    {
+      "file": "CT12-021s.jpg",
+      "elapsed": 21.08,
+      "x": 1716,
+      "sha256": "dabdb3de8d67dc6bb37a06cce13621d4b8babfca4ba5babef1082b78f48d5afe"
+    },
+    {
+      "file": "CT12-069s.jpg",
+      "elapsed": 69.35,
+      "x": 2913,
+      "sha256": "32037c71d8800152a95de4dff2f4b50777fc3683ea04a0ac99fbb2a3e30ec829"
+    },
+    {
+      "file": "CT12-118s.jpg",
+      "elapsed": 117.62,
+      "x": 3606,
+      "sha256": "b551065308969afaee591c144c31b76439b9aa6e5282a6b554f47875c483bc9a"
+    },
+    {
+      "file": "CT13-021s.jpg",
+      "elapsed": 21.08,
+      "x": 1760,
+      "sha256": "8f539b0713a6e6c0b2e5abaa0baa0dbd5bedc65260d7d16a8d3ad885302a3a97"
+    },
+    {
+      "file": "CT13-069s.jpg",
+      "elapsed": 69.35,
+      "x": 2313,
+      "sha256": "773d77bec86c08042419c2ccfc6359af83635c61364b1cacf9ad1343493ea7b1"
+    },
+    {
+      "file": "CT13-118s.jpg",
+      "elapsed": 117.62,
+      "x": 3170,
+      "sha256": "14e1282d7cb734df63a85b07419af7fffca6c8bf868169679c71188196218745"
+    },
+    {
+      "file": "CT14-021s.jpg",
+      "elapsed": 21.08,
+      "x": 1168,
+      "sha256": "eabd4e2c788c2ce7efd087cb36e9aba7d2ddb77b617770af46b2bbbe7c833466"
+    },
+    {
+      "file": "CT14-069s.jpg",
+      "elapsed": 69.35,
+      "x": 3224,
+      "sha256": "55e68494d597d8acd4f1a662fb157c5e211ccbb2a7730371a033de93779ad61c"
+    },
+    {
+      "file": "CT15-021s.jpg",
+      "elapsed": 21.08,
+      "x": 1571,
+      "sha256": "64fc19234c80f8479d6ad76ae3b6fd7d9da8ff321f1a80fbc61a261e5d73b4a6"
+    },
+    {
+      "file": "CT15-069s.jpg",
+      "elapsed": 69.35,
+      "x": 2129,
+      "sha256": "2af9599d3442345474cf784c4a97b782109a96485db012d77ac5e987c9dd07fa"
+    },
+    {
+      "file": "CT15-118s.jpg",
+      "elapsed": 117.62,
+      "x": 2385,
+      "sha256": "edb90162cb462660ef9a8da9929fd1ce7198f8d538a1c1da173dd4359dd8dea7"
+    },
+    {
+      "file": "CT15-166s.jpg",
+      "elapsed": 165.67,
+      "x": 2862,
+      "sha256": "311956e58695b405bab13a74d10090d35e2f6582ae49d6c2167a55d7b6e8d074"
+    },
+    {
+      "file": "CT16-021s.jpg",
+      "elapsed": 21.08,
+      "x": 1577,
+      "sha256": "b0631b42dafebb666ce4adfeba09a6518e4ffbbfbe96d6fa3bdc43d766da214f"
+    },
+    {
+      "file": "CT16-069s.jpg",
+      "elapsed": 69.35,
+      "x": 2077,
+      "sha256": "60ec3c0ec618b1bd70995325a8be265b835444c8a79305803cb2249c9c872dfc"
+    },
+    {
+      "file": "CT16-118s.jpg",
+      "elapsed": 117.62,
+      "x": 3412,
+      "sha256": "c05035863363dd6f30e3b55ee3784d1844debb504abfc479e4a0dc27ed345344"
+    }
+  ]
+}

@@ -3,8 +3,16 @@
  * This module has no DOM, clock, network or implicit access to localStorage.
  * Every campaign transition returns a new value; gameplay remains in simulation.mjs.
  */
+import { groundsReceipt, validateGrounds, validateGroundUnit, validateGroundsProgress, validateGroundsReceipt } from './mission-grounds.mjs';
+import { validateVoyage, contractStanding, contractSeason, missionSeason, salvagedParts, yardProblem, noteStop, loadStores, unloadStores } from './voyage.mjs';
+import { validateTrim } from './machine-simulation.mjs';
+import { readKit, kitRefusal } from './equipment.mjs';
 import { WALKERS, PLAYABLE_WALKERS, DIFFICULTIES, ENEMY_TYPES } from './content.mjs';
-import { createGame, channelTideAt, terrainAt, dikeSupportReady, ambulanceStopClear } from './simulation.mjs';
+import { sortieContextFor, sortieReceipt, sortieReceiptKeys, validateSortieMission, validateSortieProgress, validateSortieReceipt } from './sorties/validation.mjs';
+import { sortieRules } from './sorties/engine.mjs';
+import { shipLedger } from './sorties/ledger.mjs';
+import { CONTRACTS } from './contracts.mjs';
+import { SORTIE_IDS, CONTRACT_IDS, createGame, channelTideAt, terrainAt, dikeSupportReady, ambulanceStopClear } from './simulation.mjs';
 
 import { createDepartureDossier, departureContextFor, departureDossierFromGame, validateDepartureMission, validateDepartureFacts, validateDepartureReceipt } from './departure-validation.mjs';
 import { createLivingRouteDossier, livingRouteContextFor, livingRouteDossierFromGame, validateLivingRouteMission, validateLivingRouteFacts, validateLivingRouteReceipt, validateLivingRouteSortie } from './thyr-validation.mjs';
@@ -16,13 +24,15 @@ import { createWorkshopDossier, workshopContextFor, workshopDossierFromGame, val
 
 export const CAMPAIGN_SAVE_KEY = 'imperium.campaign.v1';
 export const CAMPAIGN_BACKUP_KEY = 'imperium.campaign.v1.backup';
-export const CAMPAIGN_SAVE_VERSION = 14;
+export const CAMPAIGN_SAVE_VERSION = 16;
 const FORMAT = 'ordre-de-cendre.campaign';
 const MAX_BYTES = 2_000_000;
 const INITIAL_PARTS = 6;
 const DELIVERY_PARTS = 4;
+const NEW_CREW = ['ilan', 'hela', 'kader', 'milo', 'jun'];
+const V15_KEYS = ['ship', 'depots', 'journal', 'lastFailure'];
 const PIPE_PARTS = 2;
-const MISSION_IDS = ['MI01', 'MI02', 'MI03', 'MI04', 'MI05', 'MI06', 'MI07', 'MI08', 'MI09', 'MI10', 'MI11', 'MI12', 'MI13', 'MI14'];
+const MISSION_IDS = ['MI01', 'MI02', 'MI03', 'MI04', 'MI05', 'MI06', 'MI07', 'MI08', 'MI09', 'MI10', 'MI11', 'MI12', 'MI13', 'MI14', ...SORTIE_IDS];
 const LEGACY_WALKER_IDS = ['WK01', 'WK05', 'WK09'];
 const clone = value => JSON.parse(JSON.stringify(value));
 const clamp = (value, low, high) => Math.max(low, Math.min(high, value));
@@ -66,7 +76,8 @@ function matchesShape(value, template, path = '') {
     for (const [key, child] of Object.entries(template)) {
       requireValue(own(value, key), `${path}.${key} absent`);
       // These maps contain event/interaction keys produced during simulation.
-      if (['inputHeld', 'notified'].includes(key)) requireValue(isObject(value[key]), `${path}.${key}`);
+      // The ground of a mission has its own validator.
+      if (['inputHeld', 'notified', 'engagement'].includes(key)) requireValue(isObject(value[key]), `${path}.${key}`);
       else matchesShape(value[key], child, `${path}.${key}`);
     }
     return;
@@ -85,17 +96,35 @@ function missionDefinitionKey(mission) {
   return JSON.stringify(Object.fromEntries(Object.entries(mission).filter(([key]) => !MISSION_PROSE_KEYS.includes(key))));
 }
 
+/** Running state of the mounted parts. Which parts they are, and the chassis they give, is compared with a fresh start. */
+function validateLoadout(value, template) {
+  const l = value.loadout, t = template.loadout, now = value.elapsed;
+  requireValue(l.arm === t.arm && JSON.stringify(l.modules) === JSON.stringify(t.modules), 'équipement incompatible');
+  number(l.charge, 0, 1, 'charge d’arme'); number(l.tiles, 0, t.tiles, 'tuiles de blindage');
+  number(l.pulseAt, 0, now + 60, 'condensateur'); number(l.jamUntil, 0, now + 6, 'émission'); number(l.stillSince, 0, now, 'écoute');
+  if (l.refusedAt !== null) number(l.refusedAt, 0, now, 'refus d’arme');
+  if (t.salvaged) requireValue(Array.isArray(l.salvaged) && new Set(l.salvaged).size === l.salvaged.length && l.salvaged.every(id => value.enemies.some(enemy => enemy.id === id && enemy.dead)), 'épave démontée inconnue');
+  requireValue(l.clouds.length <= 3 && l.holds.length <= 12, 'effets d’arme excessifs');
+  for (const cloud of l.clouds) { requireValue(isObject(cloud), 'fumée'); for (const key of ['x', 'y', 'r', 'from']) number(cloud[key], -20000, 20000, 'fumée'); number(cloud.until, 0, now + 10, 'fumée'); }
+  for (const hold of l.holds) { requireValue(isObject(hold) && ['arc', 'cable'].includes(hold.kind) && value.enemies.some(enemy => enemy.id === hold.id), 'prise inconnue'); number(hold.until, 0, now + 5, 'prise'); }
+  if (l.plate !== null) { requireValue(isObject(l.plate) && l.arm === 'AR16', 'plaque'); for (const key of ['x', 'y', 'w', 'h', 'hp', 'maxHp']) number(l.plate[key], 0, 20000, 'plaque'); number(l.plate.until, 0, now + 14, 'plaque'); }
+  if (l.flash !== null) { requireValue(isObject(l.flash), 'arc'); for (const key of ['x', 'y', 'until']) number(l.flash[key], -20000, 86400, 'arc'); }
+}
+
 function validateGame(value, finished = false) {
   requireValue(isObject(value), 'état de mission absent');
-  requireValue(value.version === 1 && MISSION_IDS.includes(value.missionId), 'version ou mission inconnue');
+  requireValue(value.version === 1 && [...MISSION_IDS, ...CONTRACT_IDS].includes(value.missionId), 'version ou mission inconnue');
   const walker = PLAYABLE_WALKERS.find(item => item.id === value.walkerId);
   requireValue(Boolean(walker) && own(DIFFICULTIES, value.difficultyId), 'châssis ou difficulté inconnus');
   number(value.seed, 0, 0xffffffff, 'graine', true);
   number(value.rng, 0, 0xffffffff, 'générateur aléatoire', true);
   const template = clone(createGame({ missionId: value.missionId, walkerId: walker.id, difficulty: value.difficultyId, seed: value.seed, assist: value.assist,
-    campaignContext: value.campaign?.context }));
+    campaignContext: value.campaign?.context, kit: value.loadout, trim: value.trim !== undefined, grounds: value.engagement !== undefined, season: value.season, stores: value.stores }));
   requireValue(template.missionId === value.missionId, 'mission indisponible dans cette version');
-  matchesShape(value, template, 'mission');
+  // Refusals are written after the first one; the scene validator checks them.
+  const { refusals, ...scene } = value.sortie || {};
+  matchesShape(refusals ? { ...value, sortie: scene } : value, template, 'mission');
+  if (template.engagement) validateGrounds(value, template);
   requireValue(value.planetId === template.planetId, 'planète incohérente');
   requireValue(missionDefinitionKey(value.mission) === missionDefinitionKey(template.mission), 'définition de mission incompatible');
   requireValue(JSON.stringify(value.walker) === JSON.stringify(template.walker), 'définition de châssis incompatible');
@@ -109,13 +138,15 @@ function validateGame(value, finished = false) {
   if (!finished) requireValue(player.hull > 0, 'checkpoint après destruction');
   for (const key of ['width', 'height', 'maxHull', 'maxAmmo', 'maxReserveAmmo', 'maxRockets', 'armor']) requireValue(player[key] === template.player[key], `capacité ${key}`);
   for (const key of ['heat', 'energy', 'stability']) number(player[key], 0, 100, key);
-  number(player.ammo, 0, walker.ammo, 'munitions', true);
+  number(player.ammo, 0, template.walker.ammo, 'munitions', true);
   number(player.reserveAmmo, 0, player.maxReserveAmmo, 'réserve de munitions', true);
-  number(player.rockets, 0, walker.rockets, 'roquettes', true);
+  number(player.rockets, 0, template.walker.rockets, 'roquettes', true);
+  if (template.loadout) validateLoadout(value, template);
+  if (value.trim) validateTrim(value.trim, value.elapsed, number, requireValue);
   const radiator = player.radiator;
-  requireValue(isObject(radiator) && radiator.maxHealth === 100 && radiator.maxRepairKits === 2, 'capacité du radiateur');
+  requireValue(isObject(radiator) && radiator.maxHealth === 100 && radiator.maxRepairKits === template.player.radiator.maxRepairKits, 'capacité du radiateur');
   number(radiator.health, 0, 100, 'intégrité du radiateur');
-  number(radiator.repairKits, 0, 2, 'nécessaires de réparation', true);
+  number(radiator.repairKits, 0, radiator.maxRepairKits, 'nécessaires de réparation', true);
   number(radiator.repairProgress, 0, 1, 'réparation du radiateur');
   boolean(radiator.repairing, 'réparation du radiateur active');
   requireValue(!radiator.repairing || (radiator.health < 100 && radiator.repairKits > 0), 'réparation impossible');
@@ -134,10 +165,11 @@ function validateGame(value, finished = false) {
   for (const collection of ['enemies', 'relays', 'civilians', 'pickups']) {
     requireValue(value[collection].length === template[collection].length, `${collection} incomplet`);
     value[collection].forEach((entry, index) => {
-      matchesShape(entry, template[collection][index], `${collection}[${index}]`);
+      const ofGround = collection === 'enemies' && template.enemies[index].id.startsWith('terrain-');
+      if (ofGround) validateGroundUnit(entry, template.enemies[index], value.elapsed); else matchesShape(entry, template[collection][index], `${collection}[${index}]`);
       requireValue(entry.id === template[collection][index].id, `${collection} : identifiant incompatible`);
       if (collection === 'enemies') {
-        requireValue(entry.type === template[collection][index].type && own(ENEMY_TYPES, entry.type), 'type ennemi incompatible');
+        requireValue(entry.type === template[collection][index].type && (ofGround || own(ENEMY_TYPES, entry.type)), 'type ennemi incompatible');
         for (const key of ['w', 'h', 'maxHp', 'speed', 'range', 'cooldown', 'damage', 'projectileSpeed', 'windup', 'score', 'kind']) requireValue(entry[key] === template[collection][index][key], `caractéristique ennemie ${key}`);
         number(entry.hp, -1000, entry.maxHp, 'intégrité ennemi');
       }
@@ -146,6 +178,7 @@ function validateGame(value, finished = false) {
   requireValue(value.projectiles.length <= 500 && value.particles.length <= 400 && value.events.length <= 90, 'effets ou projectiles excessifs');
   for (const shot of value.projectiles) {
     requireValue(isObject(shot) && ['player', 'enemy'].includes(shot.team) && ['bullet', 'rocket'].includes(shot.type), 'projectile incompatible');
+    for (const key of ['gravity', 'blast', 'air', 'bounces']) if (own(shot, key)) number(shot[key], 0, 2000, `projectile ${key}`);
     for (const key of ['x', 'y', 'prevX', 'prevY', 'vx', 'vy', 'damage', 'radius', 'life']) number(shot[key], -20000, 20000, `projectile ${key}`);
     requireValue(Array.isArray(shot.trail) && shot.trail.length <= 8, 'trace de projectile');
     for (const point of shot.trail) {
@@ -185,6 +218,7 @@ function validateGame(value, finished = false) {
     number(objective.target, 1, 100000, 'cible d’objectif');
   }
   const mission = value.campaign;
+  if (value.sortie) { validateSortieMission(value, template); return value; }
   if (value.missionId === 'MI14') {
     validateWorkshopMission(value, template);
     return value;
@@ -420,18 +454,23 @@ export function createCampaign() {
     format: FORMAT, version: CAMPAIGN_SAVE_VERSION, revision: 0,
     stage: 'hangar', activeMissionId: null, completed: {},
     resources: { parts: INITIAL_PARTS, fuel: 0 },
-    crew: { tess: { trust: 50 }, sami: { trust: 25 } },
-    authority: { reportFiled: false, suspicion: 0 },
+    crew: { tess: { trust: 50, alive: true, state: 'indemne' }, sami: { trust: 25, alive: true, state: 'indemne' }, ...createLaterCrew() },
+    authority: { reportFiled: false, suspicion: 0, defected: false },
+    ship: createShip(), depots: { sealed: false }, journal: [], lastFailure: null, contracts: {},
     world: { vesper: { pipeIntact: true, pipeRepaired: false, servicesInterrupted: false, filtersDelivered: false,
       filtersDeliveredCount: 0, calesBassesExcluded: false, noticeFiled: false,
       rail: createRailDossier(), communications: createCommunicationsDossier(), industrial: createIndustrialDossier() },
       nacre: { passage: createChannelDossier(), dike: createDikeDossier(), fuelSpent: 0, ambulance: createAmbulanceDossier(), departure: createDepartureDossier() },
       thyr: { route: createLivingRouteDossier(), chemical: createChemicalDossier(), voice: createVoiceDossier(), relay: createRelayDossier() },
       kharon: { foundry: createFoundryDossier(), workshop: createWorkshopDossier() } },
-    fleet: Object.fromEntries(PLAYABLE_WALKERS.map(walker => [walker.id, { hull: walker.hull, feet: Array(walker.legs).fill(100), radiator: 100 }])),
+    fleet: Object.fromEntries(PLAYABLE_WALKERS.filter(walker => !walker.unlock).map(walker => [walker.id, { hull: walker.hull, feet: Array(walker.legs).fill(100), radiator: 100 }])),
     checkpoint: null, preDecisionCheckpoint: null, lastDebrief: null, maintenanceLog: [],
   };
 }
+
+const createLaterCrew = () => Object.fromEntries(NEW_CREW.map(id => [id, { trust: 50, alive: true, state: 'indemne' }]));
+/** Only what is physically aboard. Free places are always computed, never stored. */
+const createShip = () => ({ places: 20, reserved: 4, cargo: [] });
 
 function createRailDossier() {
   return { trainRecovered: false, hostagesRescued: 0, hostagesLost: 0, evidencePreserved: false, recordFiled: false, brisantsEncountered: false };
@@ -775,6 +814,7 @@ function validateAmbulanceMission(value, template) {
 
 function campaignContextFor(campaign, missionId) {
   const world = campaign.world.vesper;
+  if (SORTIE_IDS.includes(missionId)) return sortieContextFor(campaign, missionId);
   if (missionId === 'MI14') return workshopContextFor(campaign);
   if (missionId === 'MI13') return foundryContextFor(campaign);
   if (missionId === 'MI12') return relayContextFor(campaign);
@@ -830,6 +870,8 @@ function applyDikeFuel(next, previous, game) {
 }
 
 function validateAmbulanceSortie(previous, game) {
+  if (previous.checkpoint?.missionId === game.missionId) validateGroundsProgress(previous.checkpoint, game);
+  if (game.sortie) { validateSortieProgress(previous.checkpoint, game); return; }
   if (game.missionId === 'MI14') {
     validateWorkshopSortie(previous.checkpoint, game);
     return;
@@ -869,13 +911,15 @@ export function nextCampaignMissionId(campaign) {
 }
 
 function validateReceipt(receipt) {
-  requireValue(isObject(receipt) && MISSION_IDS.includes(receipt.missionId) && PLAYABLE_WALKERS.some(item => item.id === receipt.walkerId), 'rapport incompatible');
+  requireValue(isObject(receipt) && [...MISSION_IDS, ...CONTRACT_IDS].includes(receipt.missionId) && PLAYABLE_WALKERS.some(item => item.id === receipt.walkerId), 'rapport incompatible');
   const commonKeys = ['missionId', 'missionName', 'walkerId', 'walkerName', 'hull', 'integrity', 'elapsed', 'collateral', 'kills', 'choice', 'partsGranted', 'tessLine', 'samiLine', 'decisionLabel'];
-  const specificKeys = receipt.missionId === 'MI01' ? ['convoyIntegrity', 'route', 'pipeIntact', 'noticeFiled', 'filtersDeliveredCount', 'pipeRepairCost']
+  const shared = [...SORTIE_IDS, ...CONTRACT_IDS].includes(receipt.missionId);
+  const specificKeys = shared ? sortieReceiptKeys(receipt.missionId, receipt.walkerId, createGame, receipt.sortieContext) : receipt.missionId === 'MI01' ? ['convoyIntegrity', 'route', 'pipeIntact', 'noticeFiled', 'filtersDeliveredCount', 'pipeRepairCost']
     : receipt.missionId === 'MI02' ? ['trainIntegrity', 'trainStopped', 'harpoonsReleased', 'hostagesTotal', 'hostagesRescued', 'hostagesLost', 'evidencePreserved', 'recordFiled']
       : receipt.missionId === 'MI03' ? ['signalsIdentified', 'militaryRelayDisabled', 'verifiedBuildings', 'networkPreserved', 'civilRelaysOnline', 'dispensaryIntact', 'witnessAvailable', 'residentsLost', 'holtAlerted', 'reportFiled']
         : receipt.missionId === 'MI04' ? Object.keys(createIndustrialDossier()) : receipt.missionId === 'MI05' ? Object.keys(createChannelDossier()) : receipt.missionId === 'MI06' ? Object.keys(createDikeDossier()) : receipt.missionId === 'MI07' ? Object.keys(createAmbulanceDossier()) : receipt.missionId === 'MI08' ? Object.keys(createDepartureDossier()) : receipt.missionId === 'MI09' ? Object.keys(createLivingRouteDossier()) : receipt.missionId === 'MI10' ? Object.keys(createChemicalDossier()) : receipt.missionId === 'MI11' ? Object.keys(createVoiceDossier()) : receipt.missionId === 'MI12' ? Object.keys(createRelayDossier()) : receipt.missionId === 'MI13' ? Object.keys(createFoundryDossier()) : Object.keys(createWorkshopDossier());
-  const expectedKeys = [...commonKeys, ...specificKeys];
+  const expectedKeys = [...commonKeys, ...specificKeys, ...(own(receipt, 'grounds') ? ['grounds'] : [])];
+  if (own(receipt, 'grounds')) validateGroundsReceipt(receipt.missionId, receipt.grounds);
   requireValue(Object.keys(receipt).length === expectedKeys.length && expectedKeys.every(key => own(receipt, key)), 'champs du rapport incompatibles');
   for (const key of ['walkerName', 'missionName', 'decisionLabel', 'tessLine', 'samiLine']) requireValue(typeof receipt[key] === 'string', `rapport ${key}`);
   requireValue((receipt.missionId === 'MI08' ? ['obey', 'delay', 'defy'] : receipt.missionId === 'MI12' ? ['obey', 'defy', 'refuse'] : ['obey', 'defy']).includes(receipt.choice), 'choix du rapport');
@@ -886,6 +930,7 @@ function validateReceipt(receipt) {
   number(receipt.elapsed, 0, 86400, 'durée du rapport');
   number(receipt.collateral, 0, 1000, 'pertes civiles', true);
   number(receipt.kills, 0, 1000, 'adversaires neutralisés', true);
+  if (shared) { validateSortieReceipt(receipt, createGame); return; }
   requireValue(receipt.partsGranted === DELIVERY_PARTS, 'dotation du rapport');
   if (receipt.missionId === 'MI14') {
     validateWorkshopFacts(receipt, true);
@@ -969,6 +1014,26 @@ function validateReceipt(receipt) {
   requireValue(receipt.noticeFiled === (receipt.choice === 'defy'), 'bordereau contradictoire');
 }
 
+const CREW_STATES = ['indemne', 'éraflé', 'blessé', 'critique', 'mort'];
+function validateShip(campaign) {
+  // The hold, the state of the crew and the break with the Empire are copies of what the reports say.
+  const { ship, authority, depots } = campaign, ledger = shipLedger(campaign.completed, SORTIE_IDS);
+  requireValue(ship.places === 20 && ship.reserved === 4 && ship.cargo.length <= 16, 'cale de La Veilleuse');
+  for (const entry of ship.cargo) {
+    requireValue(isObject(entry) && ['id', 'kind', 'ref', 'slots', 'since'].every(key => own(entry, key)) && Object.keys(entry).every(key => ['id', 'kind', 'ref', 'name', 'slots', 'since'].includes(key)), 'entrée de cale');
+    requireValue(['evidence', 'person', 'stretcher', 'parts'].includes(entry.kind) && own(campaign.completed, entry.since), 'provenance de cale');
+    number(entry.slots, 1, 2, 'places de cale', true);
+  }
+  requireValue(new Set(ship.cargo.map(entry => entry.id)).size === ship.cargo.length && ship.cargo.reduce((n, entry) => n + entry.slots, 0) <= ship.places - ship.reserved, 'cale surchargée');
+  boolean(authority.defected, 'défection'); boolean(depots.sealed, 'dépôts');
+  requireValue(authority.defected === ledger.defected && depots.sealed === authority.defected, 'défection sans retrait de Kharon');
+  requireValue(JSON.stringify(ship.cargo) === JSON.stringify(ledger.cargo), 'cale contraire aux rapports');
+  for (const [id, seen] of Object.entries(ledger.crew)) requireValue(campaign.crew[id].alive === seen.alive && campaign.crew[id].state === seen.state, `équipage contraire aux rapports : ${id}`);
+  requireValue(campaign.journal.length === 0, 'journal des faits non ouvert');
+  const failure = campaign.lastFailure;
+  requireValue(failure === null || isObject(failure) && SORTIE_IDS.includes(failure.missionId) && typeof failure.reason === 'string' && Number.isFinite(failure.elapsed) && Object.keys(failure).length === 3, 'dernier échec');
+}
+
 function validateCampaign(campaign) {
   requireValue(isObject(campaign) && campaign.format === FORMAT, 'format inconnu');
   requireValue(campaign.version === CAMPAIGN_SAVE_VERSION, 'version non prise en charge, conservez votre fichier');
@@ -980,18 +1045,27 @@ function validateCampaign(campaign) {
     const known = PLAYABLE_WALKERS.find(walker => walker.id === id);
     return [id, known ? { hull: 0, feet: Array(known.legs).fill(0), radiator: 0 } : null];
   }));
-  matchesShape(campaign, { ...createCampaign(), fleet: fleetTemplate }, 'campagne');
+  matchesShape(campaign, { ...createCampaign(), fleet: fleetTemplate, ...(own(campaign, 'voyage') ? { voyage: {} } : {}) }, 'campagne');
   number(campaign.revision, 0, 1_000_000_000, 'révision', true);
   requireValue(['hangar', 'mission', 'complete'].includes(campaign.stage), 'séquence inconnue');
   requireValue(campaign.activeMissionId === null || MISSION_IDS.includes(campaign.activeMissionId), 'mission active inconnue');
   requireValue(Object.keys(campaign.completed).every(id => MISSION_IDS.includes(id)), 'mission validée inconnue');
   for (let index = 1; index < MISSION_IDS.length; index++) requireValue(!own(campaign.completed, MISSION_IDS[index]) || own(campaign.completed, MISSION_IDS[index - 1]), `${MISSION_IDS[index]} sans dossier ${MISSION_IDS[index - 1]}`);
-  number(campaign.resources.parts, 0, INITIAL_PARTS + Object.keys(campaign.completed).length * DELIVERY_PARTS, 'lots d’atelier', true);
+  number(campaign.resources.parts, 0, INITIAL_PARTS + (Object.keys(campaign.completed).length + Object.keys(campaign.contracts).length) * DELIVERY_PARTS + salvagedParts(campaign), 'lots d’atelier', true);
+  for (const [id, receipt] of Object.entries(campaign.contracts)) {
+    requireValue(CONTRACT_IDS.includes(id) && receipt?.missionId === id && contractOpen(campaign, id), `contrat ${id} sans dossier`);
+    validateReceipt(receipt);
+    requireValue(JSON.stringify(receipt.sortieContext) === JSON.stringify(sortieContextFor(campaign, id)), `héritage ${id}`);
+  }
   requireValue([0, 2].includes(campaign.resources.fuel), 'lots de carburant');
   requireValue([0, 2].includes(campaign.world.nacre.fuelSpent), 'consommation cumulée de Nacre');
   requireValue(campaign.world.nacre.fuelSpent === 0 || campaign.activeMissionId === 'MI06' || own(campaign.completed, 'MI06'), 'dépense avant le chantier de digue');
-  number(campaign.crew.tess.trust, 0, 100, 'relation Tess', true);
-  number(campaign.crew.sami.trust, 0, 100, 'relation Sami', true);
+  for (const [id, member] of Object.entries(campaign.crew)) {
+    number(member.trust, 0, 100, `relation ${id}`, true); boolean(member.alive, `vie ${id}`);
+    requireValue(CREW_STATES.includes(member.state) && member.alive === (member.state !== 'mort'), `état ${id}`);
+  }
+  validateShip(campaign);
+  if (campaign.voyage) validateVoyage(campaign, requireValue);
   boolean(campaign.authority.reportFiled, 'rapport administratif');
   number(campaign.authority.suspicion, 0, 100, 'attention du commandement', true);
   const world = campaign.world.vesper;
@@ -1008,7 +1082,7 @@ function validateCampaign(campaign) {
   number(world.communications.residentsLost, 0, 1000, 'Vesper habitants perdus', true);
   requireValue(isObject(campaign.fleet) && WALKERS.every(walker => own(campaign.fleet, walker.id)), 'parc de marcheurs');
   for (const id of Object.keys(campaign.fleet))
-    requireValue(PLAYABLE_WALKERS.some(walker => walker.id === id), 'châssis inconnu au parc');
+    requireValue(chassisOpen(campaign, id), 'châssis inconnu au parc');
   for (const walker of PLAYABLE_WALKERS) {
     const condition = campaign.fleet[walker.id];
     if (!condition) continue;
@@ -1020,13 +1094,13 @@ function validateCampaign(campaign) {
   requireValue(Array.isArray(campaign.maintenanceLog) && campaign.maintenanceLog.length <= 20, 'registre d’entretien');
   for (const log of campaign.maintenanceLog) {
     requireValue(isObject(log) && ['walker', 'pipe'].includes(log.type) && typeof log.message === 'string', 'intervention');
-    number(log.cost, 1, 6, 'coût intervention', true);
+    number(log.cost, 0, 6, 'coût intervention', true);
   }
   if (campaign.checkpoint !== null) {
-    validateGame(campaign.checkpoint, ['MI06', 'MI07', 'MI08', 'MI09', 'MI10', 'MI11', 'MI12', 'MI13', 'MI14'].includes(campaign.checkpoint.missionId) && campaign.checkpoint.status === 'lost');
+    validateGame(campaign.checkpoint, ['MI06', 'MI07', 'MI08', 'MI09', 'MI10', 'MI11', 'MI12', 'MI13', 'MI14', ...SORTIE_IDS].includes(campaign.checkpoint.missionId) && campaign.checkpoint.status === 'lost');
     if (campaign.checkpoint.missionId === 'MI06') validateDikeContext(campaign, campaign.checkpoint);
     requireValue(campaign.checkpoint.missionId === campaign.activeMissionId, 'checkpoint d’une autre mission');
-    if (['MI02', 'MI03', 'MI04', 'MI05', 'MI07', 'MI08', 'MI09', 'MI10', 'MI11', 'MI12', 'MI13', 'MI14'].includes(campaign.checkpoint.missionId)) {
+    if (['MI02', 'MI03', 'MI04', 'MI05', 'MI07', 'MI08', 'MI09', 'MI10', 'MI11', 'MI12', 'MI13', 'MI14', ...SORTIE_IDS].includes(campaign.checkpoint.missionId)) {
       requireValue(JSON.stringify(campaign.checkpoint.campaign.context) === JSON.stringify(campaignContextFor(campaign, campaign.checkpoint.missionId)), 'héritage des missions précédentes contradictoire');
     }
   }
@@ -1034,8 +1108,8 @@ function validateCampaign(campaign) {
     validateGame(campaign.preDecisionCheckpoint);
     if (campaign.preDecisionCheckpoint.missionId === 'MI06') validateDikeContext(campaign, campaign.preDecisionCheckpoint, true);
     requireValue(campaign.preDecisionCheckpoint.decision.active && !campaign.preDecisionCheckpoint.decision.resolved, 'checkpoint avant décision incompatible');
-    if ((campaign.stage === 'mission' && ['MI02', 'MI03', 'MI04', 'MI05'].includes(campaign.preDecisionCheckpoint.missionId) || ['MI07','MI08','MI09','MI10','MI11','MI12','MI13','MI14'].includes(campaign.preDecisionCheckpoint.missionId))) requireValue(JSON.stringify(campaign.preDecisionCheckpoint.campaign.context) === JSON.stringify(campaignContextFor(campaign, campaign.preDecisionCheckpoint.missionId)), 'héritage du point de décision contradictoire');
-    if (['MI09', 'MI10', 'MI11', 'MI12', 'MI13', 'MI14'].includes(campaign.preDecisionCheckpoint.missionId)) {
+    if ((campaign.stage === 'mission' && ['MI02', 'MI03', 'MI04', 'MI05'].includes(campaign.preDecisionCheckpoint.missionId) || ['MI07','MI08','MI09','MI10','MI11','MI12','MI13','MI14', ...SORTIE_IDS].includes(campaign.preDecisionCheckpoint.missionId))) requireValue(JSON.stringify(campaign.preDecisionCheckpoint.campaign.context) === JSON.stringify(campaignContextFor(campaign, campaign.preDecisionCheckpoint.missionId)), 'héritage du point de décision contradictoire');
+    if (['MI09', 'MI10', 'MI11', 'MI12', 'MI13', 'MI14', ...SORTIE_IDS].includes(campaign.preDecisionCheckpoint.missionId)) {
       const missionId = campaign.preDecisionCheckpoint.missionId;
       const current = campaign.checkpoint?.missionId === missionId ? campaign.checkpoint : null;
       const reference = current || campaign.completed[missionId];
@@ -1047,6 +1121,7 @@ function validateCampaign(campaign) {
   for (const [id, receipt] of Object.entries(campaign.completed)) {
     validateReceipt(receipt);
     requireValue(receipt.missionId === id, 'identifiant du dossier contradictoire');
+    if (SORTIE_IDS.includes(id)) requireValue(JSON.stringify(receipt.sortieContext) === JSON.stringify(sortieContextFor(campaign, id)), `héritage ${id}`);
   }
   const latestId = [...MISSION_IDS].reverse().find(id => own(campaign.completed, id));
   if (latestId) {
@@ -1159,7 +1234,7 @@ export function parseCampaign(text) {
 
 /** Add only documented fields to historical saves; completed receipts stay intact. */
 function migrateCampaign(value) {
-  if (!isObject(value) || value.format !== FORMAT || ![1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13].includes(value.version)) return value;
+  if (!isObject(value) || value.format !== FORMAT || ![1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15].includes(value.version)) return value;
   walkJSON(value);
   requireValue(isObject(value.world) && isObject(value.world.vesper), 'Vesper absent du dossier historique');
   if (value.version === 1) {
@@ -1334,6 +1409,30 @@ function migrateCampaign(value) {
     value.world.kharon.workshop = createWorkshopDossier();
     value.version = 14;
   }
+  if (value.version === 14) {
+    const historicalIds = MISSION_IDS.slice(0, 14);
+    requireValue(isObject(value.completed) && Object.keys(value.completed).every(id => historicalIds.includes(id)), 'dossier v14 contient une mission inconnue');
+    requireValue(value.activeMissionId === null || historicalIds.includes(value.activeMissionId), 'mission active v14 inconnue');
+    requireValue(isObject(value.world.kharon?.workshop) && isObject(value.crew) && isObject(value.authority), 'atelier, équipage ou autorité absents du dossier v14');
+    requireValue(V15_KEYS.every(key => !own(value, key)) && !own(value.authority, 'defected') && NEW_CREW.every(id => !own(value.crew, id)), 'champ futur dans un dossier v14');
+    for (const id of ['tess', 'sami']) requireValue(isObject(value.crew[id]) && !own(value.crew[id], 'alive') && !own(value.crew[id], 'state'), `équipage v14 ${id}`);
+    for (const checkpoint of [value.checkpoint, value.preDecisionCheckpoint]) if (checkpoint !== null) {
+      requireValue(isObject(checkpoint) && historicalIds.includes(checkpoint.missionId) && !own(checkpoint, 'sortie'), 'checkpoint v14 inconnu');
+    }
+    // Neutral additions only: no cargo, wound, evidence or break with the
+    // Empire is deduced from earlier reports.
+    for (const id of ['tess', 'sami']) Object.assign(value.crew[id], { alive: true, state: 'indemne' });
+    Object.assign(value.crew, createLaterCrew());
+    value.authority.defected = false;
+    Object.assign(value, { ship: createShip(), depots: { sealed: false }, journal: [], lastFailure: null });
+    value.version = 15;
+  }
+  if (value.version === 15) {
+    // No contract is deduced from an earlier report.
+    requireValue(!own(value, 'contracts'), 'champ futur dans un dossier v15');
+    value.contracts = {};
+    value.version = 16;
+  }
   return value;
 }
 
@@ -1350,7 +1449,7 @@ function unsupportedDossier(text) {
   try {
     const value = JSON.parse(text);
     return isObject(value) && ((typeof value.format === 'string' && value.format !== FORMAT) ||
-      (value.format === FORMAT && ![1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, CAMPAIGN_SAVE_VERSION].includes(value.version)));
+      (value.format === FORMAT && ![1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, CAMPAIGN_SAVE_VERSION].includes(value.version)));
   } catch { return false; }
 }
 
@@ -1409,15 +1508,21 @@ export function beginCampaignMission(campaign, options = {}) {
   if (missionId === 'MI12' && !campaign.completed.MI11) return { ok: false, campaign, game: null, replay: false, message: 'Terminez le dossier de la voix de Thyr avant de rejoindre le troisième relais.' };
   if (missionId === 'MI13' && !campaign.completed.MI12) return { ok: false, campaign, game: null, replay: false, message: 'Terminez le bilan des trois relais avant de prendre la route de Kharon.' };
   if (missionId === 'MI14' && !campaign.completed.MI13) return { ok: false, campaign, game: null, replay: false, message: 'Terminez le rapport du porteur avant de rejoindre le piquet de l’atelier.' };
+  const before = MISSION_IDS[MISSION_IDS.indexOf(missionId) - 1];
+  if (SORTIE_IDS.includes(missionId) && !campaign.completed[before]) return { ok: false, campaign, game: null, replay: false, message: sortieRules(missionId).locked || `Terminez le dossier ${before} avant cette affectation.` };
   const walkerId = PLAYABLE_WALKERS.some(walker => walker.id === options.walkerId) ? options.walkerId : PLAYABLE_WALKERS[0].id;
+  if (!chassisOpen(campaign, walkerId)) return { ok: false, campaign, game: null, replay: false, message: 'Ce châssis n’est pas encore à bord.' };
+  const refusal = kitProblem(campaign, walkerId, options.kit);
+  if (refusal) return { ok: false, campaign, game: null, replay: false, message: refusal };
   const replay = Boolean(options.replay || own(campaign.completed, missionId));
   if (!replay && campaign.stage === 'mission' && !options.restart) return { ok: false, campaign, game: null, replay: false, message: 'Une sortie est déjà en cours. Reprenez-la ou recommencez-la explicitement.' };
   const campaignContext = campaignContextFor(campaign, missionId);
   if (replay && missionId === 'MI06') campaignContext.fuelAvailable = campaign.completed.MI06 ? campaign.resources.fuel + campaign.completed.MI06.fuelSpent : campaign.checkpoint?.missionId === 'MI06' ? campaign.checkpoint.campaign.context.fuelAvailable : campaign.resources.fuel;
-  const game = createGame({ missionId, walkerId, difficulty: options.difficulty, assist: options.assist, seed: options.seed, campaignContext });
+  // Crates leave the hold with the first departure; a restart finds the same ones.
+  const next = replay ? null : clone(campaign), stores = next && loadStores(next, campaign.stage === 'mission');
+  const game = createGame({ missionId, walkerId, difficulty: options.difficulty, assist: options.assist, seed: options.seed, campaignContext, kit: options.kit, grounds: options.grounds, stores, season: campaign.voyage && missionSeason(missionId) });
   requireValue(game.missionId === missionId, 'mission de campagne indisponible');
   if (replay) return { ok: true, campaign, game, replay: true, message: 'Rejeu d’entraînement : le dossier de campagne reste inchangé.' };
-  const next = clone(campaign);
   // Assignment is the moment a chassis enters an older dossier: the six
   // historical conditions stay untouched, WK14 starts intact on first deployment.
   if (!own(next.fleet, walkerId)) next.fleet[walkerId] = { hull: game.walker.hull, feet: Array(game.walker.legs).fill(100), radiator: 100 };
@@ -1428,7 +1533,7 @@ export function beginCampaignMission(campaign, options = {}) {
   next.stage = 'mission'; next.activeMissionId = missionId; next.revision++;
   next.checkpoint = clone(game); next.preDecisionCheckpoint = null;
   validateCampaign(next);
-  const message = missionId === 'MI01' ? 'Le couloir quarante-deux est ouvert au déploiement.'
+  const message = SORTIE_IDS.includes(missionId) ? sortieRules(missionId).unlocked : missionId === 'MI01' ? 'Le couloir quarante-deux est ouvert au déploiement.'
     : missionId === 'MI02' ? 'Le dossier du viaduc est ouvert. Retrouvez le train et ceux qu’il transporte.'
       : missionId === 'MI03' ? 'Les émetteurs de Vesper sont accessibles. Identifiez chaque signal avant de rendre votre compte rendu.'
         : missionId === 'MI04' ? 'La station industrielle est accessible. Refroidissez les turbines et relevez ce qui reste du journal de maintenance.'
@@ -1444,9 +1549,71 @@ export function beginCampaignMission(campaign, options = {}) {
   return { ok: true, campaign: next, game, replay: false, message };
 }
 
+/** A catalogue chassis comes aboard with one report: a mission's, or that of its own trial. */
+export function chassisOpen(campaign, id) {
+  const walker = PLAYABLE_WALKERS.find(item => item.id === id);
+  return Boolean(walker) && (!walker.unlock || own(campaign.completed, walker.unlock) || own(campaign.contracts, walker.unlock));
+}
+/** Parts come aboard with a filed report, and a chassis carries only so much. Empty when the kit can leave. */
+export const kitProblem = (campaign, walkerId, kit) => kitRefusal(PLAYABLE_WALKERS.find(item => item.id === walkerId), readKit(kit), id => own(campaign.completed, id));
+/** A contract opens with one campaign report. It is short, has no checkpoint, and never touches a running mission. */
+export const contractOpen = (campaign, id) => CONTRACT_IDS.includes(id) && own(campaign.completed, sortieRules(id).after);
+export function beginContract(campaign, options = {}) {
+  validateCampaign(campaign);
+  const id = options.missionId, refuse = message => ({ ok: false, campaign, game: null, replay: false, message });
+  if (!CONTRACT_IDS.includes(id)) return refuse('Ce contrat n’existe pas.');
+  if (!contractOpen(campaign, id)) return refuse(`Ce contrat attend le rapport ${sortieRules(id).after}.`);
+  const loan = CONTRACTS.find(item => item.id === id).walkerId; // A trial lends its machine, intact, and takes it back.
+  const walkerId = loan || (PLAYABLE_WALKERS.some(walker => walker.id === options.walkerId) ? options.walkerId : PLAYABLE_WALKERS[0].id);
+  if (!loan && !chassisOpen(campaign, walkerId)) return refuse('Ce châssis n’est pas encore à bord.');
+  const refusal = loan ? '' : kitProblem(campaign, walkerId, options.kit);
+  if (refusal) return refuse(refusal);
+  const standing = contractStanding(campaign, id);
+  if (standing.state === 'wait') return refuse(`Il faut ${standing.days} jours sur place, il en reste ${standing.left} avant le départ. La demande tient encore pour l’escale suivante.`);
+  const replay = own(campaign.contracts, id) || standing.state === 'closed';
+  const game = createGame({ missionId: id, walkerId, kit: options.kit, difficulty: options.difficulty, assist: options.assist, seed: options.seed, campaignContext: sortieContextFor(campaign, id), grounds: options.grounds, season: contractSeason(campaign, id) });
+  const condition = campaign.fleet[walkerId];
+  if (!replay && !loan && condition) { // The walker leaves the workshop as the last report left it.
+    game.player.hull = condition.hull; game.player.radiator.health = condition.radiator;
+    game.player.feet.forEach((foot, index) => { foot.health = condition.feet[index]; });
+  }
+  return { ok: true, campaign, game, replay, message: standing.state === 'closed' ? 'La Veilleuse a quitté ce monde. Vous jouez la demande comme elle est restée : rien ne sera classé.' : replay ? 'Contrat déjà rempli : votre dossier reste inchangé.' : sortieRules(id).unlocked };
+}
+/** The first success is filed once. A loss files nothing and costs nothing but the attempt. */
+export function finishContract(campaign, game) {
+  validateCampaign(campaign);
+  const id = game?.missionId, unchanged = message => ({ ok: true, campaign, receipt: campaign.contracts[id] || null, applied: false, message });
+  requireValue(contractOpen(campaign, id), 'contrat fermé');
+  if (own(campaign.contracts, id)) return unchanged('Contrat rejoué. Le premier résultat reste au dossier.');
+  const standing = contractStanding(campaign, id);
+  if (standing.state !== 'open') return unchanged('La Veilleuse a quitté ce monde avant la fin. Rien n’est classé.');
+  if (game.status !== 'won') return unchanged('Contrat non rempli. Rien n’est classé.');
+  validateGame(clone(game), true);
+  const next = clone(campaign), rules = sortieRules(id), effect = rules.consequences(game.campaign);
+  const receipt = { ...receiptOf(game), ...sortieReceipt(game), partsGranted: effect.parts, decisionLabel: rules.decisionLabel(game.campaign), ...groundsOf(game) };
+  next.contracts[id] = receipt; next.revision++; next.resources.parts += receipt.partsGranted;
+  if (!game.mission.walkerId) next.fleet[game.walkerId] = walkerCondition(game);
+  applyTrust(next, effect); noteStop(next, 'contract', id, standing.days);
+  validateCampaign(next);
+  return { ok: true, campaign: next, receipt: clone(receipt), applied: true, message: `Contrat rempli. ${receipt.partsGranted} ${receipt.partsGranted > 1 ? 'lots reçus' : 'lot reçu'}.` };
+}
+const walkerCondition = game => ({ hull: game.player.hull, feet: game.player.feet.map(foot => foot.health), radiator: game.player.radiator.health });
+/** Absent from the reports of a sortie played before the grounds existed. */
+const groundsOf = game => game.engagement ? { grounds: groundsReceipt(game) } : {};
+const receiptOf = game => ({
+  missionId: game.missionId, missionName: game.mission.name, walkerId: game.walkerId, walkerName: `${game.walker.designation} ${game.walker.name}`,
+  hull: game.player.hull, integrity: game.player.hull / game.player.maxHull,
+  elapsed: game.elapsed, collateral: game.stats.collateral, kills: game.stats.kills, choice: game.decision.choice,
+  partsGranted: DELIVERY_PARTS, ...crewLines(game),
+});
+function applyTrust(next, effect) {
+  next.authority.suspicion = clamp(next.authority.suspicion + effect.suspicion, 0, 100);
+  for (const [id, change] of Object.entries(effect.trust)) next.crew[id].trust = clamp(next.crew[id].trust + change, 0, 100);
+}
+
 export function checkpointCampaign(campaign, game, options = {}) {
   validateCampaign(campaign);
-  const terminalSortie = ['MI06', 'MI07', 'MI08', 'MI09', 'MI10', 'MI11', 'MI12', 'MI13', 'MI14'].includes(game?.missionId) && game.status === 'lost';
+  const terminalSortie = ['MI06', 'MI07', 'MI08', 'MI09', 'MI10', 'MI11', 'MI12', 'MI13', 'MI14', ...SORTIE_IDS].includes(game?.missionId) && game.status === 'lost';
   if (options.replay || own(campaign.completed, game?.missionId) || (game?.status !== 'playing' && !terminalSortie)) return campaign;
   requireValue(campaign.stage === 'mission' && campaign.activeMissionId === game.missionId, 'aucune campagne active pour cette mission');
   const snapshot = clone(game);
@@ -1455,6 +1622,7 @@ export function checkpointCampaign(campaign, game, options = {}) {
   const next = clone(campaign);
   applyDikeFuel(next, campaign, snapshot);
   next.checkpoint = snapshot; next.revision++;
+  if (snapshot.sortie && terminalSortie) next.lastFailure = { missionId: snapshot.missionId, reason: sortieRules(snapshot.missionId).failure?.(snapshot) || 'walker-lost', elapsed: snapshot.elapsed };
   if ((options.beforeDecision || snapshot.decision.active) && snapshot.decision.active && !next.preDecisionCheckpoint) next.preDecisionCheckpoint = clone(snapshot);
   validateCampaign(next);
   return next;
@@ -1464,15 +1632,16 @@ export function restoreCampaignGame(campaign, options = {}) {
   validateCampaign(campaign);
   if (campaign.stage !== 'mission' || own(campaign.completed, campaign.activeMissionId)) return null;
   const snapshot = options.beforeDecision ? campaign.preDecisionCheckpoint : campaign.checkpoint;
-  if (options.beforeDecision && ['MI09', 'MI10', 'MI11', 'MI12', 'MI13', 'MI14'].includes(campaign.activeMissionId) && (campaign.checkpoint.status === 'lost' || !snapshot || JSON.stringify(snapshot) !== JSON.stringify(campaign.checkpoint))) return null;
+  if (options.beforeDecision && ['MI09', 'MI10', 'MI11', 'MI12', 'MI13', 'MI14', ...SORTIE_IDS].includes(campaign.activeMissionId) && (campaign.checkpoint.status === 'lost' || !snapshot || JSON.stringify(snapshot) !== JSON.stringify(campaign.checkpoint))) return null;
   if (options.beforeDecision && campaign.activeMissionId === 'MI07' && campaign.checkpoint.status === 'lost') return null;
   if (options.beforeDecision && campaign.activeMissionId === 'MI08' && (campaign.checkpoint.status === 'lost' || snapshot && snapshot.elapsed < campaign.checkpoint.elapsed)) return null;
   if (options.beforeDecision && campaign.activeMissionId === 'MI06' && (campaign.checkpoint.status === 'lost' || (snapshot && (snapshot.elapsed < campaign.checkpoint.elapsed || snapshot.campaign.fuelSpent < campaign.checkpoint.campaign.fuelSpent)))) return null;
-  return snapshot ? clone(validateGame(snapshot, ['MI06', 'MI07', 'MI08', 'MI09', 'MI10', 'MI11', 'MI12', 'MI13', 'MI14'].includes(snapshot.missionId) && snapshot.status === 'lost')) : null;
+  return snapshot ? clone(validateGame(snapshot, ['MI06', 'MI07', 'MI08', 'MI09', 'MI10', 'MI11', 'MI12', 'MI13', 'MI14', ...SORTIE_IDS].includes(snapshot.missionId) && snapshot.status === 'lost')) : null;
 }
 
 function crewLines(game) {
   const mission = game.campaign;
+  if (game.sortie) { const lines = sortieRules(game.missionId).crew(mission, game); return { tessLine: lines.tess, samiLine: lines.sami }; }
   if (game.missionId === 'MI14') return {
     tessLine: `${mission.coolerDestroyed ? mission.coolerRepaired ? 'Le refroidisseur a été perdu après sa réparation.' : 'Le refroidisseur est perdu. Le compte rendu ne le remet pas en état.' : mission.coolerRepaired ? 'Le refroidisseur a été réparé sur place.' : 'Le refroidisseur n’a pas été réparé.'} ${mission.workersAlive} ouvriers restent vivants, ${mission.workersSheltered} ont rejoint l’abri et ${mission.workersLost} sont morts. ${mission.mechanicsAvailable ? `${mission.mechanicsAvailable} mécaniciens ont accepté d’aider après notre intervention.` : 'Aucune aide de mécanicien n’est acquise.'}`,
     samiLine: `${mission.localSabotageRecorded ? 'Le relevé du lot conserve le constat local de sabotage.' : 'Aucun relevé exploitable du lot n’est conservé.'} ${mission.pt03CrossReferenced ? 'La provenance PT03 obtenue sur le porteur permet un rapprochement matériel.' : 'Le dossier n’ajoute aucun rapprochement PT03 absent.'} ${mission.nacreAccountRecorded ? 'Le récit des déplacés concerne leur arrivée antérieure dans cet atelier ; il ne modifie pas le recensement d’Aval.' : 'Aucun récit des déplacés n’a été recueilli.'} ${mission.strikePreserved ? 'L’arrêt de l’atelier est maintenu.' : mission.strikeBroken ? 'L’arrêt a été levé par la commande de production.' : 'L’atelier reste endommagé ; aucun retour à la normale n’est déclaré.'} La délégation politique et la défection restent à établir.`,
@@ -1586,7 +1755,7 @@ export function finishCampaignMission(campaign, game, options = {}) {
   validateCampaign(campaign);
   if (options.replay || own(campaign.completed, game?.missionId)) return { ok: true, campaign, receipt: campaign.completed[game?.missionId] || campaign.lastDebrief, applied: false, message: 'Rejeu terminé. Le rapport de campagne et les lots restent inchangés.' };
   if (game?.status !== 'won') {
-    const terminal = ['MI06', 'MI07', 'MI08', 'MI09', 'MI10', 'MI11', 'MI12', 'MI13', 'MI14'].includes(game?.missionId) && game.status === 'lost';
+    const terminal = ['MI06', 'MI07', 'MI08', 'MI09', 'MI10', 'MI11', 'MI12', 'MI13', 'MI14', ...SORTIE_IDS].includes(game?.missionId) && game.status === 'lost';
     const failed = terminal ? checkpointCampaign(campaign, game) : campaign;
     return { ok: true, campaign: failed, receipt: null, applied: false, message: terminal ? 'Sortie perdue. Le bilan est conservé ; recommencez explicitement la mission avec le stock restant.' : 'Aucune sortie validée. Le dernier checkpoint reste disponible.' };
   }
@@ -1595,13 +1764,9 @@ export function finishCampaignMission(campaign, game, options = {}) {
   validateAmbulanceSortie(campaign, game);
   const next = clone(campaign), mission = game.campaign;
   applyDikeFuel(next, campaign, game);
-  const commonReceipt = {
-    missionId: game.missionId, missionName: game.mission.name, walkerId: game.walkerId, walkerName: `${game.walker.designation} ${game.walker.name}`,
-    hull: game.player.hull, integrity: game.player.hull / game.player.maxHull,
-    elapsed: game.elapsed, collateral: game.stats.collateral, kills: game.stats.kills, choice: game.decision.choice,
-    partsGranted: DELIVERY_PARTS, ...crewLines(game),
-  };
-  const receipt = game.missionId === 'MI14' ? {
+  const commonReceipt = { ...receiptOf(game), ...groundsOf(game) };
+  const receipt = game.sortie ? { ...commonReceipt, ...sortieReceipt(game), partsGranted: sortieRules(game.missionId).consequences(mission).parts, decisionLabel: sortieRules(game.missionId).decisionLabel(mission) }
+    : game.missionId === 'MI14' ? {
     ...commonReceipt, ...workshopDossierFromGame(game),
     decisionLabel: mission.execution === 'restart' ? 'Commande de reprise exécutée, sort des ouvriers et du lot consigné'
       : mission.execution === 'hold' ? 'Arrêt de l’atelier maintenu sur place, sort des ouvriers et du lot consigné'
@@ -1657,10 +1822,15 @@ export function finishCampaignMission(campaign, game, options = {}) {
     pipeRepairCost: mission.pipeIntact ? 0 : PIPE_PARTS,
   };
   next.completed[game.missionId] = receipt; next.lastDebrief = clone(receipt);
-  next.stage = 'complete'; next.activeMissionId = null; next.checkpoint = null; next.revision++;
-  next.resources.parts += DELIVERY_PARTS;
-  next.fleet[game.walkerId] = { hull: game.player.hull, feet: game.player.feet.map(foot => foot.health), radiator: game.player.radiator.health };
-  if (game.missionId === 'MI14') {
+  next.stage = 'complete'; next.activeMissionId = null; next.checkpoint = null; next.revision++; unloadStores(next);
+  next.resources.parts += receipt.partsGranted;
+  next.fleet[game.walkerId] = walkerCondition(game);
+  if (game.sortie) {
+    applyTrust(next, sortieRules(game.missionId).consequences(mission));
+    const ledger = shipLedger(next.completed, SORTIE_IDS);
+    next.ship.cargo = ledger.cargo; next.authority.defected = ledger.defected; next.depots.sealed = ledger.defected;
+    for (const [id, seen] of Object.entries(ledger.crew)) Object.assign(next.crew[id], seen);
+  } else if (game.missionId === 'MI14') {
     next.world.kharon.workshop = workshopDossierFromGame(game);
     next.authority.suspicion = clamp(next.authority.suspicion + (mission.strikePreserved ? 3 : 0), 0, 100);
     next.crew.tess.trust = clamp(next.crew.tess.trust + (mission.coolerRepaired ? 2 : 0) + (mission.strikePreserved ? 3 : mission.strikeBroken ? -3 : 0) - mission.workersLost, 0, 100);
@@ -1737,12 +1907,15 @@ export function finishCampaignMission(campaign, game, options = {}) {
     next.crew.sami.trust = clamp(next.crew.sami.trust + 2 + (mission.noticeFiled ? 2 : 0) - game.stats.collateral * 2, 0, 100);
   }
   validateCampaign(next);
+  if (game.sortie) return { ok: true, campaign: next, receipt, applied: true, message: `${game.mission.name} : bilan inscrit au dossier.${receipt.partsGranted ? ` ${receipt.partsGranted} lots d’atelier affectés au retour.` : ' Aucun lot affecté.'}` };
   const action = game.missionId === 'MI01' ? 'Livraison inscrite au dossier.'
     : game.missionId === 'MI02' ? 'Récupération du train inscrite au dossier.' : game.missionId === 'MI03' ? 'Constat des émetteurs inscrit au dossier.'
       : game.missionId === 'MI04' ? 'Constat de maintenance inscrit au dossier. L’arc de Vesper est achevé.' : game.missionId === 'MI05' ? 'Le passage de Nacre et le sort des équipages sont inscrits au dossier.' : game.missionId === 'MI06' ? 'Le bilan des Trois-Vannes est inscrit au dossier : personnes, logements, chantier et carburant.' : game.missionId === 'MI14' ? 'Le bilan de l’atelier est classé : piquet, pertes, lot, refroidisseur, commande de production et coopération.' : game.missionId === 'MI13' ? 'Le bilan de Kharon est classé : porteur, caisses, chaleur, transfert et provenance industrielle.' : game.missionId === 'MI12' ? 'Le troisième relais est classé : copie, effacements, isolements, Prétoire et réaction du commandement.' : game.missionId === 'MI11' ? 'Le dossier de la vallée est classé : relevés, ponte, sources, accord de Leth et sort de l’émetteur.' : game.missionId === 'MI10' ? 'Le bilan du champ est classé : cuves, prélèvement, provenance matérielle et circuit d’eau.' : game.missionId === 'MI09' ? 'Le premier relevé de Thyr est classé : migration, habitats, cultures et trajet logistique.' : game.missionId === 'MI08' ? 'Le registre d’Aval est classé : personnes, départs, arrivées, replis locaux et état des deux portes.' : 'Le bilan sanitaire des Salines est inscrit au dossier : patients, équipe, véhicule, balise et destination.';
   return { ok: true, campaign: next, receipt, applied: true, message: `${action} Quatre lots d’atelier ont été affectés au retour.` };
 }
 
+/** The register keeps its last twenty lines; a longer one was refused by the save. */
+const logWork = (next, entry) => { next.maintenanceLog = [...next.maintenanceLog, entry].slice(-20); };
 export function campaignRepairCost(campaign, walkerId) {
   const walker = PLAYABLE_WALKERS.find(item => item.id === walkerId);
   const condition = campaign?.fleet?.[walkerId];
@@ -1761,13 +1934,29 @@ export function serviceCampaignWalker(campaign, walkerId) {
   const cost = campaignRepairCost(campaign, walkerId);
   if (!cost) return { ok: false, campaign, cost: 0, message: 'La coque, les appuis et le radiateur sont déjà en état. Aucun lot dépensé.' };
   if (campaign.resources.parts < cost) return { ok: false, campaign, cost, message: `Il manque ${cost - campaign.resources.parts} lot(s) d’atelier pour cette intervention.` };
+  const late = yardProblem(campaign); if (late) return { ok: false, campaign, cost, message: late };
   const next = clone(campaign);
-  next.resources.parts -= cost; next.revision++;
+  next.resources.parts -= cost; next.revision++; noteStop(next, 'repair', walkerId, 1);
   next.fleet[walkerId] = { hull: walker.hull, feet: Array(walker.legs).fill(100), radiator: 100 };
   const message = `${walker.designation} ${walker.name} : coque, appuis et radiateur remis en état, ${cost} lot(s) d’atelier utilisés.`;
-  next.maintenanceLog.push({ type: 'walker', walkerId, cost, message });
+  logWork(next, { type: 'walker', walkerId, cost, message });
   validateCampaign(next);
   return { ok: true, campaign: next, cost, message };
+}
+
+/** No parts, no friends: Tess still gets it walking. Half of everything, one day, always possible once per stop. */
+export function patchCampaignWalker(campaign, walkerId) {
+  validateCampaign(campaign);
+  const walker = PLAYABLE_WALKERS.find(item => item.id === walkerId), condition = walker && campaign.fleet[walkerId], no = message => ({ ok: false, campaign, cost: 0, message });
+  if (!condition || campaign.stage === 'mission') return no('Le marcheur n’est pas au hangar.');
+  if (condition.hull >= walker.hull / 2 && condition.radiator >= 50 && condition.feet.every(health => health >= 50)) return no('Il tient debout. Pour mieux, il faut des pièces.');
+  const late = yardProblem(campaign); if (late) return no(late);
+  const next = clone(campaign); next.revision++; noteStop(next, 'repair', walkerId, 1);
+  next.fleet[walkerId] = { hull: Math.max(condition.hull, walker.hull / 2), feet: condition.feet.map(health => Math.max(50, health)), radiator: Math.max(50, condition.radiator) };
+  const message = `${walker.designation} ${walker.name} : tôles de récupération, moitié de tout. Aucun lot dépensé.`;
+  logWork(next, { type: 'walker', walkerId, cost: 0, message });
+  validateCampaign(next);
+  return { ok: true, campaign: next, cost: 0, message };
 }
 
 export function repairCampaignPipe(campaign) {
@@ -1779,7 +1968,7 @@ export function repairCampaignPipe(campaign) {
   next.resources.parts -= PIPE_PARTS; next.revision++;
   next.world.vesper.pipeRepaired = true; next.world.vesper.servicesInterrupted = false;
   const message = 'Deux lots de raccords remis à l’équipe de Tess. La conduite des maisons en aval est rétablie ; l’incident reste dans le rapport.';
-  next.maintenanceLog.push({ type: 'pipe', cost: PIPE_PARTS, message });
+  logWork(next, { type: 'pipe', cost: PIPE_PARTS, message });
   validateCampaign(next);
   return { ok: true, campaign: next, cost: PIPE_PARTS, message };
 }

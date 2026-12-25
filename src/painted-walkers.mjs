@@ -1,7 +1,10 @@
 /** Painted articulated walker parts. This module never updates game state,
  * contacts, inverse kinematics, damage, targeting or saved data. */
+import { shadedSprite } from './painted-tint.mjs';
 import { PAINTED_WALKER_LAYOUT } from './painted-walker-layout.mjs';
 import { PRODUCTION_RIGS, SENTINELLE_RIG } from './production-assets.mjs';
+import { CATALOGUE_WALKERS } from './chassis.mjs';
+import { CHASSIS_LAYOUT } from './chassis-layout.mjs';
 
 // Literal URLs are required by the deterministic offline builder.
 export const PAINTED_WALKER_URLS = Object.freeze({
@@ -14,6 +17,24 @@ export const PAINTED_WALKER_URLS = Object.freeze({
   WK14: new URL('../assets/painted/walkers/wk14.png', import.meta.url).href,
 });
 
+/** The rest of the catalogue: one sheet per chassis, fetched when that machine is chosen or deployed. */
+export const CHASSIS_URLS = Object.freeze({
+  WK03: new URL('../assets/painted/chassis/wk03.webp', import.meta.url).href,
+  WK04: new URL('../assets/painted/chassis/wk04.webp', import.meta.url).href,
+  WK07: new URL('../assets/painted/chassis/wk07.webp', import.meta.url).href,
+  WK08: new URL('../assets/painted/chassis/wk08.webp', import.meta.url).href,
+  WK11: new URL('../assets/painted/chassis/wk11.webp', import.meta.url).href,
+  WK12: new URL('../assets/painted/chassis/wk12.webp', import.meta.url).href,
+  WK13: new URL('../assets/painted/chassis/wk13.webp', import.meta.url).href,
+  WK15: new URL('../assets/painted/chassis/wk15.webp', import.meta.url).href,
+  WK16: new URL('../assets/painted/chassis/wk16.webp', import.meta.url).href,
+  WK17: new URL('../assets/painted/chassis/wk17.webp', import.meta.url).href,
+  WK18: new URL('../assets/painted/chassis/wk18.webp', import.meta.url).href,
+  WK19: new URL('../assets/painted/chassis/wk19.webp', import.meta.url).href,
+  WK20: new URL('../assets/painted/chassis/wk20.webp', import.meta.url).href,
+});
+const SHEETS = { ...PAINTED_WALKER_LAYOUT, ...CHASSIS_LAYOUT }, known = id => Object.hasOwn(PAINTED_WALKER_URLS, id) || Object.hasOwn(CHASSIS_URLS, id);
+
 export const PAINTED_WALKER_FRAME_NAMES = Object.freeze([
   'hull', 'hull-damaged', 'hull-braced', 'turret',
   'upper', 'upper-damaged', 'lower', 'lower-damaged',
@@ -24,7 +45,7 @@ export const PAINTED_WALKER_FRAME_NAMES = Object.freeze([
 /** The drawing coordinate system is exactly the existing vector rig's system.
  * Image bounds may extend beyond these nominal sizes (antennas, muzzle, sole).
  */
-const paintedRigs = { ...PRODUCTION_RIGS, WK14: SENTINELLE_RIG };
+const paintedRigs = { ...PRODUCTION_RIGS, WK14: SENTINELLE_RIG, ...Object.fromEntries(CATALOGUE_WALKERS.map(w => [w.id, w])) };
 export const PAINTED_WALKER_PART_SIZES = Object.freeze(Object.fromEntries(Object.entries(paintedRigs).map(([id, rig]) => [id,
   Object.freeze(Object.fromEntries(Object.entries({
     hull: [rig.width, rig.bodyHeight], turret: [rig.legs === 4 ? 105 : rig.legs === 6 ? 94 : 85, 42],
@@ -45,8 +66,8 @@ const dimensions = image => [Number(image?.naturalWidth || image?.width || 0), N
 const rectangle = value => Array.isArray(value) && value.length === 4 && value.every(Number.isFinite) && value[2] > 0 && value[3] > 0;
 
 export function setPaintedWalkerImage(walkerId, image) {
-  if (!Object.hasOwn(PAINTED_WALKER_URLS, walkerId)) throw new RangeError(`Unknown painted walker atlas: ${walkerId}`);
-  const [width, height] = dimensions(image), expected = PAINTED_WALKER_LAYOUT[walkerId]?.size;
+  if (!known(walkerId)) throw new RangeError(`Unknown painted walker atlas: ${walkerId}`);
+  const [width, height] = dimensions(image), expected = SHEETS[walkerId]?.size;
   if (!(width > 0 && height > 0) || !Number.isFinite(width + height)) throw new TypeError(`Undecoded walker atlas: ${walkerId}`);
   if (!expected || width !== expected[0] || height !== expected[1]) throw new RangeError(`Unexpected walker atlas dimensions: ${walkerId}`);
   images.set(walkerId, image); states.set(walkerId, { state: 'ready', width, height });
@@ -90,11 +111,18 @@ export function loadPaintedWalkers({ loadImage = browserImage } = {}) {
   return loading;
 }
 
+/** Resolves whatever happens: until the sheet is decoded, or if it never is, the vector chassis stays in place. */
+export async function loadPaintedChassis(id, { loadImage = browserImage } = {}) {
+  if (!Object.hasOwn(CHASSIS_URLS, id) || images.has(id) || states.get(id)?.state === 'loading') return;
+  states.set(id, { state: 'loading' });
+  try { setPaintedWalkerImage(id, await loadImage(CHASSIS_URLS[id], id)); } catch { states.set(id, { state: 'failed' }); }
+}
+
 // Internal validation returns a read-only reference. Drawing never needs to
 // clone authoring anchors for every limb on every animation frame.
 function frameData(walkerId, frame) {
-  if (!Object.hasOwn(PAINTED_WALKER_URLS, walkerId)) return null;
-  const atlas = PAINTED_WALKER_LAYOUT[walkerId], item = atlas?.frames?.[frame];
+  if (!known(walkerId)) return null;
+  const atlas = SHEETS[walkerId], item = atlas?.frames?.[frame];
   if (!item || !rectangle(item.source) || !rectangle(item.target) || item.source[0] < 0 || item.source[1] < 0) return null;
   if (!atlas.size || item.source[0] + item.source[2] > atlas.size[0] || item.source[1] + item.source[3] > atlas.size[1]) return null;
   if (item.rotation !== undefined && !Number.isFinite(item.rotation)) return null;
@@ -113,7 +141,7 @@ export function paintedWalkerFrame(walkerId, frame) {
  * progress combines the damaged and repaired artwork in the physical panel bounds.
  */
 export function paintedWalkerPartFrame({ walkerId, part, state = 'normal', progress } = {}) {
-  if (!Object.hasOwn(PAINTED_WALKER_URLS, walkerId) || !PAINTED_WALKER_PART_SIZES[walkerId]?.[part]) return null;
+  if (!known(walkerId) || !PAINTED_WALKER_PART_SIZES[walkerId]?.[part]) return null;
   if (!['normal', 'hit', 'damaged', 'braced', 'repaired', 'repairing'].includes(state)) return null;
   const damaged = state === 'damaged' || state === 'hit';
   let frame;
@@ -166,7 +194,8 @@ export function drawPaintedWalkerPart(ctx, options = {}) {
     ctx.imageSmoothingEnabled = true;
     ctx.translate(x, y); if (angle) ctx.rotate(angle);
     ctx.scale(width / size[0] * (options.facing === -1 ? -1 : 1), height / size[1] * upright);
-    if (options.back) {
+    const shade = options.back && shadedSprite(ctx, image, frame.source, frame.target);
+    if (options.back && !shade) {
       const filter = typeof ctx.filter === 'string' && ctx.filter !== 'none' ? `${ctx.filter} ` : '';
       ctx.filter = `${filter}brightness(0.7)`;
     }
@@ -178,7 +207,7 @@ export function drawPaintedWalkerPart(ctx, options = {}) {
       ctx.beginPath(); ctx.rect(...lowerClipBounds(frame)); ctx.clip();
     }
     if (frame.rotation) ctx.rotate(frame.rotation);
-    ctx.drawImage(image, ...frame.source, ...frame.target);
+    if (shade) ctx.drawImage(shade, ...frame.target); else ctx.drawImage(image, ...frame.source, ...frame.target);
     if (options.part === 'radiator' && options.state === 'repairing' && options.progress > 0 && options.progress < 1) {
       const restored = frameData(atlas, 'radiator-repaired');
       const top = Math.min(frame.target[1], restored.target[1]);

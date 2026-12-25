@@ -1,0 +1,13 @@
+{
+  "version": "0.24.0",
+  "purpose": "Verify the additive campaign v15 to v16 migration against exports of the immutable 0.23 code.",
+  "sourceCommit": "3dbfc4383399935ef40ad65625bafb9db09540e4",
+  "sourceKind": "Prepared campaign exports produced by public commands (MI15 and MI16 simulation drivers) in a detached worktree of the source commit, from campaign-v14-mi14.json. They are not native browser exports.",
+  "regeneratedWithCurrentModules": false,
+  "fixtures": [
+    { "fixturePath": "tests/fixtures/campaign-v15-mi15.json", "bytes": 141082, "sha256": "d8fd35fb3db7a6a5839651840745a5ccfadb2ee3ff123df477dbfa99b0717cb6", "reports": 15, "state": "completed MI15 (WK09)" },
+    { "fixturePath": "tests/fixtures/campaign-v15-mi16-running.json", "bytes": 168832, "sha256": "a4d67cd8007f5302e3c46205824954e75af1b0c0ccdbae811bbcf28065a51841", "reports": 15, "state": "active MI16, twenty seconds played" }
+  ],
+  "migrationContract": "Add an empty contracts registry and set version to 16. Every previous value stays identical.",
+  "testFile": "tests/contracts.test.mjs"
+}

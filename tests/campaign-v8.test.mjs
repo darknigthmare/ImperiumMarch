@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { stripV15 } from './helpers/strip-v15.mjs';
 import {readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import {createCampaign,parseCampaign,serializeCampaign,readCampaign,writeCampaign,beginCampaignMission,checkpointCampaign,restoreCampaignGame,finishCampaignMission,nextCampaignMissionId,CAMPAIGN_SAVE_VERSION,CAMPAIGN_SAVE_KEY,CAMPAIGN_BACKUP_KEY} from '../src/campaign.mjs';
@@ -15,7 +16,7 @@ const start=(name='completed')=>beginCampaignMission(after(name),{missionId:'MI0
 test('authentic v7 capture is immutable and migration preserves prior data while adding empty future dossiers',()=>{
  assert.equal(after().version,CAMPAIGN_SAVE_VERSION);
  assert.equal(createHash('sha256').update(bytes).digest('hex'),'8ca58deb11f4048039cda3a54157f7eddb2dd6af6a34450a3d177b3bdfa67a5c');
- for(const name of variants){const old=history[name],current=after(name),prior=clone(current);prior.version=7;delete prior.world.kharon; delete prior.world.thyr;delete prior.world.nacre.departure;
+ for(const name of variants){const old=history[name],current=after(name),prior=stripV15(current);prior.version=7;delete prior.world.kharon; delete prior.world.thyr;delete prior.world.nacre.departure;
   assert.deepEqual(prior,old,name);assert.deepEqual(current.world.nacre.departure,createCampaign().world.nacre.departure);
   assert.deepEqual(parseCampaign(serializeCampaign(current)),current);
   assert.deepEqual(current.resources,old.resources);assert.equal(current.world.nacre.fuelSpent,old.world.nacre.fuelSpent);

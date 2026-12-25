@@ -67,6 +67,11 @@ test('MI09 physical hull clearance blocks a tall unprepared chassis and the actu
   const low = create('WK10'); moveTo(low, 1600); assert.ok(low.player.x > 1500); assert.equal(low.livingRoute.approach.prepared, false);
 });
 
+test('MI09 a prepared detour lets the tallest hull of the park through, whatever its height', () => {
+  const s = create('WK11'); moveTo(s, 1700, { maxFrames: 1800 }); assert.ok(s.player.x < 1000, 'the branch stops an unprepared hull');
+  pilotMI09(s, { stopAt: state => state.livingRoute.approach.prepared }); moveTo(s, 1700); assert.ok(s.player.x > 1600);
+});
+
 test('MI09 listening changes a completed approach; the unassisted survey is slower and stresses fast root contacts', () => {
   const guided = create(), surveyed = create();
   pilotMI09(guided, { stopAt: state => state.player.x > 1530 });

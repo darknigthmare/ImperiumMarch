@@ -1,0 +1,974 @@
+{
+ "schema": 1,
+ "title": "Expressions des quatorze personnages récurrents",
+ "tool": "tools/build-bible-remainders.py",
+ "note": "Déformations locales des portraits peints : mêmes traits, mêmes tenues, aucune nouvelle peinture.",
+ "items": [
+  {
+   "id": "PN01",
+   "name": "Sera Vey",
+   "file": "pn01.webp",
+   "sha256": "7ce83fd140b8416a641f8cf9e50b70ffadb39a302ee1245d07c52eebc62a1450",
+   "source": "portraits-pn01.png",
+   "states": [
+    {
+     "id": "neutre",
+     "portrait": [
+      0,
+      0,
+      480,
+      480
+     ],
+     "miniature": [
+      4,
+      484,
+      112,
+      112
+     ]
+    },
+    {
+     "id": "tension",
+     "portrait": [
+      480,
+      0,
+      480,
+      480
+     ],
+     "miniature": [
+      484,
+      484,
+      112,
+      112
+     ]
+    },
+    {
+     "id": "apaisement",
+     "portrait": [
+      960,
+      0,
+      480,
+      480
+     ],
+     "miniature": [
+      964,
+      484,
+      112,
+      112
+     ]
+    },
+    {
+     "id": "peine",
+     "portrait": [
+      1440,
+      0,
+      480,
+      480
+     ],
+     "miniature": [
+      1444,
+      484,
+      112,
+      112
+     ]
+    }
+   ]
+  },
+  {
+   "id": "PN02",
+   "name": "Tess Ardan",
+   "file": "pn02.webp",
+   "sha256": "33f0e97f789e9078d659e627562351169d059011247e9cd080d64398303285c8",
+   "source": "portraits-pn01.png",
+   "states": [
+    {
+     "id": "neutre",
+     "portrait": [
+      0,
+      0,
+      480,
+      480
+     ],
+     "miniature": [
+      4,
+      484,
+      112,
+      112
+     ]
+    },
+    {
+     "id": "tension",
+     "portrait": [
+      480,
+      0,
+      480,
+      480
+     ],
+     "miniature": [
+      484,
+      484,
+      112,
+      112
+     ]
+    },
+    {
+     "id": "apaisement",
+     "portrait": [
+      960,
+      0,
+      480,
+      480
+     ],
+     "miniature": [
+      964,
+      484,
+      112,
+      112
+     ]
+    },
+    {
+     "id": "peine",
+     "portrait": [
+      1440,
+      0,
+      480,
+      480
+     ],
+     "miniature": [
+      1444,
+      484,
+      112,
+      112
+     ]
+    }
+   ]
+  },
+  {
+   "id": "PN03",
+   "name": "Major Daren Holt",
+   "file": "pn03.webp",
+   "sha256": "5bed0dc8ad390cbb08219803c59bad37d5b02896b81efda40904ca72132f2edd",
+   "source": "portraits-pn01.png",
+   "states": [
+    {
+     "id": "neutre",
+     "portrait": [
+      0,
+      0,
+      480,
+      480
+     ],
+     "miniature": [
+      4,
+      484,
+      112,
+      112
+     ]
+    },
+    {
+     "id": "tension",
+     "portrait": [
+      480,
+      0,
+      480,
+      480
+     ],
+     "miniature": [
+      484,
+      484,
+      112,
+      112
+     ]
+    },
+    {
+     "id": "apaisement",
+     "portrait": [
+      960,
+      0,
+      480,
+      480
+     ],
+     "miniature": [
+      964,
+      484,
+      112,
+      112
+     ]
+    },
+    {
+     "id": "peine",
+     "portrait": [
+      1440,
+      0,
+      480,
+      480
+     ],
+     "miniature": [
+      1444,
+      484,
+      112,
+      112
+     ]
+    }
+   ]
+  },
+  {
+   "id": "PN04",
+   "name": "Nima Sol",
+   "file": "pn04.webp",
+   "sha256": "a0afc2b1335343af79776fb065ac999d54996a3cfde02e51cc169fbc211f8122",
+   "source": "portraits-pn01.png",
+   "states": [
+    {
+     "id": "neutre",
+     "portrait": [
+      0,
+      0,
+      480,
+      480
+     ],
+     "miniature": [
+      4,
+      484,
+      112,
+      112
+     ]
+    },
+    {
+     "id": "tension",
+     "portrait": [
+      480,
+      0,
+      480,
+      480
+     ],
+     "miniature": [
+      484,
+      484,
+      112,
+      112
+     ]
+    },
+    {
+     "id": "apaisement",
+     "portrait": [
+      960,
+      0,
+      480,
+      480
+     ],
+     "miniature": [
+      964,
+      484,
+      112,
+      112
+     ]
+    },
+    {
+     "id": "peine",
+     "portrait": [
+      1440,
+      0,
+      480,
+      480
+     ],
+     "miniature": [
+      1444,
+      484,
+      112,
+      112
+     ]
+    }
+   ]
+  },
+  {
+   "id": "PN05",
+   "name": "Ilan Rusk",
+   "file": "pn05.webp",
+   "sha256": "b7f21d0b076200384a6b4c171a4e2813ad908d00a4c557194973bddff6ed2638",
+   "source": "portraits-pn01.png",
+   "states": [
+    {
+     "id": "neutre",
+     "portrait": [
+      0,
+      0,
+      480,
+      480
+     ],
+     "miniature": [
+      4,
+      484,
+      112,
+      112
+     ]
+    },
+    {
+     "id": "tension",
+     "portrait": [
+      480,
+      0,
+      480,
+      480
+     ],
+     "miniature": [
+      484,
+      484,
+      112,
+      112
+     ]
+    },
+    {
+     "id": "apaisement",
+     "portrait": [
+      960,
+      0,
+      480,
+      480
+     ],
+     "miniature": [
+      964,
+      484,
+      112,
+      112
+     ]
+    },
+    {
+     "id": "peine",
+     "portrait": [
+      1440,
+      0,
+      480,
+      480
+     ],
+     "miniature": [
+      1444,
+      484,
+      112,
+      112
+     ]
+    }
+   ]
+  },
+  {
+   "id": "PN06",
+   "name": "Leth de la Septième Rive",
+   "file": "pn06.webp",
+   "sha256": "56bee82675e9314f4c3f4eb33d11b542493abe01120e5da89d4c15c65a3da043",
+   "source": "portrait-pn06.png",
+   "states": [
+    {
+     "id": "neutre",
+     "portrait": [
+      0,
+      0,
+      480,
+      480
+     ],
+     "miniature": [
+      4,
+      484,
+      112,
+      112
+     ]
+    },
+    {
+     "id": "tension",
+     "portrait": [
+      480,
+      0,
+      480,
+      480
+     ],
+     "miniature": [
+      484,
+      484,
+      112,
+      112
+     ]
+    },
+    {
+     "id": "apaisement",
+     "portrait": [
+      960,
+      0,
+      480,
+      480
+     ],
+     "miniature": [
+      964,
+      484,
+      112,
+      112
+     ]
+    },
+    {
+     "id": "peine",
+     "portrait": [
+      1440,
+      0,
+      480,
+      480
+     ],
+     "miniature": [
+      1444,
+      484,
+      112,
+      112
+     ]
+    }
+   ]
+  },
+  {
+   "id": "PN07",
+   "name": "Mara Eren",
+   "file": "pn07.webp",
+   "sha256": "69696e83c49a4a392855b226d04af7d79f7376281f73d34f5e63242a1bb8932f",
+   "source": "portrait-pn07.png",
+   "states": [
+    {
+     "id": "neutre",
+     "portrait": [
+      0,
+      0,
+      480,
+      480
+     ],
+     "miniature": [
+      4,
+      484,
+      112,
+      112
+     ]
+    },
+    {
+     "id": "tension",
+     "portrait": [
+      480,
+      0,
+      480,
+      480
+     ],
+     "miniature": [
+      484,
+      484,
+      112,
+      112
+     ]
+    },
+    {
+     "id": "apaisement",
+     "portrait": [
+      960,
+      0,
+      480,
+      480
+     ],
+     "miniature": [
+      964,
+      484,
+      112,
+      112
+     ]
+    },
+    {
+     "id": "peine",
+     "portrait": [
+      1440,
+      0,
+      480,
+      480
+     ],
+     "miniature": [
+      1444,
+      484,
+      112,
+      112
+     ]
+    }
+   ]
+  },
+  {
+   "id": "PN08",
+   "name": "Capitaine Vann Ostre",
+   "file": "pn08.webp",
+   "sha256": "0e44cca9c1f0e7b6baeb82e246a300e158e24f9ee9198a53d114a9008d8acc03",
+   "source": "portraits-pn07.png",
+   "states": [
+    {
+     "id": "neutre",
+     "portrait": [
+      0,
+      0,
+      480,
+      480
+     ],
+     "miniature": [
+      4,
+      484,
+      112,
+      112
+     ]
+    },
+    {
+     "id": "tension",
+     "portrait": [
+      480,
+      0,
+      480,
+      480
+     ],
+     "miniature": [
+      484,
+      484,
+      112,
+      112
+     ]
+    },
+    {
+     "id": "apaisement",
+     "portrait": [
+      960,
+      0,
+      480,
+      480
+     ],
+     "miniature": [
+      964,
+      484,
+      112,
+      112
+     ]
+    },
+    {
+     "id": "peine",
+     "portrait": [
+      1440,
+      0,
+      480,
+      480
+     ],
+     "miniature": [
+      1444,
+      484,
+      112,
+      112
+     ]
+    }
+   ]
+  },
+  {
+   "id": "PN09",
+   "name": "Docteure Aline Serrat",
+   "file": "pn09.webp",
+   "sha256": "57794dc23d63098d1e4d1eac3227d3011f7d9f3f7b6d6913f09376ed56852ac5",
+   "source": "portraits-pn07.png",
+   "states": [
+    {
+     "id": "neutre",
+     "portrait": [
+      0,
+      0,
+      480,
+      480
+     ],
+     "miniature": [
+      4,
+      484,
+      112,
+      112
+     ]
+    },
+    {
+     "id": "tension",
+     "portrait": [
+      480,
+      0,
+      480,
+      480
+     ],
+     "miniature": [
+      484,
+      484,
+      112,
+      112
+     ]
+    },
+    {
+     "id": "apaisement",
+     "portrait": [
+      960,
+      0,
+      480,
+      480
+     ],
+     "miniature": [
+      964,
+      484,
+      112,
+      112
+     ]
+    },
+    {
+     "id": "peine",
+     "portrait": [
+      1440,
+      0,
+      480,
+      480
+     ],
+     "miniature": [
+      1444,
+      484,
+      112,
+      112
+     ]
+    }
+   ]
+  },
+  {
+   "id": "PN10",
+   "name": "Préfète Calis Norn",
+   "file": "pn10.webp",
+   "sha256": "acd077edafe6f4caf73aeaac50b07b1c2db29d0e3fa7ff779a4b4d773be9634f",
+   "source": "portraits-pn07.png",
+   "states": [
+    {
+     "id": "neutre",
+     "portrait": [
+      0,
+      0,
+      480,
+      480
+     ],
+     "miniature": [
+      4,
+      484,
+      112,
+      112
+     ]
+    },
+    {
+     "id": "tension",
+     "portrait": [
+      480,
+      0,
+      480,
+      480
+     ],
+     "miniature": [
+      484,
+      484,
+      112,
+      112
+     ]
+    },
+    {
+     "id": "apaisement",
+     "portrait": [
+      960,
+      0,
+      480,
+      480
+     ],
+     "miniature": [
+      964,
+      484,
+      112,
+      112
+     ]
+    },
+    {
+     "id": "peine",
+     "portrait": [
+      1440,
+      0,
+      480,
+      480
+     ],
+     "miniature": [
+      1444,
+      484,
+      112,
+      112
+     ]
+    }
+   ]
+  },
+  {
+   "id": "PN11",
+   "name": "Jo Aster",
+   "file": "pn11.webp",
+   "sha256": "0ed381327a3038ee8378135daadfdb8772f4e62b7e7e1ff007bc0dbc8a938a78",
+   "source": "portraits-pn07.png",
+   "states": [
+    {
+     "id": "neutre",
+     "portrait": [
+      0,
+      0,
+      480,
+      480
+     ],
+     "miniature": [
+      4,
+      484,
+      112,
+      112
+     ]
+    },
+    {
+     "id": "tension",
+     "portrait": [
+      480,
+      0,
+      480,
+      480
+     ],
+     "miniature": [
+      484,
+      484,
+      112,
+      112
+     ]
+    },
+    {
+     "id": "apaisement",
+     "portrait": [
+      960,
+      0,
+      480,
+      480
+     ],
+     "miniature": [
+      964,
+      484,
+      112,
+      112
+     ]
+    },
+    {
+     "id": "peine",
+     "portrait": [
+      1440,
+      0,
+      480,
+      480
+     ],
+     "miniature": [
+      1444,
+      484,
+      112,
+      112
+     ]
+    }
+   ]
+  },
+  {
+   "id": "PN12",
+   "name": "Hadr des Éclats",
+   "file": "pn12.webp",
+   "sha256": "e9df7d1ece80946ecb652243a54d9917b565882e2f3aebb4083e265b01073a8a",
+   "source": "portraits-pn07.png",
+   "states": [
+    {
+     "id": "neutre",
+     "portrait": [
+      0,
+      0,
+      480,
+      480
+     ],
+     "miniature": [
+      4,
+      484,
+      112,
+      112
+     ]
+    },
+    {
+     "id": "tension",
+     "portrait": [
+      480,
+      0,
+      480,
+      480
+     ],
+     "miniature": [
+      484,
+      484,
+      112,
+      112
+     ]
+    },
+    {
+     "id": "apaisement",
+     "portrait": [
+      960,
+      0,
+      480,
+      480
+     ],
+     "miniature": [
+      964,
+      484,
+      112,
+      112
+     ]
+    },
+    {
+     "id": "peine",
+     "portrait": [
+      1440,
+      0,
+      480,
+      480
+     ],
+     "miniature": [
+      1444,
+      484,
+      112,
+      112
+     ]
+    }
+   ]
+  },
+  {
+   "id": "PN13",
+   "name": "Sergente Edda Renn",
+   "file": "pn13.webp",
+   "sha256": "17c9e4ae5b0f8e1ebce1e3485e96a328038a81547d043f05e922545239cdbd47",
+   "source": "portraits-pn13.png",
+   "states": [
+    {
+     "id": "neutre",
+     "portrait": [
+      0,
+      0,
+      480,
+      480
+     ],
+     "miniature": [
+      4,
+      484,
+      112,
+      112
+     ]
+    },
+    {
+     "id": "tension",
+     "portrait": [
+      480,
+      0,
+      480,
+      480
+     ],
+     "miniature": [
+      484,
+      484,
+      112,
+      112
+     ]
+    },
+    {
+     "id": "apaisement",
+     "portrait": [
+      960,
+      0,
+      480,
+      480
+     ],
+     "miniature": [
+      964,
+      484,
+      112,
+      112
+     ]
+    },
+    {
+     "id": "peine",
+     "portrait": [
+      1440,
+      0,
+      480,
+      480
+     ],
+     "miniature": [
+      1444,
+      484,
+      112,
+      112
+     ]
+    }
+   ]
+  },
+  {
+   "id": "PN14",
+   "name": "Sami Pell",
+   "file": "pn14.webp",
+   "sha256": "0b76e89718471aed43e5c7ec6ac066ae7c890e4208bb755bbdbf18f6ee272593",
+   "source": "portraits-pn13.png",
+   "states": [
+    {
+     "id": "neutre",
+     "portrait": [
+      0,
+      0,
+      480,
+      480
+     ],
+     "miniature": [
+      4,
+      484,
+      112,
+      112
+     ]
+    },
+    {
+     "id": "tension",
+     "portrait": [
+      480,
+      0,
+      480,
+      480
+     ],
+     "miniature": [
+      484,
+      484,
+      112,
+      112
+     ]
+    },
+    {
+     "id": "apaisement",
+     "portrait": [
+      960,
+      0,
+      480,
+      480
+     ],
+     "miniature": [
+      964,
+      484,
+      112,
+      112
+     ]
+    },
+    {
+     "id": "peine",
+     "portrait": [
+      1440,
+      0,
+      480,
+      480
+     ],
+     "miniature": [
+      1444,
+      484,
+      112,
+      112
+     ]
+    }
+   ]
+  }
+ ]
+}

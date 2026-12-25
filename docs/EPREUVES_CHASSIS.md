@@ -4,7 +4,7 @@
 
 Les épreuves sont huit missions courtes, conçues pour **un châssis précis**. L’Empire les appelle des « exercices de qualification » : il éprouve une machine sur un terrain réel, avec des personnes réelles, et classe le résultat. Chaque épreuve est donc à la fois un exercice de conduite et un fait que le bureau classera.
 
-**Statut :** les huit épreuves sont **Conçu** (`CT17–CT24` dans la feuille Contrats de [data/bible.json](../data/bible.json)). Elles ne sont ni implémentées ni jouables. Seul `WK14` Sentinelle est aujourd’hui pilotable, et uniquement dans les missions `MI01–MI14` ; les sept autres châssis n’ont ni marche ni tir simulés. Ce document ne promeut aucun statut.
+**Statut :** les huit épreuves sont **jouables au stade prototype** depuis la 0.26, et les huit châssis sont pilotables. [EPREUVES_V026.md](EPREUVES_V026.md) décrit ce que le jeu fait réellement ; ce document reste l’intention de conception, plus large par endroits.
 
 **Usage prévu.** Une épreuve se débloque au Hangar après `MI14`, quand l’équipage quitte les dépôts impériaux. Elle n’exige pas le châssis en question : elle le **prête** le temps d’un exercice, avec une livrée impériale et un observateur du bureau. Le joueur peut refuser ; le refus coûte des pièces, pas des vies.
 
@@ -23,7 +23,7 @@ Les épreuves sont huit missions courtes, conçues pour **un châssis précis**.
 
 ## CT17 — L’épreuve du guet · WK13 Chacal
 
-**Lieu :** Vesper, quartier des Cales-Basses, avant l’aube. **État :** Conçu.
+**Lieu :** Vesper, quartier des Cales-Basses, avant l’aube. **État :** Prototype.
 
 **Ordre.** « Portez les titres de présence au guet de la rue neuve avant la relève. Le couvre-feu est effectif. Ne soyez pas identifié. »
 
@@ -39,7 +39,7 @@ Les épreuves sont huit missions courtes, conçues pour **un châssis précis**.
 
 ## CT18 — Le carrefour des trois conduites · WK14 Sentinelle
 
-**Lieu :** Vesper, carrefour de la conduite nord. **État :** Conçu.
+**Lieu :** Vesper, carrefour de la conduite nord. **État :** Prototype.
 
 **Ordre.** « Tenez le carrefour jusqu’à la relève. Contrôlez les titres. Les sans-titre sont retenus pour vérification. »
 
@@ -55,7 +55,7 @@ Les épreuves sont huit missions courtes, conçues pour **un châssis précis**.
 
 ## CT19 — La hauteur du guet · WK15 Cormoran
 
-**Lieu :** Thyr, viaduc de la route logistique. **État :** Conçu.
+**Lieu :** Thyr, viaduc de la route logistique. **État :** Prototype.
 
 **Ordre.** « Marquez la colonne pour la batterie. Deux salves suffisent. Ne descendez pas. »
 
@@ -71,7 +71,7 @@ Les épreuves sont huit missions courtes, conçues pour **un châssis précis**.
 
 ## CT20 — La soute de douze · WK16 Bison
 
-**Lieu :** Kharon, route de la fonderie. **État :** Conçu.
+**Lieu :** Kharon, route de la fonderie. **État :** Prototype.
 
 **Ordre.** « Transférez douze charges au quai de la station. La soute est ventilée. Ne vous arrêtez pas. »
 
@@ -87,7 +87,7 @@ Les épreuves sont huit missions courtes, conçues pour **un châssis précis**.
 
 ## CT21 — La paroi des Tisserands · WK17 Tisserand
 
-**Lieu :** Ilex, falaise de silice du jardin de mémoire n° 6. **État :** Conçu.
+**Lieu :** Ilex, falaise de silice du jardin de mémoire n° 6. **État :** Prototype.
 
 **Ordre.** « Ouvrez la cellule d’archive scellée au sommet de la paroi. Le Tisserand est le seul châssis capable de s’y accrocher. Ne descendez pas les porteurs : ils ne sont pas qualifiés. »
 
@@ -125,13 +125,13 @@ Trois issues :
 
 **Pourquoi ce châssis.** Le Tisserand est le seul à pouvoir **tenir une paroi** avec quatre appuis rayonnants et une masse basse. Une Sentinelle basculerait, un Bison arracherait la falaise, un Mulet ne trouverait pas de prise. L’épreuve ne remplace pas une mission de campagne : elle isole une grammaire de mouvement — **la verticale** — que le reste du jeu n’utilise pas.
 
-**Statut.** Conçu uniquement. Aucune simulation d’escalade, aucun contact vertical, aucune capsule, aucun atlas. Le châssis WK17 n’est pas pilotable.
+**Statut.** Prototype : la paroi, les prises, l’adhérence et les chutes sont simulées et vues à la verticale. La capsule séparée, l’escouade qui descend et l’issue sans forage restent conçues.
 
 ---
 
 ## CT22 — La batterie derrière la digue · WK18 Baliste
 
-**Lieu :** Sereis, digue de l’observatoire. **État :** Conçu.
+**Lieu :** Sereis, digue de l’observatoire. **État :** Prototype.
 
 **Ordre.** « Détruisez la station de continuité au-delà de la digue. Deux salves. Le quartier ouvrier est adossé : ajustez. »
 
@@ -147,7 +147,7 @@ Trois issues :
 
 ## CT23 — La porte de la Continuité · WK19 Broyeur
 
-**Lieu :** Orthe, station de continuité 4. **État :** Conçu.
+**Lieu :** Orthe, station de continuité 4. **État :** Prototype.
 
 **Ordre.** « Reprenez la station. Six cents charges sont à récupérer avant l’inspection. La porte est blindée. »
 
@@ -163,7 +163,7 @@ Trois issues :
 
 ## CT24 — Les douze de la rampe · WK20 Mulet
 
-**Lieu :** Nacre, rampe du quai d’Aval. **État :** Conçu.
+**Lieu :** Nacre, rampe du quai d’Aval. **État :** Prototype.
 
 **Ordre.** « Montez douze personnes avant la fermeture de la rampe. Le Mulet est le seul à pouvoir franchir la pente chargé. »
 
@@ -179,9 +179,7 @@ Trois issues :
 
 ## Intégration et limites
 
-- **Conçu seulement.** Aucune épreuve n’existe dans le code, la sauvegarde ou l’interface. `CT17–CT24` sont des fiches de la feuille Contrats, pas des missions jouables.
-- **Un seul châssis pilotable.** WK14 Sentinelle possède une géométrie de production, des contacts simulés et une assignation. Les sept autres n’ont ni marche, ni tir, ni dégâts.
-- **Pas de nouvelle géométrie.** L’épreuve CT18 réutilise WK14 ; les autres décrivent des châssis sans rig de production. Aucune épreuve ne crée d’asset, de collision ou de champ sauvegardé.
-- **Pas de promotion de statut.** L’existence de ces fiches ne rend aucune mission « Prototype » ni aucun châssis « pilotable ».
+- **Prototype.** Les huit épreuves existent dans le code, le dossier et l’onglet Contrats. Aucune n’a encore été jouée par une personne.
+- **Machine prêtée.** Une épreuve se joue toujours avec son châssis, en état ; la première réussite le laisse à bord.
 - **Cohérence avec le canon.** Chaque épreuve emploie un texte, un lieu ou un organe décrit dans [CANON_EMPIRE.md](CANON_EMPIRE.md) : instruction 27, OC-12, DT-3, R-44, stations, colonnes, chambres de vérité.
 - **Sensibilité.** Les épreuves CT20, CT21 et CT23 montrent des personnes déportées ou exposées. Elles restent implicites, sans spectacle de corps, et doivent être testées avec des joueurs concernés avant diffusion.

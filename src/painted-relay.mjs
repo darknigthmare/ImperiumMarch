@@ -146,3 +146,6 @@ export function drawPaintedPraetor(ctx, praetor) {
   positioned(ctx,selected.lock,praetor.hydraulicLock.x,praetor.hydraulicLock.y,{ mirror:facing===1 });
   ctx.restore(); return true;
 }
+
+/** One authored cell, with its decoded sheet, for scenes that stand it on the ground themselves. */
+export const cellOfRelay = (atlas, name) => { const image = images.get(atlas), cell = PAINTED_RELAY_LAYOUT[atlas]?.frames[name]; return cell ? { image, source: cell.source } : null; };

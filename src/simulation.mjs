@@ -1,6 +1,16 @@
 import { PLAYABLE_WALKERS, MISSIONS, ALL_MISSIONS, ENEMY_TYPES, DIFFICULTIES } from './content.mjs';
 import { ENEMY_WEAPON_RIGS, enemyWeaponPose } from './enemy-weapon-pose.mjs';
 import { cerbereWeaponPose } from './cerbere-weapon-pose.mjs';
+import { GROUNDS } from './mission-grounds.mjs';
+import { SEASONS, readStores } from './voyage.mjs';
+import { readKit, kitIsEmpty, fitWalker, newLoadout } from './equipment.mjs';
+import { rideHeight, gateAhead, setPosture, cyclePower, tripped, updateMachine, strideOf, rechargeOf, cadenceOf, spreadOf, steadiness, legExposure, newTrim } from './machine-simulation.mjs';
+import { soilTraction, strikeSkin, markHit } from './soil-simulation.mjs';
+import { sightFactor, smoked, unitHeld, platesOf, hitPlate, addCloud, hookEnemy, overheat, absorbHeat, throughTiles, updateArms, heardUnits } from './arms-simulation.mjs';
+import { ADVERSARIES } from './adversaries.mjs';
+import { VEHICLES } from './vehicles.mjs';
+import { partOnLine } from './vehicle-simulation.mjs';
+import { landProbe, targetLife, hitLife, createEngagement, dressUnit, unitPresent, sightBlocked, engagementPeople, hitSite, hitDevice, shotNoise, struckUnit, unitDown, outOfFire, shieldsOf, solidSites, strideFactor, gunLocked, aimSpread, enemyShotLanded, engagementFootfall, updateAdversary, updateEngagement, engagementInteraction, interactEngagement, engagementObjectives, engagementOutcome, hitRig, breakPart, targetRigs, screensOf } from './engagement-simulation.mjs';
 import { createChemicalMission, chemicalSurface, chemicalSolids, refreshChemicalFacts, chemicalInteraction,
   interactChemicalMission, chooseChemicalMission, chemicalFootfall, hitChemicalPart, updateChemicalMission,
   chemicalObjectives } from './chemical-simulation.mjs';
@@ -15,13 +25,23 @@ export { relayContext, relayDecisionBody, relayReceiptRoster, relayDerivedFacts 
 import { createFoundryMission, foundrySurface, foundrySolids, refreshFoundryFacts, foundryInteraction, interactFoundryMission, chooseFoundryMission, foundryFootfall, hitFoundryPart, updateFoundryMission, foundryObjectives } from './foundry-simulation.mjs';
 export { foundryContext, foundryDecisionBody, foundryReceiptRoster, foundryDerivedFacts } from './foundry-simulation.mjs';
 import { createWorkshopMission, workshopSurface, workshopSolids, refreshWorkshopFacts, workshopInteraction, interactWorkshopMission, chooseWorkshopMission, workshopFootfall, hitWorkshopPart, updateWorkshopMission, workshopObjectives } from './workshop-simulation.mjs';
+import { sortieRules, createSortie, sortieForces, sortieForcePresent, sortieStoodDown, sortieSurface, sortieSolids, sortieTargets, sortieShotHits, refreshSortieFacts, sortieInteraction, interactSortie, chooseSortie, sortieFootfall, hitSortiePart, updateSortie, sortieObjectives } from './sorties/engine.mjs';
+import { SORTIE_IDS as REGISTERED_SORTIES, CONTRACT_IDS as REGISTERED_CONTRACTS } from './sorties/index.mjs';
+export const SORTIE_IDS = REGISTERED_SORTIES;
+export const CONTRACT_IDS = REGISTERED_CONTRACTS;
 export { workshopContext, workshopDecisionBody, workshopReceiptRoster, workshopDerivedFacts } from './workshop-simulation.mjs';
 
 const relayRuntime = { terrainAt, emit, finish };
 const foundryRuntime = { terrainAt, emit, finish };
 const workshopRuntime = { terrainAt, emit, finish };
+const sortieRuntime = { terrainAt, emit, finish, damagePlayer };
 const chemicalRuntime = { terrainAt, emit };
 const voiceRuntime = { terrainAt, emit };
+const armsRuntime = { random, emit, particles, ground: groundUnder, present: enemyPresent, rocket: s => fire(s, true), shoot: launch };
+const engagementRuntime = { present: enemyPresent, random, emit, particles, ground: groundUnder, held: unitHeld, hitEnemy, hitPerson: hitCivilian, toll, hurt: damagePlayer, hitSite: (s, site, damage) => hitSite(s, site, damage, engagementRuntime),
+  shot: (s, shot) => s.projectiles.push({ id: `enemy-shot-${++s.entityId}`, prevX: shot.x, prevY: shot.y, team: 'enemy', type: 'bullet', radius: 2, trail: [], ...shot }) };
+/** Ground units the microphone places outside the picture. */
+export const listenGround = s => heardUnits(s, enemyPresent);
 
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const dist = (ax, ay, bx, by) => Math.hypot(ax - bx, ay - by);
@@ -31,6 +51,10 @@ const finite = (n, fallback = 0) => Number.isFinite(n) ? n : fallback;
 export function terrainAt(x, planetId = 'PL01') {
   if (planetId === 'PL02') return 681 + Math.sin(x / 290) * 5 + Math.sin(x / 80) * 1.5;
   if (planetId === 'PL03') return 680 + Math.sin(x / 260) * 19 + Math.sin(x / 79) * 5;
+  if (planetId === 'PL05') return 683 + Math.sin(x / 410) * 9 + Math.sin(x / 97) * 3;
+  if (planetId === 'PL06') return 680 + Math.sin(x / 240) * 15 + Math.sin(x / 67) * 4;
+  if (planetId === 'PL07') return 683 + Math.sin(x / 520) * 6 + Math.sin(x / 130) * 2;
+  if (planetId === 'PL08') return 682 + Math.sin(x / 360) * 8 + Math.sin(x / 110) * 2;
   return 681 + Math.sin(x / 320) * 12 + Math.sin(x / 105) * 4;
 }
 
@@ -38,6 +62,9 @@ export function chemicalSurfaceAt(s, x) { return chemicalSurface(s, x, terrainAt
 export function voiceSurfaceAt(s, x) { return voiceSurface(s, x, terrainAt(x, s.planetId)); }
 export function relaySurfaceAt(s, x) { return relaySurface(s, x, terrainAt(x, s.planetId)); }
 export function foundrySurfaceAt(s, x) { return foundrySurface(s, x, terrainAt(x, s.planetId)); }
+export function sortieSurfaceAt(s, x) { return sortieSurface(s, x, terrainAt(x, s.planetId)); }
+/** Ground under units and shots; only the later sorties raise it. */
+export function groundUnder(s, x) { return s.sortie ? sortieSurfaceAt(s, x).groundY : terrainAt(x, s.planetId); }
 export function workshopSurfaceAt(s, x) { return workshopSurface(s, x, terrainAt(x, s.planetId)); }
 
 function random(s) {
@@ -66,7 +93,7 @@ function particles(s, x, y, type = 'spark', count = 10) {
 }
 
 function enemy(s, type, x, index) {
-  const def = ENEMY_TYPES[type];
+  const def = ENEMY_TYPES[type] || ADVERSARIES[type] || VEHICLES[type];
   const maxHp = Math.round(def.hp * s.difficulty.enemyHealth);
   return {
     ...def, type, id: `enemy-${index}`, x, spawnX: x,
@@ -79,17 +106,21 @@ function enemy(s, type, x, index) {
 }
 
 function spawnEnemies(s) {
+  // Waves with overlapping roles, then a clear stretch around the first supply crate.
+  // OP01 teaches: each enemy type first comes into range alone. MI missions keep
+  // their own enemyPlan, which belongs to validated saves.
   const plans = {
-    op01: [[850, 'rifle'], [1190, 'rocket'], [1510, 'rifle'], [1990, 'drone'], [2350, 'buggy'], [2770, 'rocket'], [3020, 'rifle'], [3520, 'turret'], [3870, 'rifle'], [4510, 'buggy'], [4770, 'rocket'], [5250, 'drone']],
-    op02: [[1000, 'rifle'], [1320, 'rocket'], [1630, 'buggy'], [2050, 'drone'], [2470, 'rifle'], [2790, 'rocket'], [3180, 'buggy'], [3710, 'rifle'], [4060, 'drone'], [4410, 'rocket'], [4730, 'buggy'], [5170, 'rifle'], [5580, 'rocket']],
-    op03: [[980, 'fauna'], [1300, 'rifle'], [1650, 'drone'], [1980, 'rocket'], [2370, 'turret'], [2800, 'rifle'], [3700, 'fauna'], [4250, 'boss'], [5130, 'rocket'], [5440, 'drone']],
+    op01: [[900, 'rifle'], [1440, 'rocket'], [1640, 'rifle'], [2600, 'drone'], [2860, 'buggy'], [3120, 'rocket'], [3180, 'rifle'], [3960, 'turret'], [4100, 'rifle'], [4400, 'buggy'], [5480, 'rocket'], [5420, 'drone']],
+    op02: [[1040, 'rifle'], [1400, 'rocket'], [1640, 'buggy'], [2560, 'drone'], [2480, 'rifle'], [2760, 'rocket'], [3000, 'buggy'], [4160, 'rifle'], [4300, 'drone'], [4420, 'rocket'], [4640, 'buggy'], [5640, 'rifle'], [5820, 'rocket']],
+    op03: [[980, 'fauna'], [1320, 'rifle'], [1420, 'drone'], [2620, 'rocket'], [2460, 'turret'], [2760, 'rifle'], [4020, 'fauna'], [4250, 'boss'], [5480, 'rocket'], [5560, 'drone']],
   };
   return (s.mission.enemyPlan || plans[s.missionId]).map(([x, type], i) => enemy(s, type, x, i));
 }
 
 export function createGame(options = {}) {
-  const walker = PLAYABLE_WALKERS.find(w => w.id === options.walkerId) || PLAYABLE_WALKERS[0];
   const mission = ALL_MISSIONS.find(m => m.id === options.missionId) || MISSIONS[0];
+  const kit = readKit(mission.walkerId ? null : options.kit); // A trial is run with its own chassis, as it stands.
+  const walker = fitWalker(PLAYABLE_WALKERS.find(w => w.id === (mission.walkerId || options.walkerId)) || PLAYABLE_WALKERS[0], kit, mission.planetId);
   const difficultyId = Object.hasOwn(DIFFICULTIES, options.difficulty) ? options.difficulty : 'normal';
   // A chassis may declare its own stance; the six painted profiles keep their
   // historical offsets so saved foot chains and fixtures remain byte-identical.
@@ -109,10 +140,10 @@ export function createGame(options = {}) {
     assist: options.assist !== false, elapsed: 0, status: 'playing', outcome: '',
     player: {
       x: startX, y: terrainAt(startX, mission.planetId) - walker.height, width: walker.width,
-      height: walker.legs === 2 ? 70 : 62, groundY: terrainAt(startX, mission.planetId),
+      height: walker.bodyHeight || (walker.legs === 2 ? 70 : 62), groundY: terrainAt(startX, mission.planetId),
       facing: 1, aimAngle: 0, hull: walker.hull, maxHull: walker.hull, armor: walker.armor,
       heat: 0, energy: 100, stability: 100, ammo: walker.ammo, maxAmmo: walker.ammo,
-      reserveAmmo: walker.ammo * 8, maxReserveAmmo: walker.ammo * 8,
+      reserveAmmo: walker.ammo * (walker.racks || 8), maxReserveAmmo: walker.ammo * (walker.racks || 8),
       radiator: { health: 100, maxHealth: 100, repairKits: 2, maxRepairKits: 2, repairProgress: 0, repairing: false },
       rockets: walker.rockets, maxRockets: walker.rockets, reloadTime: 0,
       venting: false, braced: false, overheated: false, speed: 0, feet,
@@ -146,6 +177,8 @@ export function createGame(options = {}) {
       deliveryTime: null, convoyIntegrity: 1, tutorial: { stepped: false, braced: false },
     } : null,
   };
+  if (!kitIsEmpty(kit)) state.loadout = newLoadout(kit, walker); // Absent on a bare chassis: older checkpoints read unchanged.
+  if (options.trim) state.trim = newTrim(); // Absent until the pilot changes posture or power.
   if (mission.id === 'MI02') {
     const previous = options.campaignContext || {};
     const context = {
@@ -371,7 +404,23 @@ export function createGame(options = {}) {
   }
   if (mission.id === 'MI13') createFoundryMission(state, options.campaignContext || {}, foundryRuntime);
   if (mission.id === 'MI14') createWorkshopMission(state, options.campaignContext || {}, workshopRuntime);
+  if (mission.type === 'sortie') createSortie(state, options.campaignContext, sortieRuntime);
+  if (mission.type === 'engagement') createEngagement(state, engagementRuntime);
+  else if (options.grounds && GROUNDS[mission.id]) createEngagement(state, engagementRuntime, GROUNDS[mission.id]);
+  if (SEASONS[options.season]?.planetId === mission.planetId) state.season = options.season;
+  const stores = readStores(options.stores);
+  if (stores) { // Crates taken from the hold: they raise what the walker carries for this sortie only.
+    const p = state.player; state.stores = stores; p.maxReserveAmmo += stores.ammo * 3 * walker.ammo; p.reserveAmmo = p.maxReserveAmmo;
+    p.radiator.maxRepairKits += stores.kit; p.radiator.repairKits = p.radiator.maxRepairKits;
+  }
   state.enemies = spawnEnemies(state);
+  if (mission.type === 'engagement') state.enemies = mission.engagement.units.map((rule, i) => dressUnit(state, enemy(state, rule.type, rule.x, i), rule, engagementRuntime));
+  if (state.sortie) {
+    state.enemies.push(...sortieForces(state, (type, x, index) => enemy(state, type, x, index)));
+    for (const unit of state.enemies) unit.y = groundUnder(state, unit.x) - (unit.type === 'drone' ? 190 : unit.h / 2);
+    if (state.engagement) state.enemies.push(...GROUNDS[mission.id].units.map((rule, i) => Object.assign(dressUnit(state, enemy(state, rule.type, rule.x, i), rule, engagementRuntime), { id: `terrain-${i + 1}` })));
+    refreshSortieFacts(state); emit(state, 'radio', sortieRules(mission.id).opening(state));
+  }
   if (mission.id === 'MI14') {
     const unit = enemy(state, 'automaton', mission.workshop.securityX, state.enemies.length);
     unit.id = 'workshop-security-1'; state.enemies.push(unit);
@@ -480,16 +529,20 @@ export function createGame(options = {}) {
 
 function step(s, group) {
   const p = s.player;
-  if (s.status !== 'playing' || s.decision.active || p.braced || p.stepCooldown > 0 || p.energy < 7) return false;
+  if (s.status !== 'playing' || s.decision.active || p.braced || p.stepCooldown > 0 || p.energy < 7 || tripped(s)) return false;
   if (p.feet.some(f => f.phase === 'swing') || p.lastGroup === group) return false;
   const direction = p.move || p.facing;
   if ((p.x < 155 && direction < 0) || (p.x > s.mission.length - 155 && direction > 0)) return false;
   const feet = p.feet.filter(f => f.group === group);
   const integrity = feet.reduce((sum, f) => sum + f.health / 100, 0) / feet.length;
-  const stride = s.walker.stride * (0.65 + integrity * 0.35) * (s.channel ? channelSurfaceAt(s, p.x).traction : 1);
-  if (s.livingRoute && direction > 0 && p.x + stride / 2 >= s.mission.livingRoute.canopyFrom && p.x < s.mission.livingRoute.canopyTo && s.walker.height + p.height / 2 > s.livingRoute.approach.clearance) {
+  const stride = s.walker.stride * strideOf(s) * strideFactor(s) * (0.65 + integrity * 0.35) * (s.channel ? gripped(s, channelSurfaceAt(s, p.x).traction) : 1);
+  if (s.livingRoute && !s.livingRoute.approach.prepared && direction > 0 && p.x + stride / 2 >= s.mission.livingRoute.canopyFrom && p.x < s.mission.livingRoute.canopyTo && s.walker.height + p.height / 2 > s.livingRoute.approach.clearance) {
     if (!s.notified.thyrHeight) { s.notified.thyrHeight = true; emit(s, 'radio', 'Tess : « Notre coque ne passe pas sous cette branche. Reviens au repère et prépare le contournement avec E, ancré. »'); }
     return false;
+  }
+  if (s.engagement) {
+    const gate = gateAhead(s, direction, stride);
+    if (gate) { if (!(s.notified[gate.id] > s.elapsed - 6)) { s.notified[gate.id] = s.elapsed; emit(s, 'radio', gate.stop || (gate.kind === 'lintel' ? 'Tess : « Trop haut. Baisse-toi, ou lève le portique au treuil. »' : 'Tess : « Le muret touche le ventre. Monte sur les jambes, ou casse-le. »')); } return false; }
   }
   for (const f of feet) {
     f.fromX = f.x; f.fromY = f.y;
@@ -746,6 +799,9 @@ function interactTrainMission(s) {
 
 function interact(s) {
   if (s.status !== 'playing' || s.decision.active) return false;
+  if (s.engagement && !s.engagement.overlay) return interactEngagement(s, engagementRuntime);
+  if (s.engagement?.offered) return interactEngagement(s, engagementRuntime);
+  if (s.sortie) { const changed = interactSortie(s, sortieRuntime); refreshObjectives(s); return changed; }
   if (s.missionId === 'MI12') { const changed = interactRelayMission(s, relayRuntime); refreshRelayFacts(s); refreshObjectives(s); return changed; }
   if (s.missionId === 'MI13') { const changed = interactFoundryMission(s, foundryRuntime); refreshFoundryFacts(s); refreshObjectives(s); return changed; }
   if (s.missionId === 'MI14') { const changed = interactWorkshopMission(s, workshopRuntime); refreshWorkshopFacts(s); refreshObjectives(s); return changed; }
@@ -805,6 +861,7 @@ export function commandGame(s, action, payload) {
   if (action === 'choice') {
     if (!s.decision.active || s.decision.resolved || !(s.missionId === 'MI08' ? ['obey', 'delay', 'defy'] : s.missionId === 'MI12' ? ['obey', 'defy', 'refuse'] : ['obey', 'defy']).includes(payload)) return false;
     s.decision.choice = payload; s.decision.resolved = true; s.decision.active = false;
+    if (s.sortie) { chooseSortie(s, payload, sortieRuntime); refreshObjectives(s); return true; }
     if (s.missionId === 'MI12') { chooseRelayMission(s, payload, relayRuntime); refreshObjectives(s); return true; }
     if (s.missionId === 'MI13') { chooseFoundryMission(s, payload, foundryRuntime); refreshObjectives(s); return true; }
     if (s.missionId === 'MI14') { chooseWorkshopMission(s, payload, workshopRuntime); refreshObjectives(s); return true; }
@@ -908,6 +965,9 @@ export function commandGame(s, action, payload) {
     return true;
   }
   if (s.decision.active) return false;
+  if (s.missionId === 'CT21' && ['high', 'low'].includes(action)) return false; // On the wall the rule holds the body itself.
+  if (action === 'high' || action === 'low') return setPosture(s, action === 'high' ? 1 : -1, armsRuntime);
+  if (action === 'power') return cyclePower(s, armsRuntime, payload);
   if (action === 'stepA' || action === 'stepB') cancelRepair(s, 'commande d’appui');
   if (action === 'stepA') return step(s, 0);
   if (action === 'stepB') return step(s, 1);
@@ -917,12 +977,14 @@ export function commandGame(s, action, payload) {
   return false;
 }
 
+/** Someone or something of the ground: counted with it, never in the mission's own tally. */
+function toll(s, n = 1) { if (s.engagement.overlay) s.engagement.lost += n; else s.stats.collateral += n; }
 function hitCivilian(s, c, damage) {
   if (!c.alive || c.safe) return;
   c.hp -= damage;
   c.fleeing = true;
   if (c.hp <= 0) {
-    c.alive = false; s.stats.collateral++;
+    c.alive = false; if (s.engagement?.people.includes(c)) toll(s); else s.stats.collateral++;
     particles(s, c.x, c.y, 'smoke', 7);
     emit(s, 'radio', 'Victime civile confirmée. Cette perte restera dans votre rapport.');
   }
@@ -943,13 +1005,14 @@ function destroyEnemy(s, e) {
   if (e.dead) return;
   e.dead = true; e.hp = 0;
   s.stats.kills++; s.stats.score += e.score;
+  if (s.engagement) unitDown(s, e, engagementRuntime);
   particles(s, e.x, e.y, 'blast', e.kind === 'infantry' ? 8 : 24);
   particles(s, e.x, e.y, 'smoke', 8);
   s.cameraShake = Math.max(s.cameraShake, e.type === 'boss' ? 1 : 0.3);
-  emit(s, 'explosion', e.type === 'boss' ? 'Cerbère neutralisé.' : '', e.x, e.y);
+  emit(s, 'explosion', e.type === 'boss' ? s.sortie ? 'Marcheur adverse immobilisé.' : 'Cerbère neutralisé.' : '', e.x, e.y);
 }
 
-function enemyPresent(s, e) {
+export function enemyPresent(s, e) {
   // The controller has a fixed save slot before arrival, not a physical target.
   if (e.id.startsWith('seizure-drone-') && !s.ambulance?.raidTriggered) return false;
   if (e.id.startsWith('aval-control-drone-') && !s.departure?.alert.triggered) return false;
@@ -958,12 +1021,15 @@ function enemyPresent(s, e) {
   if (e.id.startsWith('voice-private-') && !s.voice?.alert.ready) return false;
   if (e.id.startsWith('foundry-private-') && !s.foundry?.alert.ready) return false;
   if (e.id === 'workshop-security-1' && !s.workshop?.alert.ready) return false;
+  if (s.sortie && !sortieForcePresent(s, e)) return false;
+  if (s.engagement && !unitPresent(s, e)) return false;
   if (e.id === 'private-hauler' && s.industrial?.retreatEscaped) return false;
   return e.id !== 'holt-observer' || Boolean(s.network?.scrutinyTriggered);
 }
 
 function hitEnemy(s, e, damage, piercing = false) {
-  if (e.dead || !enemyPresent(s, e)) return;
+  if (e.dead || !enemyPresent(s, e) || s.sortie && sortieStoodDown(s, e)) return;
+  if (s.engagement && !struckUnit(s, e, damage, engagementRuntime)) return;
   e.hp -= damage * (piercing ? 1 : 1 - e.armor); e.flash = 0.09;
   particles(s, e.x, e.y, 'spark', 4);
   if (e.hp <= 0) destroyEnemy(s, e);
@@ -1053,14 +1119,14 @@ function damagePlayer(s, damage, hitX, hitY, bypassArmor = false) {
   const p = s.player;
   cancelRepair(s, 'nouvel impact');
   const applied = damage * s.difficulty.damage * (bypassArmor ? 1 : 1 - p.armor) * (p.braced ? 0.7 : 1);
-  p.hull = Math.max(0, p.hull - applied);
+  p.hull = Math.max(0, p.hull - throughTiles(s, applied));
   p.flash = 0.16; s.stats.damageTaken += applied;
   p.stability = clamp(p.stability - applied * 0.18, 0, 100);
   if (hitY > p.y + p.height / 2) {
     const nearest = p.feet.reduce((a, b) => Math.abs(a.x - hitX) < Math.abs(b.x - hitX) ? a : b);
     // The historical combat floor must never heal an appui worn below it by water.
     const combatFloor = Math.min(15, nearest.health);
-    nearest.health = Math.max(combatFloor, nearest.health - applied * 0.48);
+    nearest.health = Math.max(combatFloor, nearest.health - applied * 0.48 * legExposure(s));
   }
   particles(s, hitX, hitY, 'spark', 8);
   s.cameraShake = Math.max(s.cameraShake, Math.min(0.7, applied / 50));
@@ -1075,6 +1141,8 @@ function stomp(s, f) {
   if (s.voice) voiceFootfall(s, f, voiceRuntime);
   if (s.foundry) foundryFootfall(s, f, foundryRuntime);
   if (s.workshop) workshopFootfall(s, f, workshopRuntime);
+  if (s.sortie) sortieFootfall(s, f, sortieRuntime);
+  if (s.engagement) engagementFootfall(s, f, engagementRuntime);
   // A pipe incident is caused by a real planted foot, never by camera/body position.
   if (s.missionId === 'MI01' && f.contact && !s.campaign.passageSecured && s.campaign.pipeIntact &&
       f.x >= s.mission.passage.pipeFrom && f.x <= s.mission.passage.pipeTo &&
@@ -1106,8 +1174,18 @@ function stomp(s, f) {
   s.cameraShake = Math.max(s.cameraShake, 0.08);
 }
 
+/** What the soles keep of a slippery surface. */
+function gripped(s, traction) {
+  if (s.walker.iceGrip && s.planetId === 'PL05') return Math.max(traction, .97);
+  return s.walker.grip ? traction + (1 - traction) * s.walker.grip : traction;
+}
+
+/** What a thaw or a wet quay takes from the pace; good soles take most of it back. */
+const seasonGrip = s => s.season && !(s.walker.iceGrip && s.planetId === 'PL05') ? 1 - (1 - SEASONS[s.season].grip) * (1 - (s.walker.grip || 0)) : 1;
+
 function updateWalker(s, dt, input) {
   const p = s.player;
+  if (s.loadout && p.overheated) absorbHeat(s, armsRuntime);
   p.move = Math.sign(finite(input.move));
   p.braced = Boolean(input.brace);
   if (s.campaign && p.braced) s.campaign.tutorial.braced = true;
@@ -1120,8 +1198,9 @@ function updateWalker(s, dt, input) {
   p.fireCooldown = Math.max(0, p.fireCooldown - dt);
   p.rocketCooldown = Math.max(0, p.rocketCooldown - dt);
   p.flash = Math.max(0, p.flash - dt);
-  p.energy = clamp(p.energy + dt * (p.braced ? 25 : 16), 0, 100);
-  p.heat = clamp(p.heat - dt * s.walker.cooling * radiatorCoolingFactor(s) * (p.venting ? 3.3 : 0.7), 0, 100);
+  p.energy = clamp(p.energy + dt * (p.braced ? 25 : 16) * (s.walker.recharge || 1) * rechargeOf(s), 0, 100);
+  updateMachine(s, dt, armsRuntime);
+  p.heat = clamp(p.heat - dt * s.walker.cooling * (s.season ? SEASONS[s.season].cool : 1) * radiatorCoolingFactor(s) * (p.venting ? 3.3 : 0.7), 0, 100);
   updateRepair(s, dt, input);
   if (p.overheated && p.heat < 48) { p.overheated = false; emit(s, 'radio', 'Température nominale. Armement disponible.'); }
   if (p.reloadTime > 0) {
@@ -1142,31 +1221,32 @@ function updateWalker(s, dt, input) {
       if (f.progress >= 1) { f.phase = 'stance'; f.contact = true; f.y = walkerGroundAt(s, f.x); stomp(s, f); }
     }
   }
-  if (s.livingRoute || s.chemical || s.voice || s.relay || s.foundry || s.workshop) for (const foot of p.feet) if (foot.contact) foot.y = walkerGroundAt(s, foot.x);
+  if (s.livingRoute || s.chemical || s.voice || s.relay || s.foundry || s.workshop || s.sortie) for (const foot of p.feet) if (foot.contact) foot.y = walkerGroundAt(s, foot.x);
   const anchor = p.feet.reduce((sum, f) => sum + f.x - f.homeOffset, 0) / p.feet.length;
   const lastX = p.x;
   p.anchorX = anchor;
-  const surfaceSpeed = s.channel ? channelSurfaceAt(s, p.x).traction : s.livingRoute ? livingRouteSurfaceAt(s, p.x).traction : s.chemical ? chemicalSurfaceAt(s, p.x).traction : s.voice ? voiceSurfaceAt(s, p.x).traction : s.relay ? relaySurfaceAt(s, p.x).traction : s.foundry ? foundrySurfaceAt(s, p.x).traction : s.workshop ? workshopSurfaceAt(s, p.x).traction : 1;
+  const surfaceSpeed = seasonGrip(s) * gripped(s, s.sortie ? sortieSurfaceAt(s, p.x).traction : s.channel ? channelSurfaceAt(s, p.x).traction : s.livingRoute ? livingRouteSurfaceAt(s, p.x).traction : s.chemical ? chemicalSurfaceAt(s, p.x).traction : s.voice ? voiceSurfaceAt(s, p.x).traction : s.relay ? relaySurfaceAt(s, p.x).traction : s.foundry ? foundrySurfaceAt(s, p.x).traction : s.workshop ? workshopSurfaceAt(s, p.x).traction : 1) * (s.engagement?.soil ? soilTraction(s, p.x, groundUnder) : 1);
   p.x += clamp((anchor - p.x) * 6 * dt, -s.walker.speed * surfaceSpeed * dt, s.walker.speed * surfaceSpeed * dt);
   p.x = clamp(p.x, 110, s.mission.length - 110);
   p.speed = (p.x - lastX) / Math.max(dt, 0.0001);
   p.groundY = walkerGroundAt(s, p.x);
   const stepping = p.feet.some(f => !f.contact);
   const bob = stepping ? Math.sin(p.feet.find(f => !f.contact).progress * Math.PI) * 3 : 0;
-  p.y = lerp(p.y, p.groundY - s.walker.height + bob, Math.min(1, dt * 12));
+  p.y = lerp(p.y, p.groundY - rideHeight(s) + bob, Math.min(1, dt * 12));
   const legHealth = p.feet.reduce((sum, f) => sum + f.health, 0) / p.feet.length;
-  const targetStability = (p.braced ? 100 : stepping ? (s.walker.legs === 2 ? 64 : 82) : 96) * (0.65 + legHealth / 100 * 0.35);
+  const targetStability = Math.min(100, (p.braced ? 100 : stepping ? (s.walker.legs === 2 ? 64 : 82) : 96) + steadiness(s)) * (0.65 + legHealth / 100 * 0.35);
   p.stability = clamp(lerp(p.stability, targetStability, dt * 2.3), 0, 100);
   if (input.fire) fire(s, false);
-  if (input.secondary) fire(s, true);
+  if (s.loadout) updateArms(s, dt, Boolean(input.secondary), armsRuntime);
+  else if (input.secondary) fire(s, true);
   if (p.ammo === 0 && p.reloadTime === 0) startReload(s);
 }
 
 function fire(s, rocket) {
   const p = s.player;
-  if (p.venting || p.overheated || p.reloadTime > 0 || (rocket ? p.rocketCooldown > 0 || p.rockets <= 0 : p.fireCooldown > 0 || p.ammo <= 0)) return;
-  const spread = (random(s) - 0.5) * (100 - p.stability) * (rocket ? 0.0003 : 0.0018);
-  const angle = p.aimAngle + spread;
+  if (gunLocked(s) || tripped(s) || p.venting || p.overheated || p.reloadTime > 0 || (rocket ? p.rocketCooldown > 0 || p.rockets <= 0 : p.fireCooldown > 0 || p.ammo <= 0)) return;
+  const spread = (random(s) - 0.5) * (100 - p.stability) * (rocket ? 0.0003 : 0.0018) * spreadOf(s);
+  const angle = p.aimAngle + spread + (aimSpread(s) ? (random(s) - 0.5) * aimSpread(s) : 0);
   const muzzle = s.walker.legs === 4 ? 112 : s.walker.legs === 6 ? 101 : 92;
   const x = p.x + 9 + Math.cos(angle) * muzzle;
   const y = p.y + 8 + Math.sin(angle) * muzzle;
@@ -1178,12 +1258,20 @@ function fire(s, rocket) {
   p.heat = Math.min(100, p.heat + (rocket ? 13 : s.walker.shotHeat));
   p.stability = Math.max(0, p.stability - (rocket ? 6 : 2.2) * (p.braced ? 0.3 : 1));
   if (rocket) { p.rockets--; p.rocketCooldown = 1.25; }
-  else { p.ammo--; p.fireCooldown = s.walker.fireRate; }
+  else { p.ammo--; p.fireCooldown = s.walker.fireRate * cadenceOf(s); }
   s.stats.shots++;
   if (s.livingRoute) livingRouteNoise(s, p.x, 1, 3);
+  if (s.engagement) shotNoise(s, p.x);
   particles(s, x, y, 'spark', 3);
   emit(s, rocket ? 'rocket' : 'shot', '', x, y);
-  if (p.heat >= 100) { p.overheated = true; emit(s, 'overheat', 'Surchauffe. Ventilez le réacteur.'); }
+  if (p.heat >= 100) overheat(s, armsRuntime);
+}
+
+/** A support weapon's projectile. Everything it can touch goes through the same collisions as the main gun. */
+function launch(s, shot) {
+  s.projectiles.push({ id: `shot-${++s.entityId}`, prevX: shot.x, prevY: shot.y, team: 'player', radius: 2, trail: [], ...shot });
+  if (s.livingRoute) livingRouteNoise(s, s.player.x, 1, 3);
+  if (s.engagement) shotNoise(s, s.player.x);
 }
 
 function enemyFire(s, e) {
@@ -1208,6 +1296,7 @@ function updateEnemies(s, dt) {
   for (const e of s.enemies) {
     e.flash = Math.max(0, e.flash - dt);
     if (e.dead) continue;
+    if (s.engagement && updateAdversary(s, e, dt, engagementRuntime)) continue;
     if (e.id.startsWith('seizure-drone-') && !s.ambulance?.raidTriggered) { e.active = false; e.phase = 'idle'; continue; }
     if (e.id.startsWith('aval-control-drone-') && !s.departure?.alert.triggered) { e.active = false; e.phase = 'idle'; continue; }
     if (e.id.startsWith('thyr-sniper-') && !s.livingRoute?.alert.triggered) { e.active = false; e.phase = 'idle'; continue; }
@@ -1215,6 +1304,7 @@ function updateEnemies(s, dt) {
     if (e.id.startsWith('voice-private-') && !s.voice?.alert.ready) { e.active = false; e.phase = 'idle'; continue; }
     if (e.id.startsWith('foundry-private-') && !s.foundry?.alert.ready) { e.active = false; e.phase = 'idle'; continue; }
     if (e.id === 'workshop-security-1' && !s.workshop?.alert.ready) { e.active = false; e.phase = 'idle'; continue; }
+    if (s.sortie && !sortieForcePresent(s, e)) { e.active = false; e.phase = 'idle'; continue; }
     if (e.id === 'holt-observer' && !s.campaign?.holtAlerted) { e.active = false; e.phase = 'idle'; continue; }
     if (e.id === 'private-hauler') {
       const site = s.industrial;
@@ -1236,7 +1326,7 @@ function updateEnemies(s, dt) {
     }
     const delta = Math.abs(e.x - p.x);
     if (s.missionId === 'MI01' && !s.notified.ambush) { e.active = false; e.phase = 'idle'; continue; }
-    e.active = Boolean(s.workshop?.alert.ready && e.id === 'workshop-security-1') || Boolean(s.foundry?.alert.ready && e.id.startsWith('foundry-private-')) || delta < 1150 || Boolean(s.voice?.alert.ready && e.id.startsWith('voice-private-')) || Boolean(s.chemical?.alert.ready && e.id.startsWith('chemical-private-')) || Boolean(s.livingRoute && s.livingRoute.logistics.released && !s.livingRoute.logistics.arrived && !s.livingRoute.logistics.destroyed && Math.abs(e.x - s.livingRoute.logistics.x) < 1000) || Boolean(s.convoy && Math.abs(e.x - s.convoy.x) < 900)
+    e.active = Boolean(s.sortie && e.id.startsWith('sortie-')) || Boolean(s.workshop?.alert.ready && e.id === 'workshop-security-1') || Boolean(s.foundry?.alert.ready && e.id.startsWith('foundry-private-')) || delta < 1150 || Boolean(s.voice?.alert.ready && e.id.startsWith('voice-private-')) || Boolean(s.chemical?.alert.ready && e.id.startsWith('chemical-private-')) || Boolean(s.livingRoute && s.livingRoute.logistics.released && !s.livingRoute.logistics.arrived && !s.livingRoute.logistics.destroyed && Math.abs(e.x - s.livingRoute.logistics.x) < 1000) || Boolean(s.convoy && Math.abs(e.x - s.convoy.x) < 900)
       || Boolean(s.channel && s.campaign.channelOpen && !s.channel.boat.arrived && !s.channel.boat.destroyed && Math.abs(e.x - s.channel.boat.x) < 900)
       || Boolean(s.dike && [...s.dike.technicians.filter(t => t.called), ...s.dike.residents.filter(r => r.phase === 'evacuating')].some(person => person.alive && !person.safe && Math.abs(e.x - person.x) < 900))
       || Boolean(s.ambulance && (s.ambulance.vehicle.called && !s.ambulance.vehicle.destroyed && Math.abs(e.x - s.ambulance.vehicle.x) < 900
@@ -1244,10 +1334,12 @@ function updateEnemies(s, dt) {
       || Boolean(s.departure && (s.departure.boats.some(boat => boat.departureOrdered && !boat.destroyed && !boat.departed && Math.abs(e.x - boat.x) < 900)
         || s.departure.people.some(person => departureExposed(person) && Math.abs(e.x - person.x) < 900)));
     if (!e.active) { e.phase = 'idle'; continue; }
-    if (e.type === 'boss' && !s.bossReleased) { e.phase = 'guard'; continue; }
-    if (e.type === 'boss' && s.decision.choice === 'obey') { e.active = false; e.phase = 'standdown'; e.telegraph = 0; continue; }
+    if (s.sortie && sortieStoodDown(s, e)) { e.active = false; e.phase = 'standdown'; e.telegraph = 0; continue; }
+    if (e.type === 'boss' && !s.sortie && !s.bossReleased) { e.phase = 'guard'; continue; }
+    if (e.type === 'boss' && !s.sortie && s.decision.choice === 'obey') { e.active = false; e.phase = 'standdown'; e.telegraph = 0; continue; }
     e.facing = e.x > p.x ? -1 : 1;
     let target = p;
+    if (s.engagement) for (const rig of targetRigs(s)) if (Math.abs(e.x - rig.x) < Math.abs(e.x - target.x)) target = rig;
     if (s.convoy && Math.abs(e.x - s.convoy.x) < delta && e.kind !== 'air') target = s.convoy;
     if (s.channel?.boat && s.campaign.channelOpen && !s.channel.boat.arrived && !s.channel.boat.destroyed && Math.abs(e.x - s.channel.boat.x) < delta && e.kind !== 'air') target = s.channel.boat;
     if (s.dike) {
@@ -1271,13 +1363,16 @@ function updateEnemies(s, dt) {
     if (s.livingRoute?.logistics.released && !s.livingRoute.logistics.arrived && !s.livingRoute.logistics.destroyed && Math.abs(e.x - s.livingRoute.logistics.x) < Math.abs(e.x - target.x)) target = s.livingRoute.logistics;
     if (s.chemical?.sampler.started && !s.chemical.sampler.collected && !s.chemical.sampler.destroyed && !s.chemical.sampler.lost) target = s.chemical.sampler;
     if (s.voice?.leth.met && s.voice.leth.alive && !s.voice.leth.testimonyRecorded && !s.voice.leth.refused && !s.voice.leth.withdrawn) target = s.voice.leth;
-    e.attackTarget = target === s.voice?.leth ? 'voice-leth' : target === s.chemical?.sampler ? 'chemical-sampler' : target === s.livingRoute?.logistics ? 'logistics' : target === p ? 'player' : target === s.channel?.boat ? 'boat' : s.dike?.technicians.includes(target) ? 'technician' : s.dike?.residents.includes(target) ? 'resident' : target === s.ambulance?.vehicle ? 'ambulance' : s.ambulance?.staff.includes(target) ? 'medical-staff' : s.ambulance?.patients.includes(target) ? 'patient' : s.departure?.boats.includes(target) ? 'departure-boat' : s.departure?.people.includes(target) ? 'departure-person' : 'convoy';
+    // Exposed people are only at risk where a unit really stands nearer to them than to the hull.
+    if (s.sortie) for (const person of sortieTargets(s)) if (Math.abs(e.x - person.x) < Math.abs(e.x - target.x) * .8 && Math.abs(e.x - person.x) < 420) target = person;
+    e.attackTarget = s.sortie && target !== p ? 'person' : target === s.voice?.leth ? 'voice-leth' : target === s.chemical?.sampler ? 'chemical-sampler' : target === s.livingRoute?.logistics ? 'logistics' : target === p ? 'player' : target === s.channel?.boat ? 'boat' : s.dike?.technicians.includes(target) ? 'technician' : s.dike?.residents.includes(target) ? 'resident' : target === s.ambulance?.vehicle ? 'ambulance' : s.ambulance?.staff.includes(target) ? 'medical-staff' : s.ambulance?.patients.includes(target) ? 'patient' : s.departure?.boats.includes(target) ? 'departure-boat' : s.departure?.people.includes(target) ? 'departure-person' : 'convoy';
     const td = Math.abs(e.x - target.x);
     // A shot and the image drawn for this same simulation tick must share the
     // current body transform, including the drone's real altitude oscillation.
     if (ENEMY_WEAPON_RIGS[e.type]) e.y = e.type === 'drone'
-      ? terrainAt(e.x, s.planetId) - 190 + Math.sin(s.elapsed * 1.5 + e.dronePhase) * 23
-      : terrainAt(e.x, s.planetId) - e.h / 2;
+      ? groundUnder(s, e.x) - 190 + Math.sin(s.elapsed * 1.5 + e.dronePhase) * 23
+      : groundUnder(s, e.x) - e.h / 2;
+    if (unitHeld(s, e)) { e.phase = 'recover'; e.telegraph = 0; e.timer = Math.max(e.timer, .4); continue; }
     if (e.phase === 'attack') {
       e.telegraph = Math.min(1, e.telegraph + dt / e.windup);
       if (e.telegraph >= 1) {
@@ -1285,7 +1380,7 @@ function updateEnemies(s, dt) {
       }
     } else {
       e.timer -= dt;
-      const desiredDistance = e.type === 'fauna' ? 55 : e.type === 'buggy' ? 480 : e.range * 0.72;
+      const desiredDistance = e.type === 'fauna' ? 55 : e.type === 'buggy' ? 480 : e.range * 0.72 * (target === p ? sightFactor(s) : 1);
       if (td > desiredDistance && e.speed > 0) {
         const direction = Math.sign(target.x - e.x);
         let nextX = e.x + direction * e.speed * dt;
@@ -1300,15 +1395,17 @@ function updateEnemies(s, dt) {
         }
         e.x = nextX;
       }
-      if (e.timer <= 0 && td < e.range) {
+      // A cold, padded chassis is picked up later. The first long burst ends that.
+      const seenFrom = target === p ? e.range * sightFactor(s) : e.range;
+      if (e.timer <= 0 && td < seenFrom && !smoked(s, e.x, e.y, target.x, target.y) && !(s.engagement && sightBlocked(s, e.x, e.y - e.h * .3, target.x, target.y))) {
         e.phase = 'attack'; e.telegraph = 0;
         e.targetX = target.x + (target === p ? p.speed * 0.18 : 0);
         // Rocket troopers deliberately attack vulnerable legs, drones the upper hull.
         e.targetY = target === p && e.type === 'rocket' ? p.groundY - 50 : target.y;
       }
     }
-    if (e.type === 'drone') e.y = terrainAt(e.x, s.planetId) - 190 + Math.sin(s.elapsed * 1.5 + e.dronePhase) * 23;
-    else e.y = terrainAt(e.x, s.planetId) - e.h / 2;
+    if (e.type === 'drone') e.y = groundUnder(s, e.x) - 190 + Math.sin(s.elapsed * 1.5 + e.dronePhase) * 23;
+    else e.y = groundUnder(s, e.x) - e.h / 2;
   }
 }
 
@@ -1331,7 +1428,7 @@ function segmentBox(x0, y0, x1, y1, cx, cy, w, h, radius = 0) {
 }
 
 function explosion(s, shot, direct = null) {
-  const radius = 90;
+  const radius = shot.blast || 90;
   particles(s, shot.x, shot.y, 'blast', 16);
   particles(s, shot.x, shot.y, 'smoke', 6);
   emit(s, 'explosion', '', shot.x, shot.y);
@@ -1382,6 +1479,11 @@ function explosion(s, shot, direct = null) {
     const distance = dist(part.x, part.y, shot.x, shot.y);
     if (distance < radius + part.w * .35) hitFoundryPart(s, part, shot.damage * .7 * (1 - distance / (radius + part.w * .35)) * (shot.team === 'enemy' ? s.difficulty.damage : 1), foundryRuntime);
   }
+  if (s.sortie) for (const part of sortieSolids(s)) {
+    if (part === direct || part.destroyed) continue;
+    const distance = dist(part.x, part.y, shot.x, shot.y);
+    if (distance < radius + part.w * .35) hitSortiePart(s, part, shot.damage * .7 * (1 - distance / (radius + part.w * .35)) * (shot.team === 'enemy' ? s.difficulty.damage : 1), sortieRuntime);
+  }
   if (s.workshop) for (const part of workshopSolids(s)) {
     if (part === direct || part.destroyed) continue;
     const distance = dist(part.x, part.y, shot.x, shot.y);
@@ -1415,6 +1517,13 @@ function explosion(s, shot, direct = null) {
     if (d < radius + part.w / 2) hitChannelPart(s, part,
       shot.damage * (shot.team === 'enemy' ? s.difficulty.damage : 1) * .55 * Math.max(.25, 1 - d / (radius + part.w / 2)));
   }
+  if (s.engagement) {
+    for (const part of [...solidSites(s), ...engagementPeople(s), ...s.engagement.devices, ...targetRigs(s), ...targetLife(s, true)]) {
+      const d = dist(shot.x, shot.y, part.x, part.y), damage = shot.damage * .5 * Math.max(.25, 1 - d / (radius + part.w / 2));
+      if (part === direct || d >= radius + part.w / 2) continue;
+      if (part.life) hitLife(s, part, damage, engagementRuntime, shot.team === 'player'); else if (part.friend) hitRig(s, part, damage, engagementRuntime, shot.team === 'player'); else if (part.alive !== undefined) hitCivilian(s, part, damage); else if (part.kind && part.r) hitDevice(s, part, damage, engagementRuntime); else hitSite(s, part, damage, engagementRuntime);
+    }
+  }
   if (shot.team === 'player') {
     for (const e of s.enemies) {
       if (e.dead || e === direct || !enemyPresent(s, e)) continue;
@@ -1430,7 +1539,10 @@ function updateProjectiles(s, dt) {
   for (const shot of s.projectiles) {
     if (shot.life <= 0) continue;
     shot.prevX = shot.x; shot.prevY = shot.y;
+    if (shot.gravity) shot.vy += shot.gravity * dt;
     shot.x += shot.vx * dt; shot.y += shot.vy * dt; shot.life -= dt;
+    if (shot.kind === 'torpedo') shot.y = groundUnder(s, shot.x) - 16;
+    if (shot.kind === 'beam' && smoked(s, shot.prevX, shot.prevY, shot.x, shot.y)) { shot.life = 0; continue; }
     shot.trail.push({ x: shot.prevX, y: shot.prevY });
     if (shot.trail.length > (shot.type === 'rocket' ? 8 : 3)) shot.trail.shift();
     const candidates = [];
@@ -1439,9 +1551,15 @@ function updateProjectiles(s, dt) {
       if (t !== null) candidates.push({ entity, kind, t });
     };
     if (shot.team === 'player') {
-      for (const e of s.enemies) if (!e.dead && enemyPresent(s, e)) test(e, 'enemy');
+      for (const e of s.enemies) if (!e.dead && enemyPresent(s, e) && !shot.struck?.includes(e.id) && !outOfFire(s, e)) test(e, 'enemy');
       for (const r of s.relays) if (!r.destroyed) test(r, 'relay');
       for (const c of s.civilians) if (c.alive && !c.safe) test(c, 'civilian');
+      if (s.engagement) {
+        for (const c of engagementPeople(s)) test(c, 'civilian');
+        for (const item of s.engagement.devices) test(item, 'device');
+        for (const plate of shieldsOf(s)) if (!shot.gravity) test(plate, 'shield');
+        for (const rig of targetRigs(s)) test(rig, 'rig');
+      }
     } else {
       const p = s.player;
       const radiator = radiatorBounds(s);
@@ -1468,6 +1586,7 @@ function updateProjectiles(s, dt) {
     if (s.relay) for (const part of relaySolids(s)) if (!part.destroyed) test(part, 'relay-mission');
     if (s.foundry) for (const part of foundrySolids(s)) if (!part.destroyed) test(part, 'foundry-mission');
     if (s.workshop) for (const part of workshopSolids(s)) if (!part.destroyed) test(part, 'workshop-mission');
+    if (s.sortie) for (const part of sortieSolids(s)) if (!part.destroyed && sortieShotHits(s, part, shot)) test(part, 'sortie');
     if (s.voice) for (const part of voiceSolids(s)) if (!part.destroyed) test(part, 'voice');
     if (s.departure) {
       for (const part of departureSolids(s)) if (!part.destroyed) {
@@ -1484,21 +1603,43 @@ function updateProjectiles(s, dt) {
     if (s.channel) for (const part of [...s.channel.winches.filter(w => !w.released), ...s.channel.barges, s.channel.boat, s.channel.fuel]) {
       if (!part.destroyed && !part.arrived && !part.collected) test(part, 'channel');
     }
+    if (s.engagement) for (const a of targetLife(s)) test(a, 'life');
+    if (s.engagement) for (const site of solidSites(s)) if (['wall', 'rock'].includes(site.kind) || shot.team === 'player') test(site, 'site');
+    if (s.engagement && shot.team === 'enemy') { for (const rig of targetRigs(s)) test(rig, 'rig'); for (const screen of screensOf(s)) if (!shot.gravity) test(screen, 'shield'); }
+    for (const plate of platesOf(s)) test(plate, 'plate');
     candidates.sort((a, b) => a.t - b.t);
+    // A piercing round goes through the units on its line and stops on the first thing that is not one.
+    while (shot.pierce && candidates[0]?.kind === 'enemy') {
+      const { entity } = candidates.shift(); (shot.struck ||= []).push(entity.id);
+      hitEnemy(s, entity, shot.damage, true); s.stats.hits++;
+    }
     const hit = candidates[0];
     if (hit) {
       shot.x = lerp(shot.prevX, shot.x, hit.t); shot.y = lerp(shot.prevY, shot.y, hit.t);
       shot.life = 0;
-      if (hit.kind === 'enemy') { hitEnemy(s, hit.entity, shot.damage, shot.type === 'rocket'); s.stats.hits++; }
+      const part = hit.kind === 'enemy' && hit.entity.parts && partOnLine(hit.entity, shot, segmentBox);
+      if (part) { hit.entity.flash = .06; particles(s, shot.x, shot.y, 'spark', 5); breakPart(s, hit.entity, part, shot.damage, engagementRuntime); s.stats.hits++; }
+      else if (hit.kind === 'enemy' && hit.entity.skin) { const { share, word } = strikeSkin(hit.entity, shot); markHit(s, shot.x, shot.y, word); if (share) hitEnemy(s, hit.entity, shot.damage * share, true); else particles(s, shot.x, shot.y, 'spark', 9); s.stats.hits++; }
+      else if (hit.kind === 'enemy') { hitEnemy(s, hit.entity, shot.damage * (hit.entity.kind === 'air' && shot.air || 1), shot.type === 'rocket'); s.stats.hits++; }
+      if (hit.kind === 'enemy' && shot.kind === 'harpoon') hookEnemy(s, hit.entity, armsRuntime);
+      if (hit.kind === 'plate') hitPlate(s, shot.damage, armsRuntime);
+      if (shot.kind === 'smoke') addCloud(s, shot.x, shot.y, armsRuntime);
       if (hit.kind === 'relay') { hitRelay(s, hit.entity, shot.damage); s.stats.hits++; }
       if (hit.kind === 'civilian') hitCivilian(s, hit.entity, shot.damage);
+      if (hit.kind === 'device') hitDevice(s, hit.entity, shot.damage, engagementRuntime);
+      if (hit.kind === 'life') hitLife(s, hit.entity, shot.damage, engagementRuntime, shot.team === 'player');
+      if (hit.kind === 'site') hitSite(s, hit.entity, shot.damage, engagementRuntime);
+      if (hit.kind === 'rig') hitRig(s, hit.entity, shot.damage, engagementRuntime, shot.team === 'player');
+      if (hit.kind === 'shield') particles(s, shot.x, shot.y, 'spark', 5);
       if (hit.kind === 'player') damagePlayer(s, shot.damage, shot.x, shot.y);
+      if (s.engagement && shot.team === 'enemy' && shot.kind) enemyShotLanded(s, shot, ['player', 'radiator'].includes(hit.kind), engagementRuntime);
       if (hit.kind === 'radiator') damageRadiator(s, shot.damage, shot.x, shot.y);
       if (hit.kind === 'ambulance') hitAmbulancePart(s, hit.entity, shot.damage * (shot.team === 'enemy' ? s.difficulty.damage : 1));
       if (hit.kind === 'living-route') hitLivingRoutePart(s, hit.entity, shot.damage * (shot.team === 'enemy' ? s.difficulty.damage : 1));
       if (hit.kind === 'relay-mission') hitRelayPart(s, hit.entity, shot.damage * (shot.team === 'enemy' ? s.difficulty.damage : 1), relayRuntime);
       if (hit.kind === 'foundry-mission') hitFoundryPart(s, hit.entity, shot.damage * (shot.team === 'enemy' ? s.difficulty.damage : 1), foundryRuntime);
       if (hit.kind === 'workshop-mission') hitWorkshopPart(s, hit.entity, shot.damage * (shot.team === 'enemy' ? s.difficulty.damage : 1), workshopRuntime);
+      if (hit.kind === 'sortie') hitSortiePart(s, hit.entity, shot.damage * (shot.team === 'enemy' ? s.difficulty.damage : 1), sortieRuntime);
       if (hit.kind === 'voice') hitVoicePart(s, hit.entity, shot.damage * (shot.team === 'enemy' ? s.difficulty.damage : 1), voiceRuntime);
       if (hit.kind === 'chemical') hitChemicalPart(s, hit.entity, shot.damage * (shot.team === 'enemy' ? s.difficulty.damage : 1), chemicalRuntime);
       if (hit.kind === 'departure') hitDeparturePart(s, hit.entity, shot.damage * (shot.team === 'enemy' ? s.difficulty.damage : 1));
@@ -1509,9 +1650,13 @@ function updateProjectiles(s, dt) {
       if (hit.kind === 'train') hitTrainPart(s, hit.entity, shot.damage * (shot.team === 'enemy' ? s.difficulty.damage : 1));
       if (hit.kind === 'network') hitNetworkStation(s, hit.entity, shot.damage * (shot.team === 'enemy' ? s.difficulty.damage : 1));
       if (shot.type === 'rocket') explosion(s, shot, hit.entity);
-    } else if (shot.y > terrainAt(shot.x, s.planetId) || shot.x < 0 || shot.x > s.mission.length) {
+    } else if (shot.y > groundUnder(s, shot.x) || shot.x < 0 || shot.x > s.mission.length) {
+      if (shot.bounces > 0) { shot.bounces--; shot.y = groundUnder(s, shot.x) - 3; shot.vy = -Math.abs(shot.vy) * .5; shot.vx *= .62; continue; }
       shot.life = 0;
-      if (shot.type === 'rocket') explosion(s, shot);
+      if (shot.kind === 'smoke') addCloud(s, shot.x, shot.y, armsRuntime);
+      else if (shot.kind === 'probe') landProbe(s, shot.x, engagementRuntime);
+      else if (shot.kind === 'grenade') enemyShotLanded(s, shot, false, engagementRuntime);
+      else if (shot.type === 'rocket') explosion(s, shot);
       else particles(s, shot.x, shot.y, 'dust', 3);
     }
   }
@@ -1747,7 +1892,7 @@ function updateIndustrialMission(s, dt) {
     });
     turbine.temperature = turbine.cooled ? 25 : 90 - turbine.progress * 65;
     if (!turbine.cooled && Math.abs(p.x - turbine.x) < 230) {
-      p.heat = Math.min(100, p.heat + dt * 10);
+      p.heat = Math.min(100, p.heat + dt * 10 * (s.walker.sealed || 1));
       if (p.heat >= 100 && !p.overheated) {
         p.overheated = true;
         emit(s, 'radio', 'Sécurité thermique active. Éloignez-vous de la turbine ou évacuez la chaleur.');
@@ -1803,7 +1948,7 @@ export function channelSurfaceAt(s, x) {
   if (!bank || bank.bridgeRaised) return { kind: bank ? 'bridge' : 'quay', traction: 1, submerged: false };
   const submerged = !s.channel.tide.walkable;
   return { kind: submerged ? 'submerged' : 'mud', submerged,
-    traction: submerged ? s.walker.legs === 6 ? .66 : .46 : s.walker.legs === 6 ? .93 : .77 };
+    traction: s.walker.wading ? submerged ? .86 : .97 : submerged ? s.walker.legs === 6 ? .66 : .46 : s.walker.legs === 6 ? .93 : .77 };
 }
 
 export function channelDecisionBody(s) {
@@ -1930,7 +2075,7 @@ function updateChannelMission(s, dt) {
     emit(s, 'objective', 'Sami : « Les douze sont au dock. La rampe est remontée ; les passagers ont quitté le bateau. Leur arrivée est confirmée. »');
   }
   for (const foot of p.feet) if (foot.contact && channelSurfaceAt(s, foot.x).submerged) {
-    const wear = dt * (s.walker.legs === 6 ? .55 : 1.25);
+    const wear = dt * (s.walker.wading ? .12 : s.walker.legs === 6 ? .55 : 1.25);
     foot.health = Math.max(0, foot.health - wear);
     if (!s.notified.submergedAppui) { s.notified.submergedAppui = true; emit(s, 'radio', 'Tess : « Un appui travaille sous l’eau. La vase freine la marche et use les articulations. Rejoins le tablier ou la rive. »'); }
   }
@@ -2035,6 +2180,13 @@ function interactDikeMission(s) {
   return false;
 }
 
+/** The ten people of the two houses (NA56). Mara reads them out; the count stays the simulation's. */
+const DIKE_NAMES = Object.freeze({
+  'house-white-mark': ['Odile Raye', 'Bastien Raye', 'la petite Noor', 'Henk Vael', 'Suzon Vael', 'le père Tamm'],
+  'house-kitchen-window': ['Irma Coste', 'Jules Coste', 'Piet', 'la vieille Anke'],
+});
+const dikeName = person => DIKE_NAMES[person.homeId]?.[Number(person.id.split('-').at(-1)) - 1] ?? 'Une personne', named = text => text[0].toLocaleUpperCase('fr-FR') + text.slice(1);
+
 function hitDikePerson(s, person, damage) {
   if (!person.alive || person.safe) return;
   person.hp = Math.max(0, person.hp - damage);
@@ -2043,7 +2195,7 @@ function hitDikePerson(s, person, damage) {
   if ('safe' in person) person.safe = false;
   if ('arrived' in person) { person.arrived = false; person.covering = false; }
   s.stats.collateral++;
-  emit(s, 'radio', person.homeId ? 'Mara : « Une personne ne rejoindra pas l’abri. Note sa perte ; ne l’ajoute pas aux arrivées. »' : 'Tess : « Un technicien est tombé. Nous avons encore l’étai et la commande manuelle ; rien ne remplacera cette personne. »');
+  emit(s, 'radio', person.homeId ? `Mara : « ${named(dikeName(person))} n’arrivera pas. Je barre son nom, je garde la ligne. »` : 'Tess : « Un technicien est tombé. Nous avons encore l’étai et la commande manuelle ; rien ne remplacera cette personne. »');
 }
 
 function hitDikePart(s, part, damage) {
@@ -2116,9 +2268,13 @@ function updateDikeMission(s, dt) {
   }
   const locker = d.technicians.find(t => t.alive && t.called && !t.covering && Math.abs(t.x - d.panel.workX) <= 8);
   if (!c.panelSecured && !d.panel.destroyed && locker && d.panel.supported) {
+    if (!d.panel.latchProgress) emit(s, 'radio', 'Technicien du génie : « Ça porte. Bouge pas. Je passe le verrou. »');
     c.phase = 'support'; d.panel.latchProgress = Math.min(1, d.panel.latchProgress + dt / settings.latchTime);
     if (d.panel.latchProgress >= 1) { d.panel.locked = true; d.panel.manualWorking = false; d.panel.manualProgress = 0; emit(s, 'objective', 'Équipe du génie : « Verrou passé ! Le panneau tient sur ses ferrures. Tu peux quitter l’ancrage et nous couvrir jusqu’aux vannes. »'); }
-  } else if (!d.panel.locked) d.panel.latchProgress = 0;
+  } else if (!d.panel.locked) {
+    if (d.panel.latchProgress > .15 && !d.panel.destroyed) emit(s, 'radio', locker ? 'Technicien du génie : « Lâche pas ! Elle redescend, je retire mes mains. On recommence. »' : 'Tess : « Plus personne au verrou. Repose l’appui, on verra qui répond. »');
+    d.panel.latchProgress = 0;
+  }
   if (d.panel.manualWorking) {
     if (!dikeSupportReady(s)) { d.panel.manualWorking = false; d.panel.manualProgress = 0; emit(s, 'radio', 'Tess : « L’appui s’est levé. Étai interrompu ; replace les pieds et maintiens l’ancrage. »'); }
     else {
@@ -2164,7 +2320,7 @@ function updateDikeMission(s, dt) {
     if (!resident.alive || resident.safe || resident.phase !== 'evacuating') continue;
     if (!dikeThreatsNear(s, resident, 330)) resident.x = Math.max(settings.shelterX, resident.x - dt * 28);
     resident.y = terrainAt(resident.x, s.planetId) - resident.h / 2;
-    if (resident.x <= settings.shelterX) { resident.safe = true; resident.phase = 'sheltered'; emit(s, 'objective', 'Mara : « Une personne vient de passer la porte de l’abri. Je l’inscris parmi les arrivées. »'); }
+    if (resident.x <= settings.shelterX) { resident.safe = true; resident.phase = 'sheltered'; emit(s, 'objective', `Mara : « ${named(dikeName(resident))} a passé la porte. ${s.dike.residents.filter(r => r.alive && !r.safe).length ? 'Au suivant.' : 'C’était le dernier nom de la page.'} »`); }
   }
   refreshDikeFacts(s);
 }
@@ -2377,7 +2533,9 @@ function updateAmbulanceMission(s, dt) {
     }
   }
   for (const [job, duration, text] of [[a.technical, settings.technicalTime, 'Technicien du chantier, radio : « Je vous guide sur les raccords de cette rampe. Le verrou d’hier ne remplace pas le déploiement d’aujourd’hui. »'],
-    [a.mara, settings.maraTime, 'Mara, radio : « Je reçois votre relevé. Gardez la pièce si vous l’avez ; les noms des patients restent sur le dossier de soins. Je n’ai pas vu poser ce boîtier. »']]) if (job.working) {
+    [a.mara, settings.maraTime, !a.patients.some(person => person.alive) ? 'Mara, radio : « J’ai votre relevé. Il parle d’une ambulance. Les quatre noms sont chez moi, et je vais devoir appeler les familles. Je n’ai pas vu poser ce boîtier. »'
+      : a.vehicle.destroyed ? 'Mara, radio : « Relevé reçu. Pour l’ambulance, tant pis. Les patients, vous ne les nommez à personne. Je n’ai pas vu poser ce boîtier. »'
+        : 'Mara, radio : « Relevé reçu. Gardez la pièce si vous l’avez. Les noms des patients restent sur le dossier de soins. Je n’ai pas vu poser ce boîtier. »']]) if (job.working) {
     if (!near(job.x)) { job.working = false; job.progress = 0; }
     else { job.progress = Math.min(1, job.progress + dt / duration); if (job.progress >= 1) { job.working = false; job.contacted = true; emit(s, 'radio', text); } }
   }
@@ -3126,7 +3284,7 @@ export function livingRouteSurfaceAt(s, x) {
     clearance: x >= s.mission.livingRoute.canopyFrom && x <= s.mission.livingRoute.canopyTo ? route.approach.clearance : 1000 };
 }
 
-function walkerGroundAt(s, x) { return s.livingRoute ? livingRouteSurfaceAt(s, x).groundY : s.chemical ? chemicalSurfaceAt(s, x).groundY : s.voice ? voiceSurfaceAt(s, x).groundY : s.relay ? relaySurfaceAt(s, x).groundY : s.foundry ? foundrySurfaceAt(s, x).groundY : s.workshop ? workshopSurfaceAt(s, x).groundY : terrainAt(x, s.planetId); }
+function walkerGroundAt(s, x) { return s.sortie ? sortieSurfaceAt(s, x).groundY : s.livingRoute ? livingRouteSurfaceAt(s, x).groundY : s.chemical ? chemicalSurfaceAt(s, x).groundY : s.voice ? voiceSurfaceAt(s, x).groundY : s.relay ? relaySurfaceAt(s, x).groundY : s.foundry ? foundrySurfaceAt(s, x).groundY : s.workshop ? workshopSurfaceAt(s, x).groundY : terrainAt(x, s.planetId); }
 function livingRouteTerminal(animal) { return ['arrived', 'displaced', 'lost'].includes(animal.phase); }
 function livingRouteSupported(s) { return s.player.braced && Math.abs(s.player.speed) <= 3 && !s.player.move && s.player.feet.every(foot => foot.contact); }
 function livingRouteSolids(s) {
@@ -3370,6 +3528,7 @@ function updateWorld(s, dt) {
   if (s.missionId === 'MI12') updateRelayMission(s, dt, relayRuntime);
   if (s.missionId === 'MI13') updateFoundryMission(s, dt, foundryRuntime);
   if (s.missionId === 'MI14') updateWorkshopMission(s, dt, workshopRuntime);
+  if (s.sortie) updateSortie(s, dt, sortieRuntime);
   if (s.status !== 'playing') return;
   if (e.scanning && !e.collected) {
     if (Math.abs(p.x - e.x) > (s.missionId === 'MI04' ? s.mission.industrial.interactionRadius : 250)) { e.scanning = false; e.scanProgress = 0; emit(s, 'radio', 'Lecture interrompue : terminal hors de portée.'); }
@@ -3443,18 +3602,19 @@ function updateWorld(s, dt) {
     }
   }
   for (const item of s.pickups) {
-    if (!item.collected && Math.abs(p.x - item.x) < 80 && (p.hull < p.maxHull - 10 || p.rockets < p.maxRockets - 1 || p.reserveAmmo < p.maxReserveAmmo)) {
+    if (!item.collected && p.hull > 0 && Math.abs(p.x - item.x) < 80 && (p.hull < p.maxHull - 10 || p.rockets < p.maxRockets - (s.loadout?.arm ? 0 : 1) || p.reserveAmmo < p.maxReserveAmmo)) {
       item.collected = true;
       p.hull = Math.min(p.maxHull, p.hull + 155 * s.difficulty.repair);
-      p.rockets = Math.min(p.maxRockets, p.rockets + 2);
+      p.rockets = Math.min(p.maxRockets, p.rockets + (s.loadout?.arm ? Math.ceil(p.maxRockets / 4) : 2));
       p.reserveAmmo = Math.min(p.maxReserveAmmo, p.reserveAmmo + p.maxAmmo * 3);
       p.feet.forEach(f => { f.health = Math.min(100, f.health + 30); });
       if (s.convoy && Math.abs(s.convoy.x - p.x) < 640) s.convoy.hp = Math.min(s.convoy.maxHp, s.convoy.hp + 110);
-      emit(s, 'objective', 'Dépôt de campagne consommé : réparations, jusqu’à trois magasins en réserve et deux roquettes.');
+      emit(s, 'objective', 'Dépôt de campagne consommé : réparations, jusqu’à trois magasins en réserve et ' + (s.loadout?.arm ? 'un quart de l’arme d’appoint.' : 'deux roquettes.'));
     }
   }
   s.interaction = '';
-  if (s.missionId === 'MI02') s.interaction = trainInteraction(s);
+  if (s.engagement && !s.engagement.overlay) { updateEngagement(s, dt, engagementRuntime); s.interaction = engagementInteraction(s); }
+  else if (s.missionId === 'MI02') s.interaction = trainInteraction(s);
   else if (s.missionId === 'MI03') s.interaction = networkInteraction(s);
   else if (s.missionId === 'MI04') s.interaction = industrialInteraction(s);
   else if (s.missionId === 'MI05') s.interaction = channelInteraction(s);
@@ -3467,16 +3627,21 @@ function updateWorld(s, dt) {
   else if (s.missionId === 'MI12') s.interaction = relayInteraction(s);
   else if (s.missionId === 'MI13') s.interaction = foundryInteraction(s);
   else if (s.missionId === 'MI14') s.interaction = workshopInteraction(s);
+  else if (s.sortie) s.interaction = sortieInteraction(s);
   else if (s.missionId === 'MI01' && !s.campaign.passageSecured && s.campaign.pipeIntact && Math.abs(p.x - s.mission.passage.stationX) < s.mission.passage.radius) {
     s.interaction = s.campaign.passageWorking ? `Déploiement des dalles ${Math.round(s.campaign.passageProgress * 100)} % · restez près du treuil` : 'E · Déployer les dalles de protection (4,5 s)';
   } else if (!e.collected && Math.abs(p.x - e.x) < 230) {
     s.interaction = s.campaign ? !s.campaign.filtersDelivered ? 'Attendre Sami au poste · rapprochez le camion en restant près de lui' : e.scanning ? 'Lecture du manifeste… restez à proximité' : 'E · Vérifier le manifeste avec Sami' : e.scanning ? 'Lecture du registre… restez à proximité' : 'E · Lire le registre de transmissions';
   } else if (e.collected && !s.decision.resolved && Math.abs(p.x - s.mission.decisionX) < 300) s.interaction = s.campaign ? 'E · Classer le compte rendu de livraison' : 'E · Répondre au commandement';
   else if (Math.abs(p.x - s.extraction.x) < 250 && !s.extraction.active) s.interaction = 'Extraction verrouillée · objectifs incomplets';
+  // The mission's own work comes first; a mere reminder gives way to what the ground offers within reach.
+  if (s.engagement?.overlay) { updateEngagement(s, dt, engagementRuntime); const text = /^E |%/.test(s.interaction) && !s.engagement.job ? '' : engagementInteraction(s); s.engagement.offered = Boolean(text); if (text) s.interaction = text; }
   refreshObjectives(s);
   if (p.hull <= 0) finish(s, false, 'Marcheur immobilisé. Votre équipage a déclenché la balise de secours.');
   else if (s.convoy && s.convoy.hp <= 0) finish(s, false, s.campaign ? s.campaign.filtersDelivered ? 'Le camion de Sami est perdu au poste. Les filtres ont été livrés, mais l’escorte a échoué. Reprenez le dernier point de contrôle pour retenter la mission.' : 'Le camion de Sami est perdu. Les filtres n’atteindront pas le poste des mineurs. Reprenez le dernier point de contrôle pour retenter l’escorte.' : 'Le transport est perdu. La route du bac se ferme.');
   else if (s.extraction.active && Math.abs(p.x - s.extraction.x) < s.extraction.radius) {
+    if (s.mission.type === 'engagement') { finish(s, true, engagementOutcome(s)); return; }
+    if (s.sortie) { refreshSortieFacts(s); s.campaign.phase = 'complete'; finish(s, true, sortieRules(s.missionId).outcome(s)); return; }
     if (s.missionId === 'MI12') { refreshRelayFacts(s); s.campaign.phase = 'complete'; finish(s, true, 'Les trois relais ont reçu une intervention matérielle. Le rapport conserve les copies effectivement obtenues, les pertes et la réponse donnée à Holt. Aucune défection n’est encore actée.'); return; }
     if (s.missionId === 'MI13') { refreshFoundryFacts(s); s.campaign.phase = 'complete'; finish(s, true, `Porteur arrivé et opérations de transfert résolues. ${s.campaign.pt03Acquired ? 'PT03 conservé : deux marquages, bordereau et analyse achevée.' : 'Le dossier garde les pièces acquises et leurs absences ; PT03 reste incomplet.'} La chaîne politique reste à établir.`); return; }
     if (s.missionId === 'MI14') { refreshWorkshopFacts(s); s.campaign.phase = 'complete'; finish(s, true, `Atelier consigné : ${s.campaign.workersAlive} ouvriers vivants, ${s.campaign.workersLost} pertes. ${s.campaign.productionOnline ? 'La production a repris.' : s.campaign.strikePreserved ? 'L’arrêt est maintenu.' : 'Les dommages empêchent l’opération demandée.'} ${s.campaign.mechanicsAvailable} mécaniciens disponibles localement. Le lot et les actes restent au rapport ; la défection n’est pas encore actée.`); return; }
@@ -3545,6 +3710,11 @@ function updateWorld(s, dt) {
 
 function refreshObjectives(s) {
   const goals = [];
+  if (s.sortie) {
+    s.objectives = sortieObjectives(s);
+    s.objectives.push({ id: 'extract', label: 'Rejoindre la sortie', current: Number(s.status === 'won'), target: 1, complete: s.status === 'won' });
+    return;
+  }
   if (s.missionId === 'MI10') { s.objectives = chemicalObjectives(s); return; }
   if (s.missionId === 'MI11') { s.objectives = voiceObjectives(s); return; }
   if (s.missionId === 'MI12') { s.objectives = relayObjectives(s); return; }
@@ -3611,6 +3781,7 @@ function refreshObjectives(s) {
     s.objectives = goals; return;
   }
 
+  if (s.mission.type === 'engagement') { s.objectives = engagementObjectives(s); return; }
   if (s.missionId === 'MI04') {
     const c = s.campaign;
     goals.push({ id: 'coolant', label: c.coolantRestored ? 'Liquide de refroidissement disponible' : 'Brancher la pompe portative : conduite interrompue', current: c.coolantRestored ? 1 : 0, target: 1, complete: c.coolantRestored });
@@ -3690,7 +3861,7 @@ export function updateGame(s, delta, input = {}) {
   if (s.departure) syncDepartureHydraulicReadouts(s);
   s.player.move = Math.sign(finite(input.move));
   s.player.braced = Boolean(input.brace);
-  for (const action of ['stepA', 'stepB', 'interact', 'reload', 'repair']) {
+  for (const action of ['stepA', 'stepB', 'interact', 'reload', 'repair', 'high', 'low', 'power']) {
     if (input[action] && !s.inputHeld[action]) commandGame(s, action);
     s.inputHeld[action] = Boolean(input[action]);
   }
@@ -3703,6 +3874,7 @@ export function updateGame(s, delta, input = {}) {
     if (s.relay) { updateRelayMission(s, dt, relayRuntime); refreshObjectives(s); }
     if (s.foundry) { updateFoundryMission(s, dt, foundryRuntime); refreshObjectives(s); }
     if (s.workshop) { updateWorkshopMission(s, dt, workshopRuntime); refreshObjectives(s); }
+    if (s.sortie) { updateSortie(s, dt, sortieRuntime); refreshObjectives(s); }
     return s;
   }
   updateWalker(s, dt, input);

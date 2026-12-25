@@ -1,0 +1,143 @@
+{
+  "type": "Canvas rendering of the shared sorties along public-command runs",
+  "browserExecuted": false,
+  "humanPlaytestPerformed": false,
+  "missions": {
+    "CT01": {
+      "withoutImages": 10,
+      "withImages": 30
+    },
+    "CT02": {
+      "withoutImages": 14,
+      "withImages": 27
+    },
+    "CT03": {
+      "withoutImages": 30,
+      "withImages": 31
+    },
+    "CT04": {
+      "withoutImages": 26,
+      "withImages": 35
+    },
+    "CT05": {
+      "withoutImages": 14,
+      "withImages": 46
+    },
+    "CT06": {
+      "withoutImages": 16,
+      "withImages": 38
+    },
+    "CT07": {
+      "withoutImages": 19,
+      "withImages": 38
+    },
+    "CT08": {
+      "withoutImages": 13,
+      "withImages": 33
+    }
+  },
+  "views": [
+    {
+      "file": "CT01-021s.jpg",
+      "elapsed": 21.08,
+      "x": 1561,
+      "sha256": "2aa47c001afe9de8495b0884cff2f63771b40dcb7f7f2f3ea6bd88bc4c7bdbcb"
+    },
+    {
+      "file": "CT01-069s.jpg",
+      "elapsed": 69.35,
+      "x": 2442,
+      "sha256": "7352bc603ea8ae05d117cb201a668aee15cf3dd7a461c48f5f55e4928027d140"
+    },
+    {
+      "file": "CT02-021s.jpg",
+      "elapsed": 21.08,
+      "x": 1571,
+      "sha256": "ffd175e2cf72858d7b5f28190bf4a73793a79b942adc0667b57a98b9e539c779"
+    },
+    {
+      "file": "CT02-069s.jpg",
+      "elapsed": 69.35,
+      "x": 3262,
+      "sha256": "5997f9946db14f24eaa00538eb828fd864fe262d57ad9b141de9de2ede0e31f2"
+    },
+    {
+      "file": "CT03-021s.jpg",
+      "elapsed": 21.08,
+      "x": 1813,
+      "sha256": "951f0a19c685e8f8fbbadea3115ca1fd99a571df840b91b0a3cc1fbefcdce21b"
+    },
+    {
+      "file": "CT03-069s.jpg",
+      "elapsed": 69.35,
+      "x": 2242,
+      "sha256": "39ae66a1ebcf313be23ad1c1b08cb3c3afe3b98e3c0377e07750f8242a2faf0a"
+    },
+    {
+      "file": "CT04-021s.jpg",
+      "elapsed": 21.08,
+      "x": 1976,
+      "sha256": "c8a2e3dc03e84dd1266e805f3efecf71bca8d828111de35f7cb9ffddc0f4f9dd"
+    },
+    {
+      "file": "CT04-069s.jpg",
+      "elapsed": 69.35,
+      "x": 2266,
+      "sha256": "e7081302d96383ccb15f68951ba743bf88a03d18f5e37fa6266d1c29f1e106fd"
+    },
+    {
+      "file": "CT05-021s.jpg",
+      "elapsed": 21.08,
+      "x": 1574,
+      "sha256": "ed4d0766522b0dafefbe84f66622305f1da3824d2572f5423dd6dc7b6d786e17"
+    },
+    {
+      "file": "CT05-069s.jpg",
+      "elapsed": 69.35,
+      "x": 2436,
+      "sha256": "f8943544292fdd7373ffb95f4ca111c7ca9fa1e2bd0552089962ce4af99ba110"
+    },
+    {
+      "file": "CT05-118s.jpg",
+      "elapsed": 117.62,
+      "x": 3436,
+      "sha256": "0de63eea5c3c0c9959caf9e5baf4c48e44cd050f25fc2822d48820b8759f7089"
+    },
+    {
+      "file": "CT06-021s.jpg",
+      "elapsed": 21.08,
+      "x": 1306,
+      "sha256": "2578d4c36735be3492af06f656c0966bcfd3329ef1e19926175d857225edbe58"
+    },
+    {
+      "file": "CT06-069s.jpg",
+      "elapsed": 69.35,
+      "x": 1743,
+      "sha256": "7a672921f993a9be8021d963e91e38e58aa6101799ce7d97731598748e010290"
+    },
+    {
+      "file": "CT07-021s.jpg",
+      "elapsed": 21.08,
+      "x": 1589,
+      "sha256": "30fbb3c81c8499d9bdc3466f07488a1ab7719d6c24e3bdbbc4ba0956d3c4a70d"
+    },
+    {
+      "file": "CT07-069s.jpg",
+      "elapsed": 69.35,
+      "x": 1722,
+      "sha256": "52899758204a4e1367ee204ae25ac6f2c83d2c849327008aabe54723cd688a4c"
+    },
+    {
+      "file": "CT08-021s.jpg",
+      "elapsed": 21.08,
+      "x": 1571,
+      "sha256": "7c5cce5f5c4ddaefa6c5f8af974df074d332125b0798cb36e9d075e37d182c52"
+    },
+    {
+      "file": "CT08-069s.jpg",
+      "elapsed": 69.35,
+      "x": 2140,
+      "sha256": "da863fbc5f1fec8a212d953cf846f7c4bd7903c269704e3b367a96d095592869"
+    }
+  ]
+}

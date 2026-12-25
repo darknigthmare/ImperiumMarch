@@ -267,7 +267,7 @@ export function updateWorkshopMission(s, dt, runtime) {
     d.cooler.temperature = Math.max(target, d.cooler.temperature - (d.cooler.repaired ? c.coolingRate : c.isolationCoolingRate) * dt);
     if (Math.abs(s.player.x - d.cooler.x) <= c.thermalRadius) {
       const amount = Math.max(0, d.cooler.temperature - 45) * .035 * dt;
-      s.player.heat = Math.min(100, s.player.heat + amount); d.cooler.exposureAdded += amount;
+      s.player.heat = Math.min(100, s.player.heat + amount * (s.walker.sealed || 1)); d.cooler.exposureAdded += amount;
       if (s.player.heat >= 100) s.player.overheated = true;
     }
   }

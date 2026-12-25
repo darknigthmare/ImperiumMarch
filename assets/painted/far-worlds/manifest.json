@@ -1,0 +1,118 @@
+{
+  "schema": 1,
+  "note": "Graded crops of existing project paintings. No generation.",
+  "cell": [
+    768,
+    304
+  ],
+  "worlds": {
+    "PL05": {
+      "ground": {
+        "cells": [
+          "ice",
+          "snow",
+          "salt",
+          "metal"
+        ],
+        "sources": [
+          "kharon:fractured-basalt",
+          "nacre:layered-silt",
+          "nacre:salt-masonry",
+          "kharon:graphite-metal"
+        ],
+        "sha256": "03c4151eed903a77374ac14e9be1c3570b27367b77aab1134c7c36ce5be00941"
+      },
+      "horizon": {
+        "source": "panorama-pl05.png",
+        "crop": [
+          0,
+          90,
+          1774,
+          610
+        ],
+        "sha256": "042b75855b418a818e699cd5f147e6c304b1ebfd8f8422d0dd5d2081d25380d9"
+      }
+    },
+    "PL06": {
+      "ground": {
+        "cells": [
+          "silica",
+          "redmoss",
+          "cream",
+          "metal"
+        ],
+        "sources": [
+          "kharon:fractured-basalt",
+          "thyr:layered-peat",
+          "kharon:refractory-masonry",
+          "nacre:patinated-metal"
+        ],
+        "sha256": "64e920f63c28d987ec6ab1e112bb3696718b59dd7d16574023d9c7875f986303"
+      },
+      "horizon": {
+        "source": "panorama-pl06.png",
+        "crop": [
+          0,
+          90,
+          1774,
+          610
+        ],
+        "sha256": "bc54f5a864571860d7ed0331af18d9d04a044101b11b3ed1f39beb144692caac"
+      }
+    },
+    "PL07": {
+      "ground": {
+        "cells": [
+          "ploughed",
+          "clay",
+          "canal",
+          "metal"
+        ],
+        "sources": [
+          "thyr:dark-humus",
+          "thyr:layered-peat",
+          "nacre:salt-masonry",
+          "kharon:graphite-metal"
+        ],
+        "sha256": "2c3a68898d63062bb48c59b75f94b0f06dee8ce4366e50c0cddbdf388d56ed33"
+      },
+      "horizon": {
+        "source": "panorama-pl07.png",
+        "crop": [
+          0,
+          90,
+          1774,
+          610
+        ],
+        "sha256": "3e04d091425d6ea80a466024136e61863270ca27689d589b622aa75d9ae48f1c"
+      }
+    },
+    "PL08": {
+      "ground": {
+        "cells": [
+          "rubble",
+          "ashlar",
+          "terrace",
+          "metal"
+        ],
+        "sources": [
+          "kharon:compact-scoria",
+          "nacre:salt-masonry",
+          "kharon:refractory-masonry",
+          "kharon:graphite-metal"
+        ],
+        "sha256": "032232e4d48814c2d21db9bf927bce997b26b4cfaeca32d9f3a9b7a2c68e8dab"
+      },
+      "horizon": {
+        "source": "panorama-pl08.png",
+        "crop": [
+          0,
+          90,
+          1774,
+          610
+        ],
+        "sha256": "c613ded915461ff79290dceaf65765693eb6e16929373788b4f073b54c0ae76e"
+      }
+    }
+  }
+}

@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { stripV15 } from './helpers/strip-v15.mjs';
 import { readFileSync } from 'node:fs';
 import { WALKERS } from '../src/content.mjs';
 import { commandGame, updateGame } from '../src/simulation.mjs';
@@ -31,7 +32,7 @@ function memoryStorage(primary, backup) {
 }
 
 function removeV4Fields(value) {
-  const old = clone(value);
+  const old = stripV15(value);
   old.version = 3;
   delete old.world.vesper.industrial;
   delete old.world.kharon; delete old.world.thyr; delete old.world.nacre; delete old.resources.fuel;

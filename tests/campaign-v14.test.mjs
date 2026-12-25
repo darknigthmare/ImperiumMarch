@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { stripV15 } from './helpers/strip-v15.mjs';
 import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import {
@@ -55,8 +56,8 @@ test('the two v13 fixtures are immutable exports from the retained reconstructio
 });
 
 for (const [index, label] of ['completed MI13', 'interrupted MI13 transfer'].entries()) test(`v13 migration preserves ${label} and appends only the empty workshop`, () => {
-  const old = clone(history[index]), migrated = parseCampaign(rawHistory[index]), historical = clone(migrated);
-  assert.equal(CAMPAIGN_SAVE_VERSION, 14); assert.equal(migrated.version, 14);
+  const old = clone(history[index]), migrated = parseCampaign(rawHistory[index]), historical = stripV15(migrated);
+  assert.equal(CAMPAIGN_SAVE_VERSION, 16); assert.equal(migrated.version, 16);
   assert.deepEqual(migrated.world.kharon.workshop, createWorkshopDossier());
   historical.version = 13; delete historical.world.kharon.workshop;
   assert.deepEqual(historical, old); assert.deepEqual(history[index], old);
@@ -115,7 +116,7 @@ test('MI14 requires MI13 and inherits its actual provenance and cargo outcome wi
 
 for (const choice of ['obey', 'defy']) test(`MI14 ${choice} records one physical result, one reward and preserves thirteen previous reports`, () => {
   const prior = afterMI13(), result = complete({ choice }), save = result.campaign, receipt = save.completed.MI14;
-  assert.equal(Object.keys(save.completed).length, 14); assert.equal(nextCampaignMissionId(save), null);
+  assert.equal(Object.keys(save.completed).length, 14); assert.equal(nextCampaignMissionId(save), 'MI15');
   assert.deepEqual(save.resources, { ...prior.resources, parts: prior.resources.parts + 4 });
   for (const [id, report] of Object.entries(prior.completed)) assert.deepEqual(save.completed[id], report);
   assert.deepEqual(save.world.nacre, prior.world.nacre); assert.deepEqual(save.world.thyr, prior.world.thyr);

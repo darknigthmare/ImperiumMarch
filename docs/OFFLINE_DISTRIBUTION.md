@@ -23,6 +23,10 @@ La release fournit aussi :
 
 Le fichier ZIP est généré localement mais n’est plus destiné à un nouveau commit Git. Ses éditions historiques restent dans l’historique du dépôt. Il n’y a pas d’archive à assembler en plusieurs morceaux.
 
+## Structure du fichier depuis la 0.33
+
+Un navigateur refuse un programme de plus de 512 Mo environ, et les images étaient dans le programme : il pesait 433 Mo. Chaque image est maintenant un bloc de données à part, et le programme pèse 3,4 Mo. Les octets des images ne changent pas et le fichier complet garde son poids. `tools/offline-html.mjs` relit cette structure pour les contrôles.
+
 ## Construire et vérifier localement
 
 Depuis les sources du projet, avec Node.js 22 :

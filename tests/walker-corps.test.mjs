@@ -51,7 +51,7 @@ assert.equal(corpsChassis('6').length, 1);
 assert.equal(corpsChassis('9').length, 0, 'Unknown filters select nothing.');
 assert.equal(corpsChassisById('WK99').id, 'WK13', 'Unknown ids fall back to the first chassis.');
 assert.deepEqual(CORPS_FILTERS.map(filter => filter.id), ['all', '2', '4', '6']);
-assert.equal(CORPS_STATUS.level, 'Conçu');
+assert.equal(CORPS_STATUS.level, 'Pilotable');
 
 for (const chassis of WALKER_CORPS) {
   const svg = walkerBlueprintSvg(chassis);
@@ -70,7 +70,7 @@ for (const chassis of WALKER_CORPS) assert.ok(markup.includes(`${chassis.designa
 assert.ok(markup.includes('data-corps-filter="4"'), 'Filters are rendered as buttons.');
 assert.ok(markup.includes('aria-pressed="true"'), 'The active chassis exposes its state.');
 assert.ok(markup.includes('Silhouette de conception'), 'The repertoire labels its drawings as design work.');
-assert.ok(markup.includes('CONÇU'), 'The repertoire states the design-only status.');
+assert.ok(markup.includes('PILOTABLE'), 'The repertoire states that the machines can be driven.');
 
 const quadrupeds = renderWalkerCorps({ filter: '4', selected: 'WK18' });
 assert.ok(quadrupeds.includes('WK18') && !quadrupeds.includes('CH-8 Chacal'), 'A filter hides other morphologies.');

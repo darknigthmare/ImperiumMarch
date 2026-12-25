@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "environment": "Chromium headless, 4 cores, no loudspeaker, no human ear",
+  "spatial": true,
+  "ready": 4890,
+  "worstFrame": 51,
+  "calm": {
+    "L": 0.0407,
+    "R": 0.0495,
+    "peak": 0.155
+  },
+  "left": {
+    "L": 0.1601,
+    "R": 0.0515,
+    "peak": 0.595
+  },
+  "right": {
+    "L": 0.0458,
+    "R": 0.1678,
+    "peak": 0.597
+  },
+  "far": {
+    "L": 0.0454,
+    "R": 0.065,
+    "peak": 0.257
+  },
+  "close": {
+    "L": 0.2029,
+    "R": 0.2368,
+    "peak": 0.708
+  },
+  "aim": 0.7,
+  "fight": {
+    "L": 0.0576,
+    "R": 0.0582,
+    "peak": 0.379
+  },
+  "tension": 0.6626918941721717,
+  "barrage": {
+    "L": 0.2529,
+    "R": 0.3001,
+    "peak": 0.858
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "version": "0.20.0",
+  "purpose": "Verify the additive campaign v14 to v15 migration against exports of the immutable 0.19 code.",
+  "sourceCommit": "306738ff4dd5db2434f2fefbfb41b04a2d16511b",
+  "sourceKind": "Prepared campaign exports produced by public commands (MI14 simulation driver) in a detached worktree of the source commit, from campaign-v13-mi13.json. They are not native browser exports.",
+  "regeneratedWithCurrentModules": false,
+  "fixtures": [
+    { "fixturePath": "tests/fixtures/campaign-v14-mi14.json", "bytes": 160248, "sha256": "ee2ca11a729b122f76dfb71789916ede18542aaf791102c6169350431cd5ea63", "reports": 14, "state": "completed MI14 (WK09, defy), with its pre-decision checkpoint" },
+    { "fixturePath": "tests/fixtures/campaign-v14-mi14-repair.json", "bytes": 139133, "sha256": "bcd27f251e7f308efcf741b5d32fae3d5eb4aff586391ae266d116ecf5f33850", "reports": 13, "state": "active MI14, cooler repair in progress" }
+  ],
+  "migrationContract": "Add ship, depots, journal, lastFailure, authority.defected, five crew members and the alive/state fields of Tess and Sami; set version to 15. Every previous value stays identical.",
+  "testFile": "tests/campaign-v15.test.mjs"
+}

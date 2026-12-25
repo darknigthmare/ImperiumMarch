@@ -1,0 +1,430 @@
+{
+ "type": "load-measure",
+ "date": "2026-12-23",
+ "machine": {
+  "processor": "Intel(R) Xeon(R) Processor @ 2.80GHz",
+  "cores": 4,
+  "memoryGB": 16,
+  "graphicsCard": null,
+  "node": "v22.24.0",
+  "chromium": "159.0.8154.112"
+ },
+ "budget": {
+  "width": 1600,
+  "height": 900,
+  "simulationP99": 2,
+  "pictureP95": 33.3
+ },
+ "simulationWithinBudget": true,
+ "sober": false,
+ "moments": [
+  {
+   "mission": "MI24",
+   "second": 296,
+   "units": 4,
+   "shots": 3,
+   "particles": 92,
+   "people": 3,
+   "stepMedian": 0.09,
+   "stepP99": 0.3,
+   "stepMax": 1.24
+  },
+  {
+   "mission": "MI15",
+   "second": 246,
+   "units": 1,
+   "shots": 4,
+   "particles": 88,
+   "people": 8,
+   "stepMedian": 0.09,
+   "stepP99": 0.32,
+   "stepMax": 2.17
+  },
+  {
+   "mission": "MI16",
+   "second": 52,
+   "units": 1,
+   "shots": 4,
+   "particles": 61,
+   "people": 15,
+   "stepMedian": 0.27,
+   "stepP99": 1.13,
+   "stepMax": 1.89
+  },
+  {
+   "mission": "MI28",
+   "second": 83,
+   "units": 5,
+   "shots": 4,
+   "particles": 66,
+   "people": 1,
+   "stepMedian": 0.12,
+   "stepP99": 0.46,
+   "stepMax": 1.28
+  },
+  {
+   "mission": "MI22",
+   "second": 72,
+   "units": 2,
+   "shots": 8,
+   "particles": 63,
+   "people": 4,
+   "stepMedian": 0.11,
+   "stepP99": 0.41,
+   "stepMax": 1.34
+  },
+  {
+   "mission": "MI27",
+   "second": 106,
+   "units": 3,
+   "shots": 2,
+   "particles": 71,
+   "people": 4,
+   "stepMedian": 0.1,
+   "stepP99": 0.5,
+   "stepMax": 1.39
+  },
+  {
+   "mission": "MI26",
+   "second": 90,
+   "units": 4,
+   "shots": 3,
+   "particles": 66,
+   "people": 2,
+   "stepMedian": 0.12,
+   "stepP99": 0.36,
+   "stepMax": 1.52
+  },
+  {
+   "mission": "MI01",
+   "second": 25,
+   "units": 0,
+   "shots": 4,
+   "particles": 77,
+   "people": 3,
+   "stepMedian": 0.07,
+   "stepP99": 0.75,
+   "stepMax": 2.99
+  },
+  {
+   "mission": "MI25",
+   "second": 70,
+   "units": 1,
+   "shots": 3,
+   "particles": 79,
+   "people": 1,
+   "stepMedian": 0.11,
+   "stepP99": 0.55,
+   "stepMax": 1.93
+  },
+  {
+   "mission": "MI20",
+   "second": 90,
+   "units": 1,
+   "shots": 0,
+   "particles": 74,
+   "people": 6,
+   "stepMedian": 0.05,
+   "stepP99": 0.24,
+   "stepMax": 1.54
+  },
+  {
+   "mission": "MI32",
+   "second": 155,
+   "units": 5,
+   "shots": 3,
+   "particles": 60,
+   "people": 2,
+   "stepMedian": 0.08,
+   "stepP99": 0.37,
+   "stepMax": 1.37
+  },
+  {
+   "mission": "MI18",
+   "second": 147,
+   "units": 3,
+   "shots": 1,
+   "particles": 73,
+   "people": 1,
+   "stepMedian": 0.08,
+   "stepP99": 0.29,
+   "stepMax": 1.38
+  },
+  {
+   "mission": "MI19",
+   "second": 156,
+   "units": 3,
+   "shots": 3,
+   "particles": 59,
+   "people": 6,
+   "stepMedian": 0.12,
+   "stepP99": 0.59,
+   "stepMax": 1.52
+  },
+  {
+   "mission": "MI10",
+   "second": 24,
+   "units": 0,
+   "shots": 0,
+   "particles": 84,
+   "people": 0,
+   "stepMedian": 0.09,
+   "stepP99": 0.32,
+   "stepMax": 1.91
+  },
+  {
+   "mission": "MI17",
+   "second": 118,
+   "units": 2,
+   "shots": 2,
+   "particles": 58,
+   "people": 7,
+   "stepMedian": 0.09,
+   "stepP99": 0.37,
+   "stepMax": 1.54
+  },
+  {
+   "mission": "MI06",
+   "second": 39,
+   "units": 1,
+   "shots": 1,
+   "particles": 76,
+   "people": 0,
+   "stepMedian": 0.12,
+   "stepP99": 0.79,
+   "stepMax": 3.1
+  },
+  {
+   "mission": "MI08",
+   "second": 14,
+   "units": 0,
+   "shots": 0,
+   "particles": 78,
+   "people": 0,
+   "stepMedian": 0.13,
+   "stepP99": 0.55,
+   "stepMax": 1.4
+  },
+  {
+   "mission": "MI23",
+   "second": 260,
+   "units": 2,
+   "shots": 3,
+   "particles": 57,
+   "people": 3,
+   "stepMedian": 0.06,
+   "stepP99": 0.23,
+   "stepMax": 1.64
+  },
+  {
+   "mission": "MI30",
+   "second": 129,
+   "units": 1,
+   "shots": 5,
+   "particles": 57,
+   "people": 3,
+   "stepMedian": 0.08,
+   "stepP99": 0.35,
+   "stepMax": 1.72
+  },
+  {
+   "mission": "MI31",
+   "second": 76,
+   "units": 0,
+   "shots": 0,
+   "particles": 71,
+   "people": 3,
+   "stepMedian": 0.07,
+   "stepP99": 0.38,
+   "stepMax": 3.82
+  },
+  {
+   "mission": "MI04",
+   "second": 61,
+   "units": 0,
+   "shots": 0,
+   "particles": 76,
+   "people": 0,
+   "stepMedian": 0.04,
+   "stepP99": 0.17,
+   "stepMax": 6.52
+  },
+  {
+   "mission": "MI02",
+   "second": 6,
+   "units": 1,
+   "shots": 1,
+   "particles": 68,
+   "people": 0,
+   "stepMedian": 0.04,
+   "stepP99": 0.2,
+   "stepMax": 2.71
+  },
+  {
+   "mission": "MI07",
+   "second": 201,
+   "units": 0,
+   "shots": 0,
+   "particles": 74,
+   "people": 0,
+   "stepMedian": 0.05,
+   "stepP99": 0.75,
+   "stepMax": 0.84
+  },
+  {
+   "mission": "MI03",
+   "second": 17,
+   "units": 2,
+   "shots": 1,
+   "particles": 62,
+   "people": 0,
+   "stepMedian": 0.1,
+   "stepP99": 0.81,
+   "stepMax": 5.51
+  },
+  {
+   "mission": "MI29",
+   "second": 23,
+   "units": 1,
+   "shots": 2,
+   "particles": 55,
+   "people": 2,
+   "stepMedian": 0.07,
+   "stepP99": 0.27,
+   "stepMax": 1.46
+  },
+  {
+   "mission": "MI05",
+   "second": 47,
+   "units": 1,
+   "shots": 1,
+   "particles": 57,
+   "people": 0,
+   "stepMedian": 0.06,
+   "stepP99": 0.28,
+   "stepMax": 1.38
+  },
+  {
+   "mission": "MI11",
+   "second": 73,
+   "units": 2,
+   "shots": 1,
+   "particles": 53,
+   "people": 0,
+   "stepMedian": 0.05,
+   "stepP99": 0.21,
+   "stepMax": 2.28
+  },
+  {
+   "mission": "MI12",
+   "second": 203,
+   "units": 0,
+   "shots": 0,
+   "particles": 63,
+   "people": 0,
+   "stepMedian": 0.03,
+   "stepP99": 0.12,
+   "stepMax": 1.17
+  },
+  {
+   "mission": "MI13",
+   "second": 56,
+   "units": 2,
+   "shots": 0,
+   "particles": 53,
+   "people": 0,
+   "stepMedian": 0.08,
+   "stepP99": 0.26,
+   "stepMax": 1.71
+  },
+  {
+   "mission": "MI21",
+   "second": 46,
+   "units": 1,
+   "shots": 0,
+   "particles": 47,
+   "people": 2,
+   "stepMedian": 0.11,
+   "stepP99": 0.5,
+   "stepMax": 1.64
+  },
+  {
+   "mission": "MI14",
+   "second": 63,
+   "units": 0,
+   "shots": 0,
+   "particles": 51,
+   "people": 0,
+   "stepMedian": 0.05,
+   "stepP99": 0.2,
+   "stepMax": 6.57
+  },
+  {
+   "mission": "MI09",
+   "second": 137,
+   "units": 1,
+   "shots": 1,
+   "particles": 43,
+   "people": 0,
+   "stepMedian": 0.07,
+   "stepP99": 0.29,
+   "stepMax": 1.17
+  }
+ ],
+ "pictures": [
+  {
+   "mission": "MI24",
+   "setting": "sobre",
+   "width": 1600,
+   "height": 900,
+   "median": 38.7,
+   "p95": 63.3,
+   "max": 76
+  },
+  {
+   "mission": "MI24",
+   "setting": "élevé",
+   "width": 1600,
+   "height": 900,
+   "median": 432.8,
+   "p95": 526.9,
+   "max": 586.5
+  },
+  {
+   "mission": "MI15",
+   "setting": "sobre",
+   "width": 1600,
+   "height": 900,
+   "median": 53.1,
+   "p95": 64.7,
+   "max": 83.6
+  },
+  {
+   "mission": "MI15",
+   "setting": "élevé",
+   "width": 1600,
+   "height": 900,
+   "median": 986.2,
+   "p95": 1378.8,
+   "max": 1540.4
+  },
+  {
+   "mission": "MI16",
+   "setting": "sobre",
+   "width": 1600,
+   "height": 900,
+   "median": 72,
+   "p95": 112.4,
+   "max": 119.4
+  },
+  {
+   "mission": "MI16",
+   "setting": "élevé",
+   "width": 1600,
+   "height": 900,
+   "median": 1189.9,
+   "p95": 1621.2,
+   "max": 1687.8
+  }
+ ]
+}

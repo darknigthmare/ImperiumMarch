@@ -148,3 +148,6 @@ export function drawPaintedNacreSiteDepartureRamp(ctx, ramp) {
   }
   return true;
 }
+
+/** One authored cell, with its decoded sheet, for scenes that stand it on the ground themselves. */
+export const cellOfNacreSites = (atlas, name) => { const image = images.get(atlas), cell = PAINTED_NACRE_SITE_LAYOUT[atlas]?.frames[name]; return cell ? { image, source: cell.source } : null; };

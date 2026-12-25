@@ -80,3 +80,6 @@ export function drawPaintedVoiceAsset(ctx, options = {}) {
   ctx.drawImage(image, ...frame.source, ...frame.target);
   ctx.restore(); return true;
 }
+
+/** One authored cell, with its decoded sheet, for scenes that stand it on the ground themselves. */
+export const cellOfVoice = (atlas, name) => { const image = images.get(atlas), cell = PAINTED_VOICE_LAYOUT[atlas]?.frames[name]; return cell ? { image, source: cell.source } : null; };

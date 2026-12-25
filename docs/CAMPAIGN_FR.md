@@ -2,7 +2,7 @@
 
 **Version de conception et de production 0.16.0 · complément de chronique 0.16.1 · 20 novembre 2026**
 
-Ce document décrit la campagne cible : **32 missions principales, 16 contrats de campagne, 8 épreuves de châssis, 4 actes et 4 familles de fins**. **MI01–MI14 sont jouables au stade prototype**, avec progression, **dossier v14** et reprise. Les **18 missions MI15–MI32**, les seize contrats et les huit épreuves restent conçus.
+Ce document décrit la campagne cible : **32 missions principales, 16 contrats de campagne, 8 épreuves de châssis, 4 actes et 4 familles de fins**. **MI01–MI32 et les quatre fins sont jouables au stade prototype**, avec progression, **dossier v15** et reprise. Les seize contrats le sont aussi depuis la 0.25 (dossier v16) , et les huit épreuves depuis la 0.26.
 
 La source de la Bible contient **1 157 fiches** depuis le complément de chronique 0.16.1 ; elle conserve **20 onglets de conception**, soit **21 onglets avec la synthèse**, **20 tables** et **126 formules**. Le canon de l’appareil impérial est détaillé dans [CANON_EMPIRE.md](CANON_EMPIRE.md) et les épreuves dans [EPREUVES_CHASSIS.md](EPREUVES_CHASSIS.md). L’export XLSX de cette tranche n’a pas été reconstruit : la réception de l’export reste distincte de cette description de périmètre.
 
@@ -498,7 +498,7 @@ Un contrat secondaire part d’une personne qui a un problème local. Il ne remp
 
 ### Les huit épreuves de châssis
 
-Huit exercices de qualification éprouvent un châssis sur un terrain réel, avec des personnes réelles. L’Empire les appelle des « exercices de continuité » ; le joueur y découvre une machine et un crime dans le même geste. Ils se débloquent au Hangar après MI14 et restent **conçus**. Le détail des parcours, des appuis et des issues figure dans [EPREUVES_CHASSIS.md](EPREUVES_CHASSIS.md).
+Huit exercices de qualification éprouvent un châssis sur un terrain réel, avec des personnes réelles. L’Empire les appelle des « exercices de continuité » ; le joueur y découvre une machine et un crime dans le même geste. Ils s’ouvrent dans l’onglet Contrats après MI14 et sont **jouables au stade prototype** depuis la 0.26 ([détail](EPREUVES_V026.md)). Le détail des parcours, des appuis et des issues figure dans [EPREUVES_CHASSIS.md](EPREUVES_CHASSIS.md).
 
 | ID | Châssis | Épreuve | Monde | Thèse de conduite |
 | --- | --- | --- | --- | --- |

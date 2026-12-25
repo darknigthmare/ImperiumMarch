@@ -12,7 +12,77 @@ Vous êtes **Sera Vey**, pilote de marcheur au service de l’Empire d’Orthe. 
 
 **Ordre de Cendre** est un projet original de combat tactique en 2D, inspiré par le contrôle volontaire des appuis de BE-A Walker. Il développe ses propres mondes, machines, factions, personnages et récit. Sa proposition est de faire du pilotage une responsabilité matérielle : porter une machine, choisir une ligne de tir, vérifier une qualification hostile et retrouver les conséquences au retour.
 
-Cette livraison contient un **prototype de quatorze missions de campagne**, six machines jouables, trois simulations indépendantes, des munitions finies, un radiateur réparable et un dossier persistant **v14**. MI12 achève la tranche de Thyr ; MI13 et MI14 ouvrent Kharon par un convoi industriel puis un atelier en grève. La Bible contient **1 177 fiches sur 20 onglets de conception** (21 avec la synthèse), dont **46 critères QA** encore à produire : 26 pour la chronologie EC 61, le journal des faits, la cargaison et les fins, et 20 pour la tranche MI16 (capacité, rapport, PO04, défection, persistance). La [chronique des mondes](docs/CHRONIQUE_DES_MONDES.md) date l’histoire du bassin, décrit les cultures des huit planètes, l’équipage de La Veilleuse et les quatre fins ; elle explique aussi le titre du jeu, l’**ordre de cendre**, annexe C du DC-7. Le [canon de l’Empire](docs/CANON_EMPIRE.md) détaille l’appareil dictatorial et les [huit épreuves de châssis](docs/EPREUVES_CHASSIS.md) incluent l’ascension verticale du Tisserand. Les dix-huit missions MI15–MI32, les seize contrats, les huit épreuves et la qualité de production visée restent à construire ; [ce qu’il faut pour un jeu complet](docs/COMPLETUDE_FR.md) en dresse la liste vérifiable. Le [concept complet](docs/CONCEPT_COMPLET_V04.md) développe tous les domaines ; les contrats de [Vesper](docs/VESPER_CONSEQUENCES_V05.md) et de [Nacre](docs/NACRE_CONSEQUENCES_V09.md) relient leur conception à la tranche réellement jouable.
+Cette livraison contient un **prototype de la campagne entière : trente-deux missions et quatre fins**, vingt machines jouables, trois simulations indépendantes, des munitions finies, un radiateur réparable et un dossier persistant **v16**. MI12 achève la tranche de Thyr ; MI13 et MI14 ouvrent Kharon par un convoi industriel puis un atelier en grève. La Bible contient **1 224 fiches sur 20 onglets de conception** (21 avec la synthèse), dont **46 critères QA** encore à produire : 26 pour la chronologie EC 61, le journal des faits, la cargaison et les fins, et 20 pour la tranche MI16 (capacité, rapport, PO04, défection, persistance). La [chronique des mondes](docs/CHRONIQUE_DES_MONDES.md) date l’histoire du bassin, décrit les cultures des huit planètes, l’équipage de La Veilleuse et les quatre fins ; elle explique aussi le titre du jeu, l’**ordre de cendre**, annexe C du DC-7. Le [canon de l’Empire](docs/CANON_EMPIRE.md) détaille l’appareil dictatorial et les [huit épreuves de châssis](docs/EPREUVES_CHASSIS.md) incluent l’ascension verticale du Tisserand. La qualité de production visée reste à construire ; [ce qu’il faut pour un jeu complet](docs/COMPLETUDE_FR.md) en dresse la liste vérifiable. Le [concept complet](docs/CONCEPT_COMPLET_V04.md) développe tous les domaines ; les contrats de [Vesper](docs/VESPER_CONSEQUENCES_V05.md) et de [Nacre](docs/NACRE_CONSEQUENCES_V09.md) relient leur conception à la tranche réellement jouable.
+
+La **0.51 dit au bilan ce que deviennent les familles d’OP02** ([dernier bac](docs/OP02_V051.md)).
+
+La **0.50 adapte la netteté de l’image à l’appareil** ([fluidité](docs/FLUIDITE_V050.md)).
+
+La **0.49 fait vivre l’écran titre et répond aux coups** ([titre et impacts](docs/TITRE_V049.md)).
+
+La **0.48 donne une carte et une oreille au jeu** ([bassin, son, écran](docs/BASSIN_V048.md)) : les huit mondes tournent sur la Ligne et ouvrent leurs ordres, les bruits viennent de leur côté et de leur distance, la musique suit le combat, l’écran de jeu ne se recouvre plus.
+
+La **0.47 explique ses refus et dessine plus vite** ([cale](docs/CALE_V047.md), [charge](docs/CHARGE_V047.md)) : soute pleine, étape manquante ou place réservée sont dites et inscrites au rapport. Sans carte graphique, une image se dessine environ quatre fois plus vite.
+
+La **0.46 ferme deux impasses** ([détail](docs/DIGUE_V046.md)) : les vingt châssis finissent les trente-deux missions, et une machine détruite ne se répare plus en touchant une caisse. La digue de Nacre montre sa pression, et l’écran de fin ne donne plus de compte.
+
+La **0.45 se joue dans un vrai navigateur** ([détail](docs/NAVIGATEUR_V045.md)) : missions entières au clavier et à la souris, et une décision ne peut plus partir toute seule. Le train de MI02 et l’ambulance de MI07 ont leurs mouvements ([détail](docs/CONVOIS_V045.md)).
+
+La **0.44 filme ses fins** ([détail](docs/SCENES_V044.md)) : reconnaissance du terrain au briefing, scènes de rupture et épilogues joués dans les vrais décors, tels que vous les avez laissés.
+
+La **0.43 se lit partout** ([détail](docs/LISIBILITE_V043.md)) : interface refaite pour le téléphone, aucun texte minuscule ni superposé.
+
+La **0.42 fait répondre la matière** ([détail](docs/IMPACTS_V042.md)) : cendre, vase, glace ou métal volent sous les tirs, et une machine détruite brûle un moment.
+
+La **0.41 met un visage sur les voix** ([détail](docs/RADIO_V041.md)) : quatorze portraits à la radio, dont l’expression suit ce qui vient de se passer.
+
+La **0.40 donne du poids à la marche** ([détail](docs/MARCHE_V040.md)) : pieds qui roulent et suivent la pente, coque qui penche et encaisse, chargeur qu’on voit sortir et revenir.
+
+La **0.39 fait passer à la bible ses propres épreuves** ([détail](docs/RECETTE_V039.md)) : trente-sept critères exécutés, une fin qui nomme ce qui a tenu et ce qui a manqué, une soute qui dit pourquoi elle refuse.
+
+La **0.38 dit ce que chacun pense de vous** ([détail](docs/PUISSANCES_V038.md)) : douze factions et huit mondes lus dans vos rapports, et des noms à la digue de Nacre.
+
+La **0.37 rend l'air de Thyr jouable** ([détail](docs/BOIS_ET_CONFORT_V037.md)) : une vigne qui filtre la fumée, une herbe qui dit ce qui approche, le terrain 28, et quatre réglages de confort (bascule, rythme, éclats, sons écrits).
+
+La **0.36 ajoute la bibliothèque de bord** ([détail](docs/BIBLIOTHEQUE_V036.md)) : 106 fiches ouvertes par les rapports, quatorze portraits, et des avances impériales dont quelqu'un d'autre est garant.
+
+La **0.35 ouvre le carnet de route** ([détail](docs/ROUTE_V035.md)) : des jours à dépenser entre deux missions, des contrats qui ferment au départ du monde, des vivres qui prennent une place et des saisons qui agissent.
+
+La **0.34 fait entrer ces terrains dans la campagne** ([détail](docs/TERRAINS_CAMPAGNE_V034.md)) : mines, planchers, animaux et véhicules dans 29 missions et 13 contrats. Les anciennes sauvegardes restent lisibles.
+
+La **0.33 met les outils de terrain en jeu** ([détail](docs/TERRAIN_V033.md)) : mines, toits, blessés, copies de dossiers, huit équipements, trois terrains.
+
+La **0.32 met la machine et le sol en jeu** ([détail](docs/MACHINE_V032.md)) : hauteur réglable, priorité d’énergie, planchers qui fatiguent, blindages où l’angle compte, trois terrains.
+
+La **0.31 fait vivre la faune et la flore** ([détail](docs/BIOTOPE_V031.md)) : quarante-deux espèces, sept terrains d’observation, et rien qu’on soit obligé de tuer.
+
+La **0.30 met en jeu les quinze véhicules** ([détail](docs/VEHICULES_V030.md)) : onze adversaires qui se démontent pièce par pièce, quatre à protéger, six reconstitutions de plus.
+
+La **0.29 donne un comportement aux 36 adversaires restants** ([détail](docs/ADVERSAIRES_V029.md)), dans huit reconstitutions de trois minutes accessibles par l’onglet Simulations.
+
+La **0.28 ouvre l’atelier d’équipement** ([détail](docs/EQUIPEMENT_V028.md)) : quinze armes d’appoint et dix modules, avec un gain, un coût et une masse pour chacun.
+
+La **0.27 ouvre le journal des faits** ([détail](docs/JOURNAL_V027.md)) : ce que le bord a lu, copié, entendu ou perdu, daté dans le calendrier EC, consultable en pause et au pont.
+
+La **0.26 porte le hangar à vingt machines** et ouvre les [huit épreuves de châssis](docs/EPREUVES_V026.md), dont une paroi de 210 m grimpée à la verticale.
+
+La **0.25 complète les seize contrats** avec [CT09 à CT16](docs/CONTRATS_V025.md), sur Sereis, Ilex, Méridien et Orthe.
+
+La **0.24 ouvre les contrats** : huit sorties courtes demandées par des habitants, [CT01 à CT08](docs/CONTRATS_V024.md), sur Vesper, Nacre, Thyr et Kharon. Chacune s’ouvre après un rapport de campagne, dans l’onglet Contrats.
+
+La **0.23 mène la campagne à son terme**. Méridien : [MI25](docs/CAMPAIGN_MISSION_25.md), deux portions pour trois quartiers ; [MI26](docs/CAMPAIGN_MISSION_26.md), les contrats de la pluie ; [MI27](docs/CAMPAIGN_MISSION_27.md), escorter ceux qu'on déteste ; [MI28](docs/CAMPAIGN_MISSION_28.md), trois wagons et cinq aiguilles. Orthe : [MI29](docs/CAMPAIGN_MISSION_29.md), la salle sous la chaîne ; [MI30](docs/CAMPAIGN_MISSION_30.md), le mur des fiches ; [MI31](docs/CAMPAIGN_MISSION_31.md), passer devant Holt ; [MI32](docs/CAMPAIGN_MISSION_32.md), trois lieux et cinq minutes. La fin est [calculée à partir des rapports](docs/FINS_V023.md), jamais choisie dans un dialogue.
+
+La **0.22 ouvre Ilex** : [MI21](docs/CAMPAIGN_MISSION_21.md), un sol qui répond à chaque pas ; [MI22](docs/CAMPAIGN_MISSION_22.md), six places pour huit mémoires ; [MI23](docs/CAMPAIGN_MISSION_23.md), une table à tenir entre une bombe et une corde ; [MI24](docs/CAMPAIGN_MISSION_24.md), le dossier diffusé avant la fermeture du réseau.
+
+La **0.21 ouvre Sereis** : [MI17](docs/CAMPAIGN_MISSION_17.md), six caisses contre six personnes sur la banquise ; [MI18](docs/CAMPAIGN_MISSION_18.md), trois batteries pour copier des dates ; [MI19](docs/CAMPAIGN_MISSION_19.md), dix-sept personnes et douze places ; [MI20](docs/CAMPAIGN_MISSION_20.md), un duel qui peut s'arrêter. Les décors, horizons, météos et faunes d'Ilex, de Méridien et d'Orthe sont prêts pour la suite.
+
+La **0.20 ouvre MI15, « Sous le même numéro »** : un laboratoire que l'on vide niveau par niveau, sept personnes numérotées et un nombre fini de places selon le châssis. Voir le [contrat MI15](docs/CAMPAIGN_MISSION_15.md). **MI16, « Le rapport qui ne part pas »**, suit : seize places à bord de La Veilleuse, trois clauses et la défection. Voir le [contrat MI16](docs/CAMPAIGN_MISSION_16.md).
+
+La **0.19 comble les visuels absents de la bible** (24 scènes de contrats, 56 expressions, 62 poses d’unités, 12 emblèmes, véhicules et autocanons) et ajoute en jeu le recul, les douilles, les traces au sol, les ricochets et la barre de magasin. Voir [Compléments de la bible 0.19](docs/COMPLEMENTS_BIBLE_V019.md).
+
+La **0.18 donne à chaque niveau un plan écrit** : repères lointains alignés sur les objectifs, grandes structures, grappes de décor, zones dégagées et vagues recomposées dans les trois opérations. Voir [Level design et décor](docs/LEVEL_DESIGN_V018.md).
+
+La **0.17 ajoute un ciel volumétrique, une météo cohérente, une lumière globale 2D et le chargement des atlas par planète**. Le jeu garde son rendu Canvas 2D et son repli sans WebGL2 ; le réglage *Qualité graphique* choisit le niveau d'effets. Voir [Atmosphère et rendu 0.17](docs/ATMOSPHERE_V017.md).
 
 La **0.15.11 ajoute les étincelles, les petits éclats d'impact, le flash de tir principal, la vapeur de purge et les silhouettes industrielles de Vesper**. Cinq nouveaux atlas apportent 24 cellules utilisées. Le catalogue atteint **95 atlas / 700 cellules**, dont **656 utilisées au rendu et 44 références**, dans **24 lots** ; les quatre panoramas restent séparés. Les effets suivent les émissions, visées, durées et phases actuelles. Le petit atelier industriel réutilise une image déjà acquise. Le [bilan courant](docs/PRODUCTION_V15_11.md), la [réception QA](docs/QA_V15_11.md) et le [guide de la Bible](docs/BIBLE_README.md) en précisent la portée. L'[audit des sprites restants](docs/SPRITES_REMAINING_V15_11.md) propose cinq prochains lots et les réemplois à examiner ; ces travaux futurs ne sont pas produits ou reçus dans cette tranche.
 
@@ -48,7 +118,7 @@ Le [rapport QA 0.15.7](docs/QA_V15_7.md) conserve **795 tests, 174 comparaisons 
 
 Les sources permettent de construire cette édition avec `npm run build`. Extraire ensuite `Ordre_de_Cendre.html` du ZIP généré et ouvrir ce fichier dans un navigateur de bureau récent. Le code, les styles et les images originales sont intégrés ; aucun serveur ni téléchargement complémentaire n’est nécessaire pour jouer. Le son démarre après une interaction. Le [guide de distribution](docs/OFFLINE_DISTRIBUTION.md) décrit les vérifications du manifeste et de l’archive.
 
-1. **Campagne** : ouvrir le dossier de Sera et parcourir **MI01 à MI14**, chacune débloquée par le premier rapport de la mission précédente.
+1. **Campagne** : ouvrir le dossier de Sera et parcourir **MI01 à MI32**, chacune débloquée par le premier rapport de la mission précédente.
 2. **Hangar** : choisir parmi six châssis. Au retour, lire les réactions de Tess et Sami et réparer avec les pièces disponibles.
 3. **Reprendre la mission** : retrouver le dernier point de liaison, ses appuis, projectiles, travaux et objectifs.
 4. **Simulations** : jouer les trois opérations indépendantes. Elles dévoilent des éléments ultérieurs du récit et ne modifient pas le dossier officiel.
@@ -473,11 +543,11 @@ Les trois premières missions de Vesper établissent des faits locaux. MI04 ajou
 
 Le dossier de campagne s’enregistre toutes les **huit secondes de simulation**, à la pause, au retour, avant et après la décision et lors des événements de fermeture disponibles. Le raccordement de l’auxiliaire et une défaite de MI06 à MI14 déclenchent aussi une sauvegarde immédiate. Une fermeture brutale peut revenir au dernier point effectivement écrit. Les opérations indépendantes gardent leurs rapports réussis, sans sauvegarde de leur partie en cours après fermeture.
 
-Le **format courant est v14**. Les migrations contrôlées partent des fixtures historiques conservées ; les étapes v12 et v13 ajoutent les dossiers des deux missions reconstruites, puis v14 ajoute l’atelier de MI14. La migration conserve rapports, décisions, pièces, dégâts, phase et temps de rechargement. Les anciennes versions reçoivent les champs manquants : trois châssis neufs et une réserve documentée de huit magasins pour v1/v2, puis un radiateur neuf et deux kits pour chaque ancien checkpoint. Le dossier industriel commence sans preuve ni contact inventés. Un dossier v4 gagne uniquement Nacre non visité et zéro carburant ; tous ses checkpoints et ses quatre rapports sont conservés tels quels. Un dossier v5 gagne seulement la digue non visitée et un compteur de dépense nul ; même un transfert de carburant effectué dans une MI05 encore en cours ne crédite pas prématurément la réserve. Un dossier v6 gagne seulement l’ambulance non visitée, sans réécriture des six rapports ni du registre de carburant. Un dossier v7 gagne uniquement le volet d’Aval vide et le numéro de version v8 : les sept rapports et les scènes sanitaires restent exacts. Un dossier v8 gagne uniquement le volet de Thyr vide et le numéro de version v9, sans modifier ses huit rapports, ses scènes, son ancien stage ou ses ressources. Un dossier v9 gagne seulement `world.thyr.chemical` vide et la version v10 ; son ancien `stage`, ses neuf rapports, ses scènes et ses ressources restent exacts. Un dossier v10 gagne uniquement `world.thyr.voice` vide et le numéro v11 ; ses dix rapports, ses scènes et ses ressources restent exacts. La fixture v10 provient du pilote public figé de la 0.11, sans prétendre à une réception native. Un dossier v11 gagne le domaine `world.thyr.relay` vide ; le passage de v12 à v13 ajoute `world.kharon.foundry` vide. Les onze premiers rapports, les ressources et les scènes historiques restent conservés. La fixture v11 vient des exports publics historiques MI11 ; les nouveaux points v12 de reconstruction portent leur provenance distincte. La compatibilité des octets locaux perdus ne peut pas être certifiée sans leurs fichiers. La migration v13→v14 ajoute seulement `world.kharon.workshop` vide et conserve les treize rapports, les ressources et les anciens checkpoints. Les deux fixtures v13 proviennent des exports préparés et figés de la reconstruction 0.14.1. La lecture ne réécrit pas l’ancien fichier ; la première sauvegarde en conserve une copie de secours.
+Le **format courant est v15**. Les migrations contrôlées partent des fixtures historiques conservées ; les étapes v12 et v13 ajoutent les dossiers des deux missions reconstruites, puis v14 ajoute l’atelier de MI14. La migration conserve rapports, décisions, pièces, dégâts, phase et temps de rechargement. Les anciennes versions reçoivent les champs manquants : trois châssis neufs et une réserve documentée de huit magasins pour v1/v2, puis un radiateur neuf et deux kits pour chaque ancien checkpoint. Le dossier industriel commence sans preuve ni contact inventés. Un dossier v4 gagne uniquement Nacre non visité et zéro carburant ; tous ses checkpoints et ses quatre rapports sont conservés tels quels. Un dossier v5 gagne seulement la digue non visitée et un compteur de dépense nul ; même un transfert de carburant effectué dans une MI05 encore en cours ne crédite pas prématurément la réserve. Un dossier v6 gagne seulement l’ambulance non visitée, sans réécriture des six rapports ni du registre de carburant. Un dossier v7 gagne uniquement le volet d’Aval vide et le numéro de version v8 : les sept rapports et les scènes sanitaires restent exacts. Un dossier v8 gagne uniquement le volet de Thyr vide et le numéro de version v9, sans modifier ses huit rapports, ses scènes, son ancien stage ou ses ressources. Un dossier v9 gagne seulement `world.thyr.chemical` vide et la version v10 ; son ancien `stage`, ses neuf rapports, ses scènes et ses ressources restent exacts. Un dossier v10 gagne uniquement `world.thyr.voice` vide et le numéro v11 ; ses dix rapports, ses scènes et ses ressources restent exacts. La fixture v10 provient du pilote public figé de la 0.11, sans prétendre à une réception native. Un dossier v11 gagne le domaine `world.thyr.relay` vide ; le passage de v12 à v13 ajoute `world.kharon.foundry` vide. Les onze premiers rapports, les ressources et les scènes historiques restent conservés. La fixture v11 vient des exports publics historiques MI11 ; les nouveaux points v12 de reconstruction portent leur provenance distincte. La compatibilité des octets locaux perdus ne peut pas être certifiée sans leurs fichiers. La migration v13→v14 ajoute seulement `world.kharon.workshop` vide et conserve les treize rapports, les ressources et les anciens checkpoints. Les deux fixtures v13 proviennent des exports préparés et figés de la reconstruction 0.14.1. La lecture ne réécrit pas l’ancien fichier ; la première sauvegarde en conserve une copie de secours.
 
 Une version future, un format étranger ou un fichier dépassant la taille admise reste protégé contre l’écrasement automatique, même avec une copie de secours lisible. L’import explicite ou la création d’un nouveau dossier est nécessaire pour le remplacer. Si le stockage refuse une écriture, la session reste jouable et l’interface indique l’échec.
 
-L’atelier commence avec **six lots de pièces**. Chaque première réussite de MI01 à MI14 ajoute **quatre lots**, une seule fois. Réparer coque, appuis et radiateur coûte de un à six lots ; réparer la conduite coûte deux lots. Aucune intervention d’atelier n’est possible pendant la sortie officielle.
+L’atelier commence avec **six lots de pièces**. Chaque première réussite de MI01 à MI15 ajoute **quatre lots**, une seule fois. Réparer coque, appuis et radiateur coûte de un à six lots ; réparer la conduite coûte deux lots. Aucune intervention d’atelier n’est possible pendant la sortie officielle.
 
 Une relecture ne remplace pas le premier rapport, ne redonne pas de dotation et n’efface pas la sortie officielle encore en cours. Réparer un service conserve l’incident dans l’histoire. Un rapport favorable ne restaure pas un bâtiment détruit après sa signature.
 
@@ -485,9 +555,9 @@ Une relecture ne remplace pas le premier rapport, ne redonne pas de dotation et 
 
 | Domaine | Livré dans la 0.15.0 | Cible encore à produire |
 | --- | --- | --- |
-| Campagne | MI01–MI14, quatorze rapports, Vesper, Nacre, quatre missions de Thyr et deux sorties de Kharon. | 18 autres missions principales et 16 contrats. |
+| Campagne | MI01–MI32, trente-deux rapports, quatre missions par monde, quatre fins et leurs sept lieux. | Réception humaine, équilibrage, voix. |
 | Opérations indépendantes | Vesper : relais ; Nacre : escorte ; Thyr : ordre et adversaire lourd. | Campagnes des autres mondes et leurs règles propres. |
-| Châssis | Six machines, deux profils par nombre d’appuis. | Six autres modèles, équipements et aptitudes spécialisées. |
+| Châssis | Vingt machines, treize débloquées par un rapport ou une épreuve. | Équipements et aptitudes de tunnel ou de secours. |
 | Combat | Tirs balayés, roquettes, ancrage, chauffe, appuis, radiateur localisé, composants du Prétoire, deux kits finis et réserves de munitions. | Familles d’armes complètes, composants des autres adversaires, doctrines d’escouade. |
 | Monde et récit | Vesper et Nacre, route vivante, traitement chimique, Leth et relais de Thyr, convoi industriel et atelier en grève de Kharon. | Huit planètes complètes, neuf factions, coalition et quatre familles de fins. |
 | Conception | 1 007 fiches, 21 onglets, 977 IDs précédents conservés, 30 fiches MI14 nouvelles et 133 critères initiaux. | Assets, voix, animations, niveaux, réglages et tests humains de production. |
@@ -525,7 +595,7 @@ Onze actions clavier sont reconfigurables dans Réglages. Une manette standard p
 | [Production 0.15](docs/PRODUCTION_V15.md), [reconstruction 0.14.1](docs/PRODUCTION_V14_RECONSTRUCTION.md) | Mission de l’atelier, provenance et travail restant ; conservation des 133 critères initiaux. |
 | [QA 0.15](docs/QA_V15.md), [QA de reconstruction](docs/QA_RECONSTRUCTION_014.md) | Résultats de chaque version, avec portées distinctes de simulation, interface, rendu, classeur et navigateur. |
 | [Sauvegarde v14](docs/CAMPAIGN_SAVE_V14.md), [v13 historique](docs/CAMPAIGN_SAVE_V13.md), [Architecture](docs/ARCHITECTURE.md), [API simulation](docs/SIMULATION_API.md) | Contrat courant de migration et références techniques historiques. |
-| [Tranche MI16](docs/MI16_TRANCHE_VERTICALE.md), [Sauvegarde v15](docs/CAMPAIGN_SAVE_V15.md) | Découpage, règles, tests et plan de production de MI16 ; spécification de migration v14→v15, non implémentée. |
+| [Tranche MI16](docs/MI16_TRANCHE_VERTICALE.md), [Sauvegarde v15](docs/CAMPAIGN_SAVE_V15.md) | Découpage, règles, tests et plan de production de MI16 ; migration v14→v15, réalisée en 0.20. |
 | [Conséquences de Nacre](docs/NACRE_CONSEQUENCES_V09.md), [commandes et son](docs/CONTROLS_AUDIO_V09.md) | Personnes, capacités, arrivées, héritages et commandes disponibles. |
 | [Lots graphiques et audio](assets/production/README.md), [Thyr](assets/thyr/README.md), [champ chimique](assets/chemical/README.md), [voix de Thyr](assets/voice/README.md), [relais](assets/relay/manifest.json), [fonderie](assets/foundry/manifest.json), [atelier](assets/workshop/manifest.json) | Géométries originales, variantes SVG, planches PNG et exports audio, avec leur provenance. |
 | [Direction artistique](docs/ART_DIRECTION.md), [provenance](docs/ASSET_PROVENANCE.md) | Art, animation, sons et origine des éléments. |

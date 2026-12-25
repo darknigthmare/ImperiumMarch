@@ -267,3 +267,12 @@ test('captured scene states are independent deep copies of feet, residents, work
   assert.equal(scene.state.campaign.circuit, 'unselected'); assert.equal(scene.state.dike.panel.locked, false);
   assert.ok(scene.state.dike.panel.latchProgress > .5 && scene.state.dike.panel.latchProgress < 1);
 });
+
+test('Mara reads ten different names, and only a living technician shouts when the panel slips', () => {
+  const s = create(), said = []; let last = 0; const stop = g => { for (const e of g.events) if (e.id > last) { said.push(e.text); last = e.id; } return false; };
+  pilotMI06(s, { stopAt: stop }); stop(s); const names = said.map(text => text.match(/^Mara : « (.+) a passé la porte/)?.[1]).filter(Boolean);
+  assert.equal(new Set(names).size, 10); assert.ok(names.every(name => !/Une personne|undefined/.test(name))); assert.equal(said.filter(text => /dernier nom de la page/.test(text)).length, 1); assert.ok(said.some(text => /Ça porte/.test(text)));
+  const slip = pilotMI06(create(), { stopAt: g => g.dike.panel.latchProgress > .4 }); updateGame(slip, 1 / 60, { brace: false, [slip.player.lastGroup === 0 ? 'stepB' : 'stepA']: true }); assert.match(slip.events.at(-1).text, /Technicien du génie : « Lâche pas/);
+  const empty = create(); for (const t of empty.dike.technicians) impact(empty, t); pilotMI06(empty); assert.ok(!empty.events.some(e => /Technicien du génie/.test(e.text)));
+  const hit = create(), victim = hit.dike.residents[2]; pilotMI06(hit, { stopAt: g => g.dike.residents.some(r => r.safe) }); assert.ok(!victim.safe); impact(hit, victim); assert.ok(!victim.alive); assert.ok(hit.events.some(e => /La petite Noor n’arrivera pas/.test(e.text)));
+});

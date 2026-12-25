@@ -7,7 +7,7 @@ Le jeu s’appelle **ORDRE DE CENDRE**. Signature : **Chaque pas laisse une trac
 - `data/bible.json` est la source des fiches de conception et du classeur. Garder les IDs stables.
 - `docs/BIBLE_FR.md`, `docs/CAMPAIGN_FR.md` et `docs/ART_DIRECTION.md` développent le canon du projet.
 - `src/content.mjs` décrit uniquement les données actuellement utilisées par le prototype.
-- `src/campaign.mjs` gère les dossiers MI01–MI14, leur progression et la migration additive des sauvegardes v1 à v13 vers v14 ; les opérations OP01–OP03 restent indépendantes.
+- `src/campaign.mjs` gère les dossiers MI01–MI16, leur progression et la migration additive des sauvegardes v1 à v14 vers v15 ; les opérations OP01–OP03 restent indépendantes.
 - L’onglet Prototype précise la différence entre le comportement actuel et le comportement final conçu.
 
 ## Développement
@@ -279,6 +279,266 @@ Le jeu s’appelle **ORDRE DE CENDRE**. Signature : **Chaque pas laisse une trac
 - Les cultures, les rites et les langues servent l'écriture : les Khelt comptent par douze, le khelt se parle par résonances, la Veillée se fait une nuit avec un objet de métier. Ne pas les expliquer dans une réplique ; les faire exister.
 
 <!-- BEGIN:shared-ai-tooling -->
+## Atmosphère, lumière et streaming — 0.17
+
+- `docs/ATMOSPHERE_V017.md` décrit la chaîne. `src/atmosphere-model.mjs` est l'unique état météo : nuages, pluie, vent, brume, soleil et éclairs le lisent. C'est une fonction pure de la mission et du temps simulé ; aucun champ n'entre dans le dossier v14 et aucune règle (marée, visée, visibilité, dégâts) ne dépend de la météo.
+- `src/gpu-atmosphere.mjs` (WebGL2) et `src/scene-atmosphere.mjs` composent dans le Canvas existant. Ils ne s'activent que si `render` reçoit `graphics` : les outils de réception et les preuves historiques gardent le rendu `classic`. Sans WebGL2 ni cibles flottantes, seule la météo 2D subsiste.
+- Les PNG restent inchangés : le masque de ciel est calculé à l'exécution depuis le panorama décodé. Une nouvelle planète demande une entrée `CLIMATES` et une entrée `PLANET_LOTS`.
+- Les sources de lumière viennent des tirs, particules, télégraphes et de la chaleur simulés (`sceneLights`). Ne pas ajouter de lumière qui signalerait un événement inexistant. Les textes de mission se dessinent après la lumière.
+- `src/streaming.mjs` possède tous les chargements peints. Un lot dessiné sur une nouvelle planète doit figurer dans `PLANET_LOTS`, sinon son repli vectoriel apparaît. `?test=1` charge tous les lots.
+- La réduction des mouvements fige nuages et brume et retire précipitations et éclairs ; les repères renforcés réduisent de moitié l'ombrage et la brume.
+- Contrôles : `tests/atmosphere.test.mjs`, puis les contrôles de construction et d'interface. Les performances sur un GPU réel restent à mesurer ; Chromium sans GPU ne les établit pas.
+
+## Level design et décor — 0.18
+
+- `docs/LEVEL_DESIGN_V018.md` décrit les plans. `src/level-design.mjs` porte un plan écrit par mission ; une nouvelle mission jouable exige son entrée `LEVEL_PLANS`, sinon `tests/level-design.test.mjs` échoue.
+- Le décor est une présentation : ni collision, ni population, ni champ de sauvegarde. Il s'écarte de `playableIntervals`. Une pièce sans place sûre se retire du plan ; ne pas réduire les marges pour la forcer.
+- `src/level-kit.mjs` découpe ses structures dans les matières peintes de chaque planète. Ne pas les compter comme des cellules peintes ni comme des assets AS reçus.
+- Ne pas ajouter de faux bâtiment sur une route où le joueur doit identifier un bâtiment (MI03, MI07) ou suivre des habitats (MI06, MI09, MI10), ni de caisse ou console décorative : elles se liraient comme des objets de mission.
+- Aucun ennemi ne commence dans un temps `rest`. OP01 présente chaque type d'ennemi seul avant de le combiner. Les tests vérifient ces deux règles et la marche des sept châssis jusqu'à chaque sortie.
+- Les vagues de OP01–OP03 vivent dans `spawnEnemies`. Les `enemyPlan` de MI01–MI14 appartiennent à la définition validée des sauvegardes : les modifier invalide les checkpoints.
+
+## Compléments de la bible — 0.19
+
+- `docs/COMPLEMENTS_BIBLE_V019.md` décrit la tranche et ce qui reste ouvert. Les visuels sont dérivés des images peintes du projet, sans génération payante : `tools/build-unit-actions.py`, `tools/build-contract-scenes.py`, `tools/build-bible-remainders.py`, puis `tools/build-complements-gallery.py`.
+- Ces visuels sont de conception. Une scène de contrat n'est pas une capture et ne rend aucun contrat jouable ; une pose `derived` n'est pas une nouvelle peinture. Aucun n'est chargé par le jeu et ils ne comptent pas dans les 95 atlas / 700 cellules.
+- `src/combat-traces.mjs` lit les événements et projectiles simulés et garde son historique hors sauvegarde. Il ne dessine que si `render` reçoit `graphics`, borne ses listes et ne marque que le sol nu, jamais un pont, une racine ou un wagon. Le recul glisse le canon le long de son axe : le pivot, la bouche simulée et le flash ne bougent pas. La réduction des mouvements retire recul, douilles et ricochets.
+- La barre du magasin affiche des cartouches chargées ; pendant le rechargement elle affiche le temps écoulé, jamais des cartouches non transférées.
+- Le classeur se met à jour avec `python3 tools/build-bible-openpyxl.py` (openpyxl), qui remplace l'exigence de `@oai/artifact-tool` signalée en 0.16. Lancer `--check` après chaque changement de `data/bible.json`.
+- Aucun statut n'est promu. Le dossier reste v14.
+
+## Sorties communes, MI15 et MI16 — 0.20
+
+- `docs/CAMPAIGN_MISSION_16.md` décrit MI16. `src/sorties/kit.mjs` fournit les textes communs (bilan, archives, hangar) à partir des mêmes faits. `src/sorties/ledger.mjs` recalcule cale, équipage et défection depuis les rapports ; le dossier n’en garde qu’une copie vérifiée. Une mission y contribue par `ledger(state, rapport)`, jamais en écrivant le dossier.
+- `src/painted-sorties.mjs` est produit par `python3 tools/index-sortie-sprites.py` : ne pas le modifier à la main. Une pièce `painted` montre un dessin au repos, pendant le travail, puis achevé.
+- `docs/CAMPAIGN_MISSION_15.md` décrit MI15. À partir d'elle, une mission est une déclaration dans `src/sorties/miXX.mjs`, inscrite dans `src/sorties/index.mjs` et `src/content.mjs` (`type: 'sortie'`). `engine.mjs` reste le seul à écrire positions, dates, pertes et places ; `validation.mjs` est le validateur unique. Ne pas créer un moteur ou un validateur par mission.
+- La déclaration n'est jamais sauvegardée. Changer un nombre, une position ou un identifiant d'une mission publiée invalide ses reprises : ne changer que la prose.
+- Le contexte d'une sortie se recalcule depuis les rapports terminés seulement, jamais depuis la confiance ou les pièces.
+- `groundUnder(s, x)` donne le sol réel, planchers bâtis compris ; décor, traces, reflets et pluie doivent l'utiliser.
+- Le bundler ne lit que `import { … } from` et `export { … } from` ; pas de réexport sans `from`.
+- La sauvegarde est v15 : cale, dépôts, journal, dernier échec et cinq membres d'équipage. La migration ajoute, elle ne réécrit rien. Les fixtures v14 viennent de `306738f`, attestées dans `docs/validation/v020-historic-v14.json`. Le dossier `world.kharon.withdrawal` de la spécification n'existe pas : le rapport suffit.
+- Une nouvelle sortie exige : règles, entrée de contenu, `LEVEL_PLANS`, pilote dans `tests/helpers/sortie-pilots.mjs`, test propre, ligne de bible et classeur. `check:sorties` et les parcours UI la couvrent alors d'eux-mêmes.
+
+## Sereis, MI17 à MI20 — 0.21
+
+- Contrats : `docs/CAMPAIGN_MISSION_17.md` à `20`. Un groupe (`group: n`) est un seul corps simulé dessiné en file ; il compte ses places et ses morts en personnes.
+- `src/far-worlds.mjs` porte sol, horizon, petits décors et faune d'ambiance de PL05–PL08. Les feuilles viennent de `python3 tools/build-far-worlds.py`, recadrées et étalonnées depuis des peintures du projet ; ce ne sont pas de nouvelles peintures. La faune d'ambiance n'a ni collision ni état.
+- `src/painted-motions.mjs` et `src/painted-sorties.mjs` sont générés. Un nom de dessin absent s'affiche en boîte grise : `tests/act3-sorties.test.mjs` vérifie les noms et le lot chargé.
+- Une règle de sortie ne lit jamais `s.player` ni une unité sans garde dans `facts`, `objectives` ou `check` : le validateur les rejoue sur un rapport, sans marcheur.
+- `stoodDown` suspend le feu d'une unité sans la déclarer morte. `surface().rise` relève le sol physique : ne l'activer que loin du marcheur.
+- Les pieds écrasent les personnes en marche. Un pilote d'essai doit suivre un convoi à plus de 330 unités.
+
+## Ilex, MI21 à MI24 — 0.22
+
+- Contrats : `docs/CAMPAIGN_MISSION_21.md` à `24`. `onStep(s, foot, api)` est appelé à chaque vrai contact de pied ; MI21 en tire l'agitation du sol, jamais d'une vitesse d'affichage.
+- MI22 : PO01 vient de l'ordre pris au poste ; TE04 exige deux copies, la restitution écrite avant et Tava vivante. MI23 : la rencontre n'avance que délégations assises, périmètre dégagé et marcheur à portée ; la caméra coupée arrête la cellule sans la tuer. MI24 : portée, qualité et survie des témoins sont trois résultats distincts.
+- Une boucle peinte (`en…`) peut habiller une personne par `looks` ; la réduction des mouvements la fige.
+- Les cycles longs débordent le point visé : un pilote d'essai peut demander `settle` pour laisser le pas finir.
+
+## Méridien, Orthe et les fins — 0.23
+
+- Contrats : `docs/CAMPAIGN_MISSION_25.md` à `32`, et `docs/FINS_V023.md`. Les 32 missions sont jouables au stade prototype ; contrats et épreuves restent conçus.
+- `src/sorties/endings.mjs` est la seule règle de fin (SY143) : une lecture pure des rapports et de la dernière sortie. Ne pas ajouter de choix de fin dans un dialogue. Un épilogue commence par un fait du dossier ; tout nouveau lieu exige une version tenue et une version perdue.
+- `screen: true` sur une pièce : elle arrête les tirs du marcheur, pas ceux de l'ennemi, et les pieds ne la détruisent pas. `arrival` d'une alerte peut être une fonction de l'état.
+- `flow` (MI32) et la foule qui se vide illustrent une jauge déjà simulée ; ils n'ajoutent aucun corps.
+- Une peau d'ennemi suit sa taille : `squad`, `gunner`, `commissar` sont des véhicules ou des groupes, pas des tireurs seuls.
+- Changer `src/content.mjs` exige `node tools/build-sentinelle-assets.mjs`, dont le manifeste suit l'empreinte du contenu.
+
+## Contrats CT01 à CT08 — 0.24
+
+- `docs/CONTRATS_V024.md` décrit la tranche. Un contrat est une déclaration du moteur commun (`contract({ after: 'MIxx', … })` dans `src/sorties/ctNN.mjs`), avec son entrée dans `src/contracts.mjs`, son `LEVEL_PLANS`, sa scène dans `src/contract-ui.mjs` et son pilote dans `tests/helpers/contract-pilots.mjs`.
+- Le dossier v16 ajoute seulement `contracts`. La première réussite est classée une fois ; un échec ne classe rien. Un contrat n'a pas de point de reprise et ne touche ni la mission en cours ni ses reprises. Son contexte lit les rapports jusqu'à `after`, jamais les suivants. Les fixtures v15 viennent de `3dbfc43`, attestées dans `docs/validation/v024-historic-v15.json`.
+- Une pièce sans `wall` ni `screen` est dans la voie : tous les tirs et les pieds la touchent. Un chargement que le joueur escorte doit porter `wall: true` ; la machine de CT08 et le troupeau de CT05 restent exposés, c'est leur règle.
+- `src/painted-cells.mjs` donne accès à toute cellule peinte par `lot/feuille/cellule`. Le lot doit être chargé : planète, ou `CONTRACT_LOTS` dans `src/streaming.mjs`. Ne pas référencer un PNG depuis un second module, le paquet autonome le dupliquerait.
+- Une personne sortie d'un piège attend que le marcheur s'écarte avant de marcher.
+
+## Contrats CT09 à CT16 — 0.25
+
+- `docs/CONTRATS_V025.md` décrit la tranche. Le dossier reste v16 ; la fixture `campaign-v16-mi32.json` vient de la 0.24 figée, attestée dans `docs/validation/v025-historic-v16.json`.
+- CT10 : la charge, la glace et l'appui du marcheur font la jauge `strain` ; le pont dessiné (`trestle`) lit cette jauge et ne décide rien. CT14 : la résistance des sacs est calibrée en appuis réels, deux ou quatre jambes passent, six les écrasent.
+- Les unités d'un groupe à écouter plutôt qu'à combattre se placent hors de portée des pieds : un pied tue un fantassin.
+
+## Vingt châssis et épreuves CT17 à CT24 — 0.26
+
+- `docs/EPREUVES_V026.md` décrit la tranche. `src/chassis.mjs` porte les treize châssis ajoutés, `src/chassis-layout.mjs` est produit par `tools/build-chassis-sprites.py`. `WALKERS` reste la liste historique ; `chassisOpen` décide seul de ce qui est à bord.
+- Une épreuve est un contrat avec `trial: true` et `walkerId` : la machine est prêtée intacte, la première réussite la débloque. Les tests ne la jouent qu'avec ce châssis.
+- `src/trial-renderer.mjs` est de la présentation : il lit horloges, jauges et positions, n'en écrit aucune. Un nombre partagé (faisceau, prise, niveau d'eau) s'exporte depuis la règle, jamais recopié.
+- CT21 : la simulation reste horizontale, l'image tourne d'un quart. `toScreen` et `fromScreen` sont inverses exacts ; toute lecture de pointeur, de lumière ou d'étiquette passe par eux.
+- Un pilote d'essai garde ses notes dans une `WeakMap` : un champ ajouté à la partie fait refuser le reçu.
+
+## Journal des faits, dates et carnet de places — 0.27
+
+- `docs/JOURNAL_V027.md` décrit la tranche. `src/facts.mjs` est une lecture des rapports classés : une ligne par fait possible, une condition qui ne lit que le rapport. Rien n'est sauvegardé ; `campaign.journal` reste vide et le dossier v16 ne change pas.
+- Une entrée ne dit que ce que le joueur a lu ou entendu dans la mission. Ne pas y ajouter un détail absent du jeu. Une source détruite donne une perte, jamais son contenu ; une rumeur garde son type.
+- Une nouvelle mission ajoute ses lignes dans `TABLE` ; `tests/helpers/facts-check.mjs` refuse un champ de rapport inconnu et une mission sans trace.
+- `src/calendar.mjs` porte le calendrier EC, l'anneau de la Ligne et la date de chaque mission. Une date impossible est refusée. Aucune règle de mission ne lit encore la date.
+
+## Atelier d'équipement — 0.28
+
+- `docs/EQUIPEMENT_V028.md` décrit la tranche. `src/equipment.mjs` est le catalogue, `src/arms-simulation.mjs` les règles, `src/arms-renderer.mjs` le dessin (il n'écrit rien).
+- `state.loadout` n'existe que si une pièce est montée. Ne pas l'ajouter à un châssis nu : les reprises anciennes et leurs fixtures seraient refusées.
+- `state.walker` est le châssis équipé (`fitWalker`). Une règle nouvelle lit `s.walker`, jamais le catalogue. Changer un nombre d'une pièce publiée invalide les reprises qui la portent.
+- Une pièce n'entre au catalogue que si la simulation exerce son effet et son coût. Une épreuve n'accepte aucun équipement.
+- Aucune date dans `intro` : elle vient du calendrier.
+
+## Adversaires et reconstitutions — 0.29
+
+- `docs/ADVERSAIRES_V029.md` décrit la tranche. `src/adversaries.mjs` est le catalogue, `src/engagement-simulation.mjs` les règles (`BRAINS`, une entrée par unité), `src/exercises.mjs` les huit terrains, `src/engagement-renderer.mjs` le dessin (il n'écrit rien).
+- Une reconstitution n'écrit pas dans le dossier de campagne. `s.engagement` n'existe que là ; ne pas l'ajouter à une mission sans migration ni validateur.
+- Une unité nouvelle exige un signe, une réponse qui n'est pas seulement tirer, un test propre et une boucle peinte. `MISSIONS` garde ses trois opérations.
+- Une unité rendue sort de la ligne de tir et ne redevient jamais hostile. EN32 n'est pas une exception : sa fausse reddition est un état distinct, armes à la bretelle.
+- Après un changement de `src/exercises.mjs`, relancer `python3 tools/index-motions.py` : il lit les unités de chaque terrain.
+
+## Véhicules — 0.30
+
+- `docs/VEHICULES_V030.md` décrit la tranche. `src/vehicles.mjs` est le catalogue (hostiles et amis), `src/vehicle-simulation.mjs` les règles ; `engagement-simulation.mjs` lui fournit les gestes communs.
+- Une pièce cassée retire une capacité nommée ; sinon elle n'a pas à exister. `mode` dit quand elle est à portée, `rear` d'où, `stage` à quelle phase. Aucune barre de vie prolongée pour VE16.
+- Un véhicule ami vit dans `s.engagement.rigs`. Sa coque, son chargement et son équipage restent trois faits : perdre l'une ne supprime pas les autres.
+- VE01 et VE07 n'ont pas de boucle peinte ; ils utilisent leur image fixe.
+
+## Faune et flore — 0.31
+
+- `docs/BIOTOPE_V031.md` décrit la tranche. `src/biotope.mjs` est le catalogue, `src/biotope-simulation.mjs` les règles (`ROUTINES`, une entrée par animal), `src/biotope-renderer.mjs` le dessin (il n'écrit rien).
+- Les êtres vivants sont dans `s.engagement.nature.creatures`, jamais dans `s.enemies`. Une espèce a un habitat, une perception bornée, un signe, une réaction et un retour au calme ; aucune ne suit le marcheur jusqu'au bout de la carte.
+- Aucun objectif ne demande de tuer. Une perte ferme un objectif comme perdu et ne bloque pas la sortie.
+- Tout champ d'une espèce doit être un nombre fini : un `y` invalide échappe aux tests de distance et reçoit tous les souffles.
+- Thyr garde sa faune propre dans MI09 (FU07–FU09, FL07–FL09).
+
+## Machine et sol — 0.32
+
+- `docs/MACHINE_V032.md` décrit la tranche. `src/machine-simulation.mjs` porte la posture et l'énergie, `src/soil-simulation.mjs` les surfaces, planchers et plaques, `src/soil-renderer.mjs` leur dessin (il n'écrit rien).
+- `state.trim` n'existe qu'après un premier réglage. Ne pas le créer au départ : les reprises et fixtures anciennes doivent rester identiques.
+- La hauteur se lit par `rideHeight(s)`, jamais par `s.walker.height`, sauf dans MI09 et CT21 qui gardent leur règle.
+- Ce que la fiche annonce (`postureFor`, `crossing`) est ce que le terrain fait ; les tests le vérifient pour les vingt châssis. Changer un seuil exige de relancer `tests/machine.test.mjs`.
+- L'usure d'un plancher vient d'une pose de pied réelle, jamais du temps passé dessus.
+- Une nouvelle commande va dans `LATER` de `src/controls.mjs`, pour ne pas effacer les touches déjà choisies.
+
+## Outils de terrain — 0.33
+
+- `docs/TERRAIN_V033.md` décrit la tranche. `src/field-simulation.mjs` porte mines, toits, blessés et copies dans `s.engagement.field` ; `src/field-renderer.mjs` les dessine et n'écrit rien.
+- Le bois ne s'entend jamais : il se voit. Une aide donne une zone et un degré de certitude, pas une position exacte.
+- Une pièce qui ne sert que dans une simulation le dit (`grounds`) et l'atelier l'affiche. Retirer ce champ quand une mission exerce la pièce.
+- Chaque terrain se termine avec un châssis nu ; un équipement change la manière, pas la possibilité.
+- `loadout.salvaged` n'existe qu'avec MD15.
+- L'édition autonome range chaque image dans son propre bloc `asset-N`, hors du programme. Lire ce fichier par `readOffline` (`tools/offline-html.mjs`), jamais par une recherche de `data:image` dans le script.
+
+## Terrains de campagne — 0.34
+
+- `docs/TERRAINS_CAMPAGNE_V034.md` décrit la tranche. `src/mission-grounds.mjs` porte la table par mission, le rapport, le journal et les validateurs du terrain. Les règles restent celles des simulations.
+- `createGame({ grounds: true })` seul crée le terrain (`s.engagement.overlay`). Sans ce champ, rien ne change : les anciennes reprises, fixtures et rapports doivent rester valables. Tester `s.mission.exercise`, jamais `s.engagement`, pour reconnaître une simulation.
+- Un terrain n'est ni un objectif ni une fermeture. Ses pertes vont dans `s.engagement.lost`, jamais dans `s.stats.collateral`.
+- Aucun adversaire de terrain dans MI01–MI14. Ailleurs, il est ajouté après les forces de la mission, avec un identifiant `terrain-`. Un blindé qui épuise les munitions avant un final est un piège : jouer la mission par son pilote après tout ajout.
+- Changer une position ou un identifiant d'un terrain publié invalide les reprises qui le portent.
+- Après un changement de la table : `python3 tools/index-motions.py`, puis `tests/mission-grounds*.test.mjs`.
+
+## Carnet de route — 0.35
+
+- `docs/ROUTE_V035.md` décrit la tranche. `src/voyage.mjs` porte jours, places, vivres, hôtes et saisons ; `src/voyage-ui.mjs` les affiche et n'écrit rien.
+- `campaign.voyage` est facultatif : `openVoyage` l'ajoute à la lecture dans `main.mjs`, jamais dans la migration. Sans ce champ, tout garde l'ancienne règle.
+- Les dates viennent de `calendar.mjs` et ne bougent pas. Toute dépense de jours passe par `noteStop` et doit tenir dans son escale.
+- Un nouveau contrat exige une durée dans `CONTRACT_DAYS` qui tienne dans une escale de son monde ; le test le vérifie.
+- `ship.cargo` reste la copie des rapports. Les places réelles se lisent par `seatsOf`.
+- Une saison n'est annoncée que si `state.season` l'applique.
+
+## Bibliothèque et comptes à rendre — 0.36
+
+- `docs/BIBLIOTHEQUE_V036.md` décrit la tranche. `src/codex.mjs` porte les fiches : une par entrée `NA99` et suivantes et par `PN`, le test refuse un oubli ou un ajout sans bible.
+- Une fiche lit les rapports et n'écrit rien. Le sort d'une personne vient d'un champ de rapport existant, jamais d'une supposition.
+- `voyage.debts` est facultatif. L'état « saisie » se déduit de la date ; il n'est jamais écrit.
+- `landing` seul décide du prix d'un débarquement ; le validateur le rejoue.
+
+## Sous-bois et confort — 0.37
+
+- `docs/BOIS_ET_CONFORT_V037.md` décrit la tranche. FL08 et FL09 sont des poses de l'atlas de Thyr (`cell` dans `src/biotope.mjs`), pas des boucles : `tools/index-motions.py` les écarte.
+- Une personne `halt` n'est à l'abri qu'à son but final ; un arrêt sous une vigne n'est pas une arrivée.
+- Les réglages de confort ne touchent jamais la simulation. Le rythme multiplie le temps réel, la bascule transforme une touche, rien d'autre.
+- `cueOf` choisit le son ; `soundCaption` l'écrit. Un nouveau son utile n'a besoin que de sa légende dans `SOUND_CUES`.
+
+## Puissances, mondes et voix de Nacre — 0.38
+
+- `docs/PUISSANCES_V038.md` décrit la tranche. `src/powers.mjs` porte les douze factions et les huit mondes : lecture pure des rapports, aucun score, aucune écriture.
+- Une ligne lit un champ qui existe dans le rapport ; `tests/powers.test.mjs` refuse un champ inconnu et essaie chaque valeur inversée.
+- Une fiche n'annonce un effet que si une règle existante l'applique (dépôts, hôtes).
+- Les noms des habitants de MI06 sont du texte radio. Ne pas les ajouter au rapport ni aux corps simulés.
+
+## Recette de la bible — 0.39
+
+- `docs/RECETTE_V039.md` décrit la tranche. `tests/bible-acceptance.test.mjs` exécute les critères QA automatisables ; le titre du test porte leurs numéros.
+- Une fiche QA ne passe à « Vérifié » que si son texte est rempli au mot près. Un comportement voisin reste « À produire », avec sa raison dans le document.
+- Une action qui prend des places le déclare par `seats`, jamais par `freeSlots` dans `when` : c’est ce qui permet d’afficher le refus.
+- L’écran de fin nomme les conditions (`endingAccount`) ; il ne donne ni total ni note.
+
+## La marche — 0.40
+
+- `docs/MARCHE_V040.md` décrit la tranche. `src/walker-motion.mjs` donne roulis des pieds, inclinaison de coque et chargeur : présentation seule, historique hors sauvegarde, une seule horloge (`elapsed`).
+- La coque tourne autour de l’axe du canon (`leaned`), qui ne bouge jamais. Ne pas translater la coque ni le canon pour un effet.
+- Sans `graphics` ou avec la réduction des mouvements, `drawWalker` rend exactement l’ancien dessin.
+
+## Des visages à la radio — 0.41
+
+- `docs/RADIO_V041.md` décrit la tranche. `src/radio-voice.mjs` tire le locuteur de la phrase (`Nom, précision : « … »`) et l’expression de l’état simulé ; il n’écrit rien.
+- Un personnage nouveau à portrait s’ajoute dans `PORTRAITS`. Sans portrait, seul le nom s’affiche ; ne jamais prêter un visage.
+
+## Impacts, débris et flammes — 0.42
+
+- `docs/IMPACTS_V042.md` décrit la tranche. Éclats, débris et feux vivent dans `src/combat-traces.mjs`, avec des listes bornées. Une nouvelle planète exige son entrée `GROUND_CHIPS`.
+- Le feu dessiné ne blesse pas et n’éclaire pas : le garder bas, court et seulement sur une machine détruite. Aucun sang.
+
+## Lisibilité — 0.43
+
+- `docs/LISIBILITE_V043.md` décrit la tranche. Après un changement d’écran ou de style : `npm run check:text` (Playwright, environ une minute ; un identifiant de mission en second argument).
+- Aucun texte sous 11 px. Les nombres affichés passent par `src/locale.mjs`.
+- Sur téléphone debout, `#hud` est une colonne sous l’image : un nouvel encadré de mission est une `section` de `.objectives-panel`, rien d’autre.
+
+## Scènes dans le moteur — 0.44
+
+- `docs/SCENES_V044.md` décrit la tranche. `src/sequence.mjs` rejoue l’état d’un rapport classé dans le vrai décor ; `src/sequence-ui.mjs` l’affiche. Rien n’est écrit dans le dossier.
+- Une scène ne montre et ne dit que ce que le rapport contient. Un lieu sans rapport montre son terrain vide.
+- `options.shot` place la caméra du renderer et retire marcheur, repères et instruments.
+- Une relecture ne joue pas de scène : le rapport classé n’est pas le sien.
+
+## Vrai navigateur — 0.45
+
+- `docs/NAVIGATEUR_V045.md` décrit la tranche. `tools/test-browser-missions.mjs` joue une mission entière par clavier et souris ; `tools/test-browser-reception.mjs` observe les critères techniques.
+- Un pilote utilisé là n’emploie que `updateGame` et `commandGame` ; tout geste doit avoir sa touche.
+- Une feuille qui s’ouvre pendant le jeu met le focus sur son titre, jamais sur une réponse.
+- `docs/CONVOIS_V045.md` : `src/rail-motion.mjs` et `src/care-motion.mjs` animent le train de MI02 et l’ambulance de MI07. Présentation seule, historique hors sauvegarde ; une reprise retrouve les choses en place.
+
+## Digue, défaite et fin — 0.46
+
+- `docs/DIGUE_V046.md` décrit la tranche. `src/dike-motion.mjs` anime la pression, l’eau et les gestes de MI06 ; présentation seule.
+- `tests/defeat-matrix.test.mjs` détruit le marcheur sous chaque objectif. Une machine détruite ne ramasse ni ne répare plus rien.
+- Après un changement de gabarit, de terrain ou de mission : `npm run check:all-chassis` (640 sorties, dix minutes ; `--only MI09,WK11` pour une seule).
+
+## Cale et charge — 0.47
+
+- `docs/CALE_V047.md` et `docs/CHARGE_V047.md` décrivent la tranche. `sortieRefusal` donne la raison d’un refus ; `scene.refusals` n’existe qu’après le premier. Une nouvelle action qui prend des places déclare `seats`, une étape préalable se déclare par `needs`.
+- Aucun `ctx.filter` sur le canvas du jeu pour une pièce dessinée à chaque image : il coûtait plus que toute la scène. Passer par `shadedSprite`.
+- `npm run check:load` mesure le moment le plus chargé de chaque mission, seul sur la machine.
+
+## Bassin, son et écran — 0.48
+
+- `docs/BASSIN_V048.md` décrit la tranche. `src/basin-map.mjs` dessine la carte et compte les rapports ; il n’ouvre rien. Les 32 cartes `[data-chapter]` restent dans la page, cachées hors du monde choisi : un essai navigateur choisit le monde avant la mission.
+- `src/soundscape.mjs` place les sons et mêle quatre voix de musique. La tension ne compte que les unités déjà arrivées (`enemyPresent`) : la musique ne doit jamais annoncer un ennemi caché. Sans les nœuds audio modernes, `AudioEngine` seul joue comme avant.
+- Une réponse d’écho se calcule à la fréquence de la machine (`context.sampleRate`), sinon le navigateur la refuse.
+- La musique s’écrit note par note entre deux images. Après un changement de son : `npm run check:sound`.
+- La route est en haut de l’écran de jeu (`routeTop`) ; les outils de réception gardent l’ancien cadre.
+
+## Titre et impacts — 0.49
+
+- `docs/TITRE_V049.md` décrit la tranche. `src/title-scene.mjs` pose fumée, feux et braises sur `key-art.png` sans le modifier ; ses positions sont dans les pixels de cette image. Changer l’image exige de les relever de nouveau.
+- `src/combat-feel.mjs` lit les compteurs et l’événement `hit` ; le bord éclairé montre le côté du point d’impact, jamais la position d’un tireur caché.
+
+## Fluidité — 0.50
+
+- `docs/FLUIDITE_V050.md` décrit la tranche. `ResolutionGovernor` réduit la taille de l’image, jamais celle des textes HTML ; les effets partent avant la netteté. Plancher : 0,7 pixel réel, pour garder les panneaux du décor lisibles.
+- Rien dans la simulation ne lit la taille de l’image. Dessiner en coordonnées de scène, jamais en pixels du canvas.
+
+## Le dernier bac — 0.51
+
+- `docs/OP02_V051.md` décrit la tranche. Le bilan d’OP02 compte les 47 familles du manifeste d’un bloc, selon l’arrivée réelle du transport ; ne jamais en déduire un nombre de personnes.
+- `npm run check:missions-browser -- op02` joue la réussite puis l’abandon dans Chromium.
+
 ## Outils de développement IA
 
 Ce dépôt peut utiliser [Spec Kit](https://github.com/github/spec-kit),

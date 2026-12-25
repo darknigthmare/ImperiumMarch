@@ -1,0 +1,161 @@
+{
+  "type": "Canvas rendering of the shared sorties along public-command runs",
+  "browserExecuted": false,
+  "humanPlaytestPerformed": false,
+  "missions": {
+    "CT17": {
+      "withoutImages": 10,
+      "withImages": 20
+    },
+    "CT18": {
+      "withoutImages": 17,
+      "withImages": 33
+    },
+    "CT19": {
+      "withoutImages": 13,
+      "withImages": 27
+    },
+    "CT20": {
+      "withoutImages": 28,
+      "withImages": 54
+    },
+    "CT21": {
+      "withoutImages": 23,
+      "withImages": 45
+    },
+    "CT22": {
+      "withoutImages": 12,
+      "withImages": 29
+    },
+    "CT23": {
+      "withoutImages": 15,
+      "withImages": 46
+    },
+    "CT24": {
+      "withoutImages": 19,
+      "withImages": 69
+    }
+  },
+  "views": [
+    {
+      "file": "CT17-021s.jpg",
+      "elapsed": 21.08,
+      "x": 1592,
+      "sha256": "9643a458e392942970ec51d6d1ea2719edd933477dfac3b29a0da2b3d042ea04"
+    },
+    {
+      "file": "CT18-021s.jpg",
+      "elapsed": 21.08,
+      "x": 1788,
+      "sha256": "ff3fa170c2a324353fe3b9077ad540f9e18bc90c509326b70d516b1639f3d014"
+    },
+    {
+      "file": "CT18-069s.jpg",
+      "elapsed": 69.35,
+      "x": 1406,
+      "sha256": "433ae30f6b8921fe86f39ee782d885af602fdf8b683adc75d33221f8fa4b0f4d"
+    },
+    {
+      "file": "CT19-021s.jpg",
+      "elapsed": 21.08,
+      "x": 1088,
+      "sha256": "c5bd133aa4cdae6954deddba0518f4d4089c17ed7f216a8ca8ef6e759ad2d314"
+    },
+    {
+      "file": "CT19-069s.jpg",
+      "elapsed": 69.35,
+      "x": 3564,
+      "sha256": "9fc8529c8b59dbd04ca3d2cc620b7a0918539ba10d37f8695faa18f8e18ff11e"
+    },
+    {
+      "file": "CT20-021s.jpg",
+      "elapsed": 21.08,
+      "x": 1009,
+      "sha256": "1364e43b5b62ced87a8b750fb597e83a94dd115e22cad04f592becd656c57645"
+    },
+    {
+      "file": "CT20-069s.jpg",
+      "elapsed": 69.35,
+      "x": 1857,
+      "sha256": "e200b5cc7f36f5ca34cf78f8bad3d7fc0dd01fe2eea4314515b740aa2595f5f5"
+    },
+    {
+      "file": "CT20-118s.jpg",
+      "elapsed": 117.62,
+      "x": 2699,
+      "sha256": "2a0cc62ed522b2be546494de8f8ac8aa176992369282689ee2afd4c6d0828962"
+    },
+    {
+      "file": "CT21-021s.jpg",
+      "elapsed": 21.08,
+      "x": 1367,
+      "sha256": "241806f4e5ca0f102839bdb0ed582ceaece78165845781ec8a8211cc03b93cd4"
+    },
+    {
+      "file": "CT21-069s.jpg",
+      "elapsed": 69.35,
+      "x": 3699,
+      "sha256": "42bfcf900092d95c4ec4c64cc94d132555984fc9358c51026ba56eefb3bce1eb"
+    },
+    {
+      "file": "CT21-118s.jpg",
+      "elapsed": 117.62,
+      "x": 1106,
+      "sha256": "bf63ba22313ae32b99582d683a90600625aafaf7c3e49324466816f418c9353f"
+    },
+    {
+      "file": "CT22-021s.jpg",
+      "elapsed": 21.08,
+      "x": 610,
+      "sha256": "90ea40fba5743c4b861c739b2bc7b84ae30ea02c6a69d3266ae52436573f413a"
+    },
+    {
+      "file": "CT22-069s.jpg",
+      "elapsed": 69.35,
+      "x": 1010,
+      "sha256": "2a49b7b1d9d7e97ccaad15ff24532a6dc26010146638f4d9af663e9de47493cb"
+    },
+    {
+      "file": "CT23-021s.jpg",
+      "elapsed": 21.08,
+      "x": 1597,
+      "sha256": "0bfb9eba92499e306019c7666cb9c14fcb9e3e38e15c4c07c2b7c8d047428a4e"
+    },
+    {
+      "file": "CT23-069s.jpg",
+      "elapsed": 69.35,
+      "x": 1932,
+      "sha256": "24152b409dad006926f281632917e631670552950c552e3583c60ca1dbb91ddb"
+    },
+    {
+      "file": "CT23-118s.jpg",
+      "elapsed": 117.62,
+      "x": 2303,
+      "sha256": "a5cca88fd6ebcc4da45e671ced5bc3bb953c04271810194f16aba2239c8737c5"
+    },
+    {
+      "file": "CT24-021s.jpg",
+      "elapsed": 21.08,
+      "x": 931,
+      "sha256": "d5f744279273f063574484b6ada21399885d20b7c7c6e3b478d5f29ea3594485"
+    },
+    {
+      "file": "CT24-069s.jpg",
+      "elapsed": 69.35,
+      "x": 2698,
+      "sha256": "b7933dc9dddae4461df1fbffb3d9238f56359d88448d7e486f5318592da460f6"
+    },
+    {
+      "file": "CT24-118s.jpg",
+      "elapsed": 117.62,
+      "x": 1313,
+      "sha256": "41165ba89d9da477b86988fb3728ef326c9141ab4d99f1b1684b246b293a6501"
+    },
+    {
+      "file": "CT24-166s.jpg",
+      "elapsed": 165.67,
+      "x": 1819,
+      "sha256": "c3081d4d5dc84cd7cea8b405bcc9145563defa7024af86324b3f0dfe651ca7a1"
+    }
+  ]
+}

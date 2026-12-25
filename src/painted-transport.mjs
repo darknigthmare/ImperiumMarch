@@ -93,12 +93,15 @@ export function drawPaintedTrainCar(ctx,car,train,campaign={},options={}) {
   }
   const sx = car.w/frame.nominal[0], sy = car.h/frame.nominal[1];
   drawPaintedTransportFrame(ctx,selection.atlas,selection.name,{x:car.x,y:car.y,scaleX:sx,scaleY:sy});
+  // The door that just opened slides away over the open car: the closed car, seen through a window that shuts.
+  const closed = options.door > 0 && options.door < 1 && selection.name.startsWith('hostages-open') ? ready('wagons', selection.name === 'hostages-open' ? 'hostages-closed' : 'hostages-damaged') : null;
+  if (closed) { ctx.save(); ctx.beginPath(); ctx.rect(car.x - car.w / 2 + car.w * options.door, car.y - car.h, car.w, car.h * 2); ctx.clip(); drawPaintedTransportFrame(ctx, 'wagons', closed.name, { x: car.x, y: car.y, scaleX: car.w / closed.nominal[0], scaleY: car.h / closed.nominal[1] }); ctx.restore(); }
   if (frame.window && !campaign.rescueResolved && !car.destroyed && car.hp>0) {
     const [x,y,w,h] = frame.window, count = trainPassengerCount(car,campaign);
     ctx.save(); ctx.translate(car.x,car.y); ctx.scale(sx,sy);
     ctx.beginPath(); ctx.rect(x,y,w,h); ctx.clip();
     for (let i=0;i<count;i++) {
-      const px = x + (i+.5)*w/Math.max(1,count), py = y+h*.36;
+      const moved = Number.isFinite(options.time), px = x + (i+.5)*w/Math.max(1,count) + (moved ? Math.sin(options.time*1.3+i*2.1)*1.1 : 0), py = y+h*.36 + (moved ? Math.max(0,Math.sin(options.time*.7+i*1.7))*-1.2 : 0);
       ctx.beginPath(); ctx.arc(px,py,Math.min(2.5,h*.18),0,Math.PI*2); ctx.fillStyle = '#c4c7ab'; ctx.fill();
       ctx.beginPath(); ctx.moveTo(px,py+h*.16); ctx.lineTo(px,y+h*.95); ctx.strokeStyle='#97aaa0'; ctx.lineWidth=3; ctx.stroke();
     }
@@ -139,3 +142,6 @@ export function drawPaintedIndustrialCarrier(ctx,carrier,{reducedMotion=false}={
   drawPaintedTransportFrame(ctx,'carrier',name,{x:carrier.x,y:carrier.y,scaleX:carrier.w/frame.nominal[0],scaleY:1});
   return true;
 }
+
+/** One authored cell, with its decoded sheet, for scenes that stand it on the ground themselves. */
+export const cellOfTransport = (atlas, name) => { const image = images.get(atlas), cell = PAINTED_TRANSPORT_LAYOUT[atlas]?.frames[name]; return cell ? { image, source: cell.source } : null; };
