@@ -1,7 +1,7 @@
 import { decimal, percent } from './locale.mjs';
 import { groundsBriefing, groundsReceipt, groundsStats } from './mission-grounds.mjs';
 import { readKit, kitRefusal, fitWalker } from './equipment.mjs';
-import { EQUIPMENT_TABS, renderEquipment, withPart, secondaryLabel, kitStatus } from './equipment-ui.mjs';
+import { EQUIPMENT_TABS, renderEquipment, renderLiveries, withPart, secondaryLabel, kitStatus } from './equipment-ui.mjs';
 import { magazineGauge } from './combat-traces.mjs';
 import { CONTRACTS } from './contracts.mjs';
 import { WALKERS, PLAYABLE_WALKERS, MISSIONS, CAMPAIGN_MISSIONS, DIFFICULTIES, VOICE_TRANSLATION_PAIRS } from './content.mjs';
@@ -30,7 +30,8 @@ import { paintedHangarStatus } from './painted-hangar.mjs';
 import { paintedFieldPropsStatus } from './painted-field-props.mjs';
 import { paintedFoundrySteamStatus } from './painted-foundry-steam.mjs';
 import { paintedProjectilesStatus } from './painted-projectiles.mjs';
-import { loadPaintedChassis, paintedWalkerStatus } from './painted-walkers.mjs';
+import { loadPaintedChassis, paintedWalkerStatus, drawLiverySample } from './painted-walkers.mjs';
+import { LIVERIES, liveryFor, readLiveries, wearLivery } from './liveries.mjs';
 import { paintedThyrStatus } from './painted-thyr.mjs';
 import { paintedCerbereStatus } from './painted-cerbere.mjs';
 import { paintedTransportStatus } from './painted-transport.mjs';
@@ -89,6 +90,7 @@ if (PLAYABLE_WALKERS.some(w => w.id === saved.walkerId)) settings.walkerId = sav
 const SIMULATIONS = [...MISSIONS, ...EXERCISES];
 if (SIMULATIONS.some(m => m.id === saved.missionId)) settings.missionId = saved.missionId;
 settings.kits = Object.fromEntries(PLAYABLE_WALKERS.filter(w => saved.kits?.[w.id]).map(w => [w.id, readKit(saved.kits[w.id])]));
+settings.liveries = readLiveries(saved.liveries, PLAYABLE_WALKERS.map(w => w.id));
 const records = load('imperium.records.v1', {});
 let storageAvailable = true;
 function persist(key, value) { try { localStorage.setItem(key, JSON.stringify(value)); } catch { storageAvailable = false; $('local-status').textContent = 'PRÉFÉRENCES POUR CETTE SESSION'; } }
@@ -122,6 +124,7 @@ function selectedKit() {
   const kit = readKit(settings.kits[selectedWalker().id]);
   return kitRefusal(selectedWalker(), kit, partOpen) ? readKit(null) : kit;
 }
+const selectedLivery = id => liveryFor(settings.liveries, id, partOpen);
 const selectedMission = () => SIMULATIONS.find(m => m.id === settings.missionId);
 /** A defeat of these missions is kept in the dossier. */
 const PERSISTENT_SORTIES = ['MI06', 'MI07', 'MI08', 'MI09', 'MI10', 'MI11', 'MI12', 'MI13', 'MI14', ...SORTIE_IDS];
@@ -699,10 +702,24 @@ $('kit-panel').addEventListener('click', event => {
   renderHangarUI();
   document.querySelector(focus)?.focus({ preventScroll: true });
 });
+/** Samples need the decoded sheet; the sheet of a catalogue chassis arrives after the panel is drawn. */
+function renderLiveryPanel() {
+  const w = selectedWalker(), id = w.id;
+  wearLivery(id, selectedLivery(id));
+  $('livery-panel').innerHTML = renderLiveries({ walker: w, worn: selectedLivery(id), open: partOpen, missionName: item => CAMPAIGN_MISSIONS.find(m => m.id === item).name });
+  const paint = () => all('[data-livery-sample]').forEach(canvas => drawLiverySample(canvas, id, canvas.dataset.liverySample));
+  setTimeout(paint, 0); Promise.all([loadPaintedChassis(id), streamCore()]).then(() => { if (selectedWalker().id === id) paint(); });
+}
+$('livery-panel').addEventListener('click', event => {
+  const choice = event.target.closest('[data-livery]'); if (!choice || choice.disabled) return;
+  const id = choice.dataset.livery; if (id && !LIVERIES.some(item => item.id === id)) return;
+  settings.liveries[selectedWalker().id] = id || undefined; saveSettings(); audio.event('reload'); renderLiveryPanel();
+  document.querySelector(`[data-livery="${id}"]`)?.focus({ preventScroll: true });
+});
 function renderHangarUI() {
   const w = fitWalker(selectedWalker(), selectedKit(), null);
   renderKit();
-  loadPaintedChassis(w.id);
+  renderLiveryPanel();
   $('rig-class').textContent = `${w.legs} APPUIS / ${w.weight} TONNES`;
   $('rig-role').textContent = `${w.designation} / ${w.role}`;
   $('rig-name').textContent = w.name.toUpperCase();
@@ -981,7 +998,7 @@ function enterMission(nextGame) {
   closeDialogs(); clearInput();
   game = nextGame;
   streamPlanet(game.planetId, { exclusive: !observed, contract: Boolean(game.mission.contract), exercise: game.mission.exercise && game.missionId, grounds: game.engagement?.overlay && game.missionId }); governor.reset(); lastDrawnAt = 0;
-  loadPaintedChassis(game.walkerId);
+  loadPaintedChassis(game.walkerId); wearLivery(game.walkerId, selectedLivery(game.walkerId));
   if (!game.mission.walkerId) settings.walkerId = game.walkerId; // A lent chassis does not replace the assigned one.
   settings.assist = game.assist; settings.difficulty = game.difficultyId;
   applySettings(); saveSettings();
@@ -1484,7 +1501,7 @@ function frame(now) {
       const view = $('briefing-view'); view.getContext('2d').drawImage(renderer.canvas, 0, 0, view.width, view.height);
     } else if (view === 'campaign') { title.frame(dt, { pointer: lean, still: settings.motion }); centreBasin(); basin.frame(dt, basinWorlds, { shown: shownWorld, still: settings.motion }); }
     else if (view === 'operations') title.frame(dt, { pointer: lean, still: settings.motion });
-    else if (view === 'hangar') hangarRenderer.renderHangar(selectedWalker(), settings.motion ? 0 : now / 1000, selectedKit());
+    else if (view === 'hangar') hangarRenderer.renderHangar(fitWalker(selectedWalker(), selectedKit(), null), settings.motion ? 0 : now / 1000, selectedKit());
   } catch (error) {
     console.error('Rendering stopped safely:', error); paused = true; audio.setPaused(true);
     if (inGame && !document.querySelector('dialog[open]')) { $('pause-dialog').showModal(); toast('La liaison a rencontré une erreur. Vous pouvez revenir au pont.'); }

@@ -3,7 +3,7 @@
     "title": "ORDRE DE CENDRE",
     "tagline": "Chaque pas laisse une trace.",
     "codename": "ImperiumMarch",
-    "version": "0.51.0",
+    "version": "0.52.0",
     "date": "2026-12-23",
     "language": "fr-FR",
     "owner": "Darknigthmare",
@@ -17,7 +17,7 @@
     "balanceDisclaimer": "Dimensions, charges et valeurs de gameplay décrites ici sont des hypothèses à calibrer.",
     "qualityDisclaimer": "AAA est une ambition de qualité, pas une description du niveau de finition du prototype.",
     "sheetCount": 20,
-    "recordCount": 1318,
+    "recordCount": 1330,
     "release": {
       "playableCampaignMissions": [
         "MI01",
@@ -2291,6 +2291,60 @@
           "effect": "Stabilise une nacelle et évacue du personnel depuis un toit accessible.",
           "tradeoff": "Immobilise l’outil; aucune protection tant que la trajectoire n’est pas sécurisée.",
           "counter": "Harcèlement de la zone de chargement.",
+          "status": "Prototype"
+        },
+        {
+          "id": "AR19",
+          "name": "Rotative Moisson",
+          "family": "Canon principal",
+          "effect": "Remplace le canon : cadence multipliée par 2,4, coups serrés.",
+          "tradeoff": "Coup deux fois plus léger ; inefficace contre une plaque épaisse.",
+          "counter": "Blindage incliné, tourelles.",
+          "status": "Prototype"
+        },
+        {
+          "id": "AR20",
+          "name": "Fusil lourd Sentence",
+          "family": "Canon principal",
+          "effect": "Remplace le canon : une balle qui traverse les unités alignées.",
+          "tradeoff": "Quatre fois plus lent, magasin réduit au tiers.",
+          "counter": "Cibles rapides et dispersées.",
+          "status": "Prototype"
+        },
+        {
+          "id": "AR21",
+          "name": "Canon à dispersion Herse",
+          "family": "Canon principal",
+          "effect": "Remplace le canon : sept éclats par coup.",
+          "tradeoff": "Portée limitée à cinquante mètres ; les éclats touchent aussi civils et installations.",
+          "counter": "Garder ses distances.",
+          "status": "Prototype"
+        },
+        {
+          "id": "AR22",
+          "name": "Projecteur Fournaise",
+          "family": "Canon principal",
+          "effect": "Remplace le canon : jet continu au contact.",
+          "tradeoff": "Portée très courte.",
+          "counter": "Tir à distance, véhicules rapides.",
+          "status": "Prototype"
+        },
+        {
+          "id": "AR23",
+          "name": "Lance-braise Forge",
+          "family": "Canon principal",
+          "effect": "Remplace le canon : projectile lent qui éclate.",
+          "tradeoff": "Souffle sans distinction ; magasin réduit.",
+          "counter": "Sortir de l’axe à temps.",
+          "status": "Prototype"
+        },
+        {
+          "id": "AR24",
+          "name": "Canon de veille Écho",
+          "family": "Canon principal",
+          "effect": "Remplace le canon : obus réglés contre les unités volantes.",
+          "tradeoff": "Un tiers de dégâts en moins au sol.",
+          "counter": "Attaque terrestre.",
           "status": "Prototype"
         }
       ]
@@ -10365,6 +10419,30 @@
           "expected": "La personne décrit la machine comme lourde, ne voit aucun pied glisser et repère la fin du rechargement sans le HUD.",
           "priority": "P1",
           "status": "À produire"
+        },
+        {
+          "id": "QA312",
+          "area": "Équipement",
+          "scenario": "Tirer avec chacun des six canons au contact, à distance et contre une unité volante",
+          "expected": "Chaque canon dépasse le canon d’origine dans son usage et perd ailleurs ; le magasin baisse d’un coup par tir.",
+          "priority": "P1",
+          "status": "À produire"
+        },
+        {
+          "id": "QA313",
+          "area": "Rendu",
+          "scenario": "Porter chaque livrée sur un châssis à deux, quatre et six appuis, en mission et au hangar",
+          "expected": "Vitres, cuivre et déchirures restent lisibles ; aucun nombre ne change ; la campagne exportée ne contient pas la livrée.",
+          "priority": "P1",
+          "status": "À produire"
+        },
+        {
+          "id": "QA314",
+          "area": "Performance",
+          "scenario": "Jouer dix minutes en réglage Haute sur une carte graphique réelle",
+          "expected": "Soixante images par seconde tenues, ou réglage abaissé sans intervention.",
+          "priority": "P1",
+          "status": "À produire"
         }
       ]
     },
@@ -12465,6 +12543,33 @@
           "implemented": "La taille du décor suit la fluidité réelle, avec un plancher lisible et un réglage pour la garder entière.",
           "limits": "95 % des images sous 47 ms sans carte graphique, au lieu de 33 ; carte réelle non mesurée.",
           "path": "src/atmosphere-model.mjs",
+          "status": "Prototype"
+        },
+        {
+          "id": "PX221",
+          "link": "AR19",
+          "name": "Six canons principaux",
+          "implemented": "Emplacement Canon de l’atelier. Nombres relatifs au châssis, tir, silhouette, lumière et son propres ; sauvegardés avec l’équipement.",
+          "limits": "Pas de boucle peinte propre : le canon est dessiné. Aucun canon dans les épreuves.",
+          "path": "src/equipment.mjs",
+          "status": "Prototype"
+        },
+        {
+          "id": "PX222",
+          "link": "AS06",
+          "name": "Seize livrées",
+          "implemented": "Copie repeinte de la feuille du châssis, choisie au hangar, ouverte par rapport classé, gardée dans les réglages.",
+          "limits": "Apparence seule. Demande un canvas lisible ; sinon la peinture d’origine reste.",
+          "path": "src/liveries.mjs",
+          "status": "Prototype"
+        },
+        {
+          "id": "PX223",
+          "link": "AS22",
+          "name": "Matière et lumière",
+          "implemented": "Relief, creux, ombres, transmission, reflets et caustiques, liseré, courbe filmique et bloom en réglages Haute et Ultra.",
+          "limits": "Vitesse non mesurée sur une carte graphique réelle.",
+          "path": "src/gpu-material.mjs",
           "status": "Prototype"
         }
       ]

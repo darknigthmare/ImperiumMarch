@@ -539,6 +539,14 @@ Le jeu s’appelle **ORDRE DE CENDRE**. Signature : **Chaque pas laisse une trac
 - `docs/OP02_V051.md` décrit la tranche. Le bilan d’OP02 compte les 47 familles du manifeste d’un bloc, selon l’arrivée réelle du transport ; ne jamais en déduire un nombre de personnes.
 - `npm run check:missions-browser -- op02` joue la réussite puis l’abandon dans Chromium.
 
+## Matière, livrées et canons — 0.52
+
+- `docs/MATIERE_V052.md` décrit la tranche. `src/gpu-material.mjs` ne sert que les réglages `material` (Haute, Ultra) ; la courbe filmique doit laisser intacte une couleur sans lumière.
+- `src/surface-dress.mjs` habille le trait seulement pendant une image moderne (`dressing`). Hors de là, les dessins historiques restent à l’octet près.
+- Une livrée (`src/liveries.mjs`) est un réglage de l’appareil : jamais dans la campagne, jamais un nombre. Elle garde lumière, vitres et cuivre de la peinture.
+- Un canon (`slot: 'gun'`) est un module dont les nombres sont des parts de ceux du châssis. La bouche, la visée et les collisions restent communes. Changer une part publiée invalide les reprises qui le portent.
+- Les sons de canon sont dans `GUN_CUES`, hors de la bibliothèque exportée : `SOUND_CUES` garde sa liste publiée.
+
 ## Outils de développement IA
 
 Ce dépôt peut utiliser [Spec Kit](https://github.com/github/spec-kit),

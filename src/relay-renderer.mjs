@@ -1,9 +1,10 @@
 /** MI12 view: every state, component and foot position is supplied by simulation. */
+import { dressBeam } from './surface-dress.mjs';
 import { drawRelayAsset } from './relay-assets.mjs';
 import { drawPaintedRelaySiteAsset, drawPaintedPraetor } from './painted-relay.mjs';
 function drawRelayPresentation(ctx, options) { return drawPaintedRelaySiteAsset(ctx, options) || drawRelayAsset(ctx, options); }
 const pct = value => Math.round(value * 100);
-function line(c, x1, y1, x2, y2, color, width = 1) { c.beginPath(); c.moveTo(x1, y1); c.lineTo(x2, y2); c.strokeStyle = color; c.lineWidth = width; c.stroke(); }
+function line(c, x1, y1, x2, y2, color, width = 1) { c.beginPath(); c.moveTo(x1, y1); c.lineTo(x2, y2); c.strokeStyle = color; c.lineWidth = width; c.stroke(); dressBeam(c, x1, y1, x2, y2, color, width); }
 function label(c, text, x, y, size = 10, color = '#d3d7af', max = 460) { c.font = `500 ${size}px "Courier New", monospace`; c.textAlign = 'center'; c.fillStyle = color; c.fillText(text, x, y, max); }
 function work(c, p) { if (!p.working) return; c.fillStyle = '#354e3c'; c.fillRect(p.x - 37, p.y - p.h / 2 - 9, 74, 4); c.fillStyle = '#d9c397'; c.fillRect(p.x - 37, p.y - p.h / 2 - 9, 74 * p.progress, 4); }
 function health(c, p) { if (p.destroyed || p.hp === p.maxHp) return; c.fillStyle = '#293e31'; c.fillRect(p.x - 30, p.y - p.h / 2 - 4, 60, 3); c.fillStyle = '#d8aa80'; c.fillRect(p.x - 30, p.y - p.h / 2 - 4, 60 * p.hp / p.maxHp, 3); }

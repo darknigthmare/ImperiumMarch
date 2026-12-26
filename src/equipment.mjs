@@ -22,8 +22,18 @@ export const ARMS = Object.freeze([
   { id: 'AR17', name: 'Sonde Défriche', unlock: 'MI24', mass: 2, stock: 6, unit: 'SONDES', cooldown: 1.4, heat: 3, effect: 'Fait sauter une mine déjà repérée, de loin.', cost: 'Ne trouve rien seule. Le bois ne lui répond pas.' },
   { id: 'AR18', name: 'Lance-câble Secours', unlock: 'MI28', mass: 2, stock: 5, unit: 'CÂBLES', cooldown: 2, heat: 2, stance: 'planted', grounds: '26', effect: 'Descend les gens d’un toit, deux fois plus vite que l’escalier.', cost: 'Clouée sur place tant que le câble est tendu. Jamais sous le feu.' },
 ]);
-export const SLOTS = Object.freeze({ feet: 'Pieds', hull: 'Coque', reactor: 'Réacteur', sensors: 'Capteurs', cockpit: 'Cockpit', payload: 'Charge utile' });
+export const SLOTS = Object.freeze({ gun: 'Canon', feet: 'Pieds', hull: 'Coque', reactor: 'Réacteur', sensors: 'Capteurs', cockpit: 'Cockpit', payload: 'Charge utile' });
+/** Another main gun on the chassis's own mount: every figure is a share of what that chassis fires, so a heavy walker stays a heavy walker. */
+const gun = (id, name, unlock, mass, effect, cost, [damage, rate, heat, magazine], shot) => ({ id, slot: 'gun', name, unlock, mass, effect, cost, fit: w => {
+  w.damage = Math.round(w.damage * damage * 10) / 10; w.fireRate = Math.round(w.fireRate * rate * 1000) / 1000; w.shotHeat = Math.round(w.shotHeat * heat * 100) / 100; w.ammo = Math.max(2, Math.round(w.ammo * magazine)); w.weapon = name; w.gun = { id, ...shot };
+} });
 export const MODULES = Object.freeze([
+  gun('AR19', 'Rotative Moisson', 'MI03', 2, 'Deux fois et demie plus de coups, serrés comme une pluie.', 'Chaque coup pèse deux fois moins. Une plaque épaisse ne la sent pas.', [.46, .42, .45, 2.4], { kind: 'needle', speed: 1240, spread: .05 }),
+  gun('AR20', 'Fusil lourd Sentence', 'MI06', 3, 'Une balle, une ligne : elle traverse tout ce qui s’y tient.', 'Quatre fois plus lent, un tiers du magasin. Un tir manqué se paie.', [3.3, 4, 3, .34], { kind: 'slug', speed: 2300, pierce: true, kick: 9 }),
+  gun('AR21', 'Canon à dispersion Herse', 'MI09', 2, 'Sept éclats d’un coup. De près, rien ne reste debout.', 'Au-delà de cinquante mètres, plus rien. Et les éclats ne trient pas.', [.55, 2.8, 2.3, .5], { kind: 'pellet', speed: 1180, pellets: 7, fan: .055, life: .42, kick: 6 }),
+  gun('AR22', 'Projecteur Fournaise', 'MI13', 3, 'Un jet de fonte en feu, continu, contre tout ce qui approche.', 'Portée très courte. Chauffe la machine autant que la cible.', [.85, .4, .5, 2.6], { kind: 'flame', speed: 760, life: .46, spread: .12, radius: 9 }),
+  gun('AR23', 'Lance-braise Forge', 'MI18', 4, 'Une goutte de métal blanc, lente, qui éclate à l’arrivée.', 'On la voit venir. Son souffle n’épargne ni un mur ni un passant.', [3, 3, 2.6, .45], { kind: 'plasma', speed: 640, type: 'rocket', blast: 72, radius: 6, kick: 4 }),
+  gun('AR24', 'Canon de veille Écho', 'MI12', 2, 'Obus à éclatement réglé : deux fois et demie plus dur pour ce qui vole.', 'Contre le sol, un tiers de moins que le canon d’origine.', [.68, 1.15, 1.05, .9], { kind: 'burst', speed: 1500, air: 3.6 }),
   { id: 'MD01', slot: 'feet', name: 'Semelles à peignes', unlock: 'MI01', mass: 1, effect: 'Moitié de la glisse en moins, partout.', cost: 'On les entend. Repéré de 10 % plus loin.', fit: w => { w.grip = .5; w.visible *= 1.1; } },
   { id: 'MD02', slot: 'feet', name: 'Patins d’estran', unlock: 'MI05', mass: 1, effect: 'La vase et l’eau portent la machine.', cost: 'Foulée plus lente de 14 %.', fit: w => { w.wading = true; w.stepTime *= 1.14; } },
   { id: 'MD03', slot: 'feet', name: 'Griffes isothermes', unlock: 'MI17', mass: 1, effect: 'Sur Sereis, la glace ne fait plus glisser.', cost: 'L’énergie revient 25 % moins vite.', fit: w => { w.iceGrip = true; w.recharge = .75; } },

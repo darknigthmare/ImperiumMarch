@@ -53,12 +53,23 @@ export const SOUND_CUES = {
   'gate-lock': cue('Verrou d’écluse effectivement engagé', ['AS50','AS54'], [toneLayer(105,35,.5,.26),noiseLayer(.17,.23,1700),toneLayer(710,280,.17,.09,.1,'metal')]),
 };
 
+/** The alternative main guns, each with its own weight. Played live only: the exported library keeps its published list. */
+export const GUN_CUES = {
+  'gun-needle': cue('Rafale de la rotative', ['AS25'], [toneLayer(210,96,.05,.26,0,'triangle'),noiseLayer(.045,.3,5200)]),
+  'gun-slug': cue('Détonation du fusil lourd', ['AS25'], [toneLayer(92,22,.42,.62,0,'triangle'),noiseLayer(.05,.62,7600),noiseLayer(.5,.34,1500,.02),toneLayer(1480,420,.16,.09,.05,'metal')]),
+  'gun-pellet': cue('Décharge à dispersion', ['AS25'], [toneLayer(112,30,.2,.5,0,'triangle'),noiseLayer(.18,.56,2700),noiseLayer(.09,.24,5600,.05)]),
+  'gun-flame': cue('Souffle du projecteur', ['AS25'], [noiseLayer(.22,.34,820),noiseLayer(.18,.14,2600,.02),toneLayer(66,48,.2,.12)]),
+  'gun-plasma': cue('Départ d’une goutte de métal', ['AS25'], [toneLayer(76,190,.3,.3),toneLayer(152,70,.34,.24,.05,'metal'),noiseLayer(.3,.24,1300)]),
+  'gun-burst': cue('Tir à éclatement réglé', ['AS25'], [toneLayer(168,58,.12,.4,0,'triangle'),noiseLayer(.07,.36,4400),toneLayer(960,620,.07,.1,.03,'metal')]),
+};
+export const PLAYED_CUES = { ...SOUND_CUES, ...GUN_CUES };
+
 /** The cue an event plays: one rule for the ear and for the written captions. */
 export function cueOf(eventOrType, game = null) { const id = typeof eventOrType === 'string' ? eventOrType : eventOrType?.soundCue || eventOrType?.type; return id === 'step' && game?.planetId === 'PL02' ? 'step-wet' : id === 'step' && game?.planetId === 'PL03' ? 'step-fibre' : id; }
 const UNWRITTEN = new Set(['radio', 'objective', 'decision', 'victory', 'defeat', 'step', 'step-wet', 'step-fibre', 'shot', 'rocket']);
 /** What a player without sound would miss: the cue in words and the side it comes from. Our own steps and shots are seen. */
 export function soundCaption(event, game) {
-  const id = cueOf(event, game), cue = SOUND_CUES[id]; if (!cue || UNWRITTEN.has(id)) return null;
+  const id = cueOf(event, game), cue = PLAYED_CUES[id]; if (!cue || UNWRITTEN.has(id) || GUN_CUES[id]) return null;
   const gap = Number.isFinite(event.x) ? event.x - game.player.x : 0, side = Math.abs(gap) < 160 ? '' : gap < 0 ? '◀ ' : ' ▶';
   return { id, danger: cue.priority === 'danger', text: gap < -160 ? `${side}${cue.caption}` : `${cue.caption}${side}` };
 }
@@ -103,7 +114,7 @@ function renderLayers(layers,duration,options={}) {
   return output;
 }
 export function renderSoundCue(id,options={}) {
-  const definition=SOUND_CUES[id];if(!definition)throw new RangeError(`Unknown sound cue: ${id}`);
+  const definition=PLAYED_CUES[id];if(!definition)throw new RangeError(`Unknown sound cue: ${id}`);
   return renderLayers(definition.layers,definition.duration,{...options,seed:6173+(options.variant||0)*127});
 }
 export function renderAmbience(planetId,options={}) {
@@ -185,7 +196,7 @@ export class AudioEngine {
   stopAll(){for(const voice of [...this.voices])this.stopVoice(voice);this.loops.clear();}
   startScene(){if(!this.ready)return;const sampleRate=this.context.sampleRate,{planetId,mood}=this.scene;if(PLANET_SOUNDS[planetId]&&!this.loops.has('ambience'))this.playBuffer(this.buffer(`planet:${planetId}`,()=>renderAmbience(planetId,{sampleRate})),{loop:true,level:.8,key:'ambience'});if(MUSIC_MOTIFS[mood]&&!this.loops.has('music'))this.playBuffer(this.buffer(`motif:${mood}`,()=>renderMotif(mood,{sampleRate})),{loop:true,level:.23,key:'music'});}
   playCue(id,options={}){
-    if(!this.ready||!SOUND_CUES[id])return false;const definition=SOUND_CUES[id],variant=(options.variant||0)%4,sampleRate=this.context.sampleRate;
+    if(!this.ready||!PLAYED_CUES[id])return false;const definition=PLAYED_CUES[id],variant=(options.variant||0)%4,sampleRate=this.context.sampleRate;
     const played=this.playBuffer(this.buffer(`cue:${id}:${variant}`,()=>renderSoundCue(id,{sampleRate,variant})),{priority:definition.priority});if(!played)return false;
     if(definition.priority==='danger'||id==='radio')for(const [key,level]of [['ambience',.8],['music',.23]]){const voice=this.loops.get(key);if(!voice)continue;const t=this.context.currentTime,gain=voice.gain.gain;gain.cancelScheduledValues(t);gain.setTargetAtTime(level*.42,t,.03);gain.setTargetAtTime(level,t+Math.max(.7,definition.duration),.3);}
     return true;

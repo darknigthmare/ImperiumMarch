@@ -1,11 +1,12 @@
 /** MI14 presentation: authoritative bodies, shared gallery and material work only. */
+import { dressBeam } from './surface-dress.mjs';
 import { terrainAt } from './simulation.mjs';
 import { drawWorkshopAsset } from './workshop-assets.mjs';
 
 const clamp = (n, a, b) => Math.max(a, Math.min(b, n));
 const pct = value => Math.round((value || 0) * 100);
 const palette = { steel: '#627a80', edge: '#b0bdac', amber: '#e1b370', mint: '#b7d9bc', lost: '#d69a7e', ink: '#20363f' };
-function line(c, x1, y1, x2, y2, color, width = 1) { c.beginPath(); c.moveTo(x1, y1); c.lineTo(x2, y2); c.strokeStyle = color; c.lineWidth = width; c.stroke(); }
+function line(c, x1, y1, x2, y2, color, width = 1) { c.beginPath(); c.moveTo(x1, y1); c.lineTo(x2, y2); c.strokeStyle = color; c.lineWidth = width; c.stroke(); dressBeam(c, x1, y1, x2, y2, color, width); }
 function label(c, value, x, y, size = 10, color = '#d9d2b2', width = 350) { c.font = `500 ${size}px "IBM Plex Mono", "Courier New", monospace`; c.fillStyle = color; c.textAlign = 'center'; c.fillText(value, x, y, width); }
 function progress(c, job, x, y, width = 92) {
   if (!job?.working) return;

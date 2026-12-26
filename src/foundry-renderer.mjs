@@ -1,4 +1,5 @@
 /** Kharon rendering follows actual bodies, contacts, transfers and thermal clocks. */
+import { dressBeam } from './surface-dress.mjs';
 import { terrainAt, foundrySurfaceAt } from './simulation.mjs';
 import { drawFoundryAsset } from './foundry-assets.mjs';
 import { drawPaintedIndustrialCarrier, drawPaintedIndustrialCargo } from './painted-transport.mjs';
@@ -8,7 +9,7 @@ const drawSiteAsset = (ctx, options) => {
   if (!drawPaintedFoundrySiteAsset(ctx, options)) drawFoundryAsset(ctx, options);
 };
 const pct = n => Math.round((n || 0) * 100);
-function line(c, x1, y1, x2, y2, color, width = 1) { c.beginPath(); c.moveTo(x1, y1); c.lineTo(x2, y2); c.strokeStyle = color; c.lineWidth = width; c.stroke(); }
+function line(c, x1, y1, x2, y2, color, width = 1) { c.beginPath(); c.moveTo(x1, y1); c.lineTo(x2, y2); c.strokeStyle = color; c.lineWidth = width; c.stroke(); dressBeam(c, x1, y1, x2, y2, color, width); }
 function label(c, value, x, y, size = 10, color = '#d9d2b2', max = 450) { c.font = `500 ${size}px "IBM Plex Mono", "Courier New", monospace`; c.fillStyle = color; c.textAlign = 'center'; c.fillText(value, x, y, max); }
 function work(c, job, x, y) { if (!job.working && !(job.elapsed > 0 && job.progress < 1)) return; c.fillStyle = '#304748'; c.fillRect(x - 38, y, 76, 4); c.fillStyle = job.working ? '#e4bc75' : '#a6bab2'; c.fillRect(x - 38, y, 76 * job.progress, 4); }
 function hp(c, body) { if (body.destroyed || body.hp >= body.maxHp) return; c.fillStyle = '#38494a'; c.fillRect(body.x - 35, body.y - body.h / 2 - 9, 70, 3); c.fillStyle = '#c9a270'; c.fillRect(body.x - 35, body.y - body.h / 2 - 9, 70 * body.hp / body.maxHp, 3); }

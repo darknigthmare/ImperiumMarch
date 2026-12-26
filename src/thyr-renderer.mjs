@@ -1,4 +1,5 @@
 /** MI09 drawing only. All objects, contacts and outcomes come from the live state. */
+import { dressBeam } from './surface-dress.mjs';
 import { terrainAt, livingRouteSurfaceAt } from './simulation.mjs';
 import { drawThyrAsset as drawVectorThyrAsset } from './thyr-assets.mjs';
 import { drawPaintedThyrPart, paintedThyrAttachmentPoints } from './painted-thyr.mjs';
@@ -10,7 +11,7 @@ const drawThyrAsset = (ctx, options) => drawPaintedRouteAsset(ctx, options) || d
 
 const percent = v => Math.round((v || 0) * 100);
 const damageState = o => o.destroyed ? 'destroyed' : o.hp < o.maxHp * .6 ? 'damaged' : 'normal';
-function line(c, x1, y1, x2, y2, color, width = 1) { c.beginPath(); c.moveTo(x1, y1); c.lineTo(x2, y2); c.strokeStyle = color; c.lineWidth = width; c.stroke(); }
+function line(c, x1, y1, x2, y2, color, width = 1) { c.beginPath(); c.moveTo(x1, y1); c.lineTo(x2, y2); c.strokeStyle = color; c.lineWidth = width; c.stroke(); dressBeam(c, x1, y1, x2, y2, color, width); }
 function label(c, text, x, y, size = 11, color = '#d7ddba', align = 'center') { c.font = `500 ${size}px "IBM Plex Mono", "Courier New", monospace`; c.fillStyle = color; c.textAlign = align; c.fillText(text, x, y); }
 function health(c, o, width = 64) { if (o.destroyed || o.hp >= o.maxHp) return; c.fillStyle = '#142d2a'; c.fillRect(o.x - width / 2, o.y - o.h / 2 - 10, width, 3); c.fillStyle = '#c5b180'; c.fillRect(o.x - width / 2, o.y - o.h / 2 - 10, width * Math.max(0, o.hp / o.maxHp), 3); }
 function station(c, o, name, done) {
@@ -158,7 +159,8 @@ export function drawLivingRouteActors(renderer, s, t) {
     drawThyrAsset(c, { part: `longuedorse-${animal.age}`, state, x: animal.x, y: animal.y + animal.h / 2, width: animal.w, height: animal.h, facing: animal.targetX < animal.x ? -1 : 1, progress: (t * .8 + animal.x * .003) % 1,
       entity: animal, time: s.elapsed, reducedMotion: renderer.combatReducedMotion });
     health(c, animal, 40);
-    if (animal.flash > 0) { c.strokeStyle = '#d9c397'; c.lineWidth = 1.5; c.strokeRect(animal.x - animal.w / 2 - 3, animal.y - animal.h / 2 - 3, animal.w + 6, animal.h + 6); }
+    if (animal.flash > 0 && renderer.modern) { c.save(); c.globalCompositeOperation = 'lighter'; c.globalAlpha = Math.min(.4, animal.flash * 2); c.fillStyle = '#c98a55'; c.beginPath(); c.ellipse(animal.x, animal.y, animal.w * .5, animal.h * .42, 0, 0, Math.PI * 2); c.fill(); c.restore(); }
+    else if (animal.flash > 0) { c.strokeStyle = '#d9c397'; c.lineWidth = 1.5; c.strokeRect(animal.x - animal.w / 2 - 3, animal.y - animal.h / 2 - 3, animal.w + 6, animal.h + 6); }
   }
   const convoy = r.logistics;
   if (renderer.visible(convoy.x, 180)) {

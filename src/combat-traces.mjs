@@ -21,6 +21,12 @@ export function gunRecoil(p, walker, options = {}) {
   return Math.min(9, 4 + walker.legs) * left * left;
 }
 
+/** How much of the muzzle flash is left. Another gun keeps the same seven hundredths of a second, whatever its rate. */
+export function muzzleFlash(p, walker) {
+  if (!walker.gun) return p.fireCooldown > .1 ? 1 : 0;
+  return p.fireCooldown > 0 && walker.gun.kind !== 'flame' ? Math.min(1, 1 - (walker.fireRate - p.fireCooldown) / .07) : 0;
+}
+
 /** Loaded share of the magazine. While reloading it shows elapsed time, never rounds that do not exist yet. */
 export function magazineGauge(p, legs) {
   if (p.reloadTime > 0) return { reloading: true, share: Math.max(0, Math.min(1, 1 - p.reloadTime / (legs === 4 ? 2.2 : 1.8))) };

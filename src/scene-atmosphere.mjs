@@ -5,21 +5,23 @@ import { farHorizon } from './far-worlds.mjs';
 import { paintedWorldImage, worldPanoramaProjection } from './painted-worlds.mjs';
 import { groundUnder, terrainAt } from './simulation.mjs';
 import { clipHalls } from './sortie-renderer.mjs';
+import { muzzleFlash } from './combat-traces.mjs';
 
 const W = 1600, H = 900, FIELD_W = 512, FIELD_H = 288, TAU = Math.PI * 2;
 const hash = n => { const x = Math.sin(n * 127.13 + 311.7) * 43758.5453; return x - Math.floor(x); };
 const modulo = (n, d) => ((n % d) + d) % d;
 const makeCanvas = (width, height) => Object.assign(document.createElement('canvas'), { width, height });
 
+const SHOT_LIGHT = Object.freeze({ flame: [30, [150, 62, 18]], plasma: [40, [255, 140, 62]], slug: [18, [255, 205, 140]], burst: [12, [120, 220, 220]], pellet: [7, [190, 120, 52]] });
 /** World-space light sources that already exist in the simulation or its effects: [x, y, radius, r, g, b]. */
 export function sceneLights(s) {
   const lights = [], p = s.player;
-  if (p.fireCooldown > .1 && s.status === 'playing') {
+  if (muzzleFlash(p, s.walker) > 0 && s.status === 'playing') {
     const length = s.walker.legs === 4 ? 112 : s.walker.legs === 6 ? 101 : 92;
     lights.push([p.x + 9 + Math.cos(p.aimAngle) * length, p.y + 8 + Math.sin(p.aimAngle) * length, 34, 255, 190, 105]);
   }
   if (p.heat > 55) lights.push([p.x, p.y - 8, 20, (p.heat - 45) * 2.6, (p.heat - 45) * .9, 12]);
-  for (const shot of s.projectiles) lights.push([shot.x, shot.y, shot.type === 'rocket' ? 20 : 11, ...(shot.team === 'player' ? [235, 165, 82] : [225, 112, 66])]);
+  for (const shot of s.projectiles) lights.push([shot.x, shot.y, SHOT_LIGHT[shot.kind]?.[0] || (shot.type === 'rocket' ? 20 : 11), ...(SHOT_LIGHT[shot.kind]?.[1] || (shot.team === 'player' ? [235, 165, 82] : [225, 112, 66]))]);
   for (const part of s.particles) {
     if (part.type === 'smoke') continue;
     const k = Math.max(0, part.life / part.maxLife), size = part.type === 'blast' ? 26 : 9;
@@ -60,6 +62,7 @@ export class SceneAtmosphere {
       const pose = worldPanoramaProjection({ imageWidth: image.naturalWidth || image.width, imageHeight: image.naturalHeight || image.height,
         cameraX: r.cameraX, worldLength: s.mission.length, width: W, height: 740, reducedMotion: this.reducedMotion });
       this.gpu.drawSky(r.ctx, this.state, this.tier, pose);
+      if (this.tier.material) this.gpu.material.drawWater(r.ctx, this.state, image, pose, this.strength);
     }
     this.drawPrecipitation(0);
   }
@@ -81,15 +84,17 @@ export class SceneAtmosphere {
       const layer = this.layer.getContext('2d'), small = this.small.getContext('2d'), camera = r.cameraX;
       small.clearRect(0, 0, FIELD_W, FIELD_H); small.drawImage(this.layer, 0, 0, FIELD_W, FIELD_H);
       this.gpu.updateLight(this.small, this.drawEmission(), this.state, this.tier, camera);
+      if (this.tier.material) this.gpu.material.relight(this.layer, this.state, { camera, heightAt: x => r.tilt ? 2000 : groundUnder(this.game, x + camera), strength: this.strength, still: this.reducedMotion });
       // source-atop keeps transparent air transparent: light can never spill a halo onto the horizon.
       layer.globalCompositeOperation = 'source-atop'; this.gpu.drawShade(layer, this.state, .62 * this.strength); layer.globalCompositeOperation = 'source-over';
       this.gpu.renderAir(this.state, camera, this.strength);
-      screen.save(); screen.globalCompositeOperation = 'screen'; screen.drawImage(this.gpu.canvas, 0, 0, W, H); screen.restore();
+      screen.save(); screen.globalCompositeOperation = 'screen'; this.gpu.blit(screen, W, H); screen.restore();
       screen.drawImage(this.layer, 0, 0, W, H);
       if (this.tier.reflections && this.state.wet && !r.tilt) this.drawReflections();
-      screen.save(); screen.globalCompositeOperation = 'screen'; screen.globalAlpha = .5; screen.drawImage(this.gpu.canvas, 0, 0, W, H); screen.restore();
+      screen.save(); screen.globalCompositeOperation = 'screen'; screen.globalAlpha = .5; this.gpu.blit(screen, W, H); screen.restore();
     }
     this.drawPrecipitation(1);
+    if (this.lit && this.tier.material) this.gpu.material.finish(screen, r.canvas, this.state, { strength: this.strength, glow: this.softFlash ? .08 : .3 });
   }
 
   drawEmission() {

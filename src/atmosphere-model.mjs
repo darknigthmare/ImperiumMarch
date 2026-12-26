@@ -115,8 +115,8 @@ export const GRAPHICS_TIERS = Object.freeze({
   classic: null,
   low: { gpu: false, drops: .5, smoothing: 'medium' },
   medium: { gpu: true, clouds: [320, 148], cloudSteps: 20, cloudEvery: 3, lightEvery: 2, lightSteps: .6, reflections: false, drops: .7, smoothing: 'medium' },
-  high: { gpu: true, clouds: [480, 222], cloudSteps: 32, cloudEvery: 2, lightEvery: 1, lightSteps: 1, reflections: true, drops: 1, smoothing: 'high' },
-  ultra: { gpu: true, clouds: [800, 370], cloudSteps: 52, cloudEvery: 1, lightEvery: 1, lightSteps: 1.5, reflections: true, drops: 1.4, smoothing: 'high' },
+  high: { gpu: true, material: true, clouds: [480, 222], cloudSteps: 32, cloudEvery: 2, lightEvery: 1, lightSteps: 1, reflections: true, drops: 1, smoothing: 'high' },
+  ultra: { gpu: true, material: true, clouds: [800, 370], cloudSteps: 52, cloudEvery: 1, lightEvery: 1, lightSteps: 1.5, reflections: true, drops: 1.4, smoothing: 'high' },
 });
 export const GRAPHICS_SETTINGS = Object.freeze(['auto', ...Object.keys(GRAPHICS_TIERS)]);
 const AUTO_ORDER = ['high', 'medium', 'low'];
