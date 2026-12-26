@@ -5,6 +5,7 @@ import { PAINTED_WALKER_LAYOUT } from './painted-walker-layout.mjs';
 import { PRODUCTION_RIGS, SENTINELLE_RIG } from './production-assets.mjs';
 import { CATALOGUE_WALKERS } from './chassis.mjs';
 import { CHASSIS_LAYOUT } from './chassis-layout.mjs';
+import { dressedSheet, paintSample } from './liveries.mjs';
 
 // Literal URLs are required by the deterministic offline builder.
 export const PAINTED_WALKER_URLS = Object.freeze({
@@ -175,6 +176,12 @@ function lowerClipBounds(frame) {
   bounds = [left, top, 100 - left, bottom - top]; lowerClipCache.set(frame, bounds); return bounds;
 }
 
+/** Paints the hull of a chassis in a livery on a small canvas. False until its sheet is decoded. */
+export function drawLiverySample(canvas, walkerId, livery) {
+  const ready = readyPart({ walkerId, part: 'hull' });
+  return Boolean(ready) && paintSample(canvas, ready.image, ready.frame.source, livery);
+}
+
 /** Same transform contract as drawProductionPart. The caller must fall back to
  * that vector function when this returns false. An explicit playable ID is
  * mandatory: Cerbère's unregistered rig must never inherit the Vigie skin.
@@ -182,7 +189,7 @@ function lowerClipBounds(frame) {
 export function drawPaintedWalkerPart(ctx, options = {}) {
   if (typeof ctx.drawImage !== 'function') return false;
   const ready = readyPart(options); if (!ready) return false;
-  const { image, frame, atlas } = ready, size = PAINTED_WALKER_PART_SIZES[atlas][options.part];
+  const { frame, atlas } = ready, image = dressedSheet(ready.image, atlas), size = PAINTED_WALKER_PART_SIZES[atlas][options.part];
   const x = options.x ?? 0, y = options.y ?? 0, angle = options.rotation ?? 0;
   const width = options.width ?? size[0], height = options.height ?? size[1];
   if (![x, y, angle, width, height].every(Number.isFinite) || width <= 0 || height <= 0) return false;

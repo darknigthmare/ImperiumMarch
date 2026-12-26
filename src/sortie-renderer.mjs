@@ -2,6 +2,7 @@
  * Presentation of every shared sortie. It reads the simulated scene and the declared `art`, `halls`
  * and labels; it owns no rule, no position and no saved value.
  */
+import { dressBeam, dressPlate } from './surface-dress.mjs';
 import { groundUnder } from './simulation.mjs';
 import { alertReady, sortieForceAlert, sortieJobs, sortieRules, sortieSummary } from './sorties/engine.mjs';
 import { drawWorkshopAsset } from './workshop-assets.mjs';
@@ -20,7 +21,7 @@ const noise = n => { const x = Math.sin(n * 91.7 + 47.3) * 24634.6345; return x 
 const artOf = (s, id) => sortieRules(s.missionId).parts.find(part => part.id === id);
 const jobDone = (s, id) => Boolean(s.sortie.jobs[id]?.completedAt);
 const jobBusy = (s, id) => Boolean(s.sortie.jobs[id]?.working);
-function line(c, x1, y1, x2, y2, color, width = 1) { c.beginPath(); c.moveTo(x1, y1); c.lineTo(x2, y2); c.strokeStyle = color; c.lineWidth = width; c.stroke(); }
+function line(c, x1, y1, x2, y2, color, width = 1) { c.beginPath(); c.moveTo(x1, y1); c.lineTo(x2, y2); c.strokeStyle = color; c.lineWidth = width; c.stroke(); dressBeam(c, x1, y1, x2, y2, color, width); }
 function poly(c, points, fill) { c.beginPath(); points.forEach(([x, y], i) => i ? c.lineTo(x, y) : c.moveTo(x, y)); c.closePath(); c.fillStyle = fill; c.fill(); }
 function label(c, value, x, y, size = 10, color = '#d9d2b2', width = 350) { c.font = `500 ${size}px "IBM Plex Mono", "Courier New", monospace`; c.fillStyle = color; c.textAlign = 'center'; c.fillText(value, x, y, width); }
 
@@ -61,7 +62,7 @@ export function drawSortieBackdrop(renderer, s, t = s.elapsed) {
   }
 }
 function drawHatch(c, x, y) {
-  c.fillStyle = '#191f21'; c.fillRect(x - 24, y - 60, 48, 60); c.strokeStyle = '#8f8a6f'; c.lineWidth = 3; c.strokeRect(x - 24, y - 60, 48, 60);
+  c.fillStyle = '#191f21'; c.fillRect(x - 24, y - 60, 48, 60); c.strokeStyle = '#8f8a6f'; c.lineWidth = 3; c.strokeRect(x - 24, y - 60, 48, 60); dressPlate(c, [[x - 24, y - 60], [x + 24, y - 60], [x + 24, y], [x - 24, y]]);
   for (let k = 0; k < 5; k++) line(c, x - 14, y - 10 - k * 11, x + 14, y - 10 - k * 11, '#6c7468', 2);
   c.fillStyle = '#a9d3b6'; c.fillRect(x - 12, y - 72, 24, 5); label(c, 'TRAPPE', x, y - 78, 9, INK.mint);
 }

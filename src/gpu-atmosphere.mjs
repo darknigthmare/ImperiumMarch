@@ -8,6 +8,7 @@
  * are missing, `available` stays false and the renderer keeps its 2D image.
  */
 import { skyMask } from './atmosphere-model.mjs';
+import { Material, MATERIAL_SOURCES } from './gpu-material.mjs';
 
 const W = 1600, H = 900, SKY_H = 740;
 const OUT = [800, 450];
@@ -181,7 +182,7 @@ export class GpuAtmosphere {
   setup() {
     const gl = this.gl;
     gl.bindVertexArray(gl.createVertexArray()); gl.disable(gl.BLEND); gl.disable(gl.DEPTH_TEST);
-    this.programs = Object.fromEntries(Object.entries({ NOISE, CLOUDS, SKY_OUT, CASCADE, FLUENCE, SHADE, AIR }).map(([name, source]) => [name, this.program(name, source)]));
+    this.programs = Object.fromEntries(Object.entries({ NOISE, CLOUDS, SKY_OUT, CASCADE, FLUENCE, SHADE, AIR, ...MATERIAL_SOURCES }).map(([name, source]) => [name, this.program(name, source)]));
     this.framebuffer = gl.createFramebuffer();
     this.noise = gl.createTexture(); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_3D, this.noise);
     gl.texStorage3D(gl.TEXTURE_3D, 5, gl.RGBA8, 64, 64, 64);
@@ -199,6 +200,7 @@ export class GpuAtmosphere {
     this.cascades = [0, 1].map(() => this.target(...FIELD)); this.fluence = [0, 1].map(() => this.target(...PROBES));
     this.scene = this.upload(); this.emission = this.upload(); this.maskTexture = this.upload();
     this.clouds = null; this.lightCamera = null;
+    this.material = new Material(this);
   }
   program(name, source) {
     const gl = this.gl, program = gl.createProgram();
@@ -245,11 +247,15 @@ export class GpuAtmosphere {
   upload() { return this.texture(); }
   draw(target, paint) {
     const gl = this.gl;
-    gl.bindFramebuffer(gl.FRAMEBUFFER, target ? this.framebuffer : null);
-    if (target) gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, target.texture, 0);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, target?.texture ? this.framebuffer : null);
+    if (target?.texture) gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, target.texture, 0);
     gl.viewport(0, 0, target?.width || OUT[0], target?.height || OUT[1]);
     if (paint) paint(); else gl.drawArrays(gl.TRIANGLES, 0, 3);
   }
+
+  /** Every pass that reaches the 2D canvas is drawn in the lower left corner of this one, which only grows or follows the picture. */
+  grow(width, height) { const w = Math.max(OUT[0], width), h = Math.max(OUT[1], height); if (this.canvas.width !== w || this.canvas.height !== h) { this.canvas.width = w; this.canvas.height = h; } }
+  blit(ctx, width, height, size = { width: OUT[0], height: OUT[1] }) { ctx.drawImage(this.canvas, 0, this.canvas.height - size.height, size.width, size.height, 0, 0, width, height); }
 
   /** The painted sky is segmented once per decoded panorama, at reduced resolution. */
   setPanorama(image, climate, makeCanvas) {
@@ -287,7 +293,7 @@ export class GpuAtmosphere {
     }
     this.use('SKY_OUT');
     this.set({ clouds: clouds.targets[0].texture, mask: this.maskTexture, useMask: this.maskReady ? 1 : 0, pose: [pose.x, pose.y, pose.width, pose.height], fade: climate.fade });
-    this.draw(null); ctx.drawImage(this.canvas, 0, 0, W, SKY_H);
+    this.draw(null); this.blit(ctx, W, SKY_H);
   }
 
   /** scene: this frame's drawn silhouettes. emission: light sources on black. Both FIELD-sized. */
@@ -320,7 +326,7 @@ export class GpuAtmosphere {
   drawShade(ctx, atmosphere, strength) {
     this.use('SHADE');
     this.set({ fluence: this.fluence[0].texture, reference: this.reference, tint: atmosphere.climate.skyTop.map(v => v * .16), strength });
-    this.draw(null); ctx.drawImage(this.canvas, 0, 0, W, H);
+    this.draw(null); this.blit(ctx, W, H);
   }
   /** Leaves the air image in the shared canvas so the caller can place it behind and before the actors. */
   renderAir(atmosphere, camera, strength) {

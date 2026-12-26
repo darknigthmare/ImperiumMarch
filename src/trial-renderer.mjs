@@ -2,6 +2,7 @@
  * Presentation of the chassis trials: what a watcher sees, where a shell falls, how a wall stands.
  * Every shape reads a position, a clock or a gauge that the simulation already owns.
  */
+import { dressBeam } from './surface-dress.mjs';
 import { groundUnder } from './simulation.mjs';
 import { sortieJobs } from './sorties/engine.mjs';
 import { drawFarGround } from './far-worlds.mjs';
@@ -19,7 +20,7 @@ const noise = n => { const x = Math.sin(n * 91.7 + 47.3) * 24634.6345; return x 
 const smooth = u => { const k = Math.max(0, Math.min(1, u)); return k * k * (3 - 2 * k); };
 const mix = (a, b, k) => a + (b - a) * k;
 const done = (s, id) => s.sortie.jobs[id]?.completedAt != null;
-function line(c, x1, y1, x2, y2, color, width = 1) { c.beginPath(); c.moveTo(x1, y1); c.lineTo(x2, y2); c.strokeStyle = color; c.lineWidth = width; c.stroke(); }
+function line(c, x1, y1, x2, y2, color, width = 1) { c.beginPath(); c.moveTo(x1, y1); c.lineTo(x2, y2); c.strokeStyle = color; c.lineWidth = width; c.stroke(); dressBeam(c, x1, y1, x2, y2, color, width); }
 function poly(c, points, fill) { c.beginPath(); points.forEach(([x, y], i) => i ? c.lineTo(x, y) : c.moveTo(x, y)); c.closePath(); c.fillStyle = fill; c.fill(); }
 function text(c, value, x, y, size, color, align = 'center') { c.font = `500 ${size}px "IBM Plex Mono", "Courier New", monospace`; c.textAlign = align; c.fillStyle = color; c.fillText(value, x, y); }
 function glow(c, x, y, r, color) { const g = c.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, color); g.addColorStop(1, 'transparent'); c.fillStyle = g; c.fillRect(x - r, y - r, r * 2, r * 2); }

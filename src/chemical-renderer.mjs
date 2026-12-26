@@ -1,4 +1,5 @@
 /** MI10 drawing consumes the physical scene; it never resolves work or evidence. */
+import { dressBeam } from './surface-dress.mjs';
 import { terrainAt, chemicalSurfaceAt } from './simulation.mjs';
 import { drawChemicalAsset as drawVectorChemicalAsset } from './chemical-assets.mjs';
 import { drawPaintedChemicalAsset } from './painted-chemical.mjs';
@@ -10,7 +11,7 @@ const drawChemicalAsset = (ctx, options) => drawPaintedChemicalAsset(ctx, option
 const drawThyrAsset = (ctx, options) => drawPaintedThyrPart(ctx, options) || drawVectorThyrAsset(ctx, options);
 
 const pct = n => Math.round((n || 0) * 100);
-function line(c, x1, y1, x2, y2, color, width = 1) { c.beginPath(); c.moveTo(x1, y1); c.lineTo(x2, y2); c.strokeStyle = color; c.lineWidth = width; c.stroke(); }
+function line(c, x1, y1, x2, y2, color, width = 1) { c.beginPath(); c.moveTo(x1, y1); c.lineTo(x2, y2); c.strokeStyle = color; c.lineWidth = width; c.stroke(); dressBeam(c, x1, y1, x2, y2, color, width); }
 function label(c, value, x, y, size = 10, color = '#d9dfbb', max = 420) { c.font = `500 ${size}px "IBM Plex Mono", "Courier New", monospace`; c.fillStyle = color; c.textAlign = 'center'; c.fillText(value, x, y, max); }
 function work(c, o, x = o.x, y = o.y - o.h / 2 - 8) {
   if (!o.working) return;

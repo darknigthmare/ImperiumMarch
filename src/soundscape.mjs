@@ -2,7 +2,7 @@
  * The sound stage: where a sound comes from, how far, in what place, and how tense the moment is.
  * It reads the same simulated events and positions as the picture and writes nothing. Everything is computed: no sample, no request.
  */
-import { AudioEngine, MUSIC_MOTIFS, SOUND_CUES } from './audio.mjs';
+import { AudioEngine, MUSIC_MOTIFS, PLAYED_CUES } from './audio.mjs';
 import { atmosphereAt } from './atmosphere-model.mjs';
 import { enemyPresent } from './simulation.mjs';
 
@@ -88,7 +88,7 @@ export function renderHum(rate = RATE) {
 }
 
 /** What a mission is missing in weight: a second body under the sounds that carry mass. */
-const BODY = Object.freeze({ shot: [58, .2, .5], rocket: [44, .5, .4], explosion: [34, 1.3, .85], step: [38, .34, .5], 'step-wet': [36, .34, .45], 'step-fibre': [40, .3, .4], 'radiator-hit': [70, .2, .3], hit: [96, .12, .25] });
+const BODY = Object.freeze({ 'gun-slug': [38, .5, .85], 'gun-pellet': [50, .28, .6], 'gun-plasma': [46, .4, .4], 'gun-needle': [84, .07, .22], 'gun-burst': [66, .14, .4], shot: [58, .2, .5], rocket: [44, .5, .4], explosion: [34, 1.3, .85], step: [38, .34, .5], 'step-wet': [36, .34, .45], 'step-fibre': [40, .3, .4], 'radiator-hit': [70, .2, .3], hit: [96, .12, .25] });
 const DRY = new Set(['radio', 'objective', 'decision', 'victory', 'defeat']);
 
 export class SoundStage extends AudioEngine {
@@ -121,11 +121,11 @@ export class SoundStage extends AudioEngine {
     if (!this.ready) return; for (const stem of STEMS) this.stems[stem] = this.bed(`stem-${stem}`, this.buffers.get(`stem:${mood}:${planetId}:${stem}`), this.score);
   }
   playCue(id, options = {}) {
-    options = { ...this.where, ...options }; if (!this.spatial || !options.place) return super.playCue(id, options); if (!this.ready || !SOUND_CUES[id]) return false;
+    options = { ...this.where, ...options }; if (!this.spatial || !options.place) return super.playCue(id, options); if (!this.ready || !PLAYED_CUES[id]) return false;
     const c = this.context, { pan, gain: level, cutoff } = options.place, panner = c.createStereoPanner(), near = c.createGain(), dull = c.createBiquadFilter(); panner.pan.value = pan; near.gain.value = level; dull.type = 'lowpass'; dull.frequency.value = Math.min(cutoff, c.sampleRate * .45);
     panner.connect(near).connect(dull); dull.connect(this.master); if (!DRY.has(id)) dull.connect(this.send);
     const main = this.master; this.master = panner; let played; try { played = super.playCue(id, options); if (played && BODY[id]) this.thump(...BODY[id], options.weight || 1); } finally { this.master = main; }
-    setTimeout(() => { panner.disconnect(); near.disconnect(); dull.disconnect(); }, (SOUND_CUES[id].duration + 2) * 1000); return played;
+    setTimeout(() => { panner.disconnect(); near.disconnect(); dull.disconnect(); }, (PLAYED_CUES[id].duration + 2) * 1000); return played;
   }
   thump(pitch, seconds, level, weight) { const c = this.context, tone = c.createOscillator(), gain = c.createGain(), at = c.currentTime, f = pitch / weight ** .3; tone.frequency.setValueAtTime(f * 2.4, at); tone.frequency.exponentialRampToValueAtTime(f, at + seconds * .25); gain.gain.setValueAtTime(level * Math.min(1.35, weight ** .4), at); gain.gain.exponentialRampToValueAtTime(.001, at + seconds); tone.connect(gain).connect(this.master); tone.start(at); tone.stop(at + seconds); tone.onended = () => { tone.disconnect(); gain.disconnect(); }; }
   event(event, game = null) { this.where = this.spatial && game?.player ? { place: placeOf(event, game), weight: (game.walker?.weight || 45) / 45 } : null; try { return super.event(event, game); } finally { this.where = null; } }

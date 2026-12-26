@@ -1242,21 +1242,33 @@ function updateWalker(s, dt, input) {
   if (p.ammo === 0 && p.reloadTime === 0) startReload(s);
 }
 
+/** Another barrel on the same mount: same muzzle, clock, heat and collisions as the chassis's own gun, its own shot. */
+function gunShots(s, gun, x, y, aim) {
+  const count = gun.pellets || 1, sway = gun.spread ? (random(s) - .5) * 2 * gun.spread : 0;
+  for (let i = 0; i < count; i++) {
+    const angle = aim + sway + (i - (count - 1) / 2) * (gun.fan || 0);
+    launch(s, { x, y, vx: Math.cos(angle) * gun.speed, vy: Math.sin(angle) * gun.speed, type: gun.type || 'bullet', kind: gun.kind, damage: s.walker.damage, radius: gun.radius || 2, life: gun.life || 2.1,
+      ...(gun.pierce && { pierce: true }), ...(gun.air && { air: gun.air }), ...(gun.blast && { blast: gun.blast }) });
+  }
+}
+
 function fire(s, rocket) {
   const p = s.player;
   if (gunLocked(s) || tripped(s) || p.venting || p.overheated || p.reloadTime > 0 || (rocket ? p.rocketCooldown > 0 || p.rockets <= 0 : p.fireCooldown > 0 || p.ammo <= 0)) return;
   const spread = (random(s) - 0.5) * (100 - p.stability) * (rocket ? 0.0003 : 0.0018) * spreadOf(s);
   const angle = p.aimAngle + spread + (aimSpread(s) ? (random(s) - 0.5) * aimSpread(s) : 0);
+  const gun = rocket ? null : s.walker.gun;
   const muzzle = s.walker.legs === 4 ? 112 : s.walker.legs === 6 ? 101 : 92;
   const x = p.x + 9 + Math.cos(angle) * muzzle;
   const y = p.y + 8 + Math.sin(angle) * muzzle;
   const speed = rocket ? 600 : 1120;
-  s.projectiles.push({ id: `shot-${++s.entityId}`, x, y, prevX: x, prevY: y,
+  if (gun) gunShots(s, gun, x, y, angle);
+  else s.projectiles.push({ id: `shot-${++s.entityId}`, x, y, prevX: x, prevY: y,
     vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed, team: 'player',
     type: rocket ? 'rocket' : 'bullet', damage: rocket ? 165 : s.walker.damage,
     radius: rocket ? 5 : 2, life: 2.1, trail: [] });
   p.heat = Math.min(100, p.heat + (rocket ? 13 : s.walker.shotHeat));
-  p.stability = Math.max(0, p.stability - (rocket ? 6 : 2.2) * (p.braced ? 0.3 : 1));
+  p.stability = Math.max(0, p.stability - (rocket ? 6 : 2.2 + (gun?.kick || 0)) * (p.braced ? 0.3 : 1));
   if (rocket) { p.rockets--; p.rocketCooldown = 1.25; }
   else { p.ammo--; p.fireCooldown = s.walker.fireRate * cadenceOf(s); }
   s.stats.shots++;
@@ -1264,6 +1276,7 @@ function fire(s, rocket) {
   if (s.engagement) shotNoise(s, p.x);
   particles(s, x, y, 'spark', 3);
   emit(s, rocket ? 'rocket' : 'shot', '', x, y);
+  if (gun) s.events.at(-1).soundCue = `gun-${gun.kind}`;
   if (p.heat >= 100) overheat(s, armsRuntime);
 }
 

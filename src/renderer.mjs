@@ -4,7 +4,7 @@ import { drawSoil, drawSoilFront, drawSoilLabels } from './soil-renderer.mjs';
 import { drawField, drawFieldFront, drawFieldLabels } from './field-renderer.mjs';
 import { lookAhead } from './machine-simulation.mjs';
 import { drawNature, drawNatureFront, drawNatureLabels } from './biotope-renderer.mjs';
-import { drawMountedArm, drawArmsWorld, drawArmsSmoke, drawArmShot, drawArmsHud } from './arms-renderer.mjs';
+import { drawMountedArm, drawMountedGun, drawArmsWorld, drawArmsSmoke, drawArmShot, drawArmsHud } from './arms-renderer.mjs';
 import { sortieForcePresent } from './sorties/engine.mjs';
 import { groundUnder, terrainAt, radiatorBounds, channelSurfaceAt, departureGateBounds, departureWindow } from './simulation.mjs';
 import { drawProductionPart, productionLegPose } from './production-assets.mjs';
@@ -47,7 +47,8 @@ import { drawPaintedFieldProp } from './painted-field-props.mjs';
 import { drawPaintedVesperIndustryPart, drawPaintedVesperIndustryMaintenance } from './painted-vesper-industry.mjs';
 import { drawPaintedMuzzleFlash, drawPaintedVentPuff } from './painted-walker-fx.mjs';
 import { SceneAtmosphere } from './scene-atmosphere.mjs';
-import { drawAirTraces, drawGroundTraces, gunRecoil } from './combat-traces.mjs';
+import { dressBeam, dressing, dressPlate, drawGroundCover } from './surface-dress.mjs';
+import { drawAirTraces, drawGroundTraces, gunRecoil, muzzleFlash } from './combat-traces.mjs';
 import { leaned, walkerMotion } from './walker-motion.mjs';
 import { drawPaintedNacreSitePart, drawPaintedNacreSiteGate, drawPaintedNacreSiteGateControl,
   drawPaintedNacreSitePump, drawPaintedNacreSiteValve, drawPaintedNacreSiteLatch, drawPaintedNacreSiteWinch,
@@ -65,7 +66,7 @@ function poly(c, pts, fill, stroke, lw = 1) {
   if (stroke) { c.strokeStyle = stroke; c.lineWidth = lw; c.stroke(); }
 }
 function line(c, x1, y1, x2, y2, color, width = 1) {
-  c.beginPath(); c.moveTo(x1, y1); c.lineTo(x2, y2); c.strokeStyle = color; c.lineWidth = width; c.stroke();
+  c.beginPath(); c.moveTo(x1, y1); c.lineTo(x2, y2); c.strokeStyle = color; c.lineWidth = width; c.stroke(); dressBeam(c, x1, y1, x2, y2, color, width);
 }
 function circle(c, x, y, r, fill, stroke, width = 1) {
   c.beginPath(); c.arc(x, y, r, 0, TAU); if (fill) { c.fillStyle = fill; c.fill(); }
@@ -80,7 +81,7 @@ function glow(c, x, y, radius, color) {
 }
 function plate(c, pts, top = '#81847a', bottom = '#363e3d') {
   const ys = pts.map(p => p[1]); const g = c.createLinearGradient(0, Math.min(...ys), 0, Math.max(...ys));
-  g.addColorStop(0, top); g.addColorStop(1, bottom); poly(c, pts, g, '#151e20', 2);
+  g.addColorStop(0, top); g.addColorStop(1, bottom); poly(c, pts, g, '#151e20', 2); dressPlate(c, pts);
   line(c, pts[0][0] + 1, pts[0][1] + 2, pts[1][0], pts[1][1] + 2, '#b4b4a0', 1);
 }
 function bolt(c, x, y, r = 2.4) {
@@ -151,6 +152,19 @@ function drawMagazine(c, p, { leaving, drop }) {
   c.restore();
 }
 
+/** World labels fade where the walker stands in front of them: the hull is read before the name of what it hides. Returns the undo. */
+function hushOver(c, p) {
+  const { fillText, strokeText } = c, own = Object.hasOwn(c, 'fillText'), pad = 12;
+  const quiet = draw => function (text, x, y, ...rest) {
+    const width = c.measureText?.(text)?.width || 0, left = c.textAlign === 'center' ? x - width / 2 : c.textAlign === 'right' ? x - width : x;
+    const over = Math.min(left + width, p.x + p.width / 2 + pad) - Math.max(left, p.x - p.width / 2 - pad);
+    if (!(over > 0) || Math.abs(y - p.y) > p.height / 2 + pad) return draw.call(c, text, x, y, ...rest);
+    const alpha = c.globalAlpha; c.globalAlpha = alpha * .12; draw.call(c, text, x, y, ...rest); c.globalAlpha = alpha;
+  };
+  c.fillText = quiet(fillText); c.strokeText = quiet(strokeText);
+  return () => { if (own) { c.fillText = fillText; c.strokeText = strokeText; } else { delete c.fillText; delete c.strokeText; } };
+}
+
 export function drawWalker(c, p, walker, t, options = {}) {
   const motion = walkerMotion(p, walker, { elapsed: t, ground: options.ground, reducedMotion: options.reducedMotion || !options.traces, hangar: options.hangar });
   const recoil = (options.traces ? gunRecoil(p, walker, options) : 0) + motion.stroke, [hullX, hullY] = leaned(p, motion.lean, [p.x, p.y]);
@@ -161,11 +175,13 @@ export function drawWalker(c, p, walker, t, options = {}) {
   for (const f of p.feet.filter(f => f.side !== 'back')) drawLeg(c, p, walker, f, false, motion);
   if (motion.magazine) drawMagazine(c, p, motion.magazine);
   drawWalkerPart(c, { walkerId: walker.id, part: 'turret', x: p.x + 9 - Math.cos(p.aimAngle || 0) * recoil, y: p.y + 8 - Math.sin(p.aimAngle || 0) * recoil, rotation: p.aimAngle || 0 });
-  if (p.fireCooldown > .1 && !options.hangar) {
+  if (walker.gun) drawMountedGun(c, p, walker, { x: p.x + 9 - Math.cos(p.aimAngle || 0) * recoil, y: p.y + 8 - Math.sin(p.aimAngle || 0) * recoil, time: t, still: options.reducedMotion });
+  const lit = muzzleFlash(p, walker);
+  if (lit > 0 && !options.hangar) {
     const barrel = walker.legs === 4 ? 105 : walker.legs === 6 ? 94 : 85;
     c.save(); c.translate(p.x + 9, p.y + 8); c.rotate(p.aimAngle || 0); if (options.softFlash) c.globalAlpha *= .35;
     glow(c, barrel + 15, 0, 42, '#ffd58766');
-    if (!drawPaintedMuzzleFlash(c, { fireCooldown: p.fireCooldown, fireRate: walker.fireRate,
+    if (!drawPaintedMuzzleFlash(c, { ...(walker.gun ? { fireCooldown: .1 + lit * .1, fireRate: .2 } : { fireCooldown: p.fireCooldown, fireRate: walker.fireRate }),
       muzzleX: barrel + 7, hangar: options.hangar, reducedMotion: options.reducedMotion }))
       poly(c, [[barrel + 7, -7], [barrel + 40, -3], [barrel + 25, 0], [barrel + 48, 4], [barrel + 8, 8]], '#ffe2a2');
     c.restore();
@@ -223,7 +239,7 @@ export class Renderer {
   render(s, options = {}) {
     this.prepare(W, H);
     this.combatReducedMotion = Boolean(options.reducedMotion); this.softFlash = Boolean(options.softFlash); this.routeTop = Boolean(options.routeTop);
-    let c = this.ctx;
+    let c = this.ctx; dressing(options.graphics && options.graphics !== 'classic'); this.modern = Boolean(options.graphics && options.graphics !== 'classic');
     const targetCamera = clamp(s.player.x - W * 0.33 + ((s.walker.mast || 0) + lookAhead(s)) * s.player.facing, 0, s.mission.length - W + 100);
     const shot = options.shot; // A scene places the camera itself and leaves out the walker and the instruments.
     if (shot) { this.cameraX = shot.x; this.lastGame = null; }
@@ -308,6 +324,7 @@ export class Renderer {
     }
     if (options.graphics && !tilt) { c.save(); c.translate(this.cameraX, 0); drawLevelFront(c, s, this.cameraX); c.restore(); }
     if (shot) { c.restore(); this.cameraX = view; this.drawAtmosphere(s, t); return; }
+    const speak = options.graphics && !tilt ? hushOver(c, s.player) : null;
     if (s.train) this.drawTrainLabels(s);
     if (s.network) this.drawNetworkLabels(s);
     if (s.industrial) this.drawIndustrialLabels(s);
@@ -322,6 +339,7 @@ export class Renderer {
     if (s.workshop) drawWorkshopLabels(this, s);
     if (s.engagement) { drawSoilLabels(this, s); drawFieldLabels(this, s); drawEngagementLabels(this, s); drawNatureLabels(this, s); }
     if (s.sortie && !tilt) { drawSortieLabels(this, s); drawTrialLabels(this, s); }
+    speak?.();
     c.restore();
     if (tilt) drawTrialLabels(this, s, (x, y) => this.toScreen(x, y));
     this.cameraX = view;
@@ -1087,16 +1105,30 @@ export class Renderer {
     }
   }
 
+  /** A mud bank follows the real ground; once covered, the water that covers it is transparent and moves. */
+  drawBank(s, bank, surface, t) {
+    const c = this.ctx, points = [], steps = 12, at = k => mix(bank.from, bank.to, k / steps);
+    for (let k = 0; k <= steps; k++) points.push([at(k), terrainAt(at(k), s.planetId) - (k % steps ? 3 : 0)]);
+    for (let k = steps; k >= 0; k--) points.push([at(k), terrainAt(at(k), s.planetId) + (k % steps ? 25 + hash(k + bank.from) * 12 : 6)]);
+    const top = terrainAt(bank.from, s.planetId), mud = c.createLinearGradient(0, top - 4, 0, top + 38); mud.addColorStop(0, '#8b8f7a'); mud.addColorStop(.18, '#5d6355'); mud.addColorStop(1, '#2c3836');
+    poly(c, points, mud); dressPlate(c, points.slice(0));
+    for (let x = bank.from + 12; x < bank.to - 16; x += 23) { const y = terrainAt(x, s.planetId) + 6 + hash(x) * 11; c.beginPath(); c.moveTo(x, y); c.quadraticCurveTo(x + 9, y - 4, x + 19, y); c.strokeStyle = '#c9d2c04a'; c.lineWidth = 1.6; c.stroke(); }
+    if (!surface.submerged) return;
+    const level = s.channel.tide.waterY, water = c.createLinearGradient(0, level, 0, level + 36); water.addColorStop(0, '#5fa3a8b8'); water.addColorStop(1, '#1d4c56e0');
+    c.fillStyle = water; c.fillRect(bank.from, level, bank.to - bank.from, 36);
+    c.beginPath(); for (let x = bank.from; x <= bank.to; x += 6) { const y = level + Math.sin(x * .06 + t * 1.8) * 1.4 + Math.sin(x * .021 - t * 1.1) * 1.3; if (x === bank.from) c.moveTo(x, y); else c.lineTo(x, y); } c.strokeStyle = '#d5efeacc'; c.lineWidth = 1.8; c.stroke();
+  }
+
   drawChannel(s, t) {
     const c = this.ctx, site = s.channel;
     // Shore works, support points and vulnerable hulls use the simulation coordinates.
     for (const bank of site.banks) {
       if (!this.visible((bank.from + bank.to) / 2, bank.to - bank.from)) continue;
       const ground = terrainAt((bank.from + bank.to) / 2, s.planetId), surface = channelSurfaceAt(s, (bank.from + bank.to) / 2);
-      c.fillStyle = surface.submerged ? '#337480dd' : '#8f9d85';
-      c.fillRect(bank.from, surface.submerged ? site.tide.waterY : ground - 2, bank.to - bank.from, 36);
+      if (this.modern) this.drawBank(s, bank, surface, t); else { c.fillStyle = surface.submerged ? '#337480dd' : '#8f9d85';
+      c.fillRect(bank.from, surface.submerged ? site.tide.waterY : ground - 2, bank.to - bank.from, 36); }
       for (let x = bank.from + 10; x < bank.to; x += 31) {
-        line(c, x, ground + 9, x + 15, ground + 5, surface.submerged ? '#a7d9d399' : '#546d63', 2);
+        if (!this.modern) line(c, x, ground + 9, x + 15, ground + 5, surface.submerged ? '#a7d9d399' : '#546d63', 2);
         if (bank.bridgeRaised) {
           const supportY = terrainAt(x, s.planetId);
           line(c, x, supportY + 36, x, supportY - 3, '#28494b', 8);
@@ -1107,9 +1139,12 @@ export class Renderer {
         }
       }
       const sx = bank.stationX, sy = terrainAt(sx, s.planetId);
+      if (this.modern && drawPaintedNacreSitePart(c, { part: 'gate-control', x: sx, y: sy - 31, width: 46, height: 62 })) circle(c, sx, sy - 68, 5, bank.bridgeRaised ? '#87cbb8' : '#e1b772', '#1b2a2c', 2);
+      else {
       c.fillStyle = '#263d43'; c.fillRect(sx - 20, sy - 57, 40, 55);
       c.strokeStyle = bank.bridgeRaised ? '#a9d6bf' : '#e1c485'; c.strokeRect(sx - 20, sy - 57, 40, 55);
       circle(c, sx, sy - 40, 8, bank.bridgeRaised ? '#87cbb8' : '#e1b772');
+      }
       if (bank.working) { c.fillStyle = '#a9d6bf'; c.fillRect(sx - 20, sy - 66, 40 * bank.progress, 4); }
     }
     for (let index = 0; index < site.winches.length; index++) {
@@ -1438,7 +1473,7 @@ export class Renderer {
         line(c, x, y + 72, x + 143, groundUnder(s, x + 143) + 72, '#18323b', 2);
         for (let i = 0; i < 6; i++) line(c, x + 20 + i * 20, y + 18, x + 12 + i * 20, y + 27, '#bdb98d55', 3);
       }
-    } else if (s.planetId === 'PL03') {
+    } else if (s.planetId === 'PL03' && !this.modern) {
       for (let k = Math.floor(start / 95); k < end / 95; k++) {
         const x = k * 95, y = groundUnder(s, x);
         for (let j = 0; j < 4; j++) {
@@ -1446,6 +1481,14 @@ export class Renderer {
         }
       }
     }
+    if (this.modern) this.drawCover(s, t, false);
+  }
+
+  /** Living ground: only on bare soil, never on a bridge, a floor or a root. */
+  drawCover(s, t, front) {
+    const air = this.atmosphere?.state, still = this.combatReducedMotion;
+    drawGroundCover(this.ctx, { planetId: s.planetId, from: this.cameraX - 40, to: this.cameraX + W + 40, groundAt: x => terrainAt(x, s.planetId),
+      free: x => Math.abs(groundUnder(s, x) - terrainAt(x, s.planetId)) < 1 && !(s.sortie && sortieIndoors(s, x)), feet: s.player.feet || [], wind: still ? 0 : air?.wind || 0, time: t, still, front });
   }
 
   drawShadow(x, y, width, height) { const c = this.ctx; c.fillStyle = '#10202b45'; c.beginPath(); c.ellipse(x, y + 3, width, height, 0, 0, TAU); c.fill(); }
@@ -2211,10 +2254,11 @@ export class Renderer {
 
   drawForeground(s, t) {
     const c = this.ctx;
+    if (this.modern && !s.train) this.drawCover(s, t, true);
     if (s.planetId === 'PL03') {
       for (let i = Math.floor(this.cameraX / 460) - 1; i < (this.cameraX + W) / 460 + 1; i++) {
         const x = i * 460 + hash(i) * 120, y = terrainAt(x, s.planetId) + 50;
-        if (drawPaintedThyrSceneryPart(c, { part: 'ground-fern', x, y, width: 122, height: 70, tint: '#254a39' })) continue;
+        if (drawPaintedThyrSceneryPart(c, { part: 'ground-fern', x, y, width: 122, height: 70, tint: this.modern ? undefined : '#254a39' })) continue;
         for (let j = 0; j < 7; j++) {
           const a = -Math.PI + j / 6 * Math.PI;
           const tipX = x + Math.cos(a) * 61, tipY = y + Math.sin(a) * 70;

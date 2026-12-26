@@ -27,6 +27,26 @@ export function drawMountedArm(c, p, arm) {
   if (extra === 'plate') for (let i = 0; i < 3; i++) { c.fillStyle = '#141c1c'; c.fillRect(-14 + i * 11, -30, 9, 46); c.fillStyle = i ? '#7c8579' : '#a8743f'; c.fillRect(-12 + i * 11, -28, 5, 42); }
   c.restore();
 }
+// Barrels, extra length past the painted muzzle, calibre and what makes the silhouette different.
+const GUNS = { AR19: [6, 30, 4, 'cluster'], AR20: [1, 62, 9, 'long'], AR21: [2, 16, 13, 'wide'], AR22: [1, 24, 10, 'flame'], AR23: [1, 26, 20, 'forge'], AR24: [2, 34, 7, 'radar'] };
+/** The alternative main gun sleeves the painted one: same pivot, same axis, same recoil. The simulated muzzle does not move. */
+export function drawMountedGun(c, p, walker, { x, y, time = 0, still = false }) {
+  const look = GUNS[walker.gun?.id]; if (!look) return;
+  const [count, extra, calibre, style] = look, angle = p.aimAngle || 0, end = walker.legs === 4 ? 112 : walker.legs === 6 ? 101 : 92, from = end * .42, to = end + extra * .35;
+  c.save(); c.translate(x, y); c.rotate(angle); if (Math.cos(angle) < 0) c.scale(1, -1);
+  const steel = (y0, h, warm) => { const g = c.createLinearGradient(0, y0 - h / 2, 0, y0 + h / 2); g.addColorStop(0, warm ? '#c9a878' : '#aeb1a2'); g.addColorStop(.3, warm ? '#8c6b45' : '#767d74'); g.addColorStop(.75, '#39423f'); g.addColorStop(1, '#1b2324'); return g; };
+  const tube = (a, b, y0, h, warm) => { c.fillStyle = '#0d1415'; c.beginPath(); c.roundRect(a - 1.5, y0 - h / 2 - 1.5, b - a + 3, h + 3, 2); c.fill(); c.fillStyle = steel(y0, h, warm); c.beginPath(); c.roundRect(a, y0 - h / 2, b - a, h, 1.5); c.fill(); };
+  if (style === 'cluster') {
+    const turn = still ? 0 : (p.fireCooldown > 0 ? time * 26 : 0);
+    for (let i = 0; i < count; i++) { const a = turn + i / count * Math.PI * 2, depth = Math.cos(a); if (depth > -.2) tube(from + 6, to, Math.sin(a) * 7, calibre + depth); }
+    tube(from, from + 13, 0, 25); tube(to - 12, to - 5, 0, 21, true);
+  } else if (style === 'long') { tube(from, to, 0, calibre); tube(from, from + 26, 0, calibre + 9); tube(to - 15, to, 0, calibre + 7, true); for (let k = 0; k < 3; k++) { c.fillStyle = '#0a1011'; c.fillRect(to - 13 + k * 4.5, -calibre / 2 - 4, 2, calibre + 8); } tube(from + 4, from + 34, -14, 6); }
+  else if (style === 'wide') { for (const side of [-1, 1]) tube(from, to, side * 8, calibre); tube(from, from + 16, 0, 34); tube(to - 7, to, 0, 32, true); }
+  else if (style === 'flame') { tube(from, to, 0, calibre); tube(from - 8, from + 30, 13, 13, true); tube(to - 14, to, 0, calibre + 10); c.fillStyle = '#ffb347'; c.beginPath(); c.arc(to + 4, 8, still ? 3 : 2.6 + Math.sin(time * 31) * .8, 0, 7); c.fill(); }
+  else if (style === 'forge') { tube(from, to, 0, calibre); const hot = Math.min(1, .35 + (p.fireCooldown || 0) * .8 + p.heat / 160); for (let k = 0; k < 4; k++) { c.fillStyle = `rgba(255,${Math.round(110 + hot * 90)},58,${hot.toFixed(2)})`; c.fillRect(from + 10 + k * 13, -calibre / 2 + 3, 5, calibre - 6); } tube(to - 8, to, 0, calibre + 6, true); }
+  else { for (const side of [-1, 1]) tube(from, to, side * 5.5, calibre); tube(from, from + 20, 0, 24); c.strokeStyle = '#0d1415'; c.lineWidth = 5; c.beginPath(); c.arc(from + 8, -20, 11, .2, 2.94); c.stroke(); c.strokeStyle = '#a9b7ab'; c.lineWidth = 2.6; c.stroke(); }
+  c.restore();
+}
 /** Behind the shots: plate, cable, arc and jamming field. */
 export function drawArmsWorld(view, s, time) {
   const l = s.loadout; if (!l) return;
@@ -71,6 +91,20 @@ export function drawArmsSmoke(view, s, time) {
 /** Rounds that do not look like a cannon shell. Returns false when the ordinary drawing applies. */
 export function drawArmShot(c, shot) {
   const speed = Math.hypot(shot.vx, shot.vy) || 1, ux = shot.vx / speed, uy = shot.vy / speed, { x, y } = shot;
+  if (shot.kind === 'needle') { stroke(c, [[x - ux * 46, y - uy * 46], [x, y]], '#ffdc8a40', 4); stroke(c, [[x - ux * 24, y - uy * 24], [x, y]], '#fff0c4', 1.8); return true; }
+  if (shot.kind === 'slug') { stroke(c, [[x - ux * 230, y - uy * 230], [x, y]], '#ffce8a26', 11); stroke(c, [[x - ux * 120, y - uy * 120], [x, y]], '#ffe2ad99', 5); stroke(c, [[x - ux * 40, y - uy * 40], [x, y]], '#fffbea', 3.4); return true; }
+  if (shot.kind === 'pellet') { stroke(c, [[x - ux * 30, y - uy * 30], [x, y]], '#ffb45a55', 4); stroke(c, [[x - ux * 11, y - uy * 11], [x, y]], '#ffe9bd', 2.6); return true; }
+  if (shot.kind === 'burst') { stroke(c, [[x - ux * 60, y - uy * 60], [x, y]], '#9fdcdc44', 6); stroke(c, [[x - ux * 22, y - uy * 22], [x, y]], '#e6fffb', 3); return true; }
+  if (shot.kind === 'flame') {
+    // The jet opens and cools as it flies: white at the nozzle, then orange, then dark smoke.
+    const age = 1 - shot.life / .46, r = 9 + age * 30, g = c.createRadialGradient(x, y, 0, x, y, r), hot = age < .3 ? '#fff6d0' : age < .65 ? '#ffb347' : '#c4502a';
+    g.addColorStop(0, hot); g.addColorStop(.45, age < .65 ? '#ff8a2ebb' : '#7a3422aa'); g.addColorStop(1, '#40201800'); c.save(); c.globalAlpha *= 1 - age * .6; c.translate(x, y); c.rotate(Math.atan2(uy, ux)); c.scale(1 + 34 / r, 1); c.translate(-x, -y); c.fillStyle = g; c.beginPath(); c.arc(x, y, r, 0, 7); c.fill(); c.restore(); return true;
+  }
+  if (shot.kind === 'plasma') {
+    const g = c.createRadialGradient(x, y, 0, x, y, 24); g.addColorStop(0, '#ffffff'); g.addColorStop(.28, '#ffe9a8'); g.addColorStop(.55, '#ff8b3ccc'); g.addColorStop(1, '#ff5a1a00');
+    for (let i = 0; i < shot.trail.length; i++) { const point = shot.trail[i]; c.fillStyle = `rgba(255,${120 + i * 14},60,${(i / shot.trail.length * .4).toFixed(2)})`; c.beginPath(); c.arc(point.x, point.y, 3 + i * .9, 0, 7); c.fill(); }
+    c.fillStyle = g; c.beginPath(); c.arc(x, y, 24, 0, 7); c.fill(); return true;
+  }
   if (shot.kind === 'beam') { const back = Math.min(420, (.2 - shot.life) * speed), from = [x - ux * back, y - uy * back]; stroke(c, [from, [x, y]], '#ffd9a02e', 14); stroke(c, [from, [x, y]], '#fff3d6', 3); return true; }
   if (shot.kind === 'rail') { stroke(c, [[x - ux * 260, y - uy * 260], [x, y]], '#bfe4e633', 9); stroke(c, [[x - ux * 170, y - uy * 170], [x, y]], '#effcf8', 2.5); return true; }
   if (shot.kind === 'blade') { c.strokeStyle = '#e9dfc0'; c.lineWidth = 5; c.beginPath(); c.arc(x - ux * 26, y - uy * 26, 30, Math.atan2(uy, ux) - .9, Math.atan2(uy, ux) + .9); c.stroke(); return true; }
