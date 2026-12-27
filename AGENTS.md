@@ -547,6 +547,14 @@ Le jeu s’appelle **ORDRE DE CENDRE**. Signature : **Chaque pas laisse une trac
 - Un canon (`slot: 'gun'`) est un module dont les nombres sont des parts de ceux du châssis. La bouche, la visée et les collisions restent communes. Changer une part publiée invalide les reprises qui le portent.
 - Les sons de canon sont dans `GUN_CUES`, hors de la bibliothèque exportée : `SOUND_CUES` garde sa liste publiée.
 
+## Lumière et particules — 0.53
+
+- `docs/LUMIERE_V053.md` décrit la tranche. `src/gpu-sun.mjs` porte carte d’ombre, diffusion et rayons ; `src/gpu-particles.mjs` les particules instanciées.
+- Une particule est une formule de l’horloge simulée ; un embrun naît d’un événement réel. Ne rien stocker par grain.
+- Poussière et fumée ne sont pas des lumières (`sceneLights`). Une lampe dessinée dans une salle passe par `hallLamps`.
+- `openHalls` rend le mur du fond traversable pour la lumière ; sans lui une salle devient noire.
+- Un shader fautif éteint toute la chaîne sans erreur visible : lire `gpu.status().reason` dans un vrai navigateur après chaque changement.
+
 ## Outils de développement IA
 
 Ce dépôt peut utiliser [Spec Kit](https://github.com/github/spec-kit),

@@ -4,8 +4,9 @@ import { GpuAtmosphere } from './gpu-atmosphere.mjs';
 import { farHorizon } from './far-worlds.mjs';
 import { paintedWorldImage, worldPanoramaProjection } from './painted-worlds.mjs';
 import { groundUnder, terrainAt } from './simulation.mjs';
-import { clipHalls } from './sortie-renderer.mjs';
+import { clipHalls, hallLamps, openHalls } from './sortie-renderer.mjs';
 import { muzzleFlash } from './combat-traces.mjs';
+import { observeSpray } from './gpu-particles.mjs';
 
 const W = 1600, H = 900, FIELD_W = 512, FIELD_H = 288, TAU = Math.PI * 2;
 const hash = n => { const x = Math.sin(n * 127.13 + 311.7) * 43758.5453; return x - Math.floor(x); };
@@ -14,7 +15,7 @@ const makeCanvas = (width, height) => Object.assign(document.createElement('canv
 
 const SHOT_LIGHT = Object.freeze({ flame: [30, [150, 62, 18]], plasma: [40, [255, 140, 62]], slug: [18, [255, 205, 140]], burst: [12, [120, 220, 220]], pellet: [7, [190, 120, 52]] });
 /** World-space light sources that already exist in the simulation or its effects: [x, y, radius, r, g, b]. */
-export function sceneLights(s) {
+export function sceneLights(s, { still = false } = {}) {
   const lights = [], p = s.player;
   if (muzzleFlash(p, s.walker) > 0 && s.status === 'playing') {
     const length = s.walker.legs === 4 ? 112 : s.walker.legs === 6 ? 101 : 92;
@@ -23,11 +24,12 @@ export function sceneLights(s) {
   if (p.heat > 55) lights.push([p.x, p.y - 8, 20, (p.heat - 45) * 2.6, (p.heat - 45) * .9, 12]);
   for (const shot of s.projectiles) lights.push([shot.x, shot.y, SHOT_LIGHT[shot.kind]?.[0] || (shot.type === 'rocket' ? 20 : 11), ...(SHOT_LIGHT[shot.kind]?.[1] || (shot.team === 'player' ? [235, 165, 82] : [225, 112, 66]))]);
   for (const part of s.particles) {
-    if (part.type === 'smoke') continue;
+    if (part.type === 'smoke' || part.type === 'dust') continue; // Matter in the air is lit; it is not a light.
     const k = Math.max(0, part.life / part.maxLife), size = part.type === 'blast' ? 26 : 9;
     lights.push([part.x, part.y, size, 215 * k, 118 * k, 48 * k]);
   }
   for (const e of s.enemies) if (!e.dead && e.active && e.telegraph > 0) lights.push([e.x, e.y, 14, 190, 66, 34]);
+  if (s.sortie) for (const lamp of hallLamps(s, { still })) lights.push([lamp.x, lamp.y + 10, 46, ...lamp.tone.map(v => v * (lamp.dead ? .2 : .8) * lamp.beat)]);
   return lights;
 }
 
@@ -47,6 +49,8 @@ export class SceneAtmosphere {
     r.ctx.imageSmoothingQuality = this.tier.smoothing;
     if (!this.lit) return;
     this.gpu.frame++;
+    const camera = r.cameraX; this.gpu.particles.drawn = 0; this.pose = null;
+    this.gpu.setGround(x => r.tilt ? 2000 : groundUnder(s, x + camera));
     if (this.game !== this.lastGame) { this.lastGame = s; this.gpu.lightCamera = null; }
   }
 
@@ -59,11 +63,16 @@ export class SceneAtmosphere {
     const r = this.renderer, s = this.game, image = this.panorama();
     if (this.lit && image) {
       this.gpu.setPanorama(image, this.state.climate, makeCanvas);
-      const pose = worldPanoramaProjection({ imageWidth: image.naturalWidth || image.width, imageHeight: image.naturalHeight || image.height,
+      const pose = this.pose = worldPanoramaProjection({ imageWidth: image.naturalWidth || image.width, imageHeight: image.naturalHeight || image.height,
         cameraX: r.cameraX, worldLength: s.mission.length, width: W, height: 740, reducedMotion: this.reducedMotion });
       this.gpu.drawSky(r.ctx, this.state, this.tier, pose);
       if (this.tier.material) this.gpu.material.drawWater(r.ctx, this.state, image, pose, this.strength);
     }
+  }
+  /** Air between the eye and everything far, then the weather that falls there. */
+  drawFarAir() {
+    if (!this.state) return;
+    if (this.lit && this.tier.material && !this.renderer.tilt) this.gpu.sun.scatter(this.renderer.ctx, this.state, this.pose, this.strength);
     this.drawPrecipitation(0);
   }
 
@@ -83,8 +92,9 @@ export class SceneAtmosphere {
     if (this.lit) {
       const layer = this.layer.getContext('2d'), small = this.small.getContext('2d'), camera = r.cameraX;
       small.clearRect(0, 0, FIELD_W, FIELD_H); small.drawImage(this.layer, 0, 0, FIELD_W, FIELD_H);
+      if (this.game.sortie && !r.tilt) openHalls(small, this.game, camera, FIELD_W / W);
       this.gpu.updateLight(this.small, this.drawEmission(), this.state, this.tier, camera);
-      if (this.tier.material) this.gpu.material.relight(this.layer, this.state, { camera, heightAt: x => r.tilt ? 2000 : groundUnder(this.game, x + camera), strength: this.strength, still: this.reducedMotion });
+      if (this.tier.material) this.gpu.material.relight(this.layer, this.state, { camera, strength: this.strength, still: this.reducedMotion });
       // source-atop keeps transparent air transparent: light can never spill a halo onto the horizon.
       layer.globalCompositeOperation = 'source-atop'; this.gpu.drawShade(layer, this.state, .62 * this.strength); layer.globalCompositeOperation = 'source-over';
       this.gpu.renderAir(this.state, camera, this.strength);
@@ -92,6 +102,10 @@ export class SceneAtmosphere {
       screen.drawImage(this.layer, 0, 0, W, H);
       if (this.tier.reflections && this.state.wet && !r.tilt) this.drawReflections();
       screen.save(); screen.globalCompositeOperation = 'screen'; screen.globalAlpha = .5; this.gpu.blit(screen, W, H); screen.restore();
+      if (this.tier.material && !r.tilt) {
+        screen.save(); if (this.game.sortie) clipHalls(screen, this.game, camera); // No sunbeam crosses a roof.
+        this.gpu.sun.rays(screen, this.state, this.pose, { strength: this.strength, still: this.reducedMotion }); screen.restore();
+      }
     }
     this.drawPrecipitation(1);
     if (this.lit && this.tier.material) this.gpu.material.finish(screen, r.canvas, this.state, { strength: this.strength, glow: this.softFlash ? .08 : .3 });
@@ -100,7 +114,7 @@ export class SceneAtmosphere {
   drawEmission() {
     const c = this.glow.getContext('2d'), k = FIELD_W / W;
     c.globalCompositeOperation = 'source-over'; c.fillStyle = '#000'; c.fillRect(0, 0, FIELD_W, FIELD_H); c.globalCompositeOperation = 'lighter';
-    for (const [x, y, radius, ...light] of sceneLights(this.game)) {
+    for (const [x, y, radius, ...light] of sceneLights(this.game, { still: this.reducedMotion })) {
       const [red, green, blue] = this.softFlash ? light.map(value => value * .3) : light;
       const at = this.renderer.toScreen(x, y), px = at[0] * k, py = at[1] * k, size = Math.max(4, radius * k);
       if (px < -size || px > FIELD_W + size) continue;
@@ -127,9 +141,9 @@ export class SceneAtmosphere {
   }
 
   /** Flakes ride the wind; past half strength the gusts draw streaks close to the ground. */
-  drawSnow(plane, snow) {
+  drawSnow(plane, snow, streaksOnly = false) {
     const { wind, time: t } = this.state, c = this.renderer.ctx, camera = this.renderer.cameraX;
-    for (const depth of plane ? [.8, 1.25] : [.3, .5]) {
+    for (const depth of streaksOnly ? [] : plane ? [.8, 1.25] : [.3, .5]) {
       const count = Math.round((plane ? 90 : 170) * snow * this.tier.drops), fall = 50 + 70 * depth, span = W + 260, slant = this.state.drift * (.4 + depth * .8);
       c.beginPath();
       for (let i = 0; i < count; i++) {
@@ -154,6 +168,11 @@ export class SceneAtmosphere {
     if (this.reducedMotion) return;
     c.save(); c.lineCap = 'round';
     if (this.game.sortie) clipHalls(c, this.game, camera);
+    if (this.lit && this.gpu.particles.ready) {
+      const { particles } = this.gpu, canvas = this.renderer.canvas; particles.fall(c, canvas, this.state, { plane, camera, share: this.tier.drops });
+      if (this.state.snow > .02) this.drawSnow(plane, this.state.snow, true);
+      c.restore(); if (plane && !this.renderer.tilt) particles.spray(c, canvas, this.state, observeSpray(this.game), { camera, time: this.game.elapsed }); return;
+    }
     if (rain > .02) {
       for (const depth of plane ? [.72, 1.15] : [.3, .48]) {
         const count = Math.round((plane ? 105 : 190) * rain * this.tier.drops), speed = 780 + 720 * depth, slant = wind * 1.9 / speed, length = 20 + 34 * depth, span = W + 400;

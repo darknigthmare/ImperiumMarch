@@ -40,19 +40,33 @@ export function clipHalls(c, s, cameraX) {
   c.clip('evenodd');
 }
 
+/** Ceiling lamp of each bay: warm while the level is served, red for the whole duration of its purge, all but dead afterwards. */
+export function hallLamps(s, { still = false, time = s.elapsed } = {}) {
+  return halls(s).flatMap(hall => {
+    const floor = hallFloor(s, hall) + 8, count = Math.max(1, Math.round((hall.to - hall.from) / 320)), bay = (hall.to - hall.from) / count;
+    const clock = hall.gas && s.sortie.clocks[hall.gas], purging = clock && clock.startedAt !== null && clock.stoppedAt === null && clock.expiredAt === null;
+    return Array.from({ length: count }, (_, i) => ({ hall, floor, bay, x: hall.from + bay * (i + .5), y: floor - 322, dead: Boolean(clock?.expiredAt), beat: purging && !still ? .72 + .28 * Math.sin(time * 5 + i) : 1,
+      tone: purging ? [226, 92, 58] : clock?.expiredAt ? [150, 150, 120] : [238, 204, 146] }));
+  });
+}
+/** The rear wall of a hall is behind its people, not between them and the lamps: for light it is mostly air. */
+export function openHalls(c, s, cameraX, scale) {
+  c.save(); c.globalCompositeOperation = 'destination-out'; c.fillStyle = 'rgba(0,0,0,.86)';
+  for (const hall of halls(s)) { const y = hallFloor(s, hall); c.fillRect((hall.from + 14 - cameraX) * scale, (y - HALL + 40) * scale, (hall.to - hall.from - 28) * scale, (HALL - 40) * scale); }
+  c.restore();
+}
+
 /** Rear walls stand behind the ground line. */
 export function drawSortieBackdrop(renderer, s, t = s.elapsed) {
-  const c = renderer.ctx, scene = s.sortie;
+  const c = renderer.ctx, lamps = hallLamps(s, { still: renderer.combatReducedMotion, time: t });
   for (const hall of halls(s)) {
     if (hall.to < renderer.cameraX || hall.from > renderer.cameraX + W) continue;
-    const floor = hallFloor(s, hall) + 8, count = Math.max(1, Math.round((hall.to - hall.from) / 320)), bay = (hall.to - hall.from) / count;
-    const clock = hall.gas && scene.clocks[hall.gas], purging = clock && clock.startedAt !== null && clock.stoppedAt === null && clock.expiredAt === null;
-    for (let i = 0; i < count; i++) {
-      const x = hall.from + bay * (i + .5); if (!renderer.visible(x, bay)) continue;
+    const floor = hallFloor(s, hall) + 8;
+    for (const { x, bay, tone, beat, dead } of lamps.filter(lamp => lamp.hall === hall)) {
+      if (!renderer.visible(x, bay)) continue;
       if (levelKitReady(s.planetId)) { const piece = bakedPiece(s.planetId, 'hallbay', { haze: .12 }), scale = bay / 320; c.drawImage(piece.canvas, x - piece.width * scale / 2, floor - piece.height, piece.width * scale, piece.height); }
       else { c.fillStyle = '#39393c'; c.fillRect(x - bay / 2, floor - HALL, bay, HALL); line(c, x - bay / 2, floor - HALL, x - bay / 2, floor, '#23282b', 14); }
-      // Ceiling lamp: warm while the level is served, red for the whole duration of its purge.
-      const beat = purging && !renderer.combatReducedMotion ? .72 + .28 * Math.sin(t * 5 + i) : 1, tone = purging ? '226,92,58' : clock?.expiredAt ? '150,150,120' : '238,204,146', power = (clock?.expiredAt ? .1 : .24) * beat;
+      const power = (dead ? .1 : .24) * beat;
       const light = c.createLinearGradient(0, floor - 322, 0, floor); light.addColorStop(0, `rgba(${tone},${power})`); light.addColorStop(1, `rgba(${tone},0)`);
       poly(c, [[x - 40, floor - 322], [x + 40, floor - 322], [x + 142, floor], [x - 142, floor]], light);
       c.fillStyle = `rgba(${tone},${.4 + .5 * beat})`; c.fillRect(x - 36, floor - 324, 72, 5);
