@@ -3,12 +3,15 @@
  *  - ray-marched volumetric clouds behind the painted horizon's silhouettes;
  *  - 2D radiance cascades (sky light, soft sun shadows, emissive light, bounces)
  *    traced through the silhouettes that were really drawn this frame;
- *  - height fog and light shafts lit by that same light field.
+ *  - height fog and light shafts lit by that same light field;
+ *  - shadow map, aerial scattering and sun rays (gpu-sun), instanced weather and spray (gpu-particles).
  * No dependency, no network, no write to the simulation. If WebGL2 or float targets
  * are missing, `available` stays false and the renderer keeps its 2D image.
  */
 import { skyMask } from './atmosphere-model.mjs';
 import { Material, MATERIAL_SOURCES } from './gpu-material.mjs';
+import { Sun, SUN_SOURCES } from './gpu-sun.mjs';
+import { Particles, PARTICLE_SOURCES } from './gpu-particles.mjs';
 
 const W = 1600, H = 900, SKY_H = 740;
 const OUT = [800, 450];
@@ -181,8 +184,8 @@ export class GpuAtmosphere {
 
   setup() {
     const gl = this.gl;
-    gl.bindVertexArray(gl.createVertexArray()); gl.disable(gl.BLEND); gl.disable(gl.DEPTH_TEST);
-    this.programs = Object.fromEntries(Object.entries({ NOISE, CLOUDS, SKY_OUT, CASCADE, FLUENCE, SHADE, AIR, ...MATERIAL_SOURCES }).map(([name, source]) => [name, this.program(name, source)]));
+    this.vertices = gl.createVertexArray(); gl.bindVertexArray(this.vertices); gl.disable(gl.BLEND); gl.disable(gl.DEPTH_TEST);
+    this.programs = Object.fromEntries(Object.entries({ NOISE, CLOUDS, SKY_OUT, CASCADE, FLUENCE, SHADE, AIR, ...MATERIAL_SOURCES, ...SUN_SOURCES, ...PARTICLE_SOURCES }).map(([name, source]) => [name, this.program(name, source)]));
     this.framebuffer = gl.createFramebuffer();
     this.noise = gl.createTexture(); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_3D, this.noise);
     gl.texStorage3D(gl.TEXTURE_3D, 5, gl.RGBA8, 64, 64, 64);
@@ -200,11 +203,13 @@ export class GpuAtmosphere {
     this.cascades = [0, 1].map(() => this.target(...FIELD)); this.fluence = [0, 1].map(() => this.target(...PROBES));
     this.scene = this.upload(); this.emission = this.upload(); this.maskTexture = this.upload();
     this.clouds = null; this.lightCamera = null;
-    this.material = new Material(this);
+    this.ground = this.texture(); this.heights = new Float32Array(201);
+    for (const f of [gl.TEXTURE_MIN_FILTER, gl.TEXTURE_MAG_FILTER]) gl.texParameteri(gl.TEXTURE_2D, f, gl.NEAREST);
+    this.material = new Material(this); this.sun = new Sun(this); this.particles = new Particles(this);
   }
   program(name, source) {
     const gl = this.gl, program = gl.createProgram();
-    for (const [type, text] of [[gl.VERTEX_SHADER, VERTEX], [gl.FRAGMENT_SHADER, source]]) {
+    for (const [type, text] of [[gl.VERTEX_SHADER, source.vertex || VERTEX], [gl.FRAGMENT_SHADER, source.fragment || source]]) {
       const shader = gl.createShader(type); gl.shaderSource(shader, text); gl.compileShader(shader); gl.attachShader(program, shader);
       if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) throw new Error(`Shader ${name} : ${gl.getShaderInfoLog(shader)}`);
     }
@@ -256,6 +261,13 @@ export class GpuAtmosphere {
   /** Every pass that reaches the 2D canvas is drawn in the lower left corner of this one, which only grows or follows the picture. */
   grow(width, height) { const w = Math.max(OUT[0], width), h = Math.max(OUT[1], height); if (this.canvas.width !== w || this.canvas.height !== h) { this.canvas.width = w; this.canvas.height = h; } }
   blit(ctx, width, height, size = { width: OUT[0], height: OUT[1] }) { ctx.drawImage(this.canvas, 0, this.canvas.height - size.height, size.width, size.height, 0, 0, width, height); }
+
+  /** The real ground on screen, every eight units: drops stop on it and shadows fall on it. */
+  setGround(heightAt) {
+    const { gl } = this; for (let i = 0; i < 201; i++) this.heights[i] = heightAt(i * 8);
+    gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, this.ground); gl.pixelStorei(gl.UNPACK_ALIGNMENT, 4); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.R32F, 201, 1, 0, gl.RED, gl.FLOAT, this.heights);
+  }
 
   /** The painted sky is segmented once per decoded panorama, at reduced resolution. */
   setPanorama(image, climate, makeCanvas) {

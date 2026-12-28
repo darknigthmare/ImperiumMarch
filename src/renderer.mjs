@@ -256,6 +256,7 @@ export class Renderer {
     if (tilt) drawTrialSky(c, tilt);
     // The game always passes a graphics setting; reception tools without one keep the historical framing.
     if (options.graphics && !tilt) { drawLevelFar(c, s, this.cameraX); if (!s.engagement?.nature) drawFarLife(c, s.planetId, { cameraX: this.cameraX, time: t, still: this.combatReducedMotion }); }
+    air?.drawFarAir();
     const shake = options.shake !== false && !options.reducedMotion && s.cameraShake > 0.01;
     const enterWorld = () => {
       this.ctx.save();

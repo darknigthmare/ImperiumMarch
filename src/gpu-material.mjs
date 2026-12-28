@@ -1,11 +1,14 @@
 /**
  * Surface and film passes on the image that was really drawn this frame (High and Ultra only):
- *  - MATERIAL reads relief out of the painted pixels (normals, cavities, edges) and lights it with
- *    the climate's sun and with the light field of the shots, lamps and fires;
+ *  - MATERIAL separates the paint's own colour (albedo) from the light painted into it, reads relief out of
+ *    the same pixels (normals, cavities, edges) and lights it with the climate's sun, its shadow map and
+ *    the light field of the shots, lamps and fires;
  *  - WATER mirrors the painted horizon and the live clouds in Nacre's basin;
  *  - FILM adds the glow of what is really bright, then an ACES curve that leaves unlit paint alone.
  * Presentation only. The PNG files are untouched: every map is derived on the graphics card.
  */
+import { SHADOW_SPACE, sunSlope } from './gpu-sun.mjs';
+
 const HEAD = `#version 300 es
 precision highp float; precision highp int; precision highp sampler3D; out vec4 o;
 const vec3 Y=vec3(.2126,.7152,.0722);
@@ -23,8 +26,8 @@ float cells(vec2 p,float t){ vec2 i=floor(p),f=p-i; float a=9.,b=9.;
   return sqrt(b)-sqrt(a); }
 float caustic(vec2 p,float t){ float a=cells(p,t),b=cells(p*1.37+5.2,-t*.8); return pow(1.-clamp(min(a,b)*1.7,0.,1.),5.); }`;
 
-const MATERIAL = `${HEAD}${CAUSTIC}
-uniform sampler2D layer,fluence,ground; uniform sampler3D noiseTex;
+const MATERIAL = `${HEAD}${CAUSTIC}${SHADOW_SPACE}
+uniform sampler2D layer,fluence,ground,shadowMap; uniform sampler3D noiseTex;
 uniform vec2 size; uniform vec3 reference,sunC,topC,groundC,sun; uniform float sunlight,camera,wet,time,strength,water,still;
 float lum(vec2 p,float l){ vec4 c=textureLod(layer,p,l); return dot(c.rgb,Y)+(1.-c.a)*.35; }
 float opaque(vec2 p,float l){ return textureLod(layer,p,l).a; }
@@ -40,6 +43,9 @@ void main(){
   vec2 form=vec2(lum(uv+vec2(e2.x,0),l2)-lum(uv-vec2(e2.x,0),l2),lum(uv+vec2(0,e2.y),l2)-lum(uv-vec2(0,e2.y),l2));
   vec2 edge=vec2(opaque(uv+vec2(e3.x,0),l3)-opaque(uv-vec2(e3.x,0),l3),opaque(uv+vec2(0,e3.y),l3)-opaque(uv-vec2(0,e3.y),l3));
   vec2 g=fine*1.5+form*1.7+edge*(soil?.4:.62);
+  // Albedo: broad light and shade painted into a form are divided out, so the sun of the scene is not applied twice.
+  vec4 near=textureLod(layer,uv,3.6+log2(k)),wide=textureLod(layer,uv,6.4+log2(k));
+  float baked=(dot(near.rgb,Y)/max(near.a,.05)+.07)/(dot(wide.rgb,Y)/max(wide.a,.05)+.07); c*=mix(1.,clamp(pow(baked,-1.1),.72,1.45),.42*strength);
   vec2 world=vec2(px.x+camera,px.y);
   if(soil){ // Grain fixed to the world: the ground keeps its texture close to the camera.
     vec3 q=vec3(world*.021,.31),d=vec3(.013,0,0);
@@ -52,13 +58,12 @@ void main(){
   float here=lum(uv,.6),cave=clamp(lum(uv,3.2+log2(k))-here,0.,.3)*1.5+clamp(lum(uv,4.6+log2(k))-here,0.,.3)*.8;
   float ao=1.-min(.5,cave)*.7*strength;
   // The silhouettes above the ground throw a shadow that softens with distance.
-  float shade=0.;
-  if(soil&&under<46.){ vec2 dir=vec2(sun.x*.75,-1.)/length(vec2(sun.x*.75,1.)),at=vec2(px.x,gy-3.); float T=1.;
-    for(int i=0;i<10;i++){ float r=7.+float(i*i)*3.4; T*=1.-opaque((at+dir*r)*u,1.2+log2(1.+r*.09)+log2(k))*.2; }
-    shade=(1.-T)*(1.-smoothstep(6.,46.,under))*.6*sunlight*strength; }
+  // On matter the map is read a little towards the sun, or every plate would shade itself.
+  float behind=texture(shadowMap,toMap(soil?vec2(px.x,gy-3.)+slope*5.:px+slope*46.)).r, dim=1.-exp(-behind*(soil?.17:.075));
+  float shade=dim*(soil?(1.-smoothstep(6.,46.,under))*.62:.26)*sunlight*strength;
   float flatLight=L.z, d=max(dot(n,L),0.);
   vec3 light=vec3(1.)+(sunC*sunlight*1.05*(d-flatLight)+topC*.45*(-n.y)-groundC*.25*max(n.y,0.))*strength;
-  c*=max(light,.25)*ao*(1.-shade);
+  c*=max(light,.25)*ao;
   // Local light: its direction is the slope of the light field itself.
   vec3 f=textureLod(fluence,uv,0.).rgb, extra=max(f-reference*1.05,0.); vec2 r=u*14.;
   vec2 slope=vec2(dot(textureLod(fluence,uv+vec2(r.x,0),0.).rgb-textureLod(fluence,uv-vec2(r.x,0),0.).rgb,Y),dot(textureLod(fluence,uv+vec2(0,r.y),0.).rgb-textureLod(fluence,uv-vec2(0,r.y),0.).rgb,Y));
@@ -72,6 +77,8 @@ void main(){
   float gloss=(soil?wet*(1.-smoothstep(0.,60.,under)):grey*.35+wet*.45);
   c+=(sunC*sunlight+topC*.4)*pow(max(dot(n,normalize(L+vec3(0,0,1))),0.),34.)*gloss*.2*strength;
   float leaf=smoothstep(.02,.14,paint.g-max(paint.r*.96,paint.b)),ice=smoothstep(.04,.2,min(paint.g,paint.b)-paint.r)*smoothstep(.3,.55,lo+.1);
+  // Inside leaves and ice the shadow's edge keeps the colours that travel furthest through them.
+  c*=mix(vec3(1.-shade),pow(vec3(1.-shade),leaf>ice?vec3(.75,.45,1.3):vec3(1.3,.75,.45)),clamp(max(leaf,ice),0.,1.));
   float thin=1.-smoothstep(.35,.95,opaque(uv,4.4+log2(k)));
   c+=c*sunC*(leaf*vec3(.95,1.1,.4)+ice*vec3(.45,.85,1.1))*(.25+thin*1.5)*sunlight*(1.-shade)*strength*(soil?.3:.8);
   if(water>0.){ float depth=smoothstep(2.,22.,under)*(1.-smoothstep(40.,150.,under)); if(depth>0.) c+=c*caustic(world*vec2(.012,.026),still>.5?1.7:time*.9)*depth*water*(sunC*sunlight+.2)*1.5*strength; }
@@ -127,10 +134,8 @@ const LONGEST = 2560;
 
 export class Material {
   constructor(gpu) {
-    this.gpu = gpu; const gl = gpu.gl;
+    this.gpu = gpu;
     this.layer = gpu.texture(); this.screen = gpu.texture(); this.panorama = null; this.panoramaOf = null;
-    this.ground = gpu.texture(); this.heights = new Float32Array(201);
-    for (const f of [gl.TEXTURE_MIN_FILTER, gl.TEXTURE_MAG_FILTER]) gl.texParameteri(gl.TEXTURE_2D, f, gl.NEAREST);
     this.down = BLOOM.map(size => gpu.target(...size)); this.up = BLOOM.slice(0, -1).map(size => gpu.target(...size));
   }
   upload(texture, source) {
@@ -142,14 +147,12 @@ export class Material {
   full({ width, height }) { const k = Math.min(1, LONGEST / width), size = { width: Math.round(width * k), height: Math.round(height * k) }; this.gpu.grow(size.width, size.height); return size; }
   shared(atmosphere) { const { climate, sunlight } = atmosphere; return { sunC: climate.sunColor, topC: climate.skyTop, groundC: climate.ground, sun: unit(climate.sun), sunlight, time: atmosphere.time % 3600 }; }
 
-  /** Relights the drawn silhouettes in place. `heightAt(x)` is the real ground on screen. */
-  relight(canvas, atmosphere, { camera, heightAt, strength, still }) {
-    const { gpu } = this, { gl } = gpu, size = this.full(canvas);
-    for (let i = 0; i < 201; i++) this.heights[i] = heightAt(i * 8);
-    gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, this.ground); gl.pixelStorei(gl.UNPACK_ALIGNMENT, 4);
-    gl.texImage2D(gl.TEXTURE_2D, 0, gl.R32F, 201, 1, 0, gl.RED, gl.FLOAT, this.heights);
+  /** Relights the drawn silhouettes in place. */
+  relight(canvas, atmosphere, { camera, strength, still }) {
+    const { gpu } = this, size = this.full(canvas);
+    gpu.sun.cast(atmosphere.climate);
     this.upload(this.layer, canvas); gpu.use('MATERIAL');
-    gpu.set({ ...this.shared(atmosphere), layer: this.layer, fluence: gpu.fluence[0].texture, ground: this.ground, noiseTex: gpu.noise, size: [size.width, size.height], reference: gpu.reference,
+    gpu.set({ ...this.shared(atmosphere), layer: this.layer, fluence: gpu.fluence[0].texture, ground: gpu.ground, shadowMap: gpu.sun.map, slope: sunSlope(atmosphere.climate.sun), noiseTex: gpu.noise, size: [size.width, size.height], reference: gpu.reference,
       camera, wet: atmosphere.wet, strength, water: BASINS[atmosphere.planetId]?.wall || 0, still: still ? 1 : 0 });
     gpu.draw({ screen: true, ...size });
     const c = canvas.getContext('2d'); c.save(); c.setTransform(1, 0, 0, 1, 0, 0); c.globalCompositeOperation = 'copy'; gpu.blit(c, canvas.width, canvas.height, size); c.restore();

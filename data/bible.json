@@ -3,7 +3,7 @@
     "title": "ORDRE DE CENDRE",
     "tagline": "Chaque pas laisse une trace.",
     "codename": "ImperiumMarch",
-    "version": "0.52.0",
+    "version": "0.53.0",
     "date": "2026-12-23",
     "language": "fr-FR",
     "owner": "Darknigthmare",
@@ -17,7 +17,7 @@
     "balanceDisclaimer": "Dimensions, charges et valeurs de gameplay décrites ici sont des hypothèses à calibrer.",
     "qualityDisclaimer": "AAA est une ambition de qualité, pas une description du niveau de finition du prototype.",
     "sheetCount": 20,
-    "recordCount": 1330,
+    "recordCount": 1333,
     "release": {
       "playableCampaignMissions": [
         "MI01",
@@ -10443,6 +10443,14 @@
           "expected": "Soixante images par seconde tenues, ou réglage abaissé sans intervention.",
           "priority": "P1",
           "status": "À produire"
+        },
+        {
+          "id": "QA315",
+          "area": "Rendu",
+          "scenario": "Marcher sous la pluie, sur la neige puis dans une salle, réglage Haute, carte graphique réelle",
+          "expected": "Embruns de la bonne matière à chaque pas, aucune pluie sous le toit, personnes lisibles sous les lampes.",
+          "priority": "P1",
+          "status": "À produire"
         }
       ]
     },
@@ -12570,6 +12578,24 @@
           "implemented": "Relief, creux, ombres, transmission, reflets et caustiques, liseré, courbe filmique et bloom en réglages Haute et Ultra.",
           "limits": "Vitesse non mesurée sur une carte graphique réelle.",
           "path": "src/gpu-material.mjs",
+          "status": "Prototype"
+        },
+        {
+          "id": "PX224",
+          "link": "AS22",
+          "name": "Soleil et air",
+          "implemented": "Albédo, carte d’ombre adoucie, diffusion Rayleigh et Mie, rayons arrêtés par silhouettes, reliefs, nuages et toits. Réglages Haute et Ultra.",
+          "limits": "Vitesse non mesurée sur une carte graphique réelle. Présentation seule.",
+          "path": "src/gpu-sun.mjs",
+          "status": "Prototype"
+        },
+        {
+          "id": "PX225",
+          "link": "AS22",
+          "name": "Particules instanciées",
+          "implemented": "Pluie, éclaboussures, neige, cendre et embruns des vrais pas, éclairés par les tirs et les lampes, dès le réglage Moyenne.",
+          "limits": "Rien sous réduction des mouvements. Sans WebGL2, les anciens tracés restent.",
+          "path": "src/gpu-particles.mjs",
           "status": "Prototype"
         }
       ]
